@@ -47,6 +47,8 @@ nano .env
 | `ALLOWED_EMAILS` | ton Gmail (et ceux des proches, séparés par des virgules) |
 | `JWT_SECRET` | `openssl rand -hex 32` |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `reprise_user` / mot de passe de l'étape 3 / `reprise_db` |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | rappels d'entraînement : `docker run --rm node:22-alpine npx -y web-push@4 generate-vapid-keys` (une fois, ne plus les changer) |
+| `VAPID_SUBJECT` | `mailto:` suivi de ton adresse (contact pour Apple et Google) |
 
 Pas de `DEV_LOGIN_EMAIL` en production (de toute façon ignoré : l'image de l'API tourne en `NODE_ENV=production`). `.env` ne se committe jamais.
 

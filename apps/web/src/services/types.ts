@@ -29,6 +29,10 @@ export interface UserProfile {
   /** null = l'accueil s'affiche ; tourDoneAt null = la visite guidée se lance. */
   onboardedAt: string | null;
   tourDoneAt: string | null;
+  /** Heure du rappel (HH:MM) ; null = rappels coupés. */
+  reminderTime: string | null;
+  /** Fuseau IANA, pour l'heure du rappel. */
+  timeZone: string;
 }
 export const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'high'] as const;
 export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];

@@ -607,6 +607,22 @@
     "errNoIngredient": "Add at least one ingredient.",
     "errGrams": "Each ingredient needs a weight in grams."
   },
+  "reminders": {
+    "title": "Training reminders",
+    "intro": "A notification on the training days planned in your calendar, at the time you choose, if you haven't trained yet.",
+    "time": "Reminder time",
+    "enable": "Turn on reminders",
+    "disable": "Turn off on this device",
+    "test": "Send a test",
+    "enabled": "Reminders on at {time}.",
+    "disabled": "Reminders turned off on this device.",
+    "testSent": "Test sent: the notification should arrive in a few seconds.",
+    "error": "That didn't work. Try again in a moment.",
+    "serverOff": "Notifications aren't set up on the server yet.",
+    "installFirst": "On iPhone, notifications only work from the installed app: add it to your Home Screen first (card below), then open it from its icon.",
+    "unsupported": "This browser doesn't support notifications.",
+    "blocked": "Notifications are blocked for Reprise. Allow them in your phone settings (Notifications, then Reprise), then come back here."
+  },
   "settings": {
     "eyebrow": "Account",
     "title": "Settings",

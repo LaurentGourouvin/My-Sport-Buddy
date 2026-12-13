@@ -607,6 +607,22 @@
     "errNoIngredient": "Ajoute au moins un ingrédient.",
     "errGrams": "Chaque ingrédient doit avoir un poids en grammes."
   },
+  "reminders": {
+    "title": "Rappels d'entraînement",
+    "intro": "Une notification les jours d'entraînement prévus dans ton calendrier, à l'heure choisie, si ta séance n'est pas encore faite.",
+    "time": "Heure du rappel",
+    "enable": "Activer les rappels",
+    "disable": "Couper sur cet appareil",
+    "test": "Envoyer un essai",
+    "enabled": "Rappels activés à {time}.",
+    "disabled": "Rappels coupés sur cet appareil.",
+    "testSent": "Essai envoyé : la notification arrive dans quelques secondes.",
+    "error": "Ça n'a pas marché. Réessaie dans un instant.",
+    "serverOff": "Les notifications ne sont pas encore configurées sur le serveur.",
+    "installFirst": "Sur iPhone, les notifications ne marchent que depuis l'appli installée : ajoute-la d'abord à l'écran d'accueil (carte ci-dessous), puis ouvre-la depuis son icône.",
+    "unsupported": "Ce navigateur ne gère pas les notifications.",
+    "blocked": "Les notifications sont bloquées pour Reprise. Autorise-les dans les réglages du téléphone (Notifications, puis Reprise), puis reviens ici."
+  },
   "settings": {
     "eyebrow": "Compte",
     "title": "Réglages",

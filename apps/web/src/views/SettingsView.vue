@@ -4,6 +4,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import PageHeader from '../components/PageHeader.vue';
+import ReminderSettings from '../components/ReminderSettings.vue';
 import { LOCALES, setLocale, type Locale } from '../i18n';
 import { api } from '../services/api';
 import { isInstalled, isIos } from '../services/pwa';
@@ -133,6 +134,7 @@ async function logout() {
       <RouterLink class="btn btn-ghost" to="/bienvenue"><RotateCcw :size="18" /> {{ t('settings.redoOnboarding') }}</RouterLink>
     </div>
   </section>
+  <ReminderSettings />
   <section class="card">
     <div class="card-title"><Smartphone :size="18" /><h2>{{ t('settings.install.title') }}</h2></div>
     <p v-if="installed" class="muted">{{ t('settings.install.done') }}</p>

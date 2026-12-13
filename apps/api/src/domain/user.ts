@@ -39,6 +39,12 @@ export interface UserProfile {
   onboardedAt: string | null;
   /** Visite guidée terminée ou passée. null = elle se lance (ou se relance depuis Réglages). */
   tourDoneAt: string | null;
+  /** Heure du rappel d'entraînement (HH:MM, heure locale) ; null = rappels coupés. */
+  reminderTime: string | null;
+  /** Fuseau IANA de l'utilisateur (envoyé par le navigateur), pour l'heure du rappel. */
+  timeZone: string;
+  /** Dernier jour (local) où le rappel a été traité : un seul rappel par jour. Géré par le serveur. */
+  lastReminderOn: string | null;
 }
 
 /** Prénom utilisé dans les messages : celui du profil, sinon le premier mot du nom Google. */

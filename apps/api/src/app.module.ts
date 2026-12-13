@@ -5,6 +5,7 @@ import { ENTITIES } from './infrastructure/persistence/entities';
 import { NUTRITION_ENTITIES } from './infrastructure/persistence/nutrition.entities';
 import { AuthModule } from './modules/auth.module';
 import { NutritionModule } from './modules/nutrition.module';
+import { ReminderModule } from './modules/reminder.module';
 import { SharedModule } from './modules/shared.module';
 import { TrainingModule } from './modules/training.module';
 import { HealthController } from './presentation/health.controller';
@@ -28,6 +29,7 @@ const { db } = loadConfig();
     AuthModule,
     TrainingModule,
     NutritionModule,
+    ReminderModule,
   ],
   controllers: [HealthController],
 })
