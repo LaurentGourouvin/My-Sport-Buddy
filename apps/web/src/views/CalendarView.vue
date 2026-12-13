@@ -89,7 +89,7 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
     <button class="icon-btn" :aria-label="t('calendar.helpAria')" :aria-expanded="showHelp" @click="showHelp = !showHelp"><CircleHelp :size="18" /></button>
   </PageHeader>
 
-  <section v-if="showHelp || !programs.logs.length" class="card help">
+  <section v-if="showHelp" class="card help">
     <h2>{{ t('calendar.helpTitle') }}</h2>
     <ol>
       <li><strong>{{ t('calendar.help1.strong') }}</strong> {{ t('calendar.help1.rest') }}</li>
