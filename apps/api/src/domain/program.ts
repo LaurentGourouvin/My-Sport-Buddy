@@ -36,3 +36,21 @@ export function currentPhase(phases: Phase[], startDate: Date, today = new Date(
   const month = Math.min(Math.max(months, 1), 12);
   return phases.find((p) => month >= p.startMonth && month <= p.endMonth) ?? phases[phases.length - 1];
 }
+
+export type TemplateGoal = 'prise de muscle' | 'force' | 'perte de poids' | 'remise en forme' | 'crossfit' | 'course' | 'vélo';
+export type TemplateLevel = 'débutant' | 'intermédiaire';
+export type TemplateLocation = 'salle' | 'maison' | 'extérieur';
+
+/** Programme « prêt à l'emploi » du catalogue, copiable en programme perso. */
+export interface ProgramTemplate {
+  id: string;
+  name: string;
+  goal: TemplateGoal;
+  level: TemplateLevel;
+  location: TemplateLocation;
+  sessionsPerWeek: number;
+  durationWeeks: number;
+  summary: string;
+  tips: string[];
+  workouts: Workout[];
+}

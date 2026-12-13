@@ -3,7 +3,7 @@ export interface AuthUser { email: string; name: string; picture?: string }
 
 export interface ExerciseVideo { channel: string; title: string; searchUrl: string; youtubeId?: string }
 export interface Exercise {
-  id: string; name: string; category: string; equipment: string;
+  id: string; name: string; category: string; discipline: string; equipment: string;
   primaryMuscles: string[]; secondaryMuscles: string[];
   instructions: string[]; commonMistakes: string[]; video: ExerciseVideo;
 }
@@ -42,4 +42,9 @@ export interface ResolvedWorkout {
   programId: string; // 'base' pour le programme intégré
   programName: string;
   workout: Workout;
+}
+
+export interface ProgramTemplate {
+  id: string; name: string; goal: string; level: string; location: string;
+  sessionsPerWeek: number; durationWeeks: number; summary: string; tips: string[]; workouts: Workout[];
 }

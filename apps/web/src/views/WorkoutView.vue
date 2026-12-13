@@ -34,6 +34,9 @@ const repRange = (reps: string): [number, number] | null => {
   return m ? [Number(m[1]), Number(m[2] ?? m[1])] : null;
 };
 
+const isEndurance = (pe: ProgramExercise) =>
+  ['course', 'vélo', 'cardio'].includes(t.exerciseById(pe.exerciseId)?.discipline ?? '');
+
 function last(pe: ProgramExercise) {
   return programs.lastSets(pe.exerciseId);
 }
@@ -81,12 +84,15 @@ async function finish() {
       <h1>{{ workout.name }}</h1>
       <div class="row wrap meta muted">
         <span class="row"><Clock :size="15" /> ~{{ estimateMinutes(workout) }} min</span>
-        <span>{{ doneSets }} / {{ totalSets }} séries</span>
+        <span>{{ doneSets }} / {{ totalSets }} {{ workout.exercises.every(isEndurance) ? 'blocs' : 'séries' }}</span>
       </div>
       <div class="progress"><span :style="{ width: `${totalSets ? (doneSets / totalSets) * 100 : 0}%` }" /></div>
     </header>
 
-    <p class="notice small"><Info :size="16" /> Échauffement : 5 min de cardio léger, puis 1 à 2 séries légères sur le premier exercice.</p>
+    <p class="notice small"><Info :size="16" />
+      <template v-if="workout.exercises.every(isEndurance)">Échauffement : 5 à 10 min très facile (marche rapide ou footing lent) avant d'accélérer.</template>
+      <template v-else>Échauffement : 5 min de cardio léger, puis 1 à 2 séries légères sur le premier exercice.</template>
+    </p>
 
     <div class="stack list">
       <section v-for="(pe, ei) in workout.exercises" :key="ei" class="card ex" :class="{ complete: sets(pe, ei).every((s) => s.done) }">
@@ -104,7 +110,7 @@ async function finish() {
         </div>
 
         <div class="row wrap targets">
-          <span class="chip chip-accent">{{ pe.sets }} × {{ pe.reps }}</span>
+          <span class="chip chip-accent">{{ pe.sets > 1 ? `${pe.sets} × ` : '' }}{{ pe.reps }}</span>
           <span v-if="pe.restSeconds" class="chip"><Timer :size="13" /> {{ formatRest(pe.restSeconds) }}</span>
           <span v-if="pe.rir !== undefined && pe.rir !== null" class="chip" title="Répétitions gardées en réserve">RIR {{ pe.rir }}</span>
         </div>
@@ -116,7 +122,15 @@ async function finish() {
           <span v-if="suggestion(pe)?.up" class="up"><TrendingUp :size="14" /> tente {{ suggestion(pe)!.kg }} kg</span>
         </p>
 
-        <div class="sets">
+        <div v-if="isEndurance(pe)" class="sets">
+          <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set endurance" :class="{ done: s.done }">
+            <span class="muted">{{ pe.sets > 1 ? `Bloc ${si + 1} · ` : '' }}{{ pe.reps }}</span>
+            <button class="check" :aria-label="s.done ? 'Annuler' : 'Marquer comme fait'" @click="toggleSet(pe, ei, si)">
+              <Check :size="20" :stroke-width="3" />
+            </button>
+          </div>
+        </div>
+        <div v-else class="sets">
           <div class="set-head"><span>Série</span><span>Kg</span><span>Reps</span><span /></div>
           <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set" :class="{ done: s.done }">
             <span class="idx">{{ si + 1 }}</span>
@@ -172,6 +186,7 @@ async function finish() {
 .set.done .check { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
 .set.done input, .set.done .idx { opacity: 0.65; }
 .rest { justify-self: start; }
+.set.endurance { grid-template-columns: 1fr 48px; }
 .finish { margin-top: 1.25rem; }
 .done-card { margin-top: 1.25rem; display: grid; justify-items: center; text-align: center; gap: 0.6rem; border-color: var(--accent); }
 .done-card svg { color: var(--accent); }
