@@ -92,21 +92,25 @@ async function save() {
   <section class="card stack">
     <div><label for="rname">{{ t('recipes.name') }}</label><input id="rname" v-model="form.name" maxlength="80" :placeholder="t('recipes.namePlaceholder')" /></div>
     <div>
-      <p id="cat-label" class="field-label">{{ t('recipes.type') }}</p>
-      <div class="row wrap cats" role="group" aria-labelledby="cat-label">
-        <button v-for="c in CATEGORIES" :key="c.id" type="button" class="chip" :class="{ on: form.category === c.id }" @click="form.category = c.id">
-          <component :is="c.icon" :size="14" /> {{ categoryLabel(c.id) }}
-        </button>
-      </div>
+      <fieldset class="bare">
+        <legend class="field-label">{{ t('recipes.type') }}</legend>
+        <div class="row wrap cats">
+          <button v-for="c in CATEGORIES" :key="c.id" type="button" class="chip" :class="{ on: form.category === c.id }" @click="form.category = c.id">
+            <component :is="c.icon" :size="14" /> {{ categoryLabel(c.id) }}
+          </button>
+        </div>
+      </fieldset>
     </div>
     <div class="grid-2x">
       <div>
-        <p id="serv-label" class="field-label"><Users :size="12" /> {{ t('recipes.servings') }}</p>
-        <div class="stepper" role="group" aria-labelledby="serv-label">
-          <button type="button" :aria-label="t('recipes.fewerPortions')" @click="form.servings = Math.max(1, form.servings - 1)"><Minus :size="16" /></button>
-          <span>{{ form.servings }}</span>
-          <button type="button" :aria-label="t('recipes.morePortions')" @click="form.servings = Math.min(20, form.servings + 1)"><Plus :size="16" /></button>
-        </div>
+        <fieldset class="bare">
+          <legend class="field-label"><Users :size="12" /> {{ t('recipes.servings') }}</legend>
+          <div class="stepper">
+            <button type="button" :aria-label="t('recipes.fewerPortions')" @click="form.servings = Math.max(1, form.servings - 1)"><Minus :size="16" /></button>
+            <span>{{ form.servings }}</span>
+            <button type="button" :aria-label="t('recipes.morePortions')" @click="form.servings = Math.min(20, form.servings + 1)"><Plus :size="16" /></button>
+          </div>
+        </fieldset>
       </div>
       <div>
         <label for="prep"><Clock :size="12" /> {{ t('recipes.prepMinutes') }}</label>

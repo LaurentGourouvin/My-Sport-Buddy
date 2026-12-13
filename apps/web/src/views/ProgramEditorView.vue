@@ -168,10 +168,12 @@ async function save() {
       <input id="pname" v-model="program.name" :placeholder="t('editor.namePlaceholder')" maxlength="60" @keyup.enter="startFromScratch" />
     </div>
     <div>
-      <p id="sessions-label" class="field-label">{{ t('editor.sessionsQuestion') }}</p>
-      <div class="days" role="group" aria-labelledby="sessions-label">
-        <button v-for="n in 6" :key="n" :class="{ on: sessionsPerWeek === n }" @click="sessionsPerWeek = n">{{ n }}</button>
-      </div>
+      <fieldset class="bare">
+        <legend class="field-label">{{ t('editor.sessionsQuestion') }}</legend>
+        <div class="days">
+          <button v-for="n in 6" :key="n" :class="{ on: sessionsPerWeek === n }" @click="sessionsPerWeek = n">{{ n }}</button>
+        </div>
+      </fieldset>
       <p class="muted small hint">{{ t('editor.sessionsHint') }}</p>
     </div>
     <div>
@@ -256,24 +258,28 @@ async function save() {
             </div>
             <div class="params">
               <div class="param">
-                <p :id="`sets-${ei}`" class="field-label">{{ t('editor.help.sets') }}</p>
-                <div class="stepper" role="group" :aria-labelledby="`sets-${ei}`">
-                  <button :aria-label="t('editor.fewerSets')" @click="pe.sets = Math.max(1, pe.sets - 1)"><Minus :size="14" /></button>
-                  <span>{{ pe.sets }}</span>
-                  <button :aria-label="t('editor.moreSets')" @click="pe.sets = Math.min(10, pe.sets + 1)"><Plus :size="14" /></button>
-                </div>
+                <fieldset class="bare">
+                  <legend class="field-label">{{ t('editor.help.sets') }}</legend>
+                  <div class="stepper">
+                    <button :aria-label="t('editor.fewerSets')" @click="pe.sets = Math.max(1, pe.sets - 1)"><Minus :size="14" /></button>
+                    <span>{{ pe.sets }}</span>
+                    <button :aria-label="t('editor.moreSets')" @click="pe.sets = Math.min(10, pe.sets + 1)"><Plus :size="14" /></button>
+                  </div>
+                </fieldset>
               </div>
               <div class="param">
                 <label :for="`reps-${ei}`">{{ t('editor.repsDuration') }}</label>
                 <input :id="`reps-${ei}`" v-model="pe.reps" maxlength="20" class="reps" />
               </div>
               <div class="param">
-                <p :id="`rest-${ei}`" class="field-label"><Timer :size="12" /> {{ t('editor.help.rest') }}</p>
-                <div class="stepper" role="group" :aria-labelledby="`rest-${ei}`">
-                  <button :aria-label="t('editor.lessRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, -1)"><Minus :size="14" /></button>
-                  <span>{{ pe.restSeconds ? formatRest(pe.restSeconds) : t('editor.noRest') }}</span>
-                  <button :aria-label="t('editor.moreRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, 1)"><Plus :size="14" /></button>
-                </div>
+                <fieldset class="bare">
+                  <legend class="field-label"><Timer :size="12" /> {{ t('editor.help.rest') }}</legend>
+                  <div class="stepper">
+                    <button :aria-label="t('editor.lessRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, -1)"><Minus :size="14" /></button>
+                    <span>{{ pe.restSeconds ? formatRest(pe.restSeconds) : t('editor.noRest') }}</span>
+                    <button :aria-label="t('editor.moreRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, 1)"><Plus :size="14" /></button>
+                  </div>
+                </fieldset>
               </div>
             </div>
           </li>

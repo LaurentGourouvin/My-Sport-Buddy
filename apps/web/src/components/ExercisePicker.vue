@@ -27,7 +27,7 @@ function pick(e: Exercise) {
 </script>
 
 <template>
-  <dialog ref="dialog" class="sheet" :aria-label="t('picker.dialog')" @close="emit('close')" @click.self="dialog?.close()">
+  <dialog ref="dialog" class="sheet" :aria-label="t('picker.dialog')" @close="emit('close')" @click.self="dialog?.close()" @keydown.esc="dialog?.close()">
       <header class="row between">
         <div>
           <p class="eyebrow">{{ t('picker.addTo', { name: target }) }}</p>
