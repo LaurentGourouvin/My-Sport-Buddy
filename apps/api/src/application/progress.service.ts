@@ -7,6 +7,8 @@ import {
   WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout, HistoryPage, historyPage,
 } from '../domain/progress';
 import { Locale } from '../domain/locale';
+import { computeGamification, Gamification, GamificationInput, LogReward, monthlyWrapped, MonthlyWrapped, rewardFor } from '../domain/gamification';
+import { DEFAULT_TIME_ZONE, isValidTimeZone, localClock } from '../domain/reminder';
 import { AuthUser, displayFirstName } from '../domain/user';
 import { ProfileService } from './profile.service';
 
@@ -15,6 +17,8 @@ export interface WorkoutRecap {
   summary: WorkoutSummary;
   /** Message d'encouragement, déjà accordé selon le profil. */
   encouragement: string | null;
+  /** XP gagnée, badges débloqués et niveau, pour l'écran de fin de séance. */
+  reward: LogReward | null;
 }
 
 @Injectable()
@@ -53,7 +57,11 @@ export class ProgressService {
     const summary = summarizeWorkout(log.sets, history);
     const encouragementId = pickEncouragementId(eligibleIds(await this.encouragements.catalog(), summary.volumeKg), recent);
     const saved = await this.workouts.save({ ...log, userEmail: email, encouragementId });
-    return { log: saved, summary, encouragement: await this.encouragementText(user, locale, saved, summary.volumeKg) };
+    return {
+      log: saved, summary,
+      encouragement: await this.encouragementText(user, locale, saved, summary.volumeKg),
+      reward: await this.rewardFor(email, [saved, ...history], saved),
+    };
   }
 
   /** Récap d'une séance passée : records comparés aux séances d'avant, pas à celles d'après. */
@@ -64,7 +72,11 @@ export class ProgressService {
     if (index === -1) throw new NotFoundException('Séance introuvable');
     const log = history[index];
     const summary = summarizeWorkout(log.sets, history.slice(index + 1));
-    return { log, summary, encouragement: await this.encouragementText(user, locale, log, summary.volumeKg) };
+    return {
+      log, summary,
+      encouragement: await this.encouragementText(user, locale, log, summary.volumeKg),
+      reward: await this.rewardFor(email, history, log),
+    };
   }
 
   private async encouragementText(user: AuthUser, locale: Locale, log: WorkoutLog, volumeKg: number): Promise<string | null> {
@@ -79,6 +91,31 @@ export class ProgressService {
     const profile = await this.profiles.get(user.email);
     const { sex, targetWeightKg } = profile;
     return personalize(messageText(message, locale), { locale, sex, targetWeightKg, firstName: displayFirstName(profile, user) });
+  }
+
+  /** Niveau, série, badges et défi du mois. */
+  async gamification(email: string): Promise<Gamification> {
+    return computeGamification(await this.gamificationInput(email));
+  }
+
+  /** Bilan d'un mois (par défaut le mois en cours). */
+  async wrapped(email: string, month?: string): Promise<MonthlyWrapped> {
+    const input = await this.gamificationInput(email);
+    return monthlyWrapped(input, month ?? input.today.slice(0, 7));
+  }
+
+  private async rewardFor(email: string, logs: WorkoutLog[], log: WorkoutLog): Promise<LogReward | null> {
+    if (!log.id) return null;
+    return rewardFor(await this.gamificationInput(email, logs), log.id);
+  }
+
+  private async gamificationInput(email: string, logs?: WorkoutLog[]): Promise<GamificationInput> {
+    const [profile, weights, allLogs] = await Promise.all([
+      this.profiles.get(email), this.weights.findByUser(email), logs ?? this.workouts.findByUser(email),
+    ]);
+    // « Aujourd'hui » dans le fuseau de l'utilisateur (semaine en cours, mois du défi).
+    const today = localClock(new Date(), isValidTimeZone(profile.timeZone) ? profile.timeZone : DEFAULT_TIME_ZONE).date;
+    return { logs: allLogs, weights, profile, today };
   }
 
   async updateFeedback(email: string, id: string, feedback: Pick<WorkoutLog, 'rating' | 'nextTime' | 'comment'>): Promise<WorkoutLog> {

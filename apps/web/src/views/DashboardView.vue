@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { CalendarCheck, CalendarDays, Check, ChevronRight, Clock, Drumstick, Flame, Moon, Play, Scale, Settings, Target } from '@lucide/vue';
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import LevelCard from '../components/LevelCard.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
 import StatTile from '../components/StatTile.vue';
 import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
 import { formatDate, formatNumber } from '../i18n';
+import { fetchGamification } from '../services/gamification';
 import { relativeDay, weekday, weekdayName } from '../services/schedule';
+import type { Gamification } from '../services/types';
 import { useSessionStore } from '../stores/session';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
@@ -34,7 +37,9 @@ const nextDayLabel = computed(() => {
   return !d || d.isToday ? '' : relativeDay(d.date);
 });
 
+const game = ref<Gamification | null>(null);
 onMounted(async () => {
+  fetchGamification().then((g) => (game.value = g)).catch(() => undefined);
   await Promise.all([training.loadCatalog(), training.loadDashboard(), programs.load()]);
 });
 
@@ -114,6 +119,8 @@ const nextMuscles = computed(() => {
       </div>
     </div>
   </RouterLink>
+
+  <LevelCard v-if="game" :data="game" />
 
   <section class="tiles">
     <StatTile :icon="Scale" :label="t('dashboard.weight')" :value="lastWeight ?? '—'" unit="kg" :hint="lastWeight ? undefined : t('dashboard.firstWeighIn')" />

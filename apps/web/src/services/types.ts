@@ -76,7 +76,30 @@ export interface HistoryPage {
   total: number; page: number; pageCount: number; weeks: HistoryWeek[];
 }
 
-export interface WorkoutRecap { log: WorkoutLog; summary: WorkoutSummary; encouragement: string | null }
+export interface WorkoutRecap { log: WorkoutLog; summary: WorkoutSummary; encouragement: string | null; reward?: LogReward | null }
+
+// ---------- Motivation (calculée par l'API à partir de l'historique) ----------
+export interface LogReward {
+  logId: string; xp: number;
+  breakdown: { session: number; tonnage: number; records: number; fullWeek: number };
+  badges: string[]; level: number; levelUp: boolean;
+}
+export interface Badge { id: string; earnedOn: string | null; logId: string | null; progress: number; target: number }
+export interface Gamification {
+  xp: number; level: number; levelXp: number; levelSpan: number;
+  streakWeeks: number; bestStreak: number;
+  week: { done: number; target: number };
+  badges: Badge[];
+  challenge: { month: string; sessions: { done: number; target: number }; tonnage: { done: number; target: number } };
+}
+export interface MonthlyWrapped {
+  month: string; sessions: number; volumeKg: number; durationSeconds: number; sets: number; activeDays: number;
+  favoriteExercise: { exerciseId: string; sets: number } | null;
+  bestSession: { logId: string | null; date: string; name: string | null; volumeKg: number } | null;
+  records: { exerciseId: string; weightKg: number; previousKg: number; date: string }[];
+  xp: number; badges: string[];
+  previous: { sessions: number; volumeKg: number };
+}
 
 /** Séance résolue, quelle que soit sa source (programme intégré ou perso). */
 export interface ResolvedWorkout {

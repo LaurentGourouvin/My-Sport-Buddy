@@ -1,4 +1,78 @@
 {
+  "badge": {
+    "first-session": {
+      "title": "First step",
+      "desc": "Your first logged session."
+    },
+    "sessions-10": {
+      "title": "Regular",
+      "desc": "10 sessions."
+    },
+    "sessions-25": {
+      "title": "Committed",
+      "desc": "25 sessions."
+    },
+    "sessions-50": {
+      "title": "Gym pillar",
+      "desc": "50 sessions."
+    },
+    "sessions-100": {
+      "title": "Centurion",
+      "desc": "100 sessions."
+    },
+    "tonnage-10t": {
+      "title": "10 tonnes",
+      "desc": "10 tonnes lifted in total."
+    },
+    "tonnage-50t": {
+      "title": "50 tonnes",
+      "desc": "50 tonnes lifted in total."
+    },
+    "tonnage-100t": {
+      "title": "100 tonnes",
+      "desc": "100 tonnes lifted in total."
+    },
+    "tonnage-500t": {
+      "title": "500 tonnes",
+      "desc": "500 tonnes lifted in total."
+    },
+    "elephant-session": {
+      "title": "Elephant session",
+      "desc": "6 tonnes in a single session, the weight of an elephant."
+    },
+    "first-record": {
+      "title": "First record",
+      "desc": "A load beaten on an exercise."
+    },
+    "records-10": {
+      "title": "Record breaker",
+      "desc": "10 records beaten."
+    },
+    "records-50": {
+      "title": "Record machine",
+      "desc": "50 records beaten."
+    },
+    "strength-trio": {
+      "title": "Strength trio",
+      "desc": "A record on the chest press, leg press and lat pulldown."
+    },
+    "streak-4": {
+      "title": "A month strong",
+      "desc": "4 full weeks in a row."
+    },
+    "streak-12": {
+      "title": "Quarter on fire",
+      "desc": "12 full weeks in a row."
+    },
+    "weigh-ins-10": {
+      "title": "Steady tracker",
+      "desc": "10 weigh-ins logged."
+    },
+    "target-weight": {
+      "title": "Goal reached",
+      "desc": "You reached your target weight."
+    }
+  },
   "calendar": {
     "eyebrow": "Planning",
     "title": "Calendar",
@@ -264,6 +338,30 @@
     "howTo": "How to do it",
     "mistakes": "Common mistakes"
   },
+  "game": {
+    "level": "Level {n}",
+    "levelProgress": "Level progress",
+    "xpToNext": "{xp} / {span} XP to level {next}",
+    "weeksStreak": "week in a row | weeks in a row",
+    "thisWeek": "This week: {done} / {target} planned sessions. Do them all to grow your streak.",
+    "challenge": "{month} challenge",
+    "challengeSessions": "{done} / {target} sessions",
+    "challengeTonnage": "{done} / {target} tonnes lifted",
+    "seeBadges": "My badges ({n} / {total})",
+    "earnedOn": "Earned on {date}",
+    "levelUp": "Level {n} reached!",
+    "part": {
+      "session": "Session",
+      "tonnage": "Volume",
+      "records": "Records",
+      "fullWeek": "Full week"
+    },
+    "newBadges": "New badge | New badges",
+    "bestStreak": "best: {n} wk",
+    "badges": "Badges",
+    "how": "Each session earns 50 XP, plus 5 XP per tonne lifted (up to 50), 25 XP per record beaten and 100 XP when you complete all the sessions planned for the week. One weigh-in per week earns 10 XP.",
+    "weekDone": "Week done: {done} / {target} sessions. The streak goes on!"
+  },
   "ingredient": {
     "add": "Add an ingredient",
     "searchLabel": "Search for a food",
@@ -492,7 +590,8 @@
     "subtitle": "Your sessions, your volume and your weight, week after week.",
     "tab": {
       "sessions": "Sessions",
-      "weight": "Weight"
+      "weight": "Weight",
+      "trophies": "Trophies"
     },
     "sessions": "Sessions",
     "thisMonth": "{n} this month",
@@ -810,5 +909,17 @@
     "validateSet": "Complete the set and start rest",
     "abandon": "Abandon session",
     "finish": "Session finished"
+  },
+  "wrapped": {
+    "title": "Month in review",
+    "empty": "No sessions this month yet.",
+    "sessions": "session | sessions",
+    "lifted": "lifted",
+    "time": "of training",
+    "vsPrevious": "{prev} session the month before. | {prev} sessions the month before.",
+    "favorite": "Favourite exercise:",
+    "setsCount": "{n} set | {n} sets",
+    "best": "Biggest session:",
+    "badges": "Badge earned: | Badges earned:"
   }
 }

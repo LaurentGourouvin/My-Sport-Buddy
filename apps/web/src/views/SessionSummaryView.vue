@@ -58,7 +58,7 @@ async function done() {
       <i v-for="(c, i) in confetti" :key="i" :style="{ left: c.left, animationDelay: c.delay, animationDuration: c.duration, background: c.color, rotate: c.rotate }" />
     </div>
 
-    <WorkoutRecapView :recap="result" :program-name="result.programName" animate />
+    <WorkoutRecapView :recap="result" :program-name="result.programName" animate show-reward />
 
     <section class="card feedback">
       <div class="card-title"><MessageSquareText :size="18" /><h2>{{ t('summary.feeling') }}</h2></div>

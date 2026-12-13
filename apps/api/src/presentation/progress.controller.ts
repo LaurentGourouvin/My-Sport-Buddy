@@ -7,7 +7,7 @@ import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
 import { Lang } from './locale.decorator';
-import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, WorkoutHistoryQueryDto } from './dto';
+import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, WorkoutHistoryQueryDto, WrappedQueryDto } from './dto';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -48,6 +48,16 @@ export class ProgressController {
   @Get('workouts/history')
   history(@CurrentUser() user: AuthUser, @Query() q: WorkoutHistoryQueryDto) {
     return this.progress.historyPage(user.email, q.month, q.page);
+  }
+
+  @Get('gamification')
+  gamification(@CurrentUser() user: AuthUser) {
+    return this.progress.gamification(user.email);
+  }
+
+  @Get('gamification/wrapped')
+  wrapped(@CurrentUser() user: AuthUser, @Query() q: WrappedQueryDto) {
+    return this.progress.wrapped(user.email, q.month);
   }
 
   @Post('workouts')
