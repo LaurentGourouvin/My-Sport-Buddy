@@ -33,6 +33,12 @@ L'application est son **coach de poche** : quoi faire à la salle, sur quelle ma
 
 Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
 
+## Fonctionnalités clés
+- **Programmes perso** : l'utilisateur crée ses séances (exercices, séries, reps, temps de repos), ou part d'une phase du plan 12 mois. Un programme perso peut être « actif » : l'accueil propose alors sa prochaine séance.
+- **Chrono de repos** : se lance quand on valide une série, avec le temps de repos défini dans le programme (+/-15 s, pause, vibration et bip à la fin).
+- **Schéma du corps** : chaque exercice montre les muscles principaux (couleur pleine) et secondaires (atténués), face et dos.
+- **Suivi des charges** : on affiche la dernière performance et on suggère +2,5 kg quand toutes les séries atteignent le haut de la fourchette.
+
 ## Nutrition (principes)
 - Surplus calorique modéré : **maintenance + 300 à 400 kcal**.
 - Protéines : **1,6 à 2,2 g/kg/jour** (≈ 120–160 g pour Laurent), réparties en 4 prises.

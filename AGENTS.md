@@ -11,6 +11,7 @@ Lire aussi `CONTEXT.md` (métier) et `SKILLS.md` (recettes pas à pas).
 | Couche | Techno |
 |---|---|
 | Front | Vue 3 (Composition API, `<script setup lang="ts">`), Vite, Vue Router, Pinia |
+| UI | Icônes **@lucide/vue** (ISC), schémas musculaires **body-highlighter** (MIT), polices Oswald (titres) + Inter (texte) via @fontsource (OFL) |
 | Back | NestJS, TypeORM, PostgreSQL |
 | Auth | Google OAuth 2.0 (passport-google-oauth20) + JWT en cookie httpOnly, liste blanche d'e-mails |
 | Infra | Docker, docker compose, Caddy (HTTPS), serveur OVH |
@@ -55,6 +56,9 @@ docker compose up -d --build
 - TypeScript strict partout. Pas de `any` sauf justification en commentaire.
 - DTOs validés avec `class-validator`. Toujours `whitelist: true`.
 - Front : mobile-first ; tester à 360 px de large. Pas de couleur en dur : utiliser les variables CSS (`var(--accent)`…).
+- Icônes : uniquement `@lucide/vue` (pas d'emoji, pas d'autre librairie). Muscles : composant `MuscleMap.vue` ; la correspondance muscle → zone du schéma est dans `services/muscles.ts`.
+- Classes utilitaires globales dans `styles/main.css` (`card`, `btn`, `chip`, `eyebrow`, `notice`, `stack`, `grid-2`…) : les réutiliser avant d'écrire du CSS.
+- Séances : identifiées par `programId/workoutId` (`base` = plan 12 mois, sinon id du programme perso). Le chrono de repos (`stores/timer.ts`) prend le `restSeconds` de l'exercice.
 - Pas de nouvelle dépendance sans raison claire ; préférer la plateforme.
 - Contenu sportif/nutrition : prudent, sourcé, jamais de conseil médical. **Jamais d'ID de vidéo YouTube inventé.**
 

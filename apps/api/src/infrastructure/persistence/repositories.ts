@@ -3,7 +3,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { WeightEntry, WeightRepository, WorkoutLog, WorkoutLogRepository } from '../../domain/progress';
 import { UserProfile, UserProfileRepository } from '../../domain/user';
-import { UserProfileEntity, WeightEntryEntity, WorkoutLogEntity } from './entities';
+import { CustomProgram, CustomProgramRepository } from '../../domain/custom-program';
+import { CustomProgramEntity, UserProfileEntity, WeightEntryEntity, WorkoutLogEntity } from './entities';
 
 @Injectable()
 export class TypeOrmWeightRepository implements WeightRepository {
@@ -35,5 +36,22 @@ export class TypeOrmUserProfileRepository implements UserProfileRepository {
   }
   save(profile: UserProfile): Promise<UserProfile> {
     return this.repo.save(this.repo.create(profile));
+  }
+}
+
+@Injectable()
+export class TypeOrmCustomProgramRepository implements CustomProgramRepository {
+  constructor(@InjectRepository(CustomProgramEntity) private readonly repo: Repository<CustomProgramEntity>) {}
+  findByUser(userEmail: string): Promise<CustomProgram[]> {
+    return this.repo.find({ where: { userEmail }, order: { createdAt: 'ASC' } });
+  }
+  findOne(userEmail: string, id: string): Promise<CustomProgram | null> {
+    return this.repo.findOne({ where: { userEmail, id } });
+  }
+  save(program: CustomProgram): Promise<CustomProgram> {
+    return this.repo.save(this.repo.create(program));
+  }
+  async delete(userEmail: string, id: string): Promise<void> {
+    await this.repo.delete({ userEmail, id });
   }
 }

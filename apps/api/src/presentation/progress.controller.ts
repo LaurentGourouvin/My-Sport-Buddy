@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Patch, Post, UseGuards } from '@nestjs/common';
+import { CustomProgramService } from '../application/custom-program.service';
 import { ProfileService } from '../application/profile.service';
 import { ProgressService } from '../application/progress.service';
 import { AuthUser } from '../domain/user';
@@ -9,7 +10,11 @@ import { AddWeightDto, LogWorkoutDto, UpdateProfileDto } from './dto';
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class ProgressController {
-  constructor(private readonly progress: ProgressService, private readonly profiles: ProfileService) {}
+  constructor(
+    private readonly progress: ProgressService,
+    private readonly profiles: ProfileService,
+    private readonly customPrograms: CustomProgramService,
+  ) {}
 
   @Get('profile')
   profile(@CurrentUser() user: AuthUser) {
@@ -17,7 +22,9 @@ export class ProgressController {
   }
 
   @Patch('profile')
-  updateProfile(@CurrentUser() user: AuthUser, @Body() dto: UpdateProfileDto) {
+  async updateProfile(@CurrentUser() user: AuthUser, @Body() dto: UpdateProfileDto) {
+    // Vérifie que le programme actif appartient bien à l'utilisateur.
+    if (dto.activeCustomProgramId) await this.customPrograms.get(user.email, dto.activeCustomProgramId);
     return this.profiles.update(user.email, dto);
   }
 

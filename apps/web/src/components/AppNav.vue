@@ -1,52 +1,78 @@
 <script setup lang="ts">
+import { Dumbbell, House, ListChecks, Settings, Salad, TrendingUp, Zap } from '@lucide/vue';
+import { useAuthStore } from '../stores/auth';
+
+const auth = useAuthStore();
 const links = [
-  { to: '/', label: 'Accueil', icon: '⌂' },
-  { to: '/programme', label: 'Programme', icon: '▦' },
-  { to: '/exercices', label: 'Exercices', icon: '◎' },
-  { to: '/nutrition', label: 'Nutrition', icon: '◐' },
-  { to: '/progression', label: 'Progrès', icon: '↗' },
+  { to: '/', label: 'Accueil', icon: House },
+  { to: '/programme', label: 'Programmes', icon: ListChecks },
+  { to: '/exercices', label: 'Exercices', icon: Dumbbell },
+  { to: '/nutrition', label: 'Nutrition', icon: Salad },
+  { to: '/progression', label: 'Progrès', icon: TrendingUp },
 ];
 </script>
 
 <template>
   <nav class="nav" aria-label="Navigation principale">
-    <RouterLink to="/" class="brand">Reprise<span>.</span></RouterLink>
-    <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="link" exact-active-class="active">
-      <span class="icon" aria-hidden="true">{{ l.icon }}</span>
-      <span class="label">{{ l.label }}</span>
+    <RouterLink to="/" class="brand">
+      <span class="logo"><Zap :size="18" :stroke-width="2.5" /></span>
+      <span>Reprise</span>
     </RouterLink>
-    <RouterLink to="/reglages" class="link settings" exact-active-class="active">
-      <span class="icon" aria-hidden="true">⚙</span><span class="label">Réglages</span>
+    <RouterLink
+      v-for="l in links"
+      :key="l.to"
+      :to="l.to"
+      class="link"
+      :class="{ active: l.to === '/' ? $route.path === '/' : $route.path.startsWith(l.to) }"
+    >
+      <component :is="l.icon" :size="22" :stroke-width="2" />
+      <span>{{ l.label }}</span>
+    </RouterLink>
+    <div class="spacer" />
+    <RouterLink to="/reglages" class="link settings" :class="{ active: $route.path === '/reglages' }">
+      <img v-if="auth.user?.picture" :src="auth.user.picture" alt="" class="avatar" referrerpolicy="no-referrer" />
+      <Settings v-else :size="22" />
+      <span>Réglages</span>
     </RouterLink>
   </nav>
 </template>
 
 <style scoped>
-/* Mobile : barre d'onglets en bas, accessible au pouce. */
+/* Mobile : barre d'onglets en bas, à portée de pouce. */
 .nav {
-  position: fixed; inset: auto 0 0 0; z-index: 10;
-  display: flex; justify-content: space-around;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--surface-2);
-  padding: 0.35rem 0 calc(0.35rem + env(safe-area-inset-bottom));
+  position: fixed; inset: auto 0 0 0; z-index: 20; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around; align-items: flex-start;
+  padding: 0.5rem 0.25rem env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
 }
-.brand, .settings { display: none; }
+.brand, .spacer, .settings { display: none; }
 .link {
-  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
-  min-width: 56px; padding: 0.25rem; color: var(--muted); text-decoration: none; font-size: 0.7rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem; flex: 1;
+  color: var(--muted); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0;
 }
-.icon { font-size: 1.25rem; line-height: 1; }
-.active { color: var(--accent); }
+.link.active { color: var(--accent); }
 
-/* Desktop : barre en haut. */
-@media (min-width: 768px) {
-  .nav { inset: 0 0 auto 0; justify-content: flex-start; gap: 0.5rem; padding: 0.75rem 2rem; border-top: 0; border-bottom: 1px solid var(--surface-2); }
-  .brand { display: block; font-weight: 800; font-size: 1.25rem; color: var(--text); text-decoration: none; margin-right: auto; }
-  .brand span { color: var(--accent); }
+/* Desktop : barre latérale. */
+@media (min-width: 1024px) {
+  .nav {
+    inset: 0 auto 0 0; width: var(--sidebar-w); height: 100vh; flex-direction: column; justify-content: flex-start;
+    gap: 0.25rem; padding: 1.5rem 1rem; border-top: 0; border-right: 1px solid var(--border);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.6rem; margin: 0 0.5rem 2rem;
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; text-transform: uppercase; color: var(--text);
+  }
+  .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--gradient); color: var(--on-accent); }
+  .spacer { display: block; flex: 1; }
   .settings { display: flex; }
-  .link { flex-direction: row; font-size: 0.95rem; padding: 0.4rem 0.75rem; border-radius: 10px; }
-  .link.active { background: var(--surface-2); }
-  .icon { font-size: 1rem; }
+  .link {
+    flex: none; flex-direction: row; gap: 0.75rem; width: 100%; padding: 0.7rem 0.85rem; border-radius: 12px;
+    font-size: 0.95rem; font-weight: 500;
+  }
+  .link:hover { background: var(--surface-2); color: var(--text); }
+  .link.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 }
+.avatar { width: 22px; height: 22px; border-radius: 50%; }
 </style>

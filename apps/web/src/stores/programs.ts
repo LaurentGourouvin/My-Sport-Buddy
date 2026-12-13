@@ -1,0 +1,73 @@
+import { defineStore } from 'pinia';
+import { computed, ref } from 'vue';
+import { api } from '../services/api';
+import type { CustomProgram, ResolvedWorkout, WorkoutLog } from '../services/types';
+import { useTrainingStore } from './training';
+
+export const BASE_PROGRAM_ID = 'base';
+
+export const useProgramsStore = defineStore('programs', () => {
+  const custom = ref<CustomProgram[]>([]);
+  const logs = ref<WorkoutLog[]>([]);
+  const loaded = ref(false);
+
+  async function load(force = false) {
+    if (loaded.value && !force) return;
+    [custom.value, logs.value] = await Promise.all([
+      api<CustomProgram[]>('/custom-programs'),
+      api<WorkoutLog[]>('/workouts'),
+    ]);
+    loaded.value = true;
+  }
+
+  async function save(program: CustomProgram): Promise<CustomProgram> {
+    const body = JSON.stringify({ name: program.name, description: program.description, workouts: program.workouts });
+    const saved = program.id
+      ? await api<CustomProgram>(`/custom-programs/${program.id}`, { method: 'PUT', body })
+      : await api<CustomProgram>('/custom-programs', { method: 'POST', body });
+    await load(true);
+    return saved;
+  }
+
+  async function remove(id: string) {
+    await api(`/custom-programs/${id}`, { method: 'DELETE' });
+    await load(true);
+  }
+
+  async function logWorkout(log: WorkoutLog) {
+    await api('/workouts', { method: 'POST', body: JSON.stringify(log) });
+    logs.value = await api<WorkoutLog[]>('/workouts');
+  }
+
+  /** Toutes les séances disponibles, programme intégré compris. */
+  const allWorkouts = computed<ResolvedWorkout[]>(() => {
+    const training = useTrainingStore();
+    const base = training.phases.flatMap((p) =>
+      p.workouts.map((w) => ({ key: `${BASE_PROGRAM_ID}/${w.id}`, programId: BASE_PROGRAM_ID, programName: p.name, workout: w })),
+    );
+    const mine = custom.value.flatMap((p) =>
+      p.workouts.map((w) => ({ key: `${p.id}/${w.id}`, programId: p.id!, programName: p.name, workout: w })),
+    );
+    return [...mine, ...base];
+  });
+
+  const findWorkout = (programId: string, workoutId: string) =>
+    allWorkouts.value.find((w) => w.key === `${programId}/${workoutId}`);
+
+  /** Dernières séries enregistrées pour un exercice (séance la plus récente qui le contient). */
+  function lastSets(exerciseId: string) {
+    for (const log of logs.value) {
+      const sets = log.sets.filter((s) => s.exerciseId === exerciseId);
+      if (sets.length) return { date: log.date, sets: sets.sort((a, b) => a.setIndex - b.setIndex) };
+    }
+    return null;
+  }
+
+  /** Nombre de séances sur les 7 derniers jours. */
+  const sessionsThisWeek = computed(() => {
+    const since = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+    return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
+  });
+
+  return { custom, logs, load, save, remove, logWorkout, allWorkouts, findWorkout, lastSets, sessionsThisWeek };
+});
