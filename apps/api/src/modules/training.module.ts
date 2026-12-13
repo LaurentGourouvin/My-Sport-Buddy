@@ -8,6 +8,7 @@ import { CUSTOM_PROGRAM_REPOSITORY } from '../domain/custom-program';
 import { CustomProgramController } from '../presentation/custom-program.controller';
 import { NutritionService } from '../application/nutrition.service';
 import { ProfileService } from '../application/profile.service';
+import { ProgressionService } from '../application/progression.service';
 import { ProgressService } from '../application/progress.service';
 import { WEIGHT_REPOSITORY, WORKOUT_LOG_REPOSITORY } from '../domain/progress';
 import { USER_PROFILE_REPOSITORY } from '../domain/user';
@@ -25,7 +26,7 @@ import { ProgressController } from '../presentation/progress.controller';
   imports: [TypeOrmModule.forFeature([UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity, EncouragementEntity])],
   controllers: [CatalogController, NutritionController, ProgressController, CustomProgramController, DevController],
   providers: [
-    CatalogService, NutritionService, ProfileService, ProgressService, CustomProgramService, DemoDataService, EncouragementSeeder,
+    CatalogService, NutritionService, ProfileService, ProgressService, ProgressionService, CustomProgramService, DemoDataService, EncouragementSeeder,
     { provide: ENCOURAGEMENT_REPOSITORY, useClass: TypeOrmEncouragementRepository },
     { provide: CUSTOM_PROGRAM_REPOSITORY, useClass: TypeOrmCustomProgramRepository },
     { provide: WEIGHT_REPOSITORY, useClass: TypeOrmWeightRepository },

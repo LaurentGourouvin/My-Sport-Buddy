@@ -548,6 +548,34 @@
     "done": "Terminé",
     "added": "{n} ajouté | {n} ajoutés"
   },
+  "progression": {
+    "action": {
+      "start": "Trouve ta charge",
+      "increase": "Monte la charge",
+      "reps": "Vise une rep de plus",
+      "hold": "Garde la même charge",
+      "deload": "Allège un peu"
+    },
+    "reason": {
+      "firstTime": "Première fois : prends une charge que tu soulèves proprement {low} à {high} fois, en gardant 1 à 2 reps en réserve.",
+      "allTop": "Toutes tes séries ont atteint {high} reps la dernière fois : +{inc} kg, et tu repars à {low} reps.",
+      "belowTop": "Même charge, une rep de plus par série. Quand toutes les séries font {high} reps, on monte la charge.",
+      "hard": "Ta dernière séance était dure : on consolide avant de monter.",
+      "askedHold": "Tu as choisi de garder pareil cette fois.",
+      "askedLighter": "Tu as demandé d'alléger : environ −10 %, et tu repars à {low} reps.",
+      "askedHeavier": "Tu as demandé plus lourd : +{inc} kg, et tu repars à {low} reps.",
+      "askedReps": "Tu as demandé plus de reps : même charge, une rep de plus par série.",
+      "beyondRange": "Haut de la fourchette atteint sans charge à ajouter : vise une rep de plus par série."
+    },
+    "reps": "{reps} reps",
+    "sameLoad": "{kg} kg · {reps} reps",
+    "sameSets": "{n} × {reps} · {kg} kg",
+    "sameSetsNoLoad": "{n} × {reps}",
+    "increment": "Palier",
+    "incrementHelp": "Plus petit écart de charge possible sur ce matériel",
+    "incrementKg": "+{n} kg",
+    "noIncrement": "aucun"
+  },
   "programs": {
     "eyebrow": "Entraînement",
     "title": "Programmes",
@@ -767,7 +795,8 @@
     "commentPlaceholder": "Ex. presse trop facile, monter à 90 kg. Épaule un peu sensible au développé.",
     "save": "Enregistrer et voir ma progression",
     "none": "Pas de séance à afficher.",
-    "home": "Retour à l'accueil"
+    "home": "Retour à l'accueil",
+    "nextTimeHint": "Ton ressenti et ce choix règlent l'objectif proposé à la prochaine séance."
   },
   "template": {
     "perWeek": "{n} séances / sem.",
@@ -895,7 +924,6 @@
     "rirTitle": "Répétitions gardées en réserve",
     "lastTime": "Dernière fois :",
     "setKg": "{kg} kg × {reps}",
-    "tryKg": "tente {n} kg",
     "done": "Fait",
     "launch": "Lancer {d}",
     "markDone": "Marquer comme fait",

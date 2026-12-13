@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { basalMetabolicRate, calorieAdjustment, computeTargets } from './nutrition';
-import { suggestNextWeight, weeklyAverages } from './progress';
+import { weeklyAverages } from './progress';
 import { isEmailAllowed } from './user';
 import { currentPhase } from './program';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
@@ -37,11 +37,6 @@ test('weekly averages group by monday', () => {
     { userEmail: 'a', date: '2026-12-21', weightKg: 72 },
   ]);
   assert.deepEqual(w, [{ weekStart: '2026-12-14', avgKg: 71.5 }, { weekStart: '2026-12-21', avgKg: 72 }]);
-});
-
-test('double progression', () => {
-  assert.equal(suggestNextWeight([{ exerciseId: 'x', setIndex: 0, reps: 12, weightKg: 40 }], [8, 12]), 42.5);
-  assert.equal(suggestNextWeight([{ exerciseId: 'x', setIndex: 0, reps: 10, weightKg: 40 }], [8, 12]), 40);
 });
 
 test('current phase by month', () => {

@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Play, Timer, TrendingUp, X } from '@lucide/vue';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Play, Timer, X } from '@lucide/vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import BackButton from '../components/BackButton.vue';
 import MuscleMap from '../components/MuscleMap.vue';
+import ProgressionHint from '../components/ProgressionHint.vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
 import { isEnduranceDiscipline } from '../services/catalog';
 import { durationSeconds } from '../services/duration';
+import { formatNumber } from '../i18n';
 import { formatClock, formatRest, today } from '../services/format';
-import type { ProgramExercise, SetLog } from '../services/types';
+import type { ExerciseTarget, ProgramExercise, SetLog } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { type SetState, useSessionStore } from '../stores/session';
 import { useTimerStore } from '../stores/timer';
@@ -58,10 +60,6 @@ const saving = ref(false);
 /** Affiché si on tente de terminer sans aucune série validée. */
 const noSets = ref(false);
 
-const repRange = (reps: string): [number, number] | null => {
-  const m = /^(\d+)(?:-(\d+))?$/.exec(reps);
-  return m ? [Number(m[1]), Number(m[2] ?? m[1])] : null;
-};
 const isEndurance = (pe: ProgramExercise) => isEnduranceDiscipline(training.exerciseById(pe.exerciseId)?.discipline);
 const timed = (pe: ProgramExercise) => durationSeconds(pe.reps);
 const exName = (pe?: ProgramExercise) => (pe ? training.exerciseById(pe.exerciseId)?.name ?? pe.exerciseId : '');
@@ -69,13 +67,25 @@ const exName = (pe?: ProgramExercise) => (pe ? training.exerciseById(pe.exercise
 function last(pe: ProgramExercise) {
   return programs.lastSets(pe.exerciseId);
 }
-/** Double progression : toutes les séries au plafond de la fourchette → +2,5 kg. */
-function suggestion(pe: ProgramExercise) {
-  const l = last(pe);
-  const range = repRange(pe.reps);
-  if (!l || !range || !l.sets.some((s) => s.weightKg > 0)) return null;
-  const top = Math.max(...l.sets.map((s) => s.weightKg));
-  return l.sets.every((s) => s.reps >= range[1]) ? { kg: top + 2.5, up: true } : { kg: top, up: false };
+/** Surcharge progressive : objectif série par série, calculé par l'API à partir des dernières séances. */
+const targets = ref<(ExerciseTarget | null)[]>([]);
+async function loadTargets() {
+  try {
+    targets.value = resolved.value ? await programs.targets(resolved.value.key) : [];
+  } catch {
+    targets.value = []; // pas d'objectif : la séance reste utilisable
+  }
+}
+watch(() => resolved.value?.key, loadTargets, { immediate: true });
+/** Champ vide : null au départ, '' une fois effacé (v-model.number). */
+const isBlank = (v: number | string | null) => v === null || v === '';
+const target = (ei: number, si: number) => targets.value[ei]?.sets[si];
+
+/** Palier de charge propre à l'exercice (gardé dans le profil), puis objectifs recalculés. */
+async function setIncrement(pe: ProgramExercise, kg: number) {
+  const profile = await training.loadProfile();
+  await training.saveProfile({ loadIncrements: { ...profile.loadIncrements, [pe.exerciseId]: kg } });
+  await loadTargets();
 }
 
 function startSession() {
@@ -98,8 +108,12 @@ function toggleSet(pe: ProgramExercise, ei: number, si: number) {
   s.done = !s.done;
   if (!s.done) return;
   noSets.value = false;
-  const sug = suggestion(pe);
-  if (s.weightKg === null && sug) s.weightKg = sug.kg;
+  // Valider sans rien saisir = objectif réalisé.
+  const goal = target(ei, si);
+  if (goal) {
+    if (isBlank(s.weightKg)) s.weightKg = goal.weightKg;
+    if (isBlank(s.reps)) s.reps = goal.reps;
+  }
   startRestAfter(pe, ei, si);
 }
 
@@ -219,9 +233,9 @@ function abandon() {
 
         <p v-if="last(pe) && !timed(pe)" class="history small">
           <History :size="14" /> {{ t('workout.lastTime') }}
-          {{ last(pe)!.sets.map((s) => t('workout.setKg', { kg: s.weightKg, reps: s.reps })).join(' · ') }}
-          <span v-if="suggestion(pe)?.up" class="up"><TrendingUp :size="14" /> {{ t('workout.tryKg', { n: suggestion(pe)!.kg }) }}</span>
+          {{ last(pe)!.sets.map((s) => t('workout.setKg', { kg: formatNumber(s.weightKg, 2), reps: s.reps })).join(' · ') }}
         </p>
+        <ProgressionHint v-if="targets[ei]" :target="targets[ei]!" @increment="setIncrement(pe, $event)" />
 
         <!-- Exercices chronométrés (gainage, cardio…) -->
         <div v-if="timed(pe)" class="sets">
@@ -249,8 +263,8 @@ function abandon() {
           <div class="set-head"><span>{{ t('workout.set') }}</span><span>{{ t('workout.kg') }}</span><span>{{ t('workout.reps') }}</span><span /></div>
           <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set" :class="{ done: s.done }">
             <span class="idx">{{ si + 1 }}</span>
-            <input v-model.number="s.weightKg" :disabled="!started" type="number" inputmode="decimal" step="0.5" :placeholder="suggestion(pe)?.kg?.toString() ?? '—'" :aria-label="t('workout.loadKg')" />
-            <input v-model.number="s.reps" :disabled="!started" type="number" inputmode="numeric" :placeholder="pe.reps" :aria-label="t('workout.repsAria')" />
+            <input v-model.number="s.weightKg" :disabled="!started" type="number" inputmode="decimal" step="0.5" :placeholder="target(ei, si)?.weightKg?.toString() ?? '—'" :aria-label="t('workout.loadKg')" />
+            <input v-model.number="s.reps" :disabled="!started" type="number" inputmode="numeric" :placeholder="target(ei, si)?.reps.toString() ?? pe.reps" :aria-label="t('workout.repsAria')" />
             <button class="check" :disabled="!started" :aria-label="t(s.done ? 'workout.undoSet' : 'workout.validateSet')" @click="toggleSet(pe, ei, si)">
               <Check :size="20" :stroke-width="3" />
             </button>
@@ -300,7 +314,6 @@ function abandon() {
 .targets { gap: 0.35rem; }
 .history { color: var(--muted); }
 .history svg { vertical-align: -2px; margin-right: 0.2rem; }
-.up { margin-left: 0.4rem; display: inline-flex; align-items: center; gap: 0.2rem; color: var(--accent); font-weight: 700; }
 .sets { display: grid; gap: 0.4rem; max-width: 560px; }
 .set-head, .set { display: grid; grid-template-columns: 2.2rem 1fr 1fr 48px; gap: 0.45rem; align-items: center; }
 .set.endurance { grid-template-columns: 1fr 48px; }

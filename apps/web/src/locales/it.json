@@ -548,6 +548,34 @@
     "done": "Fatto",
     "added": "{n} aggiunto | {n} aggiunti"
   },
+  "progression": {
+    "action": {
+      "start": "Trova il tuo carico",
+      "increase": "Aumenta il carico",
+      "reps": "Punta a una ripetizione in più",
+      "hold": "Mantieni lo stesso carico",
+      "deload": "Alleggerisci un po'"
+    },
+    "reason": {
+      "firstTime": "Prima volta: scegli un carico che sollevi bene da {low} a {high} volte, tenendo 1-2 ripetizioni di riserva.",
+      "allTop": "L'ultima volta tutte le serie sono arrivate a {high} ripetizioni: +{inc} kg, e riparti da {low}.",
+      "belowTop": "Stesso carico, una ripetizione in più per serie. Quando tutte le serie arrivano a {high}, si aumenta il carico.",
+      "hard": "L'ultima seduta è stata dura: consolidiamo prima di salire.",
+      "askedHold": "Hai scelto di mantenere tutto uguale questa volta.",
+      "askedLighter": "Hai chiesto di alleggerire: circa −10 %, e riparti da {low} ripetizioni.",
+      "askedHeavier": "Hai chiesto più carico: +{inc} kg, e riparti da {low} ripetizioni.",
+      "askedReps": "Hai chiesto più ripetizioni: stesso carico, una in più per serie.",
+      "beyondRange": "Limite alto raggiunto senza carico da aggiungere: punta a una ripetizione in più per serie."
+    },
+    "reps": "{reps} rip.",
+    "sameLoad": "{kg} kg · {reps} rip.",
+    "sameSets": "{n} × {reps} · {kg} kg",
+    "sameSetsNoLoad": "{n} × {reps}",
+    "increment": "Incremento",
+    "incrementHelp": "Il più piccolo salto di carico possibile su questo attrezzo",
+    "incrementKg": "+{n} kg",
+    "noIncrement": "nessuno"
+  },
   "programs": {
     "eyebrow": "Allenamento",
     "title": "Programmi",
@@ -767,7 +795,8 @@
     "commentPlaceholder": "Es. pressa troppo facile, salire a 90 kg. Spalla un po' sensibile alla panca.",
     "save": "Salva e guarda i miei progressi",
     "none": "Nessun allenamento da mostrare.",
-    "home": "Torna alla home"
+    "home": "Torna alla home",
+    "nextTimeHint": "Le tue sensazioni e questa scelta regolano l'obiettivo della prossima seduta."
   },
   "template": {
     "perWeek": "{n} allenamenti / sett.",
@@ -895,7 +924,6 @@
     "rirTitle": "Ripetizioni in riserva",
     "lastTime": "L'ultima volta:",
     "setKg": "{kg} kg × {reps}",
-    "tryKg": "prova {n} kg",
     "done": "Fatto",
     "launch": "Avvia {d}",
     "markDone": "Segna come fatto",

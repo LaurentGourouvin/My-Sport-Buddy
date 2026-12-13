@@ -23,6 +23,7 @@ export class UserProfileEntity {
   @Column({ type: 'varchar', length: 5, nullable: true }) reminderTime!: string | null;
   @Column({ type: 'varchar', length: 64, default: 'Europe/Paris' }) timeZone!: string;
   @Column({ type: 'date', nullable: true }) lastReminderOn!: string | null;
+  @Column({ type: 'jsonb', default: () => "'{}'" }) loadIncrements!: Record<string, number>;
 }
 
 @Entity('weight_entry')

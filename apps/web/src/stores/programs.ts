@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { computed, ref, toRaw } from 'vue';
 import { i18n } from '../i18n';
 import { api } from '../services/api';
-import type { CustomProgram, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
+import type { CustomProgram, ExerciseTarget, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
 
 export const BASE_PROGRAM_ID = 'base';
@@ -61,6 +61,9 @@ export const useProgramsStore = defineStore('programs', () => {
   const history = (month: string | null, page = 1) =>
     api<HistoryPage>(`/workouts/history?${new URLSearchParams({ ...(month ? { month } : {}), page: String(page) })}`);
 
+  /** Surcharge progressive : objectifs série par série de la prochaine séance, alignés sur ses exercices. */
+  const targets = (key: string) => api<(ExerciseTarget | null)[]>(`/workouts/targets?${new URLSearchParams({ workout: key })}`);
+
   /** Toutes les séances disponibles, programme intégré compris. */
   const allWorkouts = computed<ResolvedWorkout[]>(() => {
     const training = useTrainingStore();
@@ -96,5 +99,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, adoptTemplate, remove, logWorkout, saveFeedback, recap, history, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, adoptTemplate, remove, logWorkout, saveFeedback, recap, history, targets, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
 });

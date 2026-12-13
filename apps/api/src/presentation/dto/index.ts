@@ -35,6 +35,11 @@ export class WorkoutHistoryQueryDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1000) page?: number;
 }
 
+export class WorkoutTargetsQueryDto {
+  /** `base/<séance>` ou `<uuid du programme perso>/<séance>`. */
+  @Matches(/^(base|[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})\/[\w-]{1,40}$/i) workout!: string;
+}
+
 export class WrappedQueryDto {
   @IsOptional() @Matches(/^\d{4}-(0[1-9]|1[0-2])$/) month?: string;
 }
@@ -67,6 +72,8 @@ export class UpdateProfileDto {
   @IsOptional() @Matches(/^([01]\d|2[0-3]):[0-5]\d$/) reminderTime?: string | null;
   /** Fuseau IANA (vérifié par ProfileService). */
   @IsOptional() @IsString() @MaxLength(64) timeZone?: string;
+  /** Validé finement par sanitizeIncrements. */
+  @IsOptional() @IsObject() loadIncrements?: Record<string, number>;
 }
 
 export class PushSubscribeDto {

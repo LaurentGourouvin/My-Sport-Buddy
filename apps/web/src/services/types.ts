@@ -33,6 +33,8 @@ export interface UserProfile {
   reminderTime: string | null;
   /** Fuseau IANA, pour l'heure du rappel. */
   timeZone: string;
+  /** Palier de charge choisi par exercice (kg) ; absent = celui du matériel. */
+  loadIncrements: Record<string, number>;
 }
 export const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'high'] as const;
 export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];
@@ -62,6 +64,22 @@ export interface WorkoutLog {
   startedAt?: string | null; durationSeconds?: number | null; rating?: number | null; nextTime?: NextTime | null; comment?: string | null;
   encouragementId?: number | null;
 }
+/** Surcharge progressive : objectif de la prochaine séance pour un exercice (calculé par l'API). */
+export type ProgressionAction = 'start' | 'increase' | 'reps' | 'hold' | 'deload';
+export interface ExerciseTarget {
+  exerciseId: string;
+  action: ProgressionAction;
+  /** Clé `progression.reason.<id>`. */
+  reason: string;
+  repRange: [number, number];
+  incrementKg: number;
+  basedOn: string | null;
+  /** weightKg null : charge à trouver (première fois). */
+  sets: { weightKg: number | null; reps: number }[];
+}
+/** Paliers proposés (mêmes valeurs que l'API). */
+export const INCREMENT_CHOICES = [0, 1, 1.25, 2, 2.5, 5, 7.5, 10] as const;
+
 export interface WorkoutSummary {
   volumeKg: number; sets: number; reps: number;
   comparisons: { id: string; label: string; count: number }[];

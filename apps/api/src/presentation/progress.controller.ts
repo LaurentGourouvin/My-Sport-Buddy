@@ -1,19 +1,21 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CustomProgramService } from '../application/custom-program.service';
 import { ProfileService } from '../application/profile.service';
+import { ProgressionService } from '../application/progression.service';
 import { ProgressService } from '../application/progress.service';
 import { Locale } from '../domain/locale';
 import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
 import { Lang } from './locale.decorator';
-import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, WorkoutHistoryQueryDto, WrappedQueryDto } from './dto';
+import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, WorkoutHistoryQueryDto, WorkoutTargetsQueryDto, WrappedQueryDto } from './dto';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class ProgressController {
   constructor(
     private readonly progress: ProgressService,
+    private readonly progression: ProgressionService,
     private readonly profiles: ProfileService,
     private readonly customPrograms: CustomProgramService,
   ) {}
@@ -48,6 +50,12 @@ export class ProgressController {
   @Get('workouts/history')
   history(@CurrentUser() user: AuthUser, @Query() q: WorkoutHistoryQueryDto) {
     return this.progress.historyPage(user.email, q.month, q.page);
+  }
+
+  /** Surcharge progressive : objectif série par série pour la prochaine séance. */
+  @Get('workouts/targets')
+  targets(@CurrentUser() user: AuthUser, @Query() q: WorkoutTargetsQueryDto) {
+    return this.progression.targets(user.email, q.workout);
   }
 
   @Get('gamification')
