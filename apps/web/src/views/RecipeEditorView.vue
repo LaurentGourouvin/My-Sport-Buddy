@@ -53,11 +53,16 @@ function add(ingredient: Ingredient, grams: number) {
   picker.value = false;
 }
 
+function problem(): string {
+  if (!form.name.trim()) return 'Donne un nom à ta recette.';
+  if (!form.lines.length) return 'Ajoute au moins un ingrédient.';
+  if (form.lines.some((l) => !l.grams || l.grams <= 0)) return 'Chaque ingrédient doit avoir un poids en grammes.';
+  return '';
+}
+
 async function save() {
-  error.value = '';
-  if (!form.name.trim()) return (error.value = 'Donne un nom à ta recette.');
-  if (!form.lines.length) return (error.value = 'Ajoute au moins un ingrédient.');
-  if (form.lines.some((l) => !l.grams || l.grams <= 0)) return (error.value = 'Chaque ingrédient doit avoir un poids en grammes.');
+  error.value = problem();
+  if (error.value) return;
   saving.value = true;
   try {
     const saved = await store.save(
@@ -85,8 +90,8 @@ async function save() {
   <section class="card stack">
     <div><label for="rname">Nom</label><input id="rname" v-model="form.name" maxlength="80" placeholder="Ex. Bowl poulet riz" /></div>
     <div>
-      <label>Type</label>
-      <div class="row wrap cats">
+      <p id="cat-label" class="field-label">Type</p>
+      <div class="row wrap cats" role="group" aria-labelledby="cat-label">
         <button v-for="c in CATEGORIES" :key="c.id" type="button" class="chip" :class="{ on: form.category === c.id }" @click="form.category = c.id">
           <component :is="c.icon" :size="14" /> {{ c.label }}
         </button>
@@ -94,8 +99,8 @@ async function save() {
     </div>
     <div class="grid-2x">
       <div>
-        <label><Users :size="12" /> Portions</label>
-        <div class="stepper">
+        <p id="serv-label" class="field-label"><Users :size="12" /> Portions</p>
+        <div class="stepper" role="group" aria-labelledby="serv-label">
           <button type="button" aria-label="Moins de portions" @click="form.servings = Math.max(1, form.servings - 1)"><Minus :size="16" /></button>
           <span>{{ form.servings }}</span>
           <button type="button" aria-label="Plus de portions" @click="form.servings = Math.min(20, form.servings + 1)"><Plus :size="16" /></button>
@@ -156,7 +161,8 @@ async function save() {
 .cats { gap: 0.35rem; }
 .cats .chip { min-height: 38px; padding: 0 0.85rem; }
 .grid-2x { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-label { display: flex; align-items: center; gap: 0.25rem; }
+label, .field-label { display: flex; align-items: center; gap: 0.25rem; }
+.field-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
 .stepper { display: flex; align-items: center; justify-content: space-between; height: 46px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
 .stepper button { width: 44px; height: 100%; border: 0; background: transparent; color: var(--accent); cursor: pointer; display: grid; place-items: center; }
 .stepper span { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }

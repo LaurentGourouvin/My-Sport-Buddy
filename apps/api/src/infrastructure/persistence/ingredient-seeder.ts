@@ -28,9 +28,8 @@ export class IngredientSeeder implements OnApplicationBootstrap {
       fat: f.fat,
       fiber: f.fiber,
     }));
-    for (let i = 0; i < rows.length; i += 500) {
-      await this.repo.upsert(rows.slice(i, i + 500), { conflictPaths: ['ciqualCode'], skipUpdateIfNoValuesChanged: true });
-    }
+    // Une seule requête : ~3 300 lignes × 10 colonnes reste sous la limite de 65 535 paramètres de Postgres.
+    await this.repo.upsert(rows, { conflictPaths: ['ciqualCode'], skipUpdateIfNoValuesChanged: true });
     this.logger.log(`${rows.length} ingrédients Ciqual à jour`);
   }
 }

@@ -16,7 +16,8 @@ const split = computed(() => energySplit(props.macros));
       <span class="m c"><i />{{ fmt(macros.carbs) }} g <small>gluc.</small></span>
       <span class="m f"><i />{{ fmt(macros.fat) }} g <small>lip.</small></span>
     </div>
-    <div class="bar" role="img" :aria-label="`Calories : ${split.protein} % protéines, ${split.carbs} % glucides, ${split.fat} % lipides`">
+    <!-- Répartition des calories : décoratif, les valeurs sont lisibles juste au-dessus. -->
+    <div class="bar" aria-hidden="true">
       <span class="p" :style="{ width: `${split.protein}%` }" />
       <span class="c" :style="{ width: `${split.carbs}%` }" />
       <span class="f" :style="{ width: `${split.fat}%` }" />

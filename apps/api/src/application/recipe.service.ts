@@ -39,7 +39,7 @@ export class RecipeService {
   }
 
   async deleteIngredient(email: string, id: string): Promise<void> {
-    const [own] = (await this.ingredients.findCustom(email)).filter((i) => i.id === id);
+    const own = (await this.ingredients.findCustom(email)).find((i) => i.id === id);
     if (!own) throw new NotFoundException('Ingrédient introuvable');
     if (await this.ingredients.isUsed(id)) throw new ConflictException('Cet ingrédient est utilisé dans une recette.');
     await this.ingredients.deleteCustom(email, id);

@@ -21,27 +21,31 @@ if (!input) {
 
 /** Minimal TSV parser that supports double-quoted fields spanning several lines. */
 function parseTsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let quoted = false;
+  const state = { rows: [], row: [], field: '', quoted: false };
+  const endField = () => { state.row.push(state.field); state.field = ''; };
+  const endRow = () => {
+    endField();
+    if (state.row.some((f) => f !== '')) state.rows.push(state.row);
+    state.row = [];
+  };
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"' && field === '') quoted = true;
-    else if (c === '\t') { row.push(field); field = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(field); field = '';
-      if (row.some((f) => f !== '')) rows.push(row);
-      row = [];
-    } else field += c;
+    if (state.quoted) i = readQuoted(state, text, i);
+    else if (c === '"' && state.field === '') state.quoted = true;
+    else if (c === '\t') endField();
+    else if (c === '\n') endRow();
+    else if (c !== '\r') state.field += c;
   }
-  if (field !== '' || row.length) { row.push(field); rows.push(row); }
-  return rows;
+  if (state.field !== '' || state.row.length) endRow();
+  return state.rows;
+}
+
+/** Handles one character inside a quoted field; returns the index of the last character consumed. */
+function readQuoted(state, text, i) {
+  if (text[i] !== '"') state.field += text[i];
+  else if (text[i + 1] === '"') { state.field += '"'; return i + 1; }
+  else state.quoted = false;
+  return i;
 }
 
 /** Ciqual values: "12,3", "traces", "< 0,5", "-" (missing). */

@@ -7,6 +7,10 @@ export interface RecipeInput {
   name: string; category: RecipeCategory; servings: number; prepMinutes: number | null; instructions: string; items: RecipeItem[];
 }
 
+function search(q: string) {
+  return api<Ingredient[]>(`/nutrition/ingredients?q=${encodeURIComponent(q)}&limit=30`);
+}
+
 export const useRecipesStore = defineStore('recipes', () => {
   const recipes = ref<Recipe[]>([]);
   const ideas = ref<Recipe[]>([]);
@@ -45,10 +49,6 @@ export const useRecipesStore = defineStore('recipes', () => {
     if (shortcuts.value && !force) return shortcuts.value;
     shortcuts.value = await api<CommonIngredients>('/nutrition/ingredients/common');
     return shortcuts.value;
-  }
-
-  function search(q: string) {
-    return api<Ingredient[]>(`/nutrition/ingredients?q=${encodeURIComponent(q)}&limit=30`);
   }
 
   async function createIngredient(name: string, per100g: Macros): Promise<Ingredient> {

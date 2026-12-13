@@ -105,8 +105,8 @@ export function recipeNutrition(items: { grams: number; per100g: Macros }[], ser
 export function normalizeSearch(text: string): string {
   return text
     .toLowerCase()
-    .replace(/œ/g, 'oe')
-    .replace(/æ/g, 'ae')
+    .replaceAll('œ', 'oe')
+    .replaceAll('æ', 'ae')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9%]+/g, ' ')

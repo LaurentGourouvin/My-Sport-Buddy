@@ -62,10 +62,15 @@ function startCreate() {
   step.value = 'create';
 }
 
+function customProblem(): string {
+  if (!custom.name.trim()) return 'Donne un nom à ton ingrédient.';
+  if (custom.protein + custom.carbs + custom.fat > 100) return 'Protéines + glucides + lipides ne peuvent pas dépasser 100 g.';
+  return '';
+}
+
 async function saveCustom() {
-  custom.error = '';
-  if (!custom.name.trim()) return (custom.error = 'Donne un nom à ton ingrédient.');
-  if (custom.protein + custom.carbs + custom.fat > 100) return (custom.error = 'Protéines + glucides + lipides ne peuvent pas dépasser 100 g.');
+  custom.error = customProblem();
+  if (custom.error) return;
   try {
     const created = await store.createIngredient(custom.name.trim(), {
       kcal: custom.kcal || 0, protein: custom.protein || 0, carbs: custom.carbs || 0, fat: custom.fat || 0, fiber: 0,
@@ -78,8 +83,8 @@ async function saveCustom() {
 </script>
 
 <template>
-  <div class="overlay" @click.self="emit('close')">
-    <div class="sheet" role="dialog" aria-label="Ajouter un ingrédient">
+  <div class="overlay" @click.self="emit('close')" @keydown.esc="emit('close')">
+    <dialog open class="sheet" aria-label="Ajouter un ingrédient">
       <!-- 1. Chercher -->
       <template v-if="step === 'browse'">
         <header class="row between">
@@ -88,7 +93,8 @@ async function saveCustom() {
         </header>
         <div class="search">
           <Search :size="18" />
-          <input ref="searchInput" v-model="query" type="search" placeholder="Poulet, riz, flocons d'avoine…" aria-label="Rechercher un aliment" />
+          <label for="ing-search" class="sr-only">Rechercher un aliment</label>
+          <input id="ing-search" ref="searchInput" v-model="query" type="search" placeholder="Poulet, riz, flocons d'avoine…" />
         </div>
         <div class="list">
           <template v-if="searching">
@@ -177,13 +183,14 @@ async function saveCustom() {
           <button class="btn btn-block" type="submit"><Check :size="18" /> Enregistrer et choisir la quantité</button>
         </form>
       </template>
-    </div>
+    </dialog>
   </div>
 </template>
 
 <style scoped>
 .overlay { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.6); display: grid; align-items: end; }
 .sheet {
+  position: static; margin: 0; width: auto; max-width: none; color: inherit;
   background: var(--surface); border-top-left-radius: 22px; border-top-right-radius: 22px; border: 1px solid var(--border);
   max-height: 90vh; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom));
 }
@@ -192,6 +199,7 @@ async function saveCustom() {
   .sheet { width: 600px; border-radius: 22px; max-height: 82vh; }
 }
 .grow { flex: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 .search { position: relative; }
 .search svg { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .search input { padding-left: 2.5rem; }
