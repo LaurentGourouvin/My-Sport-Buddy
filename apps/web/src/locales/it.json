@@ -634,7 +634,15 @@
     "firstName": "Nome",
     "guide": "Aiuto",
     "replayTour": "Rivedi la visita guidata",
-    "redoOnboarding": "Rifai la configurazione"
+    "redoOnboarding": "Rifai la configurazione",
+    "install": {
+      "title": "Installa sul telefono",
+      "done": "Fatto: stai usando l'app installata.",
+      "ios1": "Apri questo sito in Safari.",
+      "ios2": "Tocca il pulsante Condividi (quadrato con una freccia in su).",
+      "ios3": "Scegli «Aggiungi alla schermata Home», poi «Aggiungi».",
+      "other": "Nel menu del browser, scegli «Installa app» o «Aggiungi alla schermata Home»."
+    }
   },
   "summary": {
     "feeling": "Come è andata?",

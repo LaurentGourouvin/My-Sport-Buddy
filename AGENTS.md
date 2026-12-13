@@ -72,6 +72,7 @@ docker compose up -d --build
 - Séance en cours : `stores/session.ts` (localStorage). Planning : `services/schedule.ts` (`buildPlan`, priorités dayPlan > weekPlan > rotation). Rappels de fin : `services/milestone.ts` + `components/ProgramMilestoneCard.vue`. Données de démo : `domain/demo-data.ts` (pur, testé) + `application/demo-data.service.ts`. Durées dans les reps : `services/duration.ts`.
 - Séances : identifiées par `programId/workoutId` (`base` = plan 12 mois, sinon id du programme perso). Le chrono de repos (`stores/timer.ts`) prend le `restSeconds` de l'exercice.
 - Pas de nouvelle dépendance sans raison claire ; préférer la plateforme.
+- PWA (installable sur iPhone/Android) : `public/manifest.webmanifest`, icônes dans `public/`, balises iOS dans `index.html`, service worker écrit à la main `public/sw.js` (jamais `/api/*` en cache ; changer `CACHE` si la liste `SHELL` change), enregistré par `services/pwa.ts` en production seulement.
 - Ingrédients : `ciqual.json` est **généré** par `node apps/api/scripts/import-ciqual.mjs <CIQUAL_FR.csv>` ; ne pas l'éditer à la main, ne jamais inventer de valeurs nutritionnelles. Les idées de recettes (`recipe-ideas.data.ts`) référencent des codes Ciqual (vérifiés par les tests).
 - Contenu sportif/nutrition : prudent, sourcé, jamais de conseil médical. **Jamais d'ID de vidéo YouTube inventé.**
 
