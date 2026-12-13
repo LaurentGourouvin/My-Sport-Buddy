@@ -31,16 +31,20 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  */
 export function applyOverlay<T>(base: T, overlay: unknown): T {
   if (overlay === undefined || overlay === null) return base;
-  if (Array.isArray(base)) {
-    if (!Array.isArray(overlay)) return base;
-    if (base.every((x) => typeof x === 'string')) return (overlay.length === base.length ? overlay : base) as T;
-    return base.map((item, i) => applyOverlay(item, overlay[i])) as T;
-  }
-  if (isPlainObject(base)) {
-    if (!isPlainObject(overlay)) return base;
-    const out: Record<string, unknown> = { ...base };
-    for (const key of Object.keys(overlay)) if (key in out) out[key] = applyOverlay(out[key], overlay[key]);
-    return out as T;
-  }
+  if (Array.isArray(base)) return overlayArray(base, overlay) as T;
+  if (isPlainObject(base)) return overlayObject(base, overlay) as T;
   return (typeof overlay === typeof base ? overlay : base) as T;
+}
+
+function overlayArray(base: unknown[], overlay: unknown): unknown[] {
+  if (!Array.isArray(overlay)) return base;
+  if (base.every((x) => typeof x === 'string')) return overlay.length === base.length ? overlay : base;
+  return base.map((item, i) => applyOverlay(item, overlay[i]));
+}
+
+function overlayObject(base: Record<string, unknown>, overlay: unknown): Record<string, unknown> {
+  if (!isPlainObject(overlay)) return base;
+  const out: Record<string, unknown> = { ...base };
+  for (const key of Object.keys(overlay)) if (key in out) out[key] = applyOverlay(out[key], overlay[key]);
+  return out;
 }
