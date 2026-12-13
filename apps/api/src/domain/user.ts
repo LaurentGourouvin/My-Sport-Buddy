@@ -18,6 +18,8 @@ export interface UserProfile {
   sex: 'male' | 'female';
   programStartDate: string; // YYYY-MM-DD
   targetWeightKg: number;
+  /** Programme perso actif ; null = programme intégré sur 12 mois. */
+  activeCustomProgramId: string | null;
 }
 
 export interface UserProfileRepository {

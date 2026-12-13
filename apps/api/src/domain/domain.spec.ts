@@ -63,3 +63,12 @@ test('dev login is never enabled in production', async () => {
   assert.equal(loadConfig({ DEV_LOGIN_EMAIL: 'a@b.c', NODE_ENV: 'production' }).devLoginEmail, null);
   assert.equal(loadConfig({ DEV_LOGIN_EMAIL: 'a@b.c' }).devLoginEmail, 'a@b.c');
 });
+
+test('custom program validation reports unknown exercises', async () => {
+  const { unknownExerciseIds } = await import('./custom-program');
+  const program = { workouts: [{ id: 'a', name: 'A', exercises: [
+    { exerciseId: 'leg-press', sets: 3, reps: '10', restSeconds: 90 },
+    { exerciseId: 'nope', sets: 3, reps: '10', restSeconds: 90 },
+  ] }] };
+  assert.deepEqual(unknownExerciseIds(program, new Set(['leg-press'])), ['nope']);
+});

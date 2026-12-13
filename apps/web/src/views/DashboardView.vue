@@ -1,53 +1,135 @@
 <script setup lang="ts">
+import { CalendarCheck, ChevronRight, Clock, Drumstick, Flame, Play, Scale, Target } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
+import MuscleMap from '../components/MuscleMap.vue';
+import StatTile from '../components/StatTile.vue';
+import { estimateMinutes, useActiveProgram } from '../composables/useActiveProgram';
 import { useAuthStore } from '../stores/auth';
+import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
 const auth = useAuthStore();
 const t = useTrainingStore();
-onMounted(() => t.loadDashboard());
+const programs = useProgramsStore();
+const { active, nextWorkout } = useActiveProgram();
 
-const lastWeight = computed(() => t.weights.entries.at(-1)?.weightKg ?? null);
-const remaining = computed(() =>
-  lastWeight.value && t.profile ? Math.max(0, t.profile.targetWeightKg - lastWeight.value).toFixed(1) : null,
-);
+onMounted(async () => {
+  await Promise.all([t.loadCatalog(), t.loadDashboard(), programs.load()]);
+});
+
 const firstName = computed(() => auth.user?.name.split(' ')[0] ?? '');
+const todayLabel = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const lastWeight = computed(() => t.weights.entries.at(-1)?.weightKg ?? null);
+const startWeight = computed(() => t.weights.entries[0]?.weightKg ?? null);
+const target = computed(() => t.profile?.targetWeightKg ?? 80);
+const weightProgress = computed(() => {
+  if (!lastWeight.value || !startWeight.value || target.value <= startWeight.value) return 0;
+  return Math.min(100, Math.max(0, ((lastWeight.value - startWeight.value) / (target.value - startWeight.value)) * 100));
+});
+const month = computed(() => {
+  if (!t.profile) return 1;
+  const s = new Date(t.profile.programStartDate);
+  const n = new Date();
+  return Math.min(12, Math.max(1, (n.getFullYear() - s.getFullYear()) * 12 + n.getMonth() - s.getMonth() + 1));
+});
+const nextMuscles = computed(() => {
+  const w = nextWorkout.value;
+  if (!w) return { primary: [], secondary: [] };
+  const ex = w.exercises.map((e) => t.exerciseById(e.exerciseId)).filter((e) => !!e);
+  return { primary: [...new Set(ex.flatMap((e) => e.primaryMuscles))], secondary: [...new Set(ex.flatMap((e) => e.secondaryMuscles))] };
+});
 </script>
 
 <template>
-  <h1>Salut {{ firstName }} 👋</h1>
-  <div class="grid grid-2">
-    <section v-if="t.currentPhase" class="card">
-      <span class="chip chip-accent">{{ t.currentPhase.goal }}</span>
-      <h2>{{ t.currentPhase.name }}</h2>
-      <p class="muted">{{ t.currentPhase.summary }}</p>
-      <div class="workouts">
-        <RouterLink v-for="w in t.currentPhase.workouts" :key="w.id" :to="`/seance/${w.id}`" class="btn btn-ghost">
-          {{ w.name }}
-        </RouterLink>
+  <header class="hello">
+    <p class="eyebrow">{{ todayLabel }}</p>
+    <h1>Salut {{ firstName }}</h1>
+  </header>
+
+  <section v-if="active && nextWorkout" class="hero">
+    <div class="hero-text">
+      <span class="chip chip-accent">{{ active.custom ? 'Mon programme' : `Mois ${month} / 12` }} · {{ active.name }}</span>
+      <p class="eyebrow next">Prochaine séance</p>
+      <h2 class="display">{{ nextWorkout.name }}</h2>
+      <div class="row wrap meta">
+        <span class="row"><Flame :size="16" /> {{ nextWorkout.exercises.length }} exercices</span>
+        <span class="row"><Clock :size="16" /> ~{{ estimateMinutes(nextWorkout) }} min</span>
       </div>
+      <RouterLink :to="`/seance/${active.programId}/${nextWorkout.id}`" class="btn go"><Play :size="18" /> Commencer</RouterLink>
+      <div class="row wrap others">
+        <RouterLink
+          v-for="w in active.workouts.filter((x) => x.id !== nextWorkout?.id)"
+          :key="w.id"
+          :to="`/seance/${active.programId}/${w.id}`"
+          class="chip"
+        >{{ w.name }}</RouterLink>
+      </div>
+    </div>
+    <MuscleMap :primary="nextMuscles.primary" :secondary="nextMuscles.secondary" class="hero-map" />
+  </section>
+
+  <section class="tiles">
+    <StatTile :icon="Scale" label="Poids" :value="lastWeight ?? '—'" unit="kg" :hint="lastWeight ? undefined : 'Ajoute ta 1re pesée'" />
+    <StatTile :icon="Target" label="Objectif" :value="target" unit="kg"
+      :hint="lastWeight ? `encore ${Math.max(0, target - lastWeight).toFixed(1)} kg` : undefined" />
+    <StatTile :icon="CalendarCheck" label="Séances 7 j" :value="programs.sessionsThisWeek" :hint="`objectif ${t.currentPhase?.sessionsPerWeek ?? 3}`" />
+    <StatTile :icon="Drumstick" label="Protéines / jour" :value="Math.round((lastWeight ?? 71) * 2)" unit="g" />
+  </section>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <div class="card-title"><Target :size="18" /><h2>Vers {{ target }} kg</h2></div>
+      <div class="progress"><span :style="{ width: `${weightProgress}%` }" /></div>
+      <p class="muted small gap">
+        <template v-if="startWeight && lastWeight">Départ {{ startWeight }} kg · aujourd'hui {{ lastWeight }} kg</template>
+        <template v-else>Pèse-toi le matin à jeun pour suivre ta courbe.</template>
+      </p>
+      <RouterLink to="/progression" class="link">Ajouter une pesée <ChevronRight :size="16" /></RouterLink>
     </section>
     <section class="card">
-      <h2>Poids</h2>
-      <p v-if="lastWeight" class="big">{{ lastWeight }} kg</p>
-      <p v-else class="muted">Aucune pesée. Pèse-toi le matin à jeun.</p>
-      <p v-if="remaining" class="muted">Encore {{ remaining }} kg jusqu'à l'objectif de {{ t.profile?.targetWeightKg }} kg.</p>
-      <RouterLink to="/progression" class="btn">Ajouter une pesée</RouterLink>
-    </section>
-    <section class="card">
-      <h2>Rappels du jour</h2>
-      <ul>
-        <li>~{{ lastWeight ? Math.round(lastWeight * 2) : 140 }} g de protéines</li>
-        <li>3 à 5 g de créatine</li>
-        <li>2,5 L d'eau, 7 à 9 h de sommeil</li>
-      </ul>
-      <RouterLink to="/nutrition">Voir le plan nutrition →</RouterLink>
+      <div class="card-title"><CalendarCheck :size="18" /><h2>Ton année</h2></div>
+      <div class="months">
+        <span v-for="m in 12" :key="m" :class="{ done: m < month, now: m === month }">{{ m }}</span>
+      </div>
+      <p class="muted small gap">Mois 1 reprise · 2 à 10 hypertrophie · 11 et 12 endurance</p>
+      <RouterLink to="/programme" class="link">Voir les programmes <ChevronRight :size="16" /></RouterLink>
     </section>
   </div>
 </template>
 
 <style scoped>
-.workouts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.big { font-size: 2.25rem; font-weight: 800; margin: 0; color: var(--accent); }
-ul { padding-left: 1.1rem; }
+.hello { margin-bottom: 1.25rem; }
+.hello .eyebrow { text-transform: capitalize; }
+.hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 120px; gap: 1rem; align-items: center;
+  padding: 1.25rem; border-radius: 22px; margin-bottom: 1rem;
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
+    repeating-linear-gradient(135deg, transparent 0 18px, color-mix(in srgb, var(--accent) 4%, transparent) 18px 19px),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+.hero-text { display: grid; gap: 0.5rem; justify-items: start; }
+.next { margin-top: 0.5rem; }
+.hero h2 { font-size: 2rem; }
+.meta { gap: 1rem; color: var(--muted); font-size: 0.9rem; }
+.go { margin-top: 0.5rem; }
+.others { gap: 0.35rem; margin-top: 0.25rem; }
+.others .chip { color: var(--muted); }
+.hero-map { width: 100%; }
+@media (min-width: 720px) {
+  .hero { grid-template-columns: 1fr 260px; padding: 2rem; }
+  .hero h2 { font-size: 2.8rem; }
+}
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+@media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.gap { margin: 0.6rem 0; }
+.link { display: inline-flex; align-items: center; gap: 0.2rem; font-weight: 600; font-size: 0.9rem; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.months span {
+  display: grid; place-items: center; height: 30px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+  background: var(--surface-2); color: var(--muted);
+}
+.months .done { background: color-mix(in srgb, var(--accent) 35%, var(--surface-2)); color: var(--text); }
+.months .now { background: var(--gradient); color: var(--on-accent); }
 </style>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { LogOut, Palette, User } from '@lucide/vue';
 import { onMounted, reactive } from 'vue';
+import PageHeader from '../components/PageHeader.vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { THEMES, useThemeStore } from '../stores/theme';
@@ -36,9 +38,9 @@ async function logout() {
 </script>
 
 <template>
-  <h1>Réglages</h1>
+  <PageHeader eyebrow="Compte" title="Réglages" />
   <section class="card">
-    <h2>Couleurs</h2>
+    <div class="card-title"><Palette :size="18" /><h2>Couleurs</h2></div>
     <div class="themes">
       <button v-for="th in THEMES" :key="th.id" :data-theme="th.id" class="theme" :class="{ on: theme.theme === th.id }" @click="theme.theme = th.id">
         <span class="swatch" />{{ th.label }}
@@ -46,7 +48,7 @@ async function logout() {
     </div>
   </section>
   <section class="card">
-    <h2>Profil</h2>
+    <div class="card-title"><User :size="18" /><h2>Profil</h2></div>
     <form class="fields" @submit.prevent="save">
       <div><label for="h">Taille (cm)</label><input id="h" v-model.number="form.heightCm" type="number" /></div>
       <div><label for="b">Année de naissance</label><input id="b" v-model.number="form.birthYear" type="number" /></div>
@@ -57,7 +59,7 @@ async function logout() {
   </section>
   <section class="card">
     <p class="muted">Connecté en tant que {{ auth.user?.email }}</p>
-    <button class="btn btn-ghost" @click="logout">Se déconnecter</button>
+    <button class="btn btn-ghost" style="margin-top: 0.75rem" @click="logout"><LogOut :size="18" /> Se déconnecter</button>
   </section>
 </template>
 

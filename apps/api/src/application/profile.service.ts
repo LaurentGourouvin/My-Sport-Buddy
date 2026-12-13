@@ -16,6 +16,7 @@ export class ProfileService {
         sex: 'male',
         programStartDate: new Date().toISOString().slice(0, 10),
         targetWeightKg: 80,
+        activeCustomProgramId: null,
       }
     );
   }

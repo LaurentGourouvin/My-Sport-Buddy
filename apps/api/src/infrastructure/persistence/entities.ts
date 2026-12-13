@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Workout } from '../../domain/program';
 
 @Entity('user_profile')
 export class UserProfileEntity {
@@ -8,6 +9,7 @@ export class UserProfileEntity {
   @Column({ type: 'varchar', default: 'male' }) sex!: 'male' | 'female';
   @Column({ type: 'date' }) programStartDate!: string;
   @Column({ type: 'real', default: 80 }) targetWeightKg!: number;
+  @Column({ type: 'uuid', nullable: true }) activeCustomProgramId!: string | null;
 }
 
 @Entity('weight_entry')
@@ -29,4 +31,15 @@ export class WorkoutLogEntity {
   @CreateDateColumn() createdAt!: Date;
 }
 
-export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity];
+@Entity('custom_program')
+export class CustomProgramEntity {
+  @PrimaryGeneratedColumn('uuid') id!: string;
+  @Column() userEmail!: string;
+  @Column() name!: string;
+  @Column({ type: 'text', default: '' }) description!: string;
+  @Column({ type: 'jsonb' }) workouts!: Workout[];
+  @CreateDateColumn() createdAt!: Date;
+  @UpdateDateColumn() updatedAt!: Date;
+}
+
+export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity];

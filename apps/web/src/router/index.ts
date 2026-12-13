@@ -7,8 +7,10 @@ export const router = createRouter({
   routes: [
     { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { public: true } },
     { path: '/', name: 'home', component: () => import('../views/DashboardView.vue') },
-    { path: '/programme', name: 'program', component: () => import('../views/ProgramView.vue') },
-    { path: '/seance/:id', name: 'workout', component: () => import('../views/WorkoutView.vue') },
+    { path: '/programme', name: 'programs', component: () => import('../views/ProgramView.vue') },
+    { path: '/programme/nouveau', name: 'program-new', component: () => import('../views/ProgramEditorView.vue') },
+    { path: '/programme/:id/modifier', name: 'program-edit', component: () => import('../views/ProgramEditorView.vue') },
+    { path: '/seance/:programId/:workoutId', name: 'workout', component: () => import('../views/WorkoutView.vue') },
     { path: '/exercices', name: 'exercises', component: () => import('../views/ExercisesView.vue') },
     { path: '/exercices/:id', name: 'exercise', component: () => import('../views/ExerciseView.vue') },
     { path: '/nutrition', name: 'nutrition', component: () => import('../views/NutritionView.vue') },

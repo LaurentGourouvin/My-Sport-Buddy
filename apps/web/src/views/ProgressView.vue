@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { LineChart, Scale } from '@lucide/vue';
 import { onMounted, ref } from 'vue';
+import PageHeader from '../components/PageHeader.vue';
 import WeightChart from '../components/WeightChart.vue';
 import { useTrainingStore } from '../stores/training';
 
@@ -17,10 +19,10 @@ async function add() {
 </script>
 
 <template>
-  <h1>Progression</h1>
+  <PageHeader eyebrow="Suivi" title="Progression" subtitle="Une pesée par jour, on regarde la moyenne de la semaine." />
   <section class="card">
-    <h2>Nouvelle pesée</h2>
-    <p class="muted">Le matin, à jeun, après les toilettes. La moyenne de la semaine compte, pas le chiffre du jour.</p>
+    <div class="card-title"><Scale :size="18" /><h2>Nouvelle pesée</h2></div>
+    <p class="muted small" style="margin-bottom: 0.75rem">Le matin, à jeun, après les toilettes. La moyenne de la semaine compte, pas le chiffre du jour.</p>
     <form class="row" @submit.prevent="add">
       <input v-model="date" type="date" aria-label="Date" />
       <input v-model.number="weight" type="number" step="0.1" inputmode="decimal" placeholder="kg" aria-label="Poids en kg" />
@@ -28,7 +30,7 @@ async function add() {
     </form>
   </section>
   <section class="card">
-    <h2>Moyenne par semaine</h2>
+    <div class="card-title"><LineChart :size="18" /><h2>Moyenne par semaine</h2></div>
     <WeightChart v-if="t.weights.weekly.length > 0" :points="t.weights.weekly" :target="t.profile?.targetWeightKg ?? 80" />
     <p v-else class="muted">Pas encore de données.</p>
     <ul class="list">
