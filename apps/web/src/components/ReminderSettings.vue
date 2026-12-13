@@ -114,9 +114,9 @@ const test = () => run(async () => {
 <style scoped>
 .card { margin-bottom: 0.75rem; }
 .small { margin-top: 0; }
-.time-row { display: flex; align-items: end; gap: 0.6rem; margin: 0.6rem 0; }
-.time-row > div { flex: 1; max-width: 12rem; }
+.time-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.6rem; margin: 0.6rem 0; }
+.time-row > div:only-child { grid-column: 1 / -1; }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.row-buttons .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+.row-buttons .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; flex: 1 1 14rem; }
 .gap { display: block; margin-top: 0.75rem; }
 </style>
