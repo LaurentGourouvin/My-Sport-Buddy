@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Info, Undo2, X } from '@lucide/vue';
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { Exercise } from '../services/types';
 import AlternativeList from './AlternativeList.vue';
@@ -13,7 +13,7 @@ const props = defineProps<{ planned: Exercise; current: string }>();
 const emit = defineEmits<{ pick: [id: string | null]; close: [] }>();
 const { t } = useI18n();
 const dialog = ref<HTMLDialogElement | null>(null);
-const swapped = props.current !== props.planned.id;
+const swapped = computed(() => props.current !== props.planned.id);
 
 function choose(id: string | null) {
   emit('pick', id === props.planned.id ? null : id);
@@ -29,7 +29,7 @@ onBeforeUnmount(() => (document.body.style.overflow = ''));
 </script>
 
 <template>
-  <dialog ref="dialog" class="modal" :aria-label="t('alternatives.dialog')" @close="emit('close')" @click.self="dialog?.close()">
+  <dialog ref="dialog" class="modal" :aria-label="t('alternatives.dialog')" @close="emit('close')" @click.self="dialog?.close()" @keydown.esc="dialog?.close()">
     <div class="sheet stack">
       <header class="top">
         <div>

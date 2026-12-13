@@ -73,9 +73,8 @@ function swap(ei: number, exerciseId: string | null) {
   const pe = workout.value!.exercises[ei];
   const store = setStore();
   if (store[ei]?.some((s) => s.done) && !window.confirm(t('alternatives.resetDone'))) return;
-  const next = { ...swaps.value };
-  if (exerciseId) next[ei] = exerciseId;
-  else delete next[ei];
+  const others = Object.entries(swaps.value).filter(([position]) => Number(position) !== ei);
+  const next = Object.fromEntries(exerciseId ? [...others, [String(ei), exerciseId]] : others);
   if (started.value) session.active!.swaps = next;
   else previewSwaps.value = next;
   store[ei] = emptySets(pe); // séries d'un autre exercice : on repart de zéro
