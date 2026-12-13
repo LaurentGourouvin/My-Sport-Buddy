@@ -1,18 +1,17 @@
 <script setup lang="ts">
+import type { Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CalendarDays, Dumbbell, House, ListChecks, Settings, Salad, TrendingUp, Zap } from '@lucide/vue';
+import { isNavActive, NAV_LINKS, type NavId } from '../services/navigation';
 import { useAuthStore } from '../stores/auth';
 
 const auth = useAuthStore();
 const { t } = useI18n();
-const links = [
-  { to: '/', id: 'home', icon: House },
-  { to: '/calendrier', id: 'calendar', icon: CalendarDays },
-  { to: '/programme', id: 'programs', icon: ListChecks },
-  { to: '/exercices', id: 'exercises', icon: Dumbbell },
-  { to: '/nutrition', id: 'nutrition', icon: Salad },
-  { to: '/progression', id: 'progress', icon: TrendingUp },
-];
+const icons: Record<NavId, Component> = {
+  home: House, calendar: CalendarDays, programs: ListChecks, exercises: Dumbbell, nutrition: Salad, progress: TrendingUp, settings: Settings,
+};
+/** Réglages a sa place à part (en bas de la barre latérale, avec l'avatar). */
+const links = NAV_LINKS.filter((l) => l.id !== 'settings').map((l) => ({ ...l, icon: icons[l.id] }));
 </script>
 
 <template>
@@ -27,9 +26,9 @@ const links = [
       :to="l.to"
       class="link"
       :data-tour="l.id"
-      :class="{ active: l.to === '/' ? $route.path === '/' : $route.path.startsWith(l.to) }"
+      :class="{ active: isNavActive(l.to, $route.path) }"
     >
-      <component :is="l.icon" :size="22" :stroke-width="2" />
+      <component :is="l.icon" :size="22" :stroke-width="2" class="nav-icon" />
       <span>{{ t(`nav.${l.id}`) }}</span>
     </RouterLink>
     <div class="spacer" />

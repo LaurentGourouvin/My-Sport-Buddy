@@ -5,6 +5,7 @@ import { i18n, initI18n } from './i18n';
 import { router } from './router';
 import { registerServiceWorker } from './services/pwa';
 import './styles/main.css';
+import './styles/modern.css';
 
 // La langue est chargée avant le premier rendu pour éviter un flash de clés non traduites.
 try {

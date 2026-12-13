@@ -761,6 +761,7 @@
     "eyebrow": "Account",
     "title": "Impostazioni",
     "language": "Lingua",
+    "design": "Design",
     "colors": "Colori",
     "profile": "Profilo",
     "height": "Altezza (cm)",
@@ -811,6 +812,16 @@
     "hideSessions": "Nascondi gli allenamenti",
     "choose": "Scegli questo programma",
     "adapt": "Personalizza"
+  },
+  "design": {
+    "legacy": {
+      "title": "Legacy",
+      "desc": "Il design originale: sportivo, squadrato, in maiuscolo."
+    },
+    "modern": {
+      "title": "Moderno",
+      "desc": "Arrotondato, effetto vetro, animazioni tra le pagine."
+    }
   },
   "theme": {
     "cyan": "Nero / Ciano",

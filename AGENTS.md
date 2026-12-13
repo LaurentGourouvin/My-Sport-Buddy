@@ -66,6 +66,7 @@ docker compose up -d --build
 - TypeScript strict partout. Pas de `any` sauf justification en commentaire.
 - DTOs validés avec `class-validator`. Toujours `whitelist: true`.
 - Front : mobile-first ; tester à 360 px de large. Pas de couleur en dur : utiliser les variables CSS (`var(--accent)`…).
+- Designs : `data-design` (`legacy` | `modern`) et `data-theme` (couleurs) sur `<html>`, choisis dans Réglages (`stores/theme.ts`, localStorage). Legacy = `styles/main.css` ; Moderne = couche `styles/modern.css` (jetons + quelques règles, `:where()` pour les classes communes), pas de composant dupliqué. Transitions de pages dans `App.vue` (sens : `pageTransition`, `services/navigation.ts`), coupées si `prefers-reduced-motion`. Un nouveau composant doit rester correct dans les deux designs (utiliser les variables, `--radius`, `--font-display`).
 - Icônes : uniquement `@lucide/vue` (pas d'emoji, pas d'autre librairie). Muscles : composant `MuscleMap.vue` ; la correspondance muscle → zone du schéma est dans `services/muscles.ts`.
 - Classes utilitaires globales dans `styles/main.css` (`card`, `btn`, `chip`, `eyebrow`, `notice`, `stack`, `grid-2`…) : les réutiliser avant d'écrire du CSS.
 - Navigation : toute page secondaire a un bouton Retour (`<PageHeader back="/chemin-de-repli" />` ou `<BackButton />`).

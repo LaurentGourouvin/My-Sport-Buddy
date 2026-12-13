@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Compass, Database, Smartphone, Languages, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
+import { Compass, Database, Smartphone, Languages, LayoutTemplate, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -11,7 +11,7 @@ import { isInstalled, isIos } from '../services/pwa';
 import { ACTIVITY_LEVELS, NUTRITION_GOALS, type UserProfile } from '../services/types';
 import { useAuthStore } from '../stores/auth';
 import { useProgramsStore } from '../stores/programs';
-import { THEMES, useThemeStore } from '../stores/theme';
+import { DESIGNS, THEMES, useThemeStore } from '../stores/theme';
 import { useTrainingStore } from '../stores/training';
 
 const { t, locale } = useI18n();
@@ -87,6 +87,22 @@ async function logout() {
         {{ l.label }}
       </label>
     </fieldset>
+  </section>
+  <section class="card">
+    <div class="card-title"><LayoutTemplate :size="18" /><h2>{{ t('settings.design') }}</h2></div>
+    <div class="choices designs">
+      <button
+        v-for="d in DESIGNS"
+        :key="d"
+        class="choice design"
+        :class="{ on: theme.design === d }"
+        :aria-pressed="theme.design === d"
+        @click="theme.design = d"
+      >
+        <span class="preview" :class="d" aria-hidden="true"><i /><i /><i /></span>
+        <span><strong>{{ t(`design.${d}.title`) }}</strong><span class="muted small">{{ t(`design.${d}.desc`) }}</span></span>
+      </button>
+    </div>
   </section>
   <section class="card">
     <div class="card-title"><Palette :size="18" /><h2>{{ t('settings.colors') }}</h2></div>
@@ -172,6 +188,23 @@ fieldset.choices { border: 0; padding: 0; margin: 0; min-width: 0; }
 label.choice { margin: 0; font-weight: 400; }
 .gap { margin-top: 0.75rem; }
 .full { grid-column: 1 / -1; }
+.designs { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .designs { grid-template-columns: 1fr 1fr; } }
+.design { align-items: center; gap: 0.85rem; padding: 0.7rem; text-align: left; font-family: inherit; }
+.design strong { display: block; }
+/* Aperçu miniature de chaque design : un titre et deux cartes. */
+.preview {
+  flex: none; display: grid; gap: 4px; align-content: start; width: 64px; height: 52px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.preview i { display: block; height: 10px; background: var(--surface-2); border-radius: 3px; }
+.preview i:first-child { width: 55%; height: 8px; background: var(--accent); border-radius: 1px; }
+.preview.modern {
+  border-radius: 14px; border-color: transparent;
+  background: radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 60%), var(--surface);
+}
+.preview.modern i { border-radius: 999px; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.preview.modern i:first-child { width: 40%; background: var(--gradient); border-radius: 999px; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
 .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: end; }
 /* Listes aux libellés longs : pleine largeur sur téléphone, côte à côte au-delà. */

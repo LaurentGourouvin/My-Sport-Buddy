@@ -761,6 +761,7 @@
     "eyebrow": "Account",
     "title": "Settings",
     "language": "Language",
+    "design": "Design",
     "colors": "Colours",
     "profile": "Profile",
     "height": "Height (cm)",
@@ -811,6 +812,16 @@
     "hideSessions": "Hide sessions",
     "choose": "Choose this program",
     "adapt": "Customize"
+  },
+  "design": {
+    "legacy": {
+      "title": "Legacy",
+      "desc": "The original design: sporty, square, all caps."
+    },
+    "modern": {
+      "title": "Modern",
+      "desc": "Rounded, glassy, animated page transitions."
+    }
   },
   "theme": {
     "cyan": "Black / Cyan",

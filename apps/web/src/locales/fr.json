@@ -761,6 +761,7 @@
     "eyebrow": "Compte",
     "title": "Réglages",
     "language": "Langue",
+    "design": "Design",
     "colors": "Couleurs",
     "profile": "Profil",
     "height": "Taille (cm)",
@@ -811,6 +812,16 @@
     "hideSessions": "Masquer les séances",
     "choose": "Choisir ce programme",
     "adapt": "L'adapter"
+  },
+  "design": {
+    "legacy": {
+      "title": "Legacy",
+      "desc": "Le design d'origine : sportif, carré, en majuscules."
+    },
+    "modern": {
+      "title": "Moderne",
+      "desc": "Arrondi, effet verre, animations entre les pages."
+    }
   },
   "theme": {
     "cyan": "Noir / Cyan",
