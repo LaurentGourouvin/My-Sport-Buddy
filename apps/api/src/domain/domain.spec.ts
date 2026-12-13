@@ -57,3 +57,9 @@ test('catalog integrity: unique ids, programs reference existing exercises, no i
   }
   for (const e of EXERCISES) assert.ok(e.video.searchUrl.startsWith('https://www.youtube.com/'));
 });
+
+test('dev login is never enabled in production', async () => {
+  const { loadConfig } = await import('../infrastructure/config');
+  assert.equal(loadConfig({ DEV_LOGIN_EMAIL: 'a@b.c', NODE_ENV: 'production' }).devLoginEmail, null);
+  assert.equal(loadConfig({ DEV_LOGIN_EMAIL: 'a@b.c' }).devLoginEmail, 'a@b.c');
+});

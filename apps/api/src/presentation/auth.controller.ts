@@ -25,16 +25,32 @@ export class AuthController {
   async callback(@Req() req: Request & { user: AuthUser }, @Res() res: Response): Promise<void> {
     try {
       const token = await this.auth.createSession(req.user);
-      res.cookie(SESSION_COOKIE, token, {
-        httpOnly: true,
-        secure: this.config.appUrl.startsWith('https'),
-        sameSite: 'lax',
-        maxAge: 30 * 24 * 3600 * 1000,
-      });
+      this.setSessionCookie(res, token);
       res.redirect(this.config.appUrl);
     } catch {
       res.redirect(`${this.config.appUrl}/login?error=forbidden`);
     }
+  }
+
+  @Get('options')
+  options(): { devLogin: boolean } {
+    return { devLogin: this.auth.devLoginEnabled };
+  }
+
+  @Get('dev-login')
+  async devLogin(@Res() res: Response): Promise<void> {
+    const token = await this.auth.createDevSession();
+    this.setSessionCookie(res, token);
+    res.redirect(this.config.appUrl);
+  }
+
+  private setSessionCookie(res: Response, token: string): void {
+    res.cookie(SESSION_COOKIE, token, {
+      httpOnly: true,
+      secure: this.config.appUrl.startsWith('https'),
+      sameSite: 'lax',
+      maxAge: 30 * 24 * 3600 * 1000,
+    });
   }
 
   @Get('me')
