@@ -32,6 +32,11 @@
   --nav-gap: 12px;
   --nav-h: 84px;
   --topbar-h: 60px;
+  /* Schéma des muscles : silhouette grise visible sur fond blanc, muscles en accent assombri (le lime pur disparaît sur du clair). */
+  --muscle-body: #d2d2ca;
+  --muscle-primary: color-mix(in srgb, var(--accent) 72%, #0b0b0c);
+  --muscle-secondary: color-mix(in srgb, var(--accent) 55%, #d2d2ca);
+  --muscle-stroke: #ffffff;
 }
 /* Îlot sombre (carte de la séance du jour, menu) : mêmes noms de variables, valeurs inversées. */
 :root[data-design='modern'] :is(.hero, .nav) {
@@ -40,6 +45,10 @@
   --text: #ffffff;
   --muted: #a3a39c;
   --accent-text: var(--accent);
+  --muscle-body: var(--surface-2);
+  --muscle-primary: var(--accent);
+  --muscle-secondary: color-mix(in srgb, var(--accent) 45%, var(--surface-2));
+  --muscle-stroke: var(--bg);
   color: var(--text);
 }
 

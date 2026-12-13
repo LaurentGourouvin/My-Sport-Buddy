@@ -688,6 +688,7 @@
     "firstTime": "first time",
     "exercises": "Exercises",
     "record": "Record",
+    "setsReps": "{n} × {reps}",
     "feeling": "How it felt",
     "nextTime": "Next time: {v}",
     "empty": "No sets were logged for this session."

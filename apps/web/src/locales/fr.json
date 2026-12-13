@@ -688,6 +688,7 @@
     "firstTime": "première fois",
     "exercises": "Exercices",
     "record": "Record",
+    "setsReps": "{n} × {reps}",
     "feeling": "Ton ressenti",
     "nextTime": "La prochaine fois : {v}",
     "empty": "Aucune série enregistrée pour cette séance."
