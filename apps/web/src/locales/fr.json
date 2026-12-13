@@ -619,7 +619,8 @@
     "tab": {
       "sessions": "Séances",
       "weight": "Poids",
-      "trophies": "Trophées"
+      "trophies": "Trophées",
+      "body": "Corps"
     },
     "sessions": "Séances",
     "thisMonth": "{n} ce mois-ci",
@@ -949,5 +950,65 @@
     "setsCount": "{n} série | {n} séries",
     "best": "Plus grosse séance :",
     "badges": "Badge obtenu : | Badges obtenus :"
+  },
+  "body": {
+    "compareTitle": "Avant / après",
+    "compareEmpty": "Ajoute une photo ou des mensurations : chaque mois, tu pourras comparer ton évolution.",
+    "before": "Avant",
+    "after": "Après",
+    "change": "Écart",
+    "measureCol": "Mesure",
+    "sameMonth": "Choisis deux mois différents pour voir l'évolution.",
+    "noPhoto": "Pas de photo",
+    "noMeasureToCompare": "Pas encore de mensurations ni de pesées sur ces mois.",
+    "weightAvg": "Poids moyen",
+    "photoAlt": "Photo {pose} du {date}",
+    "unit": {
+      "cm": "{n} cm",
+      "kg": "{n} kg"
+    },
+    "pose": {
+      "label": "Pose",
+      "front": "Face",
+      "side": "Profil",
+      "back": "Dos"
+    },
+    "photosTitle": "Photos de progression",
+    "privacy": "Tes photos sont privées : stockées sur ton serveur, visibles uniquement quand tu es connecté·e. Elles sont réduites et nettoyées (position GPS, appareil) avant l'envoi.",
+    "addPhoto": "Ajouter la photo de {pose}",
+    "uploading": "Envoi…",
+    "uploadError": "Envoi impossible. Essaie une autre photo (JPEG ou PNG, 8 Mo max).",
+    "photoTip": "Pour comparer : même endroit, même lumière, le matin, même tenue, bras le long du corps. Une série par mois suffit.",
+    "gallery": "Galerie",
+    "confirmDeletePhoto": "Supprimer cette photo ? Elle sera effacée du serveur.",
+    "measureTitle": "Mensurations",
+    "measureTip": "Au mètre ruban, le matin, muscle relâché. Remplis seulement ce que tu mesures ; une saisie par mois suffit.",
+    "howTo": "Où mesurer ?",
+    "measure": {
+      "neck": "Cou",
+      "shoulders": "Épaules",
+      "chest": "Poitrine",
+      "arm": "Bras",
+      "forearm": "Avant-bras",
+      "waist": "Taille",
+      "hips": "Hanches",
+      "thigh": "Cuisse",
+      "calf": "Mollet"
+    },
+    "how": {
+      "neck": "Sous la pomme d'Adam, ruban à l'horizontale.",
+      "shoulders": "Tour complet au plus large des deltoïdes, bras relâchés.",
+      "chest": "Au niveau des tétons, après une expiration normale.",
+      "arm": "Au plus large du biceps, bras relâché le long du corps (toujours le même côté).",
+      "forearm": "Au plus large, juste sous le coude, main ouverte.",
+      "waist": "Au niveau du nombril, ventre relâché, après une expiration.",
+      "hips": "Au plus large des fessiers, pieds joints.",
+      "thigh": "Au plus large, juste sous le pli de la fesse, debout jambe relâchée.",
+      "calf": "Au plus large, debout, poids réparti sur les deux pieds."
+    },
+    "confirmDeleteMeasure": "Supprimer les mensurations du {date} ?",
+    "deleteMeasure": "Supprimer les mensurations du {date}",
+    "showAll": "Tout afficher ({n})",
+    "showLess": "Afficher moins"
   }
 }

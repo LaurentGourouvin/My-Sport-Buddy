@@ -619,7 +619,8 @@
     "tab": {
       "sessions": "Sessions",
       "weight": "Weight",
-      "trophies": "Trophies"
+      "trophies": "Trophies",
+      "body": "Body"
     },
     "sessions": "Sessions",
     "thisMonth": "{n} this month",
@@ -949,5 +950,65 @@
     "setsCount": "{n} set | {n} sets",
     "best": "Biggest session:",
     "badges": "Badge earned: | Badges earned:"
+  },
+  "body": {
+    "compareTitle": "Before / after",
+    "compareEmpty": "Add a photo or some measurements: each month, you will be able to compare your progress.",
+    "before": "Before",
+    "after": "After",
+    "change": "Change",
+    "measureCol": "Measurement",
+    "sameMonth": "Pick two different months to see your progress.",
+    "noPhoto": "No photo",
+    "noMeasureToCompare": "No measurements or weigh-ins for these months yet.",
+    "weightAvg": "Average weight",
+    "photoAlt": "{pose} photo, {date}",
+    "unit": {
+      "cm": "{n} cm",
+      "kg": "{n} kg"
+    },
+    "pose": {
+      "label": "Pose",
+      "front": "Front",
+      "side": "Side",
+      "back": "Back"
+    },
+    "photosTitle": "Progress photos",
+    "privacy": "Your photos are private: stored on your own server, visible only when you are signed in. They are resized and cleaned (GPS location, device) before upload.",
+    "addPhoto": "Add the {pose} photo",
+    "uploading": "Uploading…",
+    "uploadError": "Upload failed. Try another photo (JPEG or PNG, 8 MB max).",
+    "photoTip": "To compare: same place, same light, in the morning, same outfit, arms by your sides. One set per month is enough.",
+    "gallery": "Gallery",
+    "confirmDeletePhoto": "Delete this photo? It will be erased from the server.",
+    "measureTitle": "Measurements",
+    "measureTip": "With a tape measure, in the morning, muscles relaxed. Only fill in what you measure; once a month is enough.",
+    "howTo": "Where to measure?",
+    "measure": {
+      "neck": "Neck",
+      "shoulders": "Shoulders",
+      "chest": "Chest",
+      "arm": "Arm",
+      "forearm": "Forearm",
+      "waist": "Waist",
+      "hips": "Hips",
+      "thigh": "Thigh",
+      "calf": "Calf"
+    },
+    "how": {
+      "neck": "Just below the Adam's apple, tape level.",
+      "shoulders": "All the way around, at the widest point of the delts, arms relaxed.",
+      "chest": "At nipple level, after a normal exhale.",
+      "arm": "At the widest point of the biceps, arm relaxed by your side (always the same side).",
+      "forearm": "At the widest point, just below the elbow, hand open.",
+      "waist": "At belly button level, stomach relaxed, after an exhale.",
+      "hips": "At the widest point of the glutes, feet together.",
+      "thigh": "At the widest point, just below the glute fold, standing with the leg relaxed.",
+      "calf": "At the widest point, standing, weight on both feet."
+    },
+    "confirmDeleteMeasure": "Delete the measurements from {date}?",
+    "deleteMeasure": "Delete the measurements from {date}",
+    "showAll": "Show all ({n})",
+    "showLess": "Show less"
   }
 }

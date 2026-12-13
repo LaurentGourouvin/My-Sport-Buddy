@@ -8,6 +8,8 @@ export interface AppConfig {
   google: { clientId: string; clientSecret: string; callbackUrl: string };
   /** Clés VAPID des notifications (npx web-push generate-vapid-keys). Absentes = rappels désactivés. */
   vapid: { publicKey: string; privateKey: string; subject: string } | null;
+  /** Dossier des photos de progression (volume Docker en production). */
+  photosDir: string;
   db: { host: string; port: number; user: string; password: string; name: string; sync: boolean };
 }
 
@@ -27,6 +29,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     vapid: env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY
       ? { publicKey: env.VAPID_PUBLIC_KEY.trim(), privateKey: env.VAPID_PRIVATE_KEY.trim(), subject: env.VAPID_SUBJECT?.trim() || (appUrl.startsWith('https:') ? appUrl : 'mailto:admin@example.com') }
       : null,
+    photosDir: env.PHOTOS_DIR?.trim() || 'data/photos',
     db: {
       host: env.DB_HOST ?? 'localhost',
       port: Number(env.DB_PORT ?? 5432),

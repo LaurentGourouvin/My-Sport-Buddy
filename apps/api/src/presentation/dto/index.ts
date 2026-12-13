@@ -4,6 +4,7 @@ import {
 } from 'class-validator';
 import { ActivityLevel, NutritionGoal } from '../../domain/nutrition';
 import { NextTime } from '../../domain/progress';
+import { PHOTO_POSES, PhotoPose } from '../../domain/body';
 
 export class AddWeightDto {
   @IsDateString() date!: string;
@@ -118,4 +119,22 @@ export class CustomProgramDto {
   workouts!: WorkoutDto[];
   @IsOptional() @IsInt() @Min(1) @Max(104) durationWeeks?: number | null;
   @IsOptional() @IsDateString() startedOn?: string | null;
+}
+
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+/** Mensurations en cm ; seules les clés connues sont gardées (cleanMeasurements). */
+export class SaveMeasurementsDto {
+  @IsDateString() date!: string;
+  @IsObject() values!: Record<string, number>;
+}
+
+export class AddPhotoDto {
+  @IsDateString() date!: string;
+  @IsIn(PHOTO_POSES) pose!: PhotoPose;
+}
+
+export class BodyCompareQueryDto {
+  @IsOptional() @Matches(MONTH) from?: string;
+  @IsOptional() @Matches(MONTH) to?: string;
 }

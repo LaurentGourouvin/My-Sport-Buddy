@@ -80,6 +80,12 @@ En cron quotidien (`crontab -e`) :
 ```
 Idéalement copié hors du VPS. Restaurer : `gunzip -c fichier.sql.gz | docker exec -i postgres psql -U reprise_user reprise_db`.
 
+Photos de progression : fichiers dans le volume Docker `reprise-photos` (monté sur `/data/photos` dans `reprise-api`), à sauvegarder avec la base :
+```bash
+docker run --rm -v reprise-photos:/data:ro -v ~/backups:/backup alpine tar czf /backup/reprise-photos-$(date +%F).tar.gz -C /data .
+```
+Restaurer : `docker run --rm -v reprise-photos:/data -v ~/backups:/backup alpine sh -c "tar xzf /backup/FICHIER.tar.gz -C /data && chown -R 1000:1000 /data"`.
+
 ## Ajouter quelqu'un
 Son e-mail dans `ALLOWED_EMAILS` (et en utilisateur test Google tant que l'écran de consentement est en mode Test), puis `docker compose -f compose-prod.yml up -d reprise-api`.
 
