@@ -47,14 +47,17 @@ export class ReminderService {
 
   /** Appelé chaque minute : envoie le rappel du jour aux profils dont l'heure est venue. */
   async tick(now = new Date()): Promise<void> {
-    for (const profile of await this.profiles.findWithReminders()) {
-      const clock = reminderSlot(profile, now);
-      if (!clock) continue;
-      // Le jour est traité une seule fois, rappel envoyé ou non (repos, séance déjà faite).
-      await this.profiles.markReminded(profile.email, clock.date);
-      if (!isTrainingDay(profile, clock) || (await this.trainedOn(profile, clock.date))) continue;
-      await this.notify(profile.email, (locale) => reminderMessage(locale, profile.firstName, clock.date));
-    }
+    const profiles = await this.profiles.findWithReminders();
+    await Promise.all(profiles.map((profile) => this.remind(profile, now)));
+  }
+
+  private async remind(profile: UserProfile, now: Date): Promise<void> {
+    const clock = reminderSlot(profile, now);
+    if (!clock) return;
+    // Le jour est traité une seule fois, rappel envoyé ou non (repos, séance déjà faite).
+    await this.profiles.markReminded(profile.email, clock.date);
+    if (!isTrainingDay(profile, clock) || (await this.trainedOn(profile, clock.date))) return;
+    await this.notify(profile.email, (locale) => reminderMessage(locale, profile.firstName, clock.date));
   }
 
   private async trainedOn(profile: UserProfile, date: string): Promise<boolean> {
@@ -62,12 +65,12 @@ export class ReminderService {
   }
 
   private async notify(email: string, message: (locale: Locale) => PushMessage): Promise<number> {
-    let sent = 0;
-    for (const sub of await this.subscriptions.findByUser(email)) {
+    const subscriptions = await this.subscriptions.findByUser(email);
+    const results = await Promise.all(subscriptions.map(async (sub) => {
       const result = await this.sender.send(sub, message(sub.locale));
-      if (result === 'sent') sent++;
       if (result === 'gone') await this.subscriptions.delete(sub.endpoint);
-    }
-    return sent;
+      return result;
+    }));
+    return results.filter((r) => r === 'sent').length;
   }
 }

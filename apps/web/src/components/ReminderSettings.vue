@@ -107,7 +107,7 @@ const test = () => run(async () => {
         </template>
       </div>
     </template>
-    <p v-if="message" class="notice small gap" role="status">{{ message }}</p>
+    <output v-if="message" class="notice small gap">{{ message }}</output>
   </section>
 </template>
 
@@ -118,5 +118,5 @@ const test = () => run(async () => {
 .time-row > div { flex: 1; max-width: 12rem; }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .row-buttons .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
-.gap { margin-top: 0.75rem; }
+.gap { display: block; margin-top: 0.75rem; }
 </style>
