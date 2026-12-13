@@ -820,13 +820,14 @@
     },
     "modern": {
       "title": "Modern",
-      "desc": "Rounded, glassy, animated page transitions."
+      "desc": "Deep black, solid cards, one vivid colour, animated page transitions."
     }
   },
   "theme": {
     "cyan": "Black / Cyan",
     "orange": "Black / Orange",
     "violet": "Black / Purple",
+    "lime": "Black / Lime",
     "blue-violet": "Blue / Purple"
   },
   "timer": {

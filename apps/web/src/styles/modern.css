@@ -1,183 +1,155 @@
 /*
  * Design « Moderne » : une couche posée sur main.css (design Legacy), active quand <html data-design="modern">.
- * Mêmes thèmes de couleurs (variables --accent, --surface…), mêmes composants : on ne change que des
- * jetons (rayons, police, ombres) et quelques règles.
+ * Esprit appli de sport : fond noir, cartes pleines bien contrastées, titres très gras, une seule couleur vive
+ * (l'accent du thème) réservée aux actions, chiffres clés et états actifs. Mêmes composants que Legacy :
+ * on change des jetons et quelques règles.
  * Classes communes (card, btn, chip…) : :where(), sans poids en plus, donc un composant qui les personnalise garde la main.
- * Menu, séance, fenêtres : :root en tête, pour passer devant le CSS « scoped » des composants.
+ * Menu, en-têtes, tuiles, séance : :root en tête, pour passer devant le CSS « scoped » des composants.
  * Animations : transitions entre les pages (App.vue), entrée des blocs, retours au toucher.
  * Tout mouvement est coupé si le téléphone demande moins d'animations (prefers-reduced-motion).
  */
 
-/*
- * Jetons : fond et surfaces teintés par la couleur du thème. --surface reste opaque (fenêtres, barres collantes) ;
- * les cartes utilisent --glass, translucide, pour laisser passer les halos du fond.
- */
+/* Jetons : noir profond, surfaces pleines, accent en aplat (pas de dégradé). */
 :root[data-design='modern'] {
-  --bg: color-mix(in srgb, var(--accent-2) 16%, #05060a);
-  --surface: color-mix(in srgb, var(--accent-2) 14%, #10121a);
-  --surface-2: color-mix(in srgb, var(--accent-2) 18%, #1a1d28);
-  --border: rgb(255 255 255 / 0.08);
-  --radius: 28px;
-  --radius-sm: 16px;
+  --bg: #050506;
+  --surface: #141518;
+  --surface-2: #202127;
+  --border: #2a2b32;
+  --radius: 24px;
+  --radius-sm: 14px;
   --font-display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --line: rgb(255 255 255 / 0.08);
-  --fill: rgb(255 255 255 / 0.08);
-  --glass: rgb(255 255 255 / 0.055);
-  --shadow: 0 1px 0 inset rgb(255 255 255 / 0.07), 0 20px 40px -24px rgb(0 0 0 / 0.8);
-  --glow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 75%, transparent);
-  --text-gradient: linear-gradient(100deg, var(--text) 30%, var(--accent));
+  --gradient: linear-gradient(var(--accent), var(--accent));
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --glow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 65%, transparent);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --nav-gap: 10px;
-  /* Place réservée au menu flottant du bas (mobile) : sa hauteur (68 px) + l'écart avec le bord. */
-  --nav-h: 78px;
+  /* Barre du bas : 68 px + place pour le bouton actif qui dépasse. */
+  --nav-h: 76px;
   --topbar-h: 64px;
+  --nav-gap: 12px;
+}
+/* Bleu / violet garde sa nuit bleue. */
+:root[data-design='modern'][data-theme='blue-violet'] {
+  --bg: #040817;
+  --surface: #0e1530;
+  --surface-2: #18213f;
+  --border: #243058;
 }
 
-/* Fond : grands halos de la couleur du thème qui dérivent lentement derrière le contenu. */
-:root[data-design='modern'] body { transition: background-color 0.4s; }
-:root[data-design='modern'] body::before {
-  content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(38vmax 38vmax at 12% 8%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-    radial-gradient(50vmax 50vmax at 95% 90%, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent 70%),
-    radial-gradient(30vmax 30vmax at 80% 25%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
-  animation: modern-drift 28s ease-in-out infinite alternate;
-}
-
-/* Typographie : Inter très serré, casse normale, grands titres en dégradé. */
+/* Typographie : Inter très gras et serré, titres blancs, sur-titres espacés et discrets. */
 :where(:root[data-design='modern']) :is(h1, h2, h3, .display) {
-  text-transform: none; letter-spacing: -0.025em; font-weight: 800;
+  text-transform: none; letter-spacing: -0.02em; font-weight: 800;
 }
-:where(:root[data-design='modern']) h1 {
-  font-size: 2.4rem; letter-spacing: -0.045em; line-height: 1.05;
-  background: var(--text-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-:where(:root[data-design='modern']) h2 { font-size: 1.1rem; font-weight: 700; }
-/* Sur-titres : plus discrets ; celui d'un en-tête de page devient une petite pastille. */
-:where(:root[data-design='modern']) .eyebrow { letter-spacing: 0.06em; }
-:root[data-design='modern'] :is(.ph, .hello) .eyebrow {
-  display: inline-block; width: fit-content; padding: 0.25rem 0.7rem; border-radius: 999px;
-  font-size: 0.68rem; background: color-mix(in srgb, var(--accent) 16%, transparent);
-}
+:where(:root[data-design='modern']) h1 { font-size: 2.3rem; letter-spacing: -0.04em; line-height: 1.05; font-weight: 900; }
+:where(:root[data-design='modern']) h2 { font-size: 1.12rem; }
+:where(:root[data-design='modern']) .eyebrow { color: var(--muted); letter-spacing: 0.18em; font-size: 0.68rem; }
 @media (min-width: 1024px) {
-  :where(:root[data-design='modern']) h1 { font-size: 3.2rem; }
+  :where(:root[data-design='modern']) h1 { font-size: 3rem; }
 }
+:root[data-design='modern'] :is(.ph, .hello) h1 { margin-top: 0.15rem; }
 
-/* Cartes en verre, sans bord marqué et plus aérées. L'icône du titre est posée dans une tuile en dégradé. */
+/* Cartes : aplats sans bord, coins arrondis ; l'icône du titre dans un rond de la couleur vive. */
 :where(:root[data-design='modern']) .card {
-  background: var(--glass); border-color: var(--line); box-shadow: var(--shadow); padding: 1.35rem;
-  transition: transform 0.35s var(--ease-out), border-color 0.25s, box-shadow 0.35s;
+  border-color: transparent; padding: 1.3rem;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s;
 }
 :where(:root[data-design='modern']) .card-title { gap: 0.7rem; margin-bottom: 1rem; }
 :root[data-design='modern'] .card-title > svg {
-  box-sizing: content-box; flex: none; padding: 8px; border-radius: 12px;
-  background: var(--gradient); color: var(--on-accent); box-shadow: var(--glow);
+  box-sizing: content-box; flex: none; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
 }
-:where(:root[data-design='modern']) .stack { gap: 1.25rem; }
+:where(:root[data-design='modern']) .stack { gap: 1.1rem; }
 @media (hover: hover) {
-  :where(:root[data-design='modern']) :is(a, button).card:hover {
-    transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    box-shadow: var(--shadow), var(--glow);
-  }
+  :where(:root[data-design='modern']) :is(a, button).card:hover { transform: translateY(-3px); background: var(--surface-2); }
 }
 :where(:root[data-design='modern']) :is(a, button).card:active { transform: scale(0.985); }
 
-/* Boutons : pilules, texte en casse normale, rebond au toucher. */
+/* Boutons : pilules ; l'action principale en aplat vif, les autres en gris. */
 :where(:root[data-design='modern']) .btn {
-  border-radius: 999px; text-transform: none; letter-spacing: -0.005em; font-weight: 700; font-size: 0.95rem;
+  border-radius: 999px; text-transform: none; letter-spacing: -0.005em; font-weight: 800; font-size: 0.95rem; min-height: 50px;
   transition: transform 0.35s var(--ease-spring), filter 0.2s, box-shadow 0.3s;
 }
 :where(:root[data-design='modern']) .btn:not(.btn-ghost, .btn-danger) { box-shadow: var(--glow); }
-:where(:root[data-design='modern']) .btn-ghost { background: var(--fill); border-color: transparent; }
+:where(:root[data-design='modern']) .btn-sm { min-height: 38px; }
+:where(:root[data-design='modern']) .btn-ghost { background: var(--surface-2); border-color: transparent; }
 :where(:root[data-design='modern']) :is(.btn, .icon-btn, button.chip):active { transform: scale(0.94); transition-duration: 0.08s; }
 :where(:root[data-design='modern']) .icon-btn {
-  border-radius: 999px; background: var(--fill); border-color: transparent;
-  transition: transform 0.35s var(--ease-spring), border-color 0.2s;
+  border-radius: 50%; background: var(--surface-2); border-color: transparent;
+  transition: transform 0.35s var(--ease-spring);
 }
-:where(:root[data-design='modern']) .chip { border-color: transparent; background: var(--fill); }
-:where(:root[data-design='modern']) .chip-accent { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+:where(:root[data-design='modern']) .chip { border-color: transparent; background: var(--surface-2); padding: 0.3rem 0.8rem; }
+:where(:root[data-design='modern']) .chip-accent { background: var(--accent-soft); }
 :where(:root[data-design='modern']) button.chip { transition: transform 0.3s var(--ease-spring), background-color 0.2s; }
-:where(:root[data-design='modern']) button.chip.on {
-  background: var(--gradient); border-color: transparent; box-shadow: var(--glow); animation: modern-pop 0.35s var(--ease-spring);
-}
+:where(:root[data-design='modern']) button.chip.on { animation: modern-pop 0.35s var(--ease-spring); }
 
-/* Champs : remplis, sans bord, halo au focus. */
-:where(:root[data-design='modern']) :is(input, select, textarea) {
-  border-color: transparent; background: rgb(0 0 0 / 0.28);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-:where(:root[data-design='modern']) :is(input, select, textarea):focus {
-  outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-:where(:root[data-design='modern']) .notice { border-color: transparent; border-radius: var(--radius-sm); }
+/* Champs : remplis, sans bord, liseré vif au focus. */
+:where(:root[data-design='modern']) :is(input, select, textarea) { border-color: transparent; background: var(--surface-2); }
+:where(:root[data-design='modern']) :is(input, select, textarea):focus { outline: 2px solid var(--accent); outline-offset: 0; }
+:where(:root[data-design='modern']) .notice { border-color: transparent; background: var(--accent-soft); }
 
-/* Barres de progression : plus épaisses, se remplissent à l'affichage. */
-:where(:root[data-design='modern']) .progress { height: 10px; background: rgb(0 0 0 / 0.3); }
+/* Barres de progression : épaisses, se remplissent à l'affichage. */
+:where(:root[data-design='modern']) .progress { height: 10px; }
 :where(:root[data-design='modern']) .progress > span { transform-origin: left; animation: modern-fill 0.9s var(--ease-out) backwards; }
 
-/* Composants clés : en-têtes, tuiles de chiffres, carte « prochaine séance », onglets. */
-:root[data-design='modern'] .ph { margin-bottom: 1.75rem; }
-:root[data-design='modern'] .ph .eyebrow { margin-bottom: 0.6rem; }
-:root[data-design='modern'] .tile { border-color: transparent; background: var(--glass); box-shadow: var(--shadow); padding: 1.2rem; }
-:root[data-design='modern'] .tile .ico { border-radius: 12px; background: var(--gradient); color: var(--on-accent); box-shadow: var(--glow); }
-:root[data-design='modern'] .tile .label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
-:root[data-design='modern'] .tile .value {
-  font-size: 2.1rem; letter-spacing: -0.04em; font-weight: 800;
-  background: var(--text-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+/* Composants clés : tuiles de chiffres, carte « prochaine séance », onglets, semaine. */
+:root[data-design='modern'] .tile { border-color: transparent; padding: 1.15rem; }
+:root[data-design='modern'] .tile .ico { border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+:root[data-design='modern'] .tile .label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; order: 3; }
+:root[data-design='modern'] .tile .value { font-size: 2.2rem; letter-spacing: -0.045em; font-weight: 900; }
+:root[data-design='modern'] .tile .hint { order: 4; }
+/* La séance du jour : un grand bloc sombre éclairé par la couleur vive, comme une photo de salle. */
 :root[data-design='modern'] .hero {
-  border-color: transparent; border-radius: var(--radius); box-shadow: var(--shadow), 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent);
+  border: 0; border-radius: 28px; padding: 1.5rem;
   background:
-    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%),
-    radial-gradient(80% 100% at 0% 100%, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 70%),
-    var(--glass);
+    radial-gradient(70% 90% at 85% 25%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-2) 30%, #0a0a0c) 0%, #0a0a0c 100%);
 }
-:root[data-design='modern'] .hero h2 { font-size: 2.6rem; letter-spacing: -0.05em; }
-:root[data-design='modern'] .tabs { border-color: transparent; border-radius: 999px; background: var(--glass); }
+:root[data-design='modern'] .hero h2 { font-size: 2.8rem; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; }
+:root[data-design='modern'] .hero .eyebrow { color: var(--accent); letter-spacing: 0.08em; }
+@media (min-width: 720px) {
+  :root[data-design='modern'] .hero { padding: 2.25rem; }
+  :root[data-design='modern'] .hero h2 { font-size: 3.6rem; }
+}
+:root[data-design='modern'] :is(.tabs, .seg) { border-color: transparent; border-radius: 999px; background: var(--surface); }
 :root[data-design='modern'] .tabs button { border-radius: 999px; }
-:root[data-design='modern'] .tabs button.on { background: var(--gradient); color: var(--on-accent); box-shadow: var(--glow); }
+:root[data-design='modern'] .tabs button.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+:root[data-design='modern'] .ws-dot { width: 38px; height: 38px; border-radius: 12px; }
+:root[data-design='modern'] .ws-day.planned .ws-dot { border: 0; background: var(--accent-soft); color: var(--accent); }
 
-/* Menu, mobile : barre flottante arrondie, seul l'onglet actif montre son nom. */
+/* Menu, mobile : barre pleine en bas ; l'onglet actif devient un rond vif qui sort de la barre, avec son nom. */
 :root[data-design='modern'] .nav {
-  inset: auto var(--nav-gap) calc(var(--nav-gap) + env(safe-area-inset-bottom)) var(--nav-gap);
-  height: calc(var(--nav-h) - var(--nav-gap)); padding: 0.4rem; align-items: stretch;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
-  backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
-  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.8);
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding: 0.55rem 0.5rem env(safe-area-inset-bottom);
+  align-items: center; border-top: 0; border-radius: 24px 24px 0 0;
+  background: var(--surface); box-shadow: 0 -10px 30px -10px rgb(0 0 0 / 0.7);
 }
-:root[data-design='modern'] .nav .link {
-  justify-content: center; border-radius: 999px; font-size: 0.64rem;
-  transition: color 0.2s, background-color 0.3s var(--ease-out);
-}
-:root[data-design='modern'] .nav .link.active { color: var(--on-accent); background: var(--gradient); box-shadow: var(--glow); }
-:root[data-design='modern'] .nav .link.active .nav-icon { animation: modern-pop 0.45s var(--ease-spring); }
-:root[data-design='modern'] .nav .logo { border-radius: 12px; box-shadow: var(--glow); }
+:root[data-design='modern'] .nav .link { gap: 0.3rem; font-size: 0.66rem; transition: color 0.2s; }
+:root[data-design='modern'] .nav .link.active { color: var(--accent); }
+:root[data-design='modern'] .nav .logo { border-radius: 50%; }
 @media (max-width: 1023px) {
-  :root[data-design='modern'] .nav .link { transition: color 0.2s, background-color 0.3s var(--ease-out), flex-grow 0.4s var(--ease-out); }
-  :root[data-design='modern'] .nav .link.active { flex-grow: 1.7; }
   :root[data-design='modern'] .nav .link:not(.active) > span {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
-  :root[data-design='modern'] .nav .link.active > span { animation: modern-rise 0.35s var(--ease-out) backwards; }
+  :root[data-design='modern'] .nav .nav-icon { box-sizing: content-box; padding: 10px; border-radius: 50%; transition: transform 0.4s var(--ease-spring), background-color 0.2s; }
+  :root[data-design='modern'] .nav .link.active .nav-icon {
+    background: var(--accent); color: var(--on-accent); transform: translateY(-14px); box-shadow: 0 0 0 6px var(--bg), var(--glow);
+  }
+  :root[data-design='modern'] .nav .link.active > span { margin-top: -14px; animation: modern-rise 0.35s var(--ease-out) backwards; }
 }
 
-/* Menu, desktop : plus de barre latérale, une barre flottante en haut, centrée. */
+/* Menu, desktop : plus de barre latérale, une barre pleine en haut, centrée ; l'onglet actif en pilule vive. */
 @media (min-width: 1024px) {
   :root[data-design='modern'] { --sidebar-w: 0px; }
   :root[data-design='modern'] .container { padding-top: calc(var(--topbar-h) + var(--nav-gap) + 2.5rem); }
   :root[data-design='modern'] .nav {
     inset: var(--nav-gap) auto auto 50%; transform: translateX(-50%); width: min(1100px, calc(100% - 2 * var(--nav-gap)));
     height: var(--topbar-h); flex-direction: row; align-items: center; gap: 0.25rem; padding: 0 0.6rem 0 1rem;
+    border: 0; border-radius: 999px; box-shadow: 0 16px 40px -20px rgb(0 0 0 / 0.9);
   }
-  :root[data-design='modern'] .nav .brand {
-    margin: 0 1rem 0 0; font-size: 1.2rem; text-transform: none; letter-spacing: -0.03em; font-weight: 800;
-  }
+  :root[data-design='modern'] .nav .brand { margin: 0 1rem 0 0; font-size: 1.2rem; text-transform: none; letter-spacing: -0.03em; font-weight: 900; }
   :root[data-design='modern'] .nav .logo { width: 30px; height: 30px; }
-  :root[data-design='modern'] .nav .link { width: auto; gap: 0.5rem; padding: 0.55rem 0.9rem; font-size: 0.9rem; }
+  :root[data-design='modern'] .nav .link { width: auto; gap: 0.5rem; padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
   :root[data-design='modern'] .nav .link:hover { background: var(--surface-2); }
-  :root[data-design='modern'] .nav .link.active:hover { background: var(--gradient); }
+  :root[data-design='modern'] .nav .link.active,
+  :root[data-design='modern'] .nav .link.active:hover { color: var(--on-accent); background: var(--accent); }
   :root[data-design='modern'] .nav .nav-icon { width: 18px; height: 18px; transition: transform 0.3s var(--ease-spring); }
   :root[data-design='modern'] .nav .link:hover .nav-icon { transform: translateY(-2px); }
   :root[data-design='modern'] .nav .link.settings > span {
@@ -189,7 +161,7 @@
 
 /* Séance : une série validée « claque », un exercice terminé s'illumine. */
 :root[data-design='modern'] .set.done { animation: modern-pop 0.4s var(--ease-spring); }
-:where(:root[data-design='modern']) .card.complete { border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: var(--shadow), var(--glow); }
+:where(:root[data-design='modern']) .card.complete { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* Fenêtres (récap, choix d'exercice, ingrédients, photos) : montent en douceur. */
 :root[data-design='modern'] .sheet { animation: modern-sheet 0.45s var(--ease-out) backwards; }
@@ -234,9 +206,6 @@
 }
 @keyframes modern-sheet {
   from { opacity: 0; transform: translateY(40px); }
-}
-@keyframes modern-drift {
-  to { transform: translate3d(-6vmax, 4vmax, 0) rotate(8deg); }
 }
 
 /* Moins d'animations demandé : plus aucun mouvement, les pages changent sans transition. */

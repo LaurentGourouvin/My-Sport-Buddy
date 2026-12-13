@@ -820,13 +820,14 @@
     },
     "modern": {
       "title": "Moderne",
-      "desc": "Arrondi, effet verre, animations entre les pages."
+      "desc": "Noir profond, cartes pleines, une couleur vive, animations entre les pages."
     }
   },
   "theme": {
     "cyan": "Noir / Cyan",
     "orange": "Noir / Orange",
     "violet": "Noir / Violet",
+    "lime": "Noir / Lime",
     "blue-violet": "Bleu / Violet"
   },
   "timer": {

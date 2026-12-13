@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { ref, watchEffect } from 'vue';
 
 /** Couleurs, communes aux deux designs. Libellés : theme.<id> dans les traductions. */
-export const THEMES = ['cyan', 'orange', 'violet', 'blue-violet'] as const;
+export const THEMES = ['cyan', 'orange', 'violet', 'lime', 'blue-violet'] as const;
 export type ThemeId = (typeof THEMES)[number];
 
 /** Designs (forme, typographie, animations). Libellés : design.<id>.title|desc. */

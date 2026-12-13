@@ -820,13 +820,14 @@
     },
     "modern": {
       "title": "Moderno",
-      "desc": "Arrotondato, effetto vetro, animazioni tra le pagine."
+      "desc": "Nero profondo, schede piene, un colore vivace, animazioni tra le pagine."
     }
   },
   "theme": {
     "cyan": "Nero / Ciano",
     "orange": "Nero / Arancione",
     "violet": "Nero / Viola",
+    "lime": "Nero / Lime",
     "blue-violet": "Blu / Viola"
   },
   "timer": {

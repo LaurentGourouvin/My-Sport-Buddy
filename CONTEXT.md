@@ -72,10 +72,10 @@ Chaque exercice contient : machine/matériel (typique d'une salle Keepcool), mus
 Règle : **ne jamais inventer d'identifiant de vidéo YouTube**. Si l'ID exact n'a pas été vérifié, on stocke une recherche YouTube ciblée sur la chaîne (`video.searchUrl`) et on laisse `video.youtubeId` vide.
 
 ## Identité visuelle
-Fond sombre. 4 thèmes au choix : noir/cyan (défaut), noir/orange, noir/violet, bleu/violet.
-Deux designs au choix dans Réglages, chacun avec les 4 couleurs :
+Fond sombre. 5 couleurs au choix : noir/cyan (défaut), noir/orange, noir/violet, noir/lime, bleu/violet.
+Deux designs au choix dans Réglages, chacun avec les 5 couleurs :
 - **Legacy** (défaut) : le design d'origine, sportif, titres Oswald en majuscules, angles plus marqués.
-- **Moderne** : fond et surfaces teintés par la couleur du thème avec de grands halos qui dérivent, titres Inter en casse normale (grands titres en dégradé), cartes en verre arrondies, icônes de titre dans des tuiles en dégradé, boutons et onglets en pilule, menu flottant (en bas sur mobile, seul l'onglet actif affiche son nom ; en haut sur desktop, sans barre latérale), transitions entre les pages (dans le sens de la navigation) et micro-animations (entrée des blocs, série validée, barres qui se remplissent). Si le téléphone demande moins d'animations, tout mouvement est coupé.
+- **Moderne** (inspiré d'applis de sport montrées par Laurent) : noir profond, cartes pleines sans bord, une seule couleur vive (l'accent) pour les actions, chiffres clés et états actifs, titres Inter très gras, gros chiffres avec petit libellé dessous, boutons et onglets en pilule, icônes de titre dans des ronds de couleur, carte de la séance du jour éclairée façon photo de salle ; menu : barre pleine en bas sur mobile (l'onglet actif sort de la barre en rond vif avec son nom), barre en haut sur desktop. Transitions entre les pages (dans le sens de la navigation) et micro-animations (entrée des blocs, série validée, barres qui se remplissent) ; coupées si le téléphone demande moins d'animations.
 
 ## Hébergement
 Serveur personnel **OVH**, déploiement par **images Docker** (`docker compose`), HTTPS automatique via Caddy.

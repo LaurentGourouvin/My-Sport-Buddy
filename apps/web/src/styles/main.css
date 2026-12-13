@@ -37,6 +37,17 @@
   --accent-2: #6d28d9;
   --on-accent: #10062a;
 }
+[data-theme='lime'] {
+  --bg: #08090a;
+  --surface: #131512;
+  --surface-2: #1c1f1a;
+  --border: #282c24;
+  --text: #f4f6f0;
+  --muted: #979e8f;
+  --accent: #c6f432;
+  --accent-2: #65a30d;
+  --on-accent: #101503;
+}
 [data-theme='blue-violet'] {
   --bg: #070b1d;
   --surface: #0f1732;

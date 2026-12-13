@@ -177,7 +177,7 @@ async function logout() {
 .card { margin-bottom: 0.75rem; }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 .themes { grid-template-columns: 1fr 1fr; }
-@media (min-width: 768px) { .themes { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) { .themes { grid-template-columns: repeat(5, 1fr); } }
 .choice {
   display: flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0.5rem 0.75rem;
   background: var(--bg); color: var(--text); border: 2px solid var(--surface-2); border-radius: 12px; cursor: pointer; font-size: 0.9rem;
@@ -199,12 +199,9 @@ label.choice { margin: 0; font-weight: 400; }
 }
 .preview i { display: block; height: 10px; background: var(--surface-2); border-radius: 3px; }
 .preview i:first-child { width: 55%; height: 8px; background: var(--accent); border-radius: 1px; }
-.preview.modern {
-  border-radius: 14px; border-color: transparent;
-  background: radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 60%), var(--surface);
-}
-.preview.modern i { border-radius: 999px; background: color-mix(in srgb, var(--text) 12%, transparent); }
-.preview.modern i:first-child { width: 40%; background: var(--gradient); border-radius: 999px; }
+.preview.modern { border-radius: 14px; border-color: transparent; background: var(--bg); }
+.preview.modern i { border-radius: 6px; height: 12px; background: var(--surface-2); }
+.preview.modern i:first-child { width: 45%; height: 8px; background: var(--accent); border-radius: 999px; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
 .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: end; }
 /* Listes aux libellés longs : pleine largeur sur téléphone, côte à côte au-delà. */
