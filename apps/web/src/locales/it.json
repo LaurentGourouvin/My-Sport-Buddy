@@ -298,15 +298,72 @@
     "errSave": "Impossibile salvare. Controlla i valori."
   },
   "login": {
-    "f1": "Esercizi alle macchine, muscoli coinvolti e istruzioni",
-    "f2": "Timer di recupero adattato al tuo programma",
-    "f3": "Piano alimentare per la massa",
-    "f4": "Monitoraggio di peso e carichi",
-    "tagline": "12 mesi per trasformare il tuo corpo",
-    "lead": "Il tuo coach in palestra: cosa fare, su quale macchina, quanto recuperare e cosa mangiare.",
+    "tagline": "Il tuo coach sportivo tascabile",
+    "lead": "Programmi pronti o fatti da te, allenamenti guidati con timer, calendario, monitoraggio dei progressi e ricette: tutto per tornare ad allenarti e non mollare.",
     "google": "Accedi con Google",
     "dev": "Accesso sviluppatore",
-    "forbidden": "Questo account Google non è autorizzato. Le iscrizioni sono chiuse."
+    "forbidden": "Questo account Google non è autorizzato. Le iscrizioni sono chiuse.",
+    "title1": "Allenati.",
+    "title2": "Migliora.",
+    "title3": "Festeggia.",
+    "language": "Lingua",
+    "badgeMobile": "Pensata per il telefono, in palestra",
+    "plan12": "Piano di 12 mesi",
+    "featuresTitle": "Tutto quello che ti serve",
+    "features": {
+      "programs": {
+        "title": "Programmi",
+        "text": "11 programmi per obiettivo (massa, forza, dimagrimento, CrossFit, corsa, bici), il piano di 12 mesi, o il tuo, creato in 3 passaggi."
+      },
+      "exercises": {
+        "title": "Esercizi",
+        "text": "Macchine, muscoli coinvolti, istruzioni passo passo e video veri."
+      },
+      "calendar": {
+        "title": "Calendario",
+        "text": "I tuoi giorni di allenamento e l'allenamento del giorno, senza pensarci."
+      },
+      "session": {
+        "title": "Allenamento guidato",
+        "text": "Timer di recupero adattato al tuo programma, carichi suggeriti da un allenamento all'altro."
+      },
+      "celebration": {
+        "title": "Festeggiamento",
+        "text": "Volume, record e un messaggio solo per te alla fine di ogni allenamento."
+      },
+      "progress": {
+        "title": "Progressi",
+        "text": "Allenamenti a settimana, volume, peso: la curva che motiva."
+      },
+      "nutrition": {
+        "title": "Alimentazione",
+        "text": "Il tuo fabbisogno di calorie e proteine, e ricette calcolate con la tabella Ciqual dell'ANSES."
+      }
+    },
+    "stepsTitle": "Come funziona",
+    "step1": {
+      "title": "Scegli un programma",
+      "text": "Dal catalogo, oppure crea il tuo."
+    },
+    "step2": {
+      "title": "Inizia l'allenamento",
+      "text": "Segna le serie, il recupero parte da solo."
+    },
+    "step3": {
+      "title": "Guarda i tuoi progressi",
+      "text": "Settimana dopo settimana, mese dopo mese."
+    },
+    "ctaTitle": "Pronto a ripartire?",
+    "closed": "Accesso su invito: le iscrizioni sono chiuse.",
+    "preview": {
+      "session": "Allenamento A · Push",
+      "exercise": "Panca piana",
+      "set": "Serie {n}",
+      "rest": "Recupero",
+      "done": "Allenamento finito",
+      "record": "Nuovo record",
+      "quote": "«Un allenamento in più. Il te di un mese fa non ci crederebbe.»"
+    }
   },
   "macros": {
     "kcal": "kcal",
