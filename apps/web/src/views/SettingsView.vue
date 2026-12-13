@@ -111,13 +111,13 @@ async function logout() {
           <option value="female">{{ t('settings.sex.female') }}</option>
         </select>
       </div>
-      <div>
+      <div class="wide">
         <label for="act">{{ t('nutrition.activity') }}</label>
         <select id="act" v-model="form.activityLevel">
           <option v-for="a in ACTIVITY_LEVELS" :key="a" :value="a">{{ t(`nutrition.act.${a}`) }}</option>
         </select>
       </div>
-      <div>
+      <div class="wide">
         <label for="ng">{{ t('nutrition.goalLabel') }}</label>
         <select id="ng" v-model="form.nutritionGoal">
           <option v-for="g in NUTRITION_GOALS" :key="g" :value="g">{{ t(`nutrition.goal.${g}`) }}</option>
@@ -173,9 +173,12 @@ label.choice { margin: 0; font-weight: 400; }
 .gap { margin-top: 0.75rem; }
 .full { grid-column: 1 / -1; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: end; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: end; }
+/* Listes aux libellés longs : pleine largeur sur téléphone, côte à côte au-delà. */
+.wide { grid-column: 1 / -1; }
+@media (min-width: 560px) { .wide { grid-column: auto; } }
 .fields .btn { grid-column: 1 / -1; }
 .steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.row-buttons .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+.row-buttons .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; flex: 1 1 14rem; }
 </style>

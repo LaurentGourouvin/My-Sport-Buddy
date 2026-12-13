@@ -15,7 +15,7 @@ export class WebPushSender implements PushSender {
     this.publicKey = config.vapid?.publicKey ?? null;
     if (config.vapid) {
       const { subject, publicKey, privateKey } = config.vapid;
-      webpush.setVapidDetails(subject.startsWith('http') || subject.startsWith('mailto:') ? subject : `mailto:${subject}`, publicKey, privateKey);
+      webpush.setVapidDetails(subject.startsWith('https:') || subject.startsWith('mailto:') ? subject : `mailto:${subject}`, publicKey, privateKey);
     } else {
       this.logger.warn('VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY absents : rappels désactivés.');
     }

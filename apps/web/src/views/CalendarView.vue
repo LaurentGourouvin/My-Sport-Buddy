@@ -109,7 +109,7 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
     <div class="card-title"><CalendarCheck :size="18" /><h2>{{ t('calendar.weekTitle') }}</h2></div>
     <div class="weekdays">
       <button v-for="i in WEEK" :key="i" :class="{ on: trainingDays.includes(i) }" :aria-pressed="trainingDays.includes(i)" :disabled="saving" @click="toggleDay(i)">
-        {{ weekdayName(i, 'short') }}
+        {{ weekdayName(i, 'short').replace('.', '') }}
       </button>
     </div>
     <p class="muted small">
@@ -205,8 +205,8 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 
 <style scoped>
 .card { margin-bottom: 0.9rem; }
-.weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-bottom: 0.6rem; }
-.weekdays button { height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+.weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; margin-bottom: 0.6rem; }
+.weekdays button { min-width: 0; padding: 0; font-size: 0.8rem; text-transform: capitalize; height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
 .weekdays button.on { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
 .cal-head { margin-bottom: 0.75rem; }
 .month { text-transform: capitalize; }
@@ -232,8 +232,8 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 .day.end { box-shadow: inset 0 0 0 1px var(--accent); }
 .lbl { display: none; font-size: 0.62rem; color: var(--muted); line-height: 1.1; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 720px) { .day { min-height: 74px; } .lbl { display: block; } }
-.legend { display: flex; gap: 1rem; margin-top: 0.6rem; }
-.legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; margin-top: 0.75rem; }
+.legend > span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 .help h2 { margin-bottom: 0.4rem; }
 .help ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: var(--muted); line-height: 1.5; }
 .help strong { color: var(--text); }

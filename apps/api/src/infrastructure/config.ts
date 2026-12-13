@@ -25,7 +25,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       callbackUrl: env.GOOGLE_CALLBACK_URL ?? `${appUrl}/api/auth/google/callback`,
     },
     vapid: env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY
-      ? { publicKey: env.VAPID_PUBLIC_KEY.trim(), privateKey: env.VAPID_PRIVATE_KEY.trim(), subject: env.VAPID_SUBJECT?.trim() || appUrl }
+      ? { publicKey: env.VAPID_PUBLIC_KEY.trim(), privateKey: env.VAPID_PRIVATE_KEY.trim(), subject: env.VAPID_SUBJECT?.trim() || (appUrl.startsWith('https:') ? appUrl : 'mailto:admin@example.com') }
       : null,
     db: {
       host: env.DB_HOST ?? 'localhost',

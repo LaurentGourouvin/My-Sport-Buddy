@@ -150,6 +150,11 @@ input, select, textarea {
   border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem;
 }
 textarea { padding: 0.75rem; min-height: 80px; resize: vertical; }
+/* Champs dans une grille : peuvent rétrécir (sinon ils débordent de leur colonne). */
+input, select { min-width: 0; max-width: 100%; }
+/* Safari iOS : date/heure ont une largeur minimale, une hauteur et un centrage à eux ; on les aligne sur les autres champs. */
+input[type='date'], input[type='time'] { -webkit-appearance: none; appearance: none; display: block; text-align: left; line-height: 46px; }
+input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* .field-label : même style qu'un label, pour un groupe de boutons (un <label> doit viser un champ). */
 label, .field-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
