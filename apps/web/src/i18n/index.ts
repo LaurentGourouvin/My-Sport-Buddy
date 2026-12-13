@@ -56,6 +56,11 @@ export async function setLocale(locale: Locale): Promise<void> {
 export const initI18n = () => setLocale(initialLocale());
 
 /** Formats dépendant de la langue courante. */
+/** Une date seule (YYYY-MM-DD) est lue à midi pour ne jamais changer de jour avec le fuseau. */
+function toDate(date: string | Date): Date {
+  if (date instanceof Date) return date;
+  return new Date(date.length === 10 ? `${date}T12:00:00` : date);
+}
 export const formatDate = (date: string | Date, options: Intl.DateTimeFormatOptions = {}) =>
-  (typeof date === 'string' ? new Date(date.length === 10 ? `${date}T12:00:00` : date) : date).toLocaleDateString(currentLocale(), options);
+  toDate(date).toLocaleDateString(currentLocale(), options);
 export const formatNumber = (n: number, maximumFractionDigits = 1) => n.toLocaleString(currentLocale(), { maximumFractionDigits });

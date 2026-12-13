@@ -11,7 +11,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`/api${path}`, {
     ...init,
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json', 'Accept-Language': currentLocale(), ...(init.headers ?? {}) },
+    headers: { 'Content-Type': 'application/json', 'Accept-Language': currentLocale(), ...init.headers },
   });
   if (!res.ok) throw new ApiError(res.status, await res.text());
   if (res.status === 204) return undefined as T;

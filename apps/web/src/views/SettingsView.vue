@@ -69,12 +69,13 @@ async function logout() {
   <PageHeader :eyebrow="t('settings.eyebrow')" :title="t('settings.title')" />
   <section class="card">
     <div class="card-title"><Languages :size="18" /><h2>{{ t('settings.language') }}</h2></div>
-    <div class="choices" role="radiogroup" :aria-label="t('settings.language')">
-      <button
-        v-for="l in LOCALES" :key="l.code" class="choice" role="radio" :aria-checked="locale === l.code" :lang="l.code"
-        :class="{ on: locale === l.code }" @click="changeLocale(l.code)"
-      >{{ l.label }}</button>
-    </div>
+    <fieldset class="choices">
+      <legend class="sr-only">{{ t('settings.language') }}</legend>
+      <label v-for="l in LOCALES" :key="l.code" class="choice" :class="{ on: locale === l.code }" :lang="l.code">
+        <input type="radio" name="locale" class="sr-only" :value="l.code" :checked="locale === l.code" @change="changeLocale(l.code)" />
+        {{ l.label }}
+      </label>
+    </fieldset>
   </section>
   <section class="card">
     <div class="card-title"><Palette :size="18" /><h2>{{ t('settings.colors') }}</h2></div>
@@ -124,6 +125,9 @@ async function logout() {
   background: var(--bg); color: var(--text); border: 2px solid var(--surface-2); border-radius: 12px; cursor: pointer; font-size: 0.9rem;
 }
 .choice.on { border-color: var(--accent); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset.choices { border: 0; padding: 0; margin: 0; min-width: 0; }
+label.choice { margin: 0; font-weight: 400; }
 .gap { margin-top: 0.75rem; }
 .full { grid-column: 1 / -1; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }

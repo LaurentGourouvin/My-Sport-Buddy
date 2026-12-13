@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { Check, Plus, Search, X } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { DISCIPLINES } from '../services/catalog';
 import { useExerciseFilter } from '../composables/useExerciseFilter';
 import { enumLabel, muscleList } from '../services/labels';
@@ -16,6 +16,8 @@ const emit = defineEmits<{ pick: [exercise: Exercise]; close: [] }>();
 const { t } = useI18n();
 const { search, muscle, discipline, muscles, filtered } = useExerciseFilter(computed(() => props.exercises));
 const added = ref<string[]>([]);
+const dialog = ref<HTMLDialogElement | null>(null);
+onMounted(() => dialog.value?.showModal());
 const isIn = (id: string) => added.value.includes(id) || props.alreadyIn.includes(id);
 
 function pick(e: Exercise) {
@@ -25,14 +27,13 @@ function pick(e: Exercise) {
 </script>
 
 <template>
-  <div class="overlay" @click.self="emit('close')">
-    <div class="sheet" role="dialog" :aria-label="t('picker.dialog')">
+  <dialog ref="dialog" class="sheet" :aria-label="t('picker.dialog')" @close="emit('close')" @click.self="dialog?.close()">
       <header class="row between">
         <div>
           <p class="eyebrow">{{ t('picker.addTo', { name: target }) }}</p>
           <h2>{{ t('picker.title') }}</h2>
         </div>
-        <button class="icon-btn" :aria-label="t('common.close')" @click="emit('close')"><X :size="18" /></button>
+        <button class="icon-btn" :aria-label="t('common.close')" @click="dialog?.close()"><X :size="18" /></button>
       </header>
       <p class="muted small">{{ t('picker.hint') }}</p>
       <div class="filters">
@@ -65,22 +66,21 @@ function pick(e: Exercise) {
           </button>
         </li>
       </ul>
-      <button class="btn btn-block" @click="emit('close')">
+      <button class="btn btn-block" @click="dialog?.close()">
         {{ t('picker.done') }}<template v-if="added.length"> · {{ t('picker.added', added.length) }}</template>
       </button>
-    </div>
-  </div>
+  </dialog>
 </template>
 
 <style scoped>
-.overlay { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.65); display: grid; align-items: end; }
+.sheet::backdrop { background: rgb(0 0 0 / 0.65); }
 .sheet {
+  margin: auto 0 0; width: 100%; max-width: none; max-height: none; color: var(--text);
   background: var(--surface); border-top-left-radius: 22px; border-top-right-radius: 22px; border: 1px solid var(--border);
   height: 92vh; display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: 0.7rem; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
 }
 @media (min-width: 720px) {
-  .overlay { place-items: center; }
-  .sheet { width: 640px; border-radius: 22px; height: 85vh; }
+  .sheet { margin: auto; width: 640px; border-radius: 22px; height: 85vh; }
 }
 .filters { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.5rem; }
 .search { position: relative; }

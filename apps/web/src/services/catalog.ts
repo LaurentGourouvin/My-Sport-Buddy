@@ -3,5 +3,5 @@ export const DISCIPLINES = ['musculation', 'crossfit', 'course', 'vélo', 'cardi
 export const GOALS = ['prise de muscle', 'force', 'perte de poids', 'remise en forme', 'crossfit', 'course', 'vélo'] as const;
 
 /** Disciplines d'endurance : effort mesuré en durée, sans charge ni repos. */
-const ENDURANCE: readonly string[] = ['course', 'vélo', 'cardio'];
-export const isEnduranceDiscipline = (discipline: string | undefined) => ENDURANCE.includes(discipline ?? '');
+const ENDURANCE: ReadonlySet<string> = new Set(['course', 'vélo', 'cardio']);
+export const isEnduranceDiscipline = (discipline: string | undefined) => ENDURANCE.has(discipline ?? '');

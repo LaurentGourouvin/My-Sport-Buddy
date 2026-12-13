@@ -164,7 +164,6 @@ async function save() {
 .cats .chip { min-height: 38px; padding: 0 0.85rem; }
 .grid-2x { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 label, .field-label { display: flex; align-items: center; gap: 0.25rem; }
-.field-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
 .stepper { display: flex; align-items: center; justify-content: space-between; height: 46px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
 .stepper button { width: 44px; height: 100%; border: 0; background: transparent; color: var(--accent); cursor: pointer; display: grid; place-items: center; }
 .stepper span { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }

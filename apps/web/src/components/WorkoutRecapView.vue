@@ -28,7 +28,7 @@ const prIds = computed(() => new Set(summary.value.personalRecords.map((p) => p.
 const exercises = computed(() => {
   const groups = new Map<string, SetLog[]>();
   for (const set of log.value.sets) groups.set(set.exerciseId, [...(groups.get(set.exerciseId) ?? []), set]);
-  return [...groups].map(([exerciseId, sets]) => ({ exerciseId, sets: sets.sort((a, b) => a.setIndex - b.setIndex) }));
+  return [...groups].map(([exerciseId, sets]) => ({ exerciseId, sets: sets.toSorted((a, b) => a.setIndex - b.setIndex) }));
 });
 const setLabel = (set: SetLog) => (set.weightKg ? `${formatNumber(set.weightKg)} kg × ${set.reps}` : `${set.reps}`);
 </script>

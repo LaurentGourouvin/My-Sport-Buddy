@@ -107,14 +107,21 @@ function stepRest(currentRest: number, dir: 1 | -1) {
   return REST_STEPS[Math.min(REST_STEPS.length - 1, Math.max(0, base + dir))];
 }
 
+/** Message d'erreur du formulaire, ou '' s'il est valide. */
+function validationError(emptyIdx: number): string {
+  if (!program.value.name.trim()) return t('editor.errName');
+  if (!program.value.workouts.length) return t('editor.errNoSession');
+  if (emptyIdx !== -1) return t('editor.errEmptySession', { name: program.value.workouts[emptyIdx].name });
+  return '';
+}
+
 async function save() {
   error.value = '';
-  if (!program.value.name.trim()) return (error.value = t('editor.errName'));
-  if (!program.value.workouts.length) return (error.value = t('editor.errNoSession'));
   const emptyIdx = program.value.workouts.findIndex((w) => !w.exercises.length);
-  if (emptyIdx !== -1) {
-    current.value = emptyIdx;
-    return (error.value = t('editor.errEmptySession', { name: program.value.workouts[emptyIdx].name }));
+  error.value = validationError(emptyIdx);
+  if (error.value) {
+    if (emptyIdx !== -1) current.value = emptyIdx;
+    return;
   }
   saving.value = true;
   try {
@@ -161,8 +168,8 @@ async function save() {
       <input id="pname" v-model="program.name" :placeholder="t('editor.namePlaceholder')" maxlength="60" @keyup.enter="startFromScratch" />
     </div>
     <div>
-      <label>{{ t('editor.sessionsQuestion') }}</label>
-      <div class="days">
+      <p id="sessions-label" class="field-label">{{ t('editor.sessionsQuestion') }}</p>
+      <div class="days" role="group" aria-labelledby="sessions-label">
         <button v-for="n in 6" :key="n" :class="{ on: sessionsPerWeek === n }" @click="sessionsPerWeek = n">{{ n }}</button>
       </div>
       <p class="muted small hint">{{ t('editor.sessionsHint') }}</p>
@@ -249,8 +256,8 @@ async function save() {
             </div>
             <div class="params">
               <div class="param">
-                <label>{{ t('editor.help.sets') }}</label>
-                <div class="stepper">
+                <p :id="`sets-${ei}`" class="field-label">{{ t('editor.help.sets') }}</p>
+                <div class="stepper" role="group" :aria-labelledby="`sets-${ei}`">
                   <button :aria-label="t('editor.fewerSets')" @click="pe.sets = Math.max(1, pe.sets - 1)"><Minus :size="14" /></button>
                   <span>{{ pe.sets }}</span>
                   <button :aria-label="t('editor.moreSets')" @click="pe.sets = Math.min(10, pe.sets + 1)"><Plus :size="14" /></button>
@@ -261,8 +268,8 @@ async function save() {
                 <input :id="`reps-${ei}`" v-model="pe.reps" maxlength="20" class="reps" />
               </div>
               <div class="param">
-                <label><Timer :size="12" /> {{ t('editor.help.rest') }}</label>
-                <div class="stepper">
+                <p :id="`rest-${ei}`" class="field-label"><Timer :size="12" /> {{ t('editor.help.rest') }}</p>
+                <div class="stepper" role="group" :aria-labelledby="`rest-${ei}`">
                   <button :aria-label="t('editor.lessRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, -1)"><Minus :size="14" /></button>
                   <span>{{ pe.restSeconds ? formatRest(pe.restSeconds) : t('editor.noRest') }}</span>
                   <button :aria-label="t('editor.moreRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, 1)"><Plus :size="14" /></button>
@@ -349,7 +356,7 @@ async function save() {
 .ex-actions .icon-btn { width: 32px; height: 32px; }
 .ex-actions .icon-btn:disabled { opacity: 0.35; cursor: default; }
 .params { display: grid; grid-template-columns: 0.9fr 1fr 1.2fr; gap: 0.45rem; }
-.param label { display: flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; }
+.param label, .param .field-label { display: flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; }
 .stepper { display: flex; align-items: center; justify-content: space-between; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .stepper button { width: 30px; height: 100%; border: 0; background: transparent; color: var(--accent); cursor: pointer; display: grid; place-items: center; }
 .stepper span { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
