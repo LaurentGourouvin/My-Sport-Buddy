@@ -551,6 +551,7 @@
   "progression": {
     "action": {
       "start": "Trova il tuo carico",
+      "startBodyweight": "Punta a {low} ripetizioni pulite",
       "increase": "Aumenta il carico",
       "reps": "Punta a una ripetizione in più",
       "hold": "Mantieni lo stesso carico",
@@ -558,6 +559,7 @@
     },
     "reason": {
       "firstTime": "Prima volta: scegli un carico che sollevi bene da {low} a {high} volte, tenendo 1-2 ripetizioni di riserva.",
+      "firstTimeBodyweight": "Prima volta: fai da {low} a {high} ripetizioni pulite, senza arrivare al cedimento. Poi una in più a ogni seduta.",
       "allTop": "L'ultima volta tutte le serie sono arrivate a {high} ripetizioni: +{inc} kg, e riparti da {low}.",
       "belowTop": "Stesso carico, una ripetizione in più per serie. Quando tutte le serie arrivano a {high}, si aumenta il carico.",
       "hard": "L'ultima seduta è stata dura: consolidiamo prima di salire.",
@@ -565,7 +567,10 @@
       "askedLighter": "Hai chiesto di alleggerire: circa −10 %, e riparti da {low} ripetizioni.",
       "askedHeavier": "Hai chiesto più carico: +{inc} kg, e riparti da {low} ripetizioni.",
       "askedReps": "Hai chiesto più ripetizioni: stesso carico, una in più per serie.",
-      "beyondRange": "Limite alto raggiunto senza carico da aggiungere: punta a una ripetizione in più per serie."
+      "beyondRange": "Limite alto raggiunto senza carico da aggiungere: punta a una ripetizione in più per serie.",
+      "belowTopBodyweight": "Una ripetizione in più per serie. Quando tutte le serie arrivano a {high}, continua a salire o aggiungi zavorra.",
+      "askedRepsBodyweight": "Hai chiesto più ripetizioni: una in più per serie.",
+      "askedLighterBodyweight": "Hai chiesto di alleggerire: riparti da {low} ripetizioni per serie."
     },
     "reps": "{reps} rip.",
     "sameLoad": "{kg} kg · {reps} rip.",
@@ -574,7 +579,8 @@
     "increment": "Incremento",
     "incrementHelp": "Il più piccolo salto di carico possibile su questo attrezzo",
     "incrementKg": "+{n} kg",
-    "noIncrement": "nessuno"
+    "noIncrement": "nessuno",
+    "addLoad": "Aggiungi zavorra"
   },
   "programs": {
     "eyebrow": "Allenamento",

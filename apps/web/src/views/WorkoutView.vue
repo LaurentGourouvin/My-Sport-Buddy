@@ -260,10 +260,10 @@ function abandon() {
         </div>
 
         <div v-else class="sets">
-          <div class="set-head"><span>{{ t('workout.set') }}</span><span>{{ t('workout.kg') }}</span><span>{{ t('workout.reps') }}</span><span /></div>
-          <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set" :class="{ done: s.done }">
+          <div class="set-head" :class="{ bw: targets[ei]?.bodyweight }"><span>{{ t('workout.set') }}</span><span v-if="!targets[ei]?.bodyweight">{{ t('workout.kg') }}</span><span>{{ t('workout.reps') }}</span><span /></div>
+          <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set" :class="{ done: s.done, bw: targets[ei]?.bodyweight }">
             <span class="idx">{{ si + 1 }}</span>
-            <input v-model.number="s.weightKg" :disabled="!started" type="number" inputmode="decimal" step="0.5" :placeholder="target(ei, si)?.weightKg?.toString() ?? '—'" :aria-label="t('workout.loadKg')" />
+            <input v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" :disabled="!started" type="number" inputmode="decimal" step="0.5" :placeholder="target(ei, si)?.weightKg?.toString() ?? '—'" :aria-label="t('workout.loadKg')" />
             <input v-model.number="s.reps" :disabled="!started" type="number" inputmode="numeric" :placeholder="target(ei, si)?.reps.toString() ?? pe.reps" :aria-label="t('workout.repsAria')" />
             <button class="check" :disabled="!started" :aria-label="t(s.done ? 'workout.undoSet' : 'workout.validateSet')" @click="toggleSet(pe, ei, si)">
               <Check :size="20" :stroke-width="3" />
@@ -317,6 +317,7 @@ function abandon() {
 .sets { display: grid; gap: 0.4rem; max-width: 560px; }
 .set-head, .set { display: grid; grid-template-columns: 2.2rem 1fr 1fr 48px; gap: 0.45rem; align-items: center; }
 .set.endurance { grid-template-columns: 1fr 48px; }
+.set-head.bw, .set.bw { grid-template-columns: 2.2rem 1fr 48px; }
 .set.timed { grid-template-columns: 2.2rem 1fr 48px; }
 .set-head { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
 .idx { display: grid; place-items: center; height: 36px; border-radius: 10px; background: var(--surface-2); font-weight: 700; }

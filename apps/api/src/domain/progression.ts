@@ -12,7 +12,7 @@ export type ProgressionAction = 'start' | 'increase' | 'reps' | 'hold' | 'deload
 
 /** Pourquoi : sert au libellé affiché (clé `progression.reason.<id>` côté web). */
 export type ProgressionReason =
-  | 'firstTime' | 'allTop' | 'belowTop' | 'hard' | 'askedHold' | 'askedLighter' | 'askedHeavier' | 'askedReps' | 'beyondRange';
+  | 'firstTime' | 'firstTimeBodyweight' | 'allTop' | 'belowTop' | 'hard' | 'askedHold' | 'askedLighter' | 'askedHeavier' | 'askedReps' | 'beyondRange';
 
 export interface SetTarget {
   /** null : pas de charge connue (première fois). 0 : poids du corps. */
@@ -27,6 +27,8 @@ export interface ExerciseTarget {
   repRange: [number, number];
   /** Palier de charge utilisé (kg) ; 0 = pas de charge à ajouter. */
   incrementKg: number;
+  /** Poids du corps sans lest : on progresse en reps seulement, pas de charge à saisir. */
+  bodyweight: boolean;
   /** Date de la séance de référence (la dernière qui contient l'exercice). */
   basedOn: string | null;
   sets: SetTarget[];
@@ -37,6 +39,8 @@ export interface ProgressionInput {
   repRange: [number, number];
   setCount: number;
   incrementKg: number;
+  /** Exercice au poids du corps sans lest (voir loadFor). */
+  bodyweight?: boolean;
   /** Dernière séance contenant l'exercice (ressenti compris), null si jamais fait. */
   last: Pick<WorkoutLog, 'date' | 'sets' | 'rating' | 'nextTime'> | null;
 }
@@ -83,7 +87,7 @@ function spread<T>(items: T[], count: number): T[] {
 function decide(input: ProgressionInput, done: SetLog[]): { action: ProgressionAction; reason: ProgressionReason } {
   const { last, repRange, incrementKg } = input;
   const nextTime: NextTime | null | undefined = last?.nextTime;
-  if (!last || !done.length) return { action: 'start', reason: 'firstTime' };
+  if (!last || !done.length) return { action: 'start', reason: input.bodyweight ? 'firstTimeBodyweight' : 'firstTime' };
   // Le choix explicite de l'utilisateur passe avant la règle.
   if (nextTime === 'alléger') return { action: 'deload', reason: 'askedLighter' };
   if (nextTime === 'garder pareil') return { action: 'hold', reason: 'askedHold' };
@@ -99,10 +103,11 @@ function decide(input: ProgressionInput, done: SetLog[]): { action: ProgressionA
 /** Objectif série par série pour la prochaine séance d'un exercice. */
 export function nextTarget(input: ProgressionInput): ExerciseTarget {
   const { exerciseId, repRange, setCount, incrementKg, last } = input;
+  const bodyweight = input.bodyweight ?? false;
   const done = workSets(last?.sets ?? []);
   const { action, reason } = decide(input, done);
-  const base = { exerciseId, action, reason, repRange, incrementKg, basedOn: last?.date ?? null };
-  if (action === 'start') return { ...base, sets: spread([{ weightKg: null, reps: repRange[0] }], setCount) };
+  const base = { exerciseId, action, reason, repRange, incrementKg, bodyweight, basedOn: last?.date ?? null };
+  if (action === 'start') return { ...base, sets: spread([{ weightKg: bodyweight ? 0 : null, reps: repRange[0] }], setCount) };
 
   const previous = spread(done, setCount);
   const top = Math.max(...done.map((s) => s.weightKg));
@@ -135,15 +140,22 @@ export function lastLogWith(logs: WorkoutLog[], exerciseId: string): Progression
 export function workoutTargets(
   workout: Workout,
   logs: WorkoutLog[],
-  incrementOf: (pe: ProgramExercise) => number,
+  loadOf: (pe: ProgramExercise) => { incrementKg: number; bodyweight: boolean },
 ): (ExerciseTarget | null)[] {
   return workout.exercises.map((pe) => {
     const repRange = parseRepRange(pe.reps);
     if (!repRange) return null;
-    return nextTarget({
-      exerciseId: pe.exerciseId, repRange, setCount: pe.sets, incrementKg: incrementOf(pe), last: lastLogWith(logs, pe.exerciseId),
-    });
+    return nextTarget({ exerciseId: pe.exerciseId, repRange, setCount: pe.sets, ...loadOf(pe), last: lastLogWith(logs, pe.exerciseId) });
   });
+}
+
+/**
+ * Palier d'un exercice : celui choisi par l'utilisateur, sinon celui du matériel.
+ * Un exercice au poids du corps reste « sans charge » tant qu'aucun lest n'est choisi.
+ */
+export function loadFor(category: ExerciseCategory | undefined, custom: number | undefined): { incrementKg: number; bodyweight: boolean } {
+  const incrementKg = custom ?? (category ? DEFAULT_INCREMENTS[category] : 0);
+  return { incrementKg, bodyweight: category === 'poids du corps' && incrementKg === 0 };
 }
 
 const EXERCISE_ID = /^[\w-]{1,60}$/;

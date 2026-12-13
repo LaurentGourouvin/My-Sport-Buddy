@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Workout } from '../domain/program';
 import { WORKOUT_LOG_REPOSITORY, WorkoutLogRepository } from '../domain/progress';
-import { DEFAULT_INCREMENTS, ExerciseTarget, workoutTargets } from '../domain/progression';
+import { ExerciseTarget, loadFor, workoutTargets } from '../domain/progression';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
 import { contentFor } from '../infrastructure/data/content';
 import { CustomProgramService } from './custom-program.service';
@@ -23,10 +23,7 @@ export class ProgressionService {
   /** Objectifs série par série de la prochaine séance `programId/workoutId`, alignés sur ses exercices. */
   async targets(email: string, key: string): Promise<(ExerciseTarget | null)[]> {
     const [workout, logs, profile] = await Promise.all([this.findWorkout(email, key), this.workouts.findByUser(email), this.profiles.get(email)]);
-    return workoutTargets(workout, logs, (pe) => {
-      const category = this.categoryOf.get(pe.exerciseId);
-      return profile.loadIncrements[pe.exerciseId] ?? (category ? DEFAULT_INCREMENTS[category] : 0);
-    });
+    return workoutTargets(workout, logs, (pe) => loadFor(this.categoryOf.get(pe.exerciseId), profile.loadIncrements[pe.exerciseId]));
   }
 
   private async findWorkout(email: string, key: string): Promise<Workout> {
