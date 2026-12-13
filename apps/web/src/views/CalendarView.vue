@@ -27,7 +27,7 @@ function shift(delta: number) {
   month.value = new Date(month.value.getFullYear(), month.value.getMonth() + delta, 1);
 }
 async function toggleDay(d: number) {
-  const days = trainingDays.value.includes(d) ? trainingDays.value.filter((x) => x !== d) : [...trainingDays.value, d].sort();
+  const days = trainingDays.value.includes(d) ? trainingDays.value.filter((x) => x !== d) : [...trainingDays.value, d].sort((a, b) => a - b);
   await t.saveProfile({ trainingDays: days });
 }
 const dayTitle = (date: string) =>

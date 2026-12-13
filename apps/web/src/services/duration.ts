@@ -4,11 +4,14 @@
  */
 export function durationSeconds(reps: string): number | null {
   const r = reps.toLowerCase().trim();
-  const h = r.match(/^(\d+)\s*h\s*(\d+)?/);
+  // « 3 × 10 min » : blocs répétés.
+  const blocks = /^(\d+)\s*[×x]\s*(\d+)\s*min/.exec(r);
+  if (blocks) return Number(blocks[1]) * Number(blocks[2]) * 60;
+  const h = /^(\d+)\s*h\s*(\d+)?/.exec(r);
   if (h) return Number(h[1]) * 3600 + Number(h[2] ?? 0) * 60;
-  const m = r.match(/^(\d+)(?:\s*-\s*\d+)?\s*min/);
+  const m = /^(\d+)(?:\s*-\s*\d+)?\s*min/.exec(r);
   if (m) return Number(m[1]) * 60;
-  const s = r.match(/^(\d+)(?:\s*-\s*\d+)?\s*s\b/);
+  const s = /^(\d+)(?:\s*-\s*\d+)?\s*s\b/.exec(r);
   if (s) return Number(s[1]);
   return null;
 }

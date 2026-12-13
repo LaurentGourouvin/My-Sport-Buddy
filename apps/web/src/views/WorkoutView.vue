@@ -37,7 +37,9 @@ const elapsed = computed(() => (session.active && started.value ? (now.value - D
 const preview = ref<Record<string, SetState[]>>({});
 function sets(pe: ProgramExercise, ei: number): SetState[] {
   const store = started.value ? session.active!.sets : preview.value;
-  return (store[`${ei}`] ??= Array.from({ length: pe.sets }, () => ({ weightKg: null, reps: null, done: false })));
+  const key = `${ei}`;
+  if (!store[key]) store[key] = Array.from({ length: pe.sets }, () => ({ weightKg: null, reps: null, done: false }));
+  return store[key];
 }
 
 const totalSets = computed(() => workout.value?.exercises.reduce((n, e) => n + e.sets, 0) ?? 0);
@@ -45,7 +47,7 @@ const doneSets = computed(() => (started.value ? Object.values(session.active!.s
 const saving = ref(false);
 
 const repRange = (reps: string): [number, number] | null => {
-  const m = reps.match(/^(\d+)(?:-(\d+))?$/);
+  const m = /^(\d+)(?:-(\d+))?$/.exec(reps);
   return m ? [Number(m[1]), Number(m[2] ?? m[1])] : null;
 };
 const isEndurance = (pe: ProgramExercise) => ['course', 'vélo', 'cardio'].includes(t.exerciseById(pe.exerciseId)?.discipline ?? '');

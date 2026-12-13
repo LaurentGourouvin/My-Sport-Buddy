@@ -112,16 +112,20 @@ async function done() {
 
     <section class="card feedback">
       <div class="card-title"><MessageSquareText :size="18" /><h2>Ton ressenti</h2></div>
-      <label>Tu as aimé cette séance ?</label>
+      <fieldset>
+      <legend>Tu as aimé cette séance ?</legend>
       <div class="ratings">
         <button v-for="r in RATINGS" :key="r.value" :class="{ on: rating === r.value }" @click="rating = r.value">
           <component :is="r.icon" :size="26" /><span>{{ r.label }}</span>
         </button>
       </div>
-      <label>La prochaine fois…</label>
+      </fieldset>
+      <fieldset>
+      <legend>La prochaine fois…</legend>
       <div class="row wrap next">
         <button v-for="n in NEXT" :key="n" class="chip" :class="{ on: nextTime === n }" @click="nextTime = nextTime === n ? null : n">{{ n }}</button>
       </div>
+      </fieldset>
       <label for="comment">Commentaire (optionnel)</label>
       <textarea id="comment" v-model="comment" maxlength="1000" placeholder="Ex. presse trop facile, monter à 90 kg. Épaule un peu sensible au développé." />
     </section>
@@ -147,7 +151,8 @@ async function done() {
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 .hero { display: grid; justify-items: center; text-align: center; gap: 0.4rem; padding: 1rem 0 0.5rem; }
 .trophy { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--gradient); color: var(--on-accent); margin-bottom: 0.5rem;
-  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 15%, transparent); animation: pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1); }
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 15%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .trophy { animation: pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1); } }
 @keyframes pop { from { transform: scale(0.3); } to { transform: scale(1); } }
 .hero h1 { font-size: 2.4rem; }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
@@ -165,6 +170,8 @@ async function done() {
 .prs li { display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--bg); }
 .prs strong { color: var(--accent); font-family: var(--font-display); font-size: 1.2rem; grid-row: span 2; align-self: center; }
 .feedback { display: grid; gap: 0.6rem; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+legend { padding: 0; margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 .ratings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-bottom: 0.4rem; }
 .ratings button { display: grid; justify-items: center; gap: 0.2rem; padding: 0.6rem 0.2rem; border-radius: 12px; cursor: pointer;
   background: var(--bg); border: 1px solid var(--border); color: var(--muted); font: inherit; font-size: 0.75rem; font-weight: 600; }
