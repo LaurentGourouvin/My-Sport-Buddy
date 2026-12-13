@@ -607,6 +607,22 @@
     "errNoIngredient": "Aggiungi almeno un ingrediente.",
     "errGrams": "Ogni ingrediente deve avere un peso in grammi."
   },
+  "reminders": {
+    "title": "Promemoria allenamento",
+    "intro": "Una notifica nei giorni di allenamento previsti nel calendario, all'ora scelta, se non hai ancora fatto la seduta.",
+    "time": "Ora del promemoria",
+    "enable": "Attiva i promemoria",
+    "disable": "Disattiva su questo dispositivo",
+    "test": "Invia una prova",
+    "enabled": "Promemoria attivi alle {time}.",
+    "disabled": "Promemoria disattivati su questo dispositivo.",
+    "testSent": "Prova inviata: la notifica arriva tra pochi secondi.",
+    "error": "Non ha funzionato. Riprova tra poco.",
+    "serverOff": "Le notifiche non sono ancora configurate sul server.",
+    "installFirst": "Su iPhone le notifiche funzionano solo dall'app installata: aggiungila prima alla schermata Home (scheda qui sotto), poi aprila dalla sua icona.",
+    "unsupported": "Questo browser non supporta le notifiche.",
+    "blocked": "Le notifiche sono bloccate per Reprise. Consentile nelle impostazioni del telefono (Notifiche, poi Reprise), poi torna qui."
+  },
   "settings": {
     "eyebrow": "Account",
     "title": "Impostazioni",

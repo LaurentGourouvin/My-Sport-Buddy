@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
 import { Locale } from '../domain/locale';
+import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
 import { currentPhase, Phase } from '../domain/program';
 import { sanitizeDayPlan, sanitizeWeekPlan, USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
 import { contentFor } from '../infrastructure/data/content';
@@ -30,6 +31,9 @@ export class ProfileService {
       nutritionGoal: 'bulk',
       onboardedAt: null,
       tourDoneAt: null,
+      reminderTime: null,
+      timeZone: DEFAULT_TIME_ZONE,
+      lastReminderOn: null,
       ...profile,
       weekPlan: profile?.weekPlan ?? {},
       dayPlan: profile?.dayPlan ?? {},
@@ -41,6 +45,7 @@ export class ProfileService {
     // Le DTO peut porter des clés à undefined : elles ne doivent pas écraser les valeurs actuelles.
     const defined = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
     const next: UserProfile = { ...current, ...defined, email };
+    if (patch.timeZone && !isValidTimeZone(patch.timeZone)) next.timeZone = current.timeZone;
     if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
     if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
     // Première activation d'un programme perso : on note la date de départ (pour le rappel de fin de programme).

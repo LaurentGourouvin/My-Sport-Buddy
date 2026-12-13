@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { Workout } from '../../domain/program';
 import { NextTime } from '../../domain/progress';
 
@@ -20,6 +20,9 @@ export class UserProfileEntity {
   @Column({ type: 'varchar', default: 'bulk' }) nutritionGoal!: 'bulk' | 'maintain' | 'cut';
   @Column({ type: 'timestamptz', nullable: true }) onboardedAt!: string | null;
   @Column({ type: 'timestamptz', nullable: true }) tourDoneAt!: string | null;
+  @Column({ type: 'varchar', length: 5, nullable: true }) reminderTime!: string | null;
+  @Column({ type: 'varchar', length: 64, default: 'Europe/Paris' }) timeZone!: string;
+  @Column({ type: 'date', nullable: true }) lastReminderOn!: string | null;
 }
 
 @Entity('weight_entry')
@@ -71,4 +74,15 @@ export class EncouragementEntity {
   @Column({ type: 'text', nullable: true }) textIt!: string | null;
 }
 
-export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity, EncouragementEntity];
+/** Appareil abonné aux notifications (Web Push). Un utilisateur peut en avoir plusieurs. */
+@Entity('push_subscription')
+export class PushSubscriptionEntity {
+  @PrimaryColumn({ type: 'text' }) endpoint!: string;
+  @Index() @Column() userEmail!: string;
+  @Column({ type: 'text' }) p256dh!: string;
+  @Column({ type: 'text' }) auth!: string;
+  @Column({ type: 'varchar', length: 2, default: 'fr' }) locale!: 'fr' | 'en' | 'it';
+  @CreateDateColumn() createdAt!: Date;
+}
+
+export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity, EncouragementEntity, PushSubscriptionEntity];

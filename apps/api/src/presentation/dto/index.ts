@@ -59,6 +59,20 @@ export class UpdateProfileDto {
   /** Horodatages posés par le client ; null (accepté par IsOptional) relance l'accueil ou la visite. */
   @IsOptional() @IsDateString() onboardedAt?: string | null;
   @IsOptional() @IsDateString() tourDoneAt?: string | null;
+  /** HH:MM ; null coupe les rappels. */
+  @IsOptional() @Matches(/^([01]\d|2[0-3]):[0-5]\d$/) reminderTime?: string | null;
+  /** Fuseau IANA (vérifié par ProfileService). */
+  @IsOptional() @IsString() @MaxLength(64) timeZone?: string;
+}
+
+export class PushSubscribeDto {
+  @IsString() @MaxLength(1000) @Matches(/^https:\/\//) endpoint!: string;
+  @IsString() @MaxLength(200) p256dh!: string;
+  @IsString() @MaxLength(100) auth!: string;
+}
+
+export class PushUnsubscribeDto {
+  @IsString() @MaxLength(1000) endpoint!: string;
 }
 
 export class NutritionQueryDto {
