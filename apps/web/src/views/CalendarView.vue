@@ -206,7 +206,7 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 <style scoped>
 .card { margin-bottom: 0.9rem; }
 .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; margin-bottom: 0.6rem; }
-.weekdays button { min-width: 0; padding: 0; font-size: 0.8rem; text-transform: capitalize; height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+.weekdays button { min-width: 0; padding: 0; text-transform: capitalize; height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 .weekdays button.on { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
 .cal-head { margin-bottom: 0.75rem; }
 .month { text-transform: capitalize; }
