@@ -64,7 +64,7 @@
   :where(:root[data-design='modern']) h1 { font-size: 3.2rem; }
 }
 
-/* Cartes : verre, sans bord marqué, plus d'air ; l'icône du titre dans une tuile en dégradé. */
+/* Cartes en verre, sans bord marqué et plus aérées. L'icône du titre est posée dans une tuile en dégradé. */
 :where(:root[data-design='modern']) .card {
   background: var(--glass); border-color: var(--line); box-shadow: var(--shadow); padding: 1.35rem;
   transition: transform 0.35s var(--ease-out), border-color 0.25s, box-shadow 0.35s;
