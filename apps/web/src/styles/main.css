@@ -71,6 +71,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  /* Appli installée (plein écran) : rien sous l'encoche ni sur les bords arrondis. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 a { color: var(--accent); text-decoration: none; }
 h1, h2, h3, .display {

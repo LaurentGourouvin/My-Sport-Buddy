@@ -634,7 +634,15 @@
     "firstName": "First name",
     "guide": "Help",
     "replayTour": "Replay the guided tour",
-    "redoOnboarding": "Redo the setup"
+    "redoOnboarding": "Redo the setup",
+    "install": {
+      "title": "Install on your phone",
+      "done": "Done: you're using the installed app.",
+      "ios1": "Open this site in Safari.",
+      "ios2": "Tap the Share button (square with an up arrow).",
+      "ios3": "Choose “Add to Home Screen”, then “Add”.",
+      "other": "In your browser menu, choose “Install app” or “Add to Home screen”."
+    }
   },
   "summary": {
     "feeling": "How did it feel?",

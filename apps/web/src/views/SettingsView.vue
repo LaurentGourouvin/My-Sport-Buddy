@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { Compass, Database, Languages, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
+import { Compass, Database, Smartphone, Languages, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import PageHeader from '../components/PageHeader.vue';
 import { LOCALES, setLocale, type Locale } from '../i18n';
 import { api } from '../services/api';
+import { isInstalled, isIos } from '../services/pwa';
 import { ACTIVITY_LEVELS, NUTRITION_GOALS, type UserProfile } from '../services/types';
 import { useAuthStore } from '../stores/auth';
 import { useProgramsStore } from '../stores/programs';
@@ -23,6 +24,8 @@ const form = reactive<Pick<UserProfile, (typeof PROFILE_FIELDS)[number]>>({
   firstName: null, heightCm: null, birthYear: null, sex: 'male', programStartDate: '', targetWeightKg: 80, activityLevel: 'moderate', nutritionGoal: 'bulk',
 });
 const saved = ref(false);
+const installed = isInstalled();
+const ios = isIos();
 const devLogin = ref(false);
 const demoBusy = ref(false);
 const demoMsg = ref('');
@@ -130,6 +133,16 @@ async function logout() {
       <RouterLink class="btn btn-ghost" to="/bienvenue"><RotateCcw :size="18" /> {{ t('settings.redoOnboarding') }}</RouterLink>
     </div>
   </section>
+  <section class="card">
+    <div class="card-title"><Smartphone :size="18" /><h2>{{ t('settings.install.title') }}</h2></div>
+    <p v-if="installed" class="muted">{{ t('settings.install.done') }}</p>
+    <ol v-else-if="ios" class="steps">
+      <li>{{ t('settings.install.ios1') }}</li>
+      <li>{{ t('settings.install.ios2') }}</li>
+      <li>{{ t('settings.install.ios3') }}</li>
+    </ol>
+    <p v-else class="muted">{{ t('settings.install.other') }}</p>
+  </section>
   <section v-if="devLogin" class="card">
     <div class="card-title"><Database :size="18" /><h2>{{ t('settings.demo') }}</h2></div>
     <p class="muted small">{{ t('settings.demoText') }}</p>
@@ -160,6 +173,7 @@ label.choice { margin: 0; font-weight: 400; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: end; }
 .fields .btn { grid-column: 1 / -1; }
+.steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .row-buttons .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
 </style>

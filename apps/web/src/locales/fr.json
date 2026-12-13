@@ -634,7 +634,15 @@
     "firstName": "Prénom",
     "guide": "Aide",
     "replayTour": "Revoir la visite guidée",
-    "redoOnboarding": "Refaire la configuration"
+    "redoOnboarding": "Refaire la configuration",
+    "install": {
+      "title": "Installer sur ton téléphone",
+      "done": "C'est fait : tu utilises l'appli installée.",
+      "ios1": "Ouvre ce site dans Safari.",
+      "ios2": "Touche le bouton Partager (carré avec une flèche vers le haut).",
+      "ios3": "Choisis « Sur l'écran d'accueil », puis « Ajouter ».",
+      "other": "Dans le menu du navigateur, choisis « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+    }
   },
   "summary": {
     "feeling": "Ton ressenti",
