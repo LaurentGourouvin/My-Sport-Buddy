@@ -35,10 +35,17 @@ export const i18n = createI18n({
 
 export const currentLocale = (): Locale => i18n.global.locale.value as Locale;
 
+/** Langues chargées à la demande (le français est déjà dans le bundle). */
+const LAZY: Record<Locale, () => Promise<{ default: typeof fr }>> = {
+  fr: async () => ({ default: fr }),
+  en: () => import('../locales/en.json'),
+  it: () => import('../locales/it.json'),
+};
+
 /** Charge le fichier de la langue (une seule fois) puis bascule l'interface. */
 export async function setLocale(locale: Locale): Promise<void> {
   if (!i18n.global.availableLocales.includes(locale)) {
-    const messages = await import(`../locales/${locale}.json`);
+    const messages = await LAZY[locale]();
     i18n.global.setLocaleMessage(locale, messages.default);
   }
   i18n.global.locale.value = locale;
@@ -49,6 +56,6 @@ export async function setLocale(locale: Locale): Promise<void> {
 export const initI18n = () => setLocale(initialLocale());
 
 /** Formats dépendant de la langue courante. */
-export const formatDate = (date: string | Date, options: Intl.DateTimeFormatOptions) =>
+export const formatDate = (date: string | Date, options: Intl.DateTimeFormatOptions = {}) =>
   (typeof date === 'string' ? new Date(date.length === 10 ? `${date}T12:00:00` : date) : date).toLocaleDateString(currentLocale(), options);
 export const formatNumber = (n: number, maximumFractionDigits = 1) => n.toLocaleString(currentLocale(), { maximumFractionDigits });

@@ -3,12 +3,15 @@ import {
   ArrowDown, ArrowUp, CircleHelp, Clock, Dumbbell, LayoutGrid, Minus, PencilRuler, Plus, Save, Timer, Trash2,
 } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import ExercisePicker from '../components/ExercisePicker.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
+import { isEnduranceDiscipline } from '../services/catalog';
 import { formatRest, uid } from '../services/format';
+import { muscleList } from '../services/labels';
 import type { CustomProgram, Exercise, Workout } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
@@ -16,7 +19,8 @@ import { useTrainingStore } from '../stores/training';
 type Step = 'start' | 'basics' | 'build';
 const route = useRoute();
 const router = useRouter();
-const t = useTrainingStore();
+const { t } = useI18n();
+const training = useTrainingStore();
 const programs = useProgramsStore();
 
 const isEdit = !!route.params.id;
@@ -35,27 +39,27 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const withNewIds = (ws: Workout[]) => clone(ws).map((w) => ({ ...w, id: uid() }));
 
 onMounted(async () => {
-  await Promise.all([t.loadCatalog(), programs.load()]);
+  await Promise.all([training.loadCatalog(), programs.load()]);
   if (isEdit) {
     const existing = programs.custom.find((p) => p.id === route.params.id);
     if (existing) program.value = clone(existing);
     step.value = 'build';
     return;
   }
-  const tpl = t.templates.find((x) => x.id === route.query.modele);
-  const phase = t.phases.find((p) => p.id === route.query.depuis);
+  const tpl = training.templates.find((x) => x.id === route.query.modele);
+  const phase = training.phases.find((p) => p.id === route.query.depuis);
   if (tpl) {
-    program.value = { name: `${tpl.name} (perso)`, description: tpl.summary, workouts: withNewIds(tpl.workouts), durationWeeks: tpl.durationWeeks };
+    program.value = { name: t('editor.customSuffix', { name: tpl.name }), description: tpl.summary, workouts: withNewIds(tpl.workouts), durationWeeks: tpl.durationWeeks };
     step.value = 'build';
   } else if (phase) {
-    program.value = { name: `${phase.name.replace(/^Phase \d+ — /, '')} (perso)`, description: phase.summary, workouts: withNewIds(phase.workouts),
+    program.value = { name: t('editor.customSuffix', { name: phase.name.replace(/^Phase \d+ — /, '') }), description: phase.summary, workouts: withNewIds(phase.workouts),
       durationWeeks: (phase.endMonth - phase.startMonth + 1) * 4 };
     step.value = 'build';
   }
 });
 
 const workout = computed(() => program.value.workouts[current.value]);
-const exerciseOf = (id: string) => t.exerciseById(id);
+const exerciseOf = (id: string) => training.exerciseById(id);
 const muscles = computed(() => {
   const list = (workout.value?.exercises ?? []).map((e) => exerciseOf(e.exerciseId)).filter((e) => !!e);
   return { primary: [...new Set(list.flatMap((e) => e.primaryMuscles))], secondary: [...new Set(list.flatMap((e) => e.secondaryMuscles))] };
@@ -65,24 +69,24 @@ const totalSets = computed(() => workout.value?.exercises.reduce((n, e) => n + e
 function startFromScratch() {
   error.value = '';
   if (!program.value.name.trim()) {
-    error.value = 'Donne un nom à ton programme pour continuer.';
+    error.value = t('editor.errNameContinue');
     return;
   }
-  program.value.workouts = Array.from({ length: sessionsPerWeek.value }, (_, i) => ({ id: uid(), name: `Séance ${i + 1}`, exercises: [] }));
+  program.value.workouts = Array.from({ length: sessionsPerWeek.value }, (_, i) => ({ id: uid(), name: t('editor.sessionN', { n: i + 1 }), exercises: [] }));
   current.value = 0;
   step.value = 'build';
 }
 function addWorkout() {
-  program.value.workouts.push({ id: uid(), name: `Séance ${program.value.workouts.length + 1}`, exercises: [] });
+  program.value.workouts.push({ id: uid(), name: t('editor.sessionN', { n: program.value.workouts.length + 1 }), exercises: [] });
   current.value = program.value.workouts.length - 1;
 }
 function removeWorkout() {
-  if (!window.confirm(`Supprimer « ${workout.value.name} » ?`)) return;
+  if (!window.confirm(t('editor.confirmDelete', { name: workout.value.name }))) return;
   program.value.workouts.splice(current.value, 1);
   current.value = Math.max(0, current.value - 1);
 }
 function addExercise(e: Exercise) {
-  const endurance = ['course', 'vélo', 'cardio'].includes(e.discipline);
+  const endurance = isEnduranceDiscipline(e.discipline);
   const isolation = !endurance && (e.category === 'poulie' || e.primaryMuscles.length === 1);
   workout.value.exercises.push({
     exerciseId: e.id,
@@ -105,20 +109,20 @@ function stepRest(currentRest: number, dir: 1 | -1) {
 
 async function save() {
   error.value = '';
-  if (!program.value.name.trim()) return (error.value = 'Donne un nom à ton programme.');
-  if (!program.value.workouts.length) return (error.value = 'Ajoute au moins une séance.');
+  if (!program.value.name.trim()) return (error.value = t('editor.errName'));
+  if (!program.value.workouts.length) return (error.value = t('editor.errNoSession'));
   const emptyIdx = program.value.workouts.findIndex((w) => !w.exercises.length);
   if (emptyIdx !== -1) {
     current.value = emptyIdx;
-    return (error.value = `« ${program.value.workouts[emptyIdx].name} » est vide : ajoute au moins un exercice ou supprime cette séance.`);
+    return (error.value = t('editor.errEmptySession', { name: program.value.workouts[emptyIdx].name }));
   }
   saving.value = true;
   try {
     const saved = await programs.save(program.value);
-    if (!t.profile?.activeCustomProgramId) await t.saveProfile({ activeCustomProgramId: saved.id! });
+    if (!training.profile?.activeCustomProgramId) await training.saveProfile({ activeCustomProgramId: saved.id! });
     router.push('/programme?onglet=mine');
   } catch (e) {
-    error.value = 'Enregistrement impossible. Vérifie les champs.';
+    error.value = t('common.errSave');
     console.error(e);
   } finally {
     saving.value = false;
@@ -127,54 +131,54 @@ async function save() {
 </script>
 
 <template>
-  <PageHeader eyebrow="Mon programme" :title="isEdit ? 'Modifier le programme' : 'Créer un programme'" back="/programme" />
+  <PageHeader :eyebrow="t('editor.eyebrow')" :title="t(isEdit ? 'editor.titleEdit' : 'editor.titleCreate')" back="/programme" />
 
-  <ol v-if="!isEdit" class="steps" aria-label="Étapes">
-    <li :class="{ on: step === 'start', done: step !== 'start' }"><span>1</span> Départ</li>
-    <li :class="{ on: step === 'basics', done: step === 'build' }"><span>2</span> Infos</li>
-    <li :class="{ on: step === 'build' }"><span>3</span> Séances</li>
+  <ol v-if="!isEdit" class="steps" :aria-label="t('editor.steps')">
+    <li :class="{ on: step === 'start', done: step !== 'start' }"><span>1</span> {{ t('editor.step.start') }}</li>
+    <li :class="{ on: step === 'basics', done: step === 'build' }"><span>2</span> {{ t('editor.step.basics') }}</li>
+    <li :class="{ on: step === 'build' }"><span>3</span> {{ t('editor.step.build') }}</li>
   </ol>
 
   <!-- Étape 1 : comment commencer -->
   <section v-if="step === 'start'" class="choices">
     <RouterLink to="/programme?onglet=catalog" class="choice">
       <span class="ico"><LayoutGrid :size="26" /></span>
-      <strong>Partir d'un programme tout prêt</strong>
-      <span class="muted">Le plus simple. Choisis selon ton objectif (muscle, force, CrossFit, course, vélo…) et adapte-le si tu veux.</span>
-      <span class="chip chip-accent">Recommandé</span>
+      <strong>{{ t('editor.fromTemplate') }}</strong>
+      <span class="muted">{{ t('editor.fromTemplateHint') }}</span>
+      <span class="chip chip-accent">{{ t('editor.recommended') }}</span>
     </RouterLink>
     <button class="choice" @click="step = 'basics'">
       <span class="ico"><PencilRuler :size="26" /></span>
-      <strong>Créer de zéro</strong>
-      <span class="muted">Tu choisis le nombre de séances, puis les exercices de chacune.</span>
+      <strong>{{ t('editor.fromScratch') }}</strong>
+      <span class="muted">{{ t('editor.fromScratchHint') }}</span>
     </button>
   </section>
 
   <!-- Étape 2 : infos -->
   <section v-else-if="step === 'basics'" class="card stack basics">
     <div>
-      <label for="pname">Comment s'appelle ton programme ?</label>
-      <input id="pname" v-model="program.name" placeholder="Ex. Mon programme salle" maxlength="60" @keyup.enter="startFromScratch" />
+      <label for="pname">{{ t('editor.nameQuestion') }}</label>
+      <input id="pname" v-model="program.name" :placeholder="t('editor.namePlaceholder')" maxlength="60" @keyup.enter="startFromScratch" />
     </div>
     <div>
-      <label>Combien de séances différentes par semaine ?</label>
+      <label>{{ t('editor.sessionsQuestion') }}</label>
       <div class="days">
         <button v-for="n in 6" :key="n" :class="{ on: sessionsPerWeek === n }" @click="sessionsPerWeek = n">{{ n }}</button>
       </div>
-      <p class="muted small hint">Ex. 3 = trois séances (Séance 1, 2, 3) que tu enchaînes dans la semaine. Tu pourras en ajouter ou en retirer.</p>
+      <p class="muted small hint">{{ t('editor.sessionsHint') }}</p>
     </div>
     <div>
-      <label for="pweeks">Pendant combien de semaines ?</label>
+      <label for="pweeks">{{ t('editor.weeksQuestion') }}</label>
       <select id="pweeks" v-model="program.durationWeeks">
-        <option v-for="w in DURATIONS" :key="w" :value="w">{{ w }} semaines</option>
-        <option :value="null">Sans date de fin</option>
+        <option v-for="w in DURATIONS" :key="w" :value="w">{{ t('common.weeksCount', w) }}</option>
+        <option :value="null">{{ t('editor.noEndDate') }}</option>
       </select>
-      <p class="muted small hint">À la fin, l'appli te le rappelle pour choisir la suite. Ton historique est gardé.</p>
+      <p class="muted small hint">{{ t('editor.weeksHint') }}</p>
     </div>
     <p v-if="error" class="notice">{{ error }}</p>
     <div class="row between">
-      <button class="btn btn-ghost" @click="step = 'start'">Retour</button>
-      <button class="btn" @click="startFromScratch">Continuer</button>
+      <button class="btn btn-ghost" @click="step = 'start'">{{ t('common.back') }}</button>
+      <button class="btn" @click="startFromScratch">{{ t('common.continue') }}</button>
     </div>
   </section>
 
@@ -182,52 +186,51 @@ async function save() {
   <template v-else>
     <div class="namebar">
       <div>
-        <label for="pname2">Nom du programme</label>
+        <label for="pname2">{{ t('editor.programName') }}</label>
         <input id="pname2" v-model="program.name" maxlength="60" />
       </div>
       <div>
-        <label for="pweeks2">Durée</label>
+        <label for="pweeks2">{{ t('editor.duration') }}</label>
         <select id="pweeks2" v-model="program.durationWeeks">
-          <option v-for="w in DURATIONS" :key="w" :value="w">{{ w }} semaines</option>
-          <option :value="null">Sans fin</option>
+          <option v-for="w in DURATIONS" :key="w" :value="w">{{ t('common.weeksCount', w) }}</option>
+          <option :value="null">{{ t('editor.noEnd') }}</option>
         </select>
       </div>
     </div>
     <p class="muted small rotation-hint">
-      Chaque onglet est une séance. Elles s'enchaînent dans l'ordre sur tes jours d'entraînement (1 → 2 → 3 → 1…) :
-      une séance par jour. Tu peux aussi fixer une séance à un jour dans le Calendrier.
+      {{ t('editor.rotationHint') }}
     </p>
 
-    <div class="sessions" role="tablist" aria-label="Séances">
+    <div class="sessions" role="tablist" :aria-label="t('editor.sessions')">
       <button
         v-for="(w, i) in program.workouts" :key="w.id" role="tab" :aria-selected="i === current"
         class="session" :class="{ on: i === current, empty: !w.exercises.length }" @click="current = i"
       >
         {{ w.name }} <span class="n">{{ w.exercises.length }}</span>
       </button>
-      <button v-if="program.workouts.length < 7" class="session add" @click="addWorkout"><Plus :size="16" /> Séance</button>
+      <button v-if="program.workouts.length < 7" class="session add" @click="addWorkout"><Plus :size="16" /> {{ t('editor.addSession') }}</button>
     </div>
 
     <div v-if="workout" class="builder">
       <section class="card main">
         <div class="row between wname-row">
-          <input v-model="workout.name" class="wname" aria-label="Nom de la séance" maxlength="60" />
+          <input v-model="workout.name" class="wname" :aria-label="t('editor.sessionName')" maxlength="60" />
           <div class="row">
-            <button class="icon-btn" aria-label="Aide" @click="showHelp = !showHelp"><CircleHelp :size="18" /></button>
-            <button class="icon-btn" aria-label="Supprimer la séance" @click="removeWorkout"><Trash2 :size="16" /></button>
+            <button class="icon-btn" :aria-label="t('editor.helpAria')" @click="showHelp = !showHelp"><CircleHelp :size="18" /></button>
+            <button class="icon-btn" :aria-label="t('editor.deleteSession')" @click="removeWorkout"><Trash2 :size="16" /></button>
           </div>
         </div>
 
         <div v-if="showHelp" class="help">
-          <p><strong>Séries</strong> : combien de fois tu fais l'exercice (ex. 3 séries).</p>
-          <p><strong>Reps</strong> : répétitions par série, ou une durée pour le cardio (ex. « 8-12 », « 30 s », « 20 min »).</p>
-          <p><strong>Repos</strong> : pause entre deux séries. Le chrono se lance tout seul quand tu valides une série pendant la séance.</p>
+          <p><strong>{{ t('editor.help.sets') }}</strong> : {{ t('editor.help.setsText') }}</p>
+          <p><strong>{{ t('editor.help.reps') }}</strong> : {{ t('editor.help.repsText') }}</p>
+          <p><strong>{{ t('editor.help.rest') }}</strong> : {{ t('editor.help.restText') }}</p>
         </div>
 
         <div v-if="!workout.exercises.length" class="empty-session">
           <Dumbbell :size="36" />
-          <p><strong>Cette séance est vide.</strong><br /><span class="muted">Ajoute les exercices que tu veux faire, dans l'ordre.</span></p>
-          <button class="btn" @click="pickerOpen = true"><Plus :size="18" /> Ajouter des exercices</button>
+          <p><strong>{{ t('editor.empty') }}</strong><br /><span class="muted">{{ t('editor.emptyHint') }}</span></p>
+          <button class="btn" @click="pickerOpen = true"><Plus :size="18" /> {{ t('editor.addExercises') }}</button>
         </div>
 
         <ol v-else class="exercises">
@@ -236,59 +239,59 @@ async function save() {
               <span class="num">{{ ei + 1 }}</span>
               <div class="ex-name">
                 <strong>{{ exerciseOf(pe.exerciseId)?.name ?? pe.exerciseId }}</strong>
-                <span class="muted small">{{ exerciseOf(pe.exerciseId)?.primaryMuscles.join(', ') }}</span>
+                <span class="muted small">{{ muscleList(exerciseOf(pe.exerciseId)?.primaryMuscles ?? []) }}</span>
               </div>
               <div class="row ex-actions">
-                <button class="icon-btn" aria-label="Monter" :disabled="ei === 0" @click="move(workout.exercises, ei, -1)"><ArrowUp :size="15" /></button>
-                <button class="icon-btn" aria-label="Descendre" :disabled="ei === workout.exercises.length - 1" @click="move(workout.exercises, ei, 1)"><ArrowDown :size="15" /></button>
-                <button class="icon-btn" aria-label="Retirer" @click="workout.exercises.splice(ei, 1)"><Trash2 :size="15" /></button>
+                <button class="icon-btn" :aria-label="t('editor.moveUp')" :disabled="ei === 0" @click="move(workout.exercises, ei, -1)"><ArrowUp :size="15" /></button>
+                <button class="icon-btn" :aria-label="t('editor.moveDown')" :disabled="ei === workout.exercises.length - 1" @click="move(workout.exercises, ei, 1)"><ArrowDown :size="15" /></button>
+                <button class="icon-btn" :aria-label="t('editor.remove')" @click="workout.exercises.splice(ei, 1)"><Trash2 :size="15" /></button>
               </div>
             </div>
             <div class="params">
               <div class="param">
-                <label>Séries</label>
+                <label>{{ t('editor.help.sets') }}</label>
                 <div class="stepper">
-                  <button aria-label="Moins de séries" @click="pe.sets = Math.max(1, pe.sets - 1)"><Minus :size="14" /></button>
+                  <button :aria-label="t('editor.fewerSets')" @click="pe.sets = Math.max(1, pe.sets - 1)"><Minus :size="14" /></button>
                   <span>{{ pe.sets }}</span>
-                  <button aria-label="Plus de séries" @click="pe.sets = Math.min(10, pe.sets + 1)"><Plus :size="14" /></button>
+                  <button :aria-label="t('editor.moreSets')" @click="pe.sets = Math.min(10, pe.sets + 1)"><Plus :size="14" /></button>
                 </div>
               </div>
               <div class="param">
-                <label :for="`reps-${ei}`">Reps / durée</label>
+                <label :for="`reps-${ei}`">{{ t('editor.repsDuration') }}</label>
                 <input :id="`reps-${ei}`" v-model="pe.reps" maxlength="20" class="reps" />
               </div>
               <div class="param">
-                <label><Timer :size="12" /> Repos</label>
+                <label><Timer :size="12" /> {{ t('editor.help.rest') }}</label>
                 <div class="stepper">
-                  <button aria-label="Moins de repos" @click="pe.restSeconds = stepRest(pe.restSeconds, -1)"><Minus :size="14" /></button>
-                  <span>{{ pe.restSeconds ? formatRest(pe.restSeconds) : 'aucun' }}</span>
-                  <button aria-label="Plus de repos" @click="pe.restSeconds = stepRest(pe.restSeconds, 1)"><Plus :size="14" /></button>
+                  <button :aria-label="t('editor.lessRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, -1)"><Minus :size="14" /></button>
+                  <span>{{ pe.restSeconds ? formatRest(pe.restSeconds) : t('editor.noRest') }}</span>
+                  <button :aria-label="t('editor.moreRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, 1)"><Plus :size="14" /></button>
                 </div>
               </div>
             </div>
           </li>
         </ol>
-        <button v-if="workout.exercises.length" class="btn btn-ghost btn-block" @click="pickerOpen = true"><Plus :size="18" /> Ajouter des exercices</button>
+        <button v-if="workout.exercises.length" class="btn btn-ghost btn-block" @click="pickerOpen = true"><Plus :size="18" /> {{ t('editor.addExercises') }}</button>
       </section>
 
       <aside class="card summary">
-        <p class="eyebrow">Résumé de la séance</p>
+        <p class="eyebrow">{{ t('editor.summary') }}</p>
         <MuscleMap :primary="muscles.primary" :secondary="muscles.secondary" />
         <div class="row wrap facts">
-          <span class="chip"><Dumbbell :size="14" /> {{ workout.exercises.length }} exos · {{ totalSets }} séries</span>
-          <span class="chip"><Clock :size="14" /> ~{{ estimateMinutes(workout) }} min</span>
+          <span class="chip"><Dumbbell :size="14" /> {{ t('common.exosShort', workout.exercises.length) }} · {{ t('common.setsCount', totalSets) }}</span>
+          <span class="chip"><Clock :size="14" /> {{ t('common.approxMin', { n: estimateMinutes(workout) }) }}</span>
         </div>
       </aside>
     </div>
 
     <p v-if="error" class="notice err">{{ error }}</p>
     <div class="savebar">
-      <RouterLink to="/programme" class="btn btn-ghost">Annuler</RouterLink>
-      <button class="btn" :disabled="saving" @click="save"><Save :size="18" /> Enregistrer</button>
+      <RouterLink to="/programme" class="btn btn-ghost">{{ t('common.cancel') }}</RouterLink>
+      <button class="btn" :disabled="saving" @click="save"><Save :size="18" /> {{ t('common.save') }}</button>
     </div>
 
     <ExercisePicker
-      v-if="pickerOpen && workout" :exercises="t.exercises" :target="workout.name"
+      v-if="pickerOpen && workout" :exercises="training.exercises" :target="workout.name"
       :already-in="workout.exercises.map((e) => e.exerciseId)" @pick="addExercise" @close="pickerOpen = false"
     />
   </template>

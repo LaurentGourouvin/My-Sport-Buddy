@@ -148,6 +148,19 @@ test('genderize picks the right form', async () => {
   assert.equal(genderize('Plus {fort|forte}, plus {endurant|endurante}.', 'female'), 'Plus forte, plus endurante.');
 });
 
+test('personalize fills goal, first name and gender', async () => {
+  const { personalize } = await import('./encouragement');
+  const ctx = { sex: 'female' as const, targetWeightKg: 82.5, firstName: 'Laurent' };
+  assert.equal(personalize('Bravo {prenom}, tu es {prêt|prête} pour tes {objectif} kg.', ctx), 'Bravo Laurent, tu es prête pour tes 82,5 kg.');
+  assert.equal(personalize('Bravo {prenom}, continue.', { ...ctx, firstName: ' ' }), 'Bravo, continue.');
+});
+
+test('firstNameOf keeps the first word of the Google name', async () => {
+  const { firstNameOf } = await import('./user');
+  assert.equal(firstNameOf({ name: '  Laurent Gourouvin ' }), 'Laurent');
+  assert.equal(firstNameOf({ name: '' }), '');
+});
+
 test('eligibleIds matches the kind of session', async () => {
   const { eligibleIds } = await import('./encouragement');
   const cat = [{ id: 1, category: 'effort' }, { id: 2, category: 'endurance' }, { id: 3, category: 'progression' }];

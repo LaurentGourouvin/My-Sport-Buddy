@@ -92,7 +92,7 @@ async function logout() {
       <div><label for="s">{{ t('settings.start') }}</label><input id="s" v-model="form.programStartDate" type="date" /></div>
       <div><label for="tw">{{ t('settings.target') }}</label><input id="tw" v-model.number="form.targetWeightKg" type="number" step="0.5" /></div>
       <div class="full">
-        <label for="sx">{{ t('settings.sex') }}</label>
+        <label for="sx">{{ t('settings.sexLabel') }}</label>
         <select id="sx" v-model="form.sex">
           <option value="male">{{ t('settings.sex.male') }}</option>
           <option value="female">{{ t('settings.sex.female') }}</option>

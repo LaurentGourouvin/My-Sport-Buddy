@@ -50,7 +50,7 @@ onMounted(async () => {
           <option v-for="a in ACTIVITIES" :key="a" :value="a">{{ t(`nutrition.act.${a}`) }}</option>
         </select>
       </div>
-      <div><label for="g">{{ t('nutrition.goal') }}</label>
+      <div><label for="g">{{ t('nutrition.goalLabel') }}</label>
         <select id="g" v-model="form.goal">
           <option v-for="g in GOALS" :key="g" :value="g">{{ t(`nutrition.goal.${g}`) }}</option>
         </select>

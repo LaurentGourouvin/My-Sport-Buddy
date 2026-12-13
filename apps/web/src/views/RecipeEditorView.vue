@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { Clock, Minus, Plus, Save, Trash2, Users, Wheat } from '@lucide/vue';
 import { computed, onMounted, reactive, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import IngredientPicker from '../components/IngredientPicker.vue';
 import MacroSummary from '../components/MacroSummary.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { api } from '../services/api';
-import { CATEGORIES, divide, fmt, macrosFor, sum, type Ingredient, type Recipe, type RecipeCategory } from '../services/recipes';
+import { CATEGORIES, categoryLabel, divide, kcalProt, macrosFor, sum, type Ingredient, type Recipe, type RecipeCategory } from '../services/recipes';
 import { useRecipesStore } from '../stores/recipes';
 
+const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = useRecipesStore();
@@ -54,9 +56,9 @@ function add(ingredient: Ingredient, grams: number) {
 }
 
 function problem(): string {
-  if (!form.name.trim()) return 'Donne un nom à ta recette.';
-  if (!form.lines.length) return 'Ajoute au moins un ingrédient.';
-  if (form.lines.some((l) => !l.grams || l.grams <= 0)) return 'Chaque ingrédient doit avoir un poids en grammes.';
+  if (!form.name.trim()) return t('recipes.errName');
+  if (!form.lines.length) return t('recipes.errNoIngredient');
+  if (form.lines.some((l) => !l.grams || l.grams <= 0)) return t('recipes.errGrams');
   return '';
 }
 
@@ -75,7 +77,7 @@ async function save() {
     );
     router.replace(`/nutrition/recettes/${saved.id}`);
   } catch (e) {
-    error.value = 'Enregistrement impossible. Vérifie les champs.';
+    error.value = t('common.errSave');
     console.error(e);
   } finally {
     saving.value = false;
@@ -84,30 +86,30 @@ async function save() {
 </script>
 
 <template>
-  <PageHeader eyebrow="Recette" :title="editId ? 'Modifier la recette' : 'Nouvelle recette'" back="/nutrition/recettes" />
+  <PageHeader :eyebrow="t('recipes.eyebrow')" :title="t(editId ? 'recipes.editTitle' : 'recipes.newTitle')" back="/nutrition/recettes" />
 
   <!-- 1. L'essentiel -->
   <section class="card stack">
-    <div><label for="rname">Nom</label><input id="rname" v-model="form.name" maxlength="80" placeholder="Ex. Bowl poulet riz" /></div>
+    <div><label for="rname">{{ t('recipes.name') }}</label><input id="rname" v-model="form.name" maxlength="80" :placeholder="t('recipes.namePlaceholder')" /></div>
     <div>
-      <p id="cat-label" class="field-label">Type</p>
+      <p id="cat-label" class="field-label">{{ t('recipes.type') }}</p>
       <div class="row wrap cats" role="group" aria-labelledby="cat-label">
         <button v-for="c in CATEGORIES" :key="c.id" type="button" class="chip" :class="{ on: form.category === c.id }" @click="form.category = c.id">
-          <component :is="c.icon" :size="14" /> {{ c.label }}
+          <component :is="c.icon" :size="14" /> {{ categoryLabel(c.id) }}
         </button>
       </div>
     </div>
     <div class="grid-2x">
       <div>
-        <p id="serv-label" class="field-label"><Users :size="12" /> Portions</p>
+        <p id="serv-label" class="field-label"><Users :size="12" /> {{ t('recipes.servings') }}</p>
         <div class="stepper" role="group" aria-labelledby="serv-label">
-          <button type="button" aria-label="Moins de portions" @click="form.servings = Math.max(1, form.servings - 1)"><Minus :size="16" /></button>
+          <button type="button" :aria-label="t('recipes.fewerPortions')" @click="form.servings = Math.max(1, form.servings - 1)"><Minus :size="16" /></button>
           <span>{{ form.servings }}</span>
-          <button type="button" aria-label="Plus de portions" @click="form.servings = Math.min(20, form.servings + 1)"><Plus :size="16" /></button>
+          <button type="button" :aria-label="t('recipes.morePortions')" @click="form.servings = Math.min(20, form.servings + 1)"><Plus :size="16" /></button>
         </div>
       </div>
       <div>
-        <label for="prep"><Clock :size="12" /> Préparation (min)</label>
+        <label for="prep"><Clock :size="12" /> {{ t('recipes.prepMinutes') }}</label>
         <input id="prep" v-model.number="form.prepMinutes" type="number" inputmode="numeric" min="0" max="600" placeholder="15" />
       </div>
     </div>
@@ -115,30 +117,30 @@ async function save() {
 
   <!-- 2. Ingrédients -->
   <section class="card stack">
-    <div class="card-title"><Wheat :size="18" /><h2>Ingrédients</h2><span class="muted small count">{{ form.lines.length }}</span></div>
+    <div class="card-title"><Wheat :size="18" /><h2>{{ t('recipes.ingredients') }}</h2><span class="muted small count">{{ form.lines.length }}</span></div>
     <p v-if="!form.lines.length" class="muted small">
-      Cherche un aliment (base Ciqual, plus de 3 000 aliments) et indique son poids. Les calories et protéines se calculent toutes seules.
+      {{ t('recipes.ingredientsHint') }}
     </p>
     <ul class="lines">
       <li v-for="(l, i) in form.lines" :key="l.ingredient.id" class="line">
         <div class="lname">
           <strong>{{ l.ingredient.name }}</strong>
-          <span class="muted small">{{ fmt(macrosFor(l.ingredient.per100g, l.grams).kcal) }} kcal · {{ fmt(macrosFor(l.ingredient.per100g, l.grams).protein) }} g prot.</span>
+          <span class="muted small">{{ kcalProt(macrosFor(l.ingredient.per100g, l.grams)) }}</span>
         </div>
         <div class="lgrams">
-          <input v-model.number="l.grams" type="number" inputmode="numeric" min="1" max="5000" :aria-label="`Poids de ${l.ingredient.name} en grammes`" />
+          <input v-model.number="l.grams" type="number" inputmode="numeric" min="1" max="5000" :aria-label="t('recipes.gramsOf', { name: l.ingredient.name })" />
           <span>g</span>
         </div>
-        <button type="button" class="icon-btn" :aria-label="`Retirer ${l.ingredient.name}`" @click="form.lines.splice(i, 1)"><Trash2 :size="16" /></button>
+        <button type="button" class="icon-btn" :aria-label="t('recipes.removeIngredient', { name: l.ingredient.name })" @click="form.lines.splice(i, 1)"><Trash2 :size="16" /></button>
       </li>
     </ul>
-    <button type="button" class="btn btn-ghost btn-block" @click="picker = true"><Plus :size="18" /> Ajouter un ingrédient</button>
+    <button type="button" class="btn btn-ghost btn-block" @click="picker = true"><Plus :size="18" /> {{ t('recipes.addIngredient') }}</button>
   </section>
 
   <!-- 3. Préparation -->
   <section class="card stack">
-    <div><label for="steps">Étapes (une par ligne, optionnel)</label>
-      <textarea id="steps" v-model="form.instructions" maxlength="4000" rows="5" placeholder="Cuire le riz.&#10;Saisir le poulet 6 min…" />
+    <div><label for="steps">{{ t('recipes.steps') }}</label>
+      <textarea id="steps" v-model="form.instructions" maxlength="4000" rows="5" :placeholder="t('recipes.stepsPlaceholder')" />
     </div>
   </section>
 
@@ -146,10 +148,10 @@ async function save() {
 
   <!-- Résumé toujours visible -->
   <div class="savebar">
-    <MacroSummary :macros="perServing" :label="form.servings > 1 ? 'par portion' : ''" compact class="sum" />
+    <MacroSummary :macros="perServing" :label="form.servings > 1 ? t('recipes.perServing') : ''" compact class="sum" />
     <div class="actions">
-      <RouterLink :to="editId ? `/nutrition/recettes/${editId}` : '/nutrition/recettes'" class="btn btn-ghost">Annuler</RouterLink>
-      <button class="btn" :disabled="saving" @click="save"><Save :size="18" /> Enregistrer</button>
+      <RouterLink :to="editId ? `/nutrition/recettes/${editId}` : '/nutrition/recettes'" class="btn btn-ghost">{{ t('common.cancel') }}</RouterLink>
+      <button class="btn" :disabled="saving" @click="save"><Save :size="18" /> {{ t('common.save') }}</button>
     </div>
   </div>
 

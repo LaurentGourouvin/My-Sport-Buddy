@@ -1,6 +1,7 @@
 // Recettes et ingrédients : miroir de apps/api/src/domain/recipe.ts + calculs côté écran.
 import { Coffee, CupSoda, Apple, IceCreamCone, UtensilsCrossed } from '@lucide/vue';
 import type { Component } from 'vue';
+import { formatNumber, i18n } from '../i18n';
 
 export interface Macros { kcal: number; protein: number; carbs: number; fat: number; fiber: number }
 export interface Ingredient {
@@ -16,14 +17,16 @@ export interface Recipe {
 }
 export interface CommonIngredients { mine: Ingredient[]; common: Ingredient[]; source: { label: string; licence: string } }
 
-export const CATEGORIES: { id: RecipeCategory; label: string; icon: Component }[] = [
-  { id: 'petit-dejeuner', label: 'Petit-déj', icon: Coffee },
-  { id: 'repas', label: 'Repas', icon: UtensilsCrossed },
-  { id: 'collation', label: 'Collation', icon: Apple },
-  { id: 'shaker', label: 'Shaker', icon: CupSoda },
-  { id: 'dessert', label: 'Dessert', icon: IceCreamCone },
+/** Types de recette ; le libellé est dans recipes.category.<id> des traductions. */
+export const CATEGORIES: { id: RecipeCategory; icon: Component }[] = [
+  { id: 'petit-dejeuner', icon: Coffee },
+  { id: 'repas', icon: UtensilsCrossed },
+  { id: 'collation', icon: Apple },
+  { id: 'shaker', icon: CupSoda },
+  { id: 'dessert', icon: IceCreamCone },
 ];
 export const categoryOf = (id: RecipeCategory) => CATEGORIES.find((c) => c.id === id) ?? CATEGORIES[1];
+export const categoryLabel = (id: RecipeCategory) => i18n.global.t(`recipes.category.${categoryOf(id).id}`);
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 export const ZERO: Macros = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
@@ -52,4 +55,7 @@ export function energySplit(m: Macros) {
   return { protein: Math.round((p / t) * 100), carbs: Math.round((c / t) * 100), fat: Math.round((f / t) * 100) };
 }
 
-export const fmt = (n: number) => (Math.round(n) === n || n >= 100 ? String(Math.round(n)) : n.toFixed(1)).replace('.', ',');
+/** Valeur nutritionnelle : entier au-delà de 100, sinon une décimale au plus, au format de la langue. */
+export const fmt = (n: number) => formatNumber(n, n >= 100 ? 0 : 1);
+/** « 520 kcal · 32 g prot. » */
+export const kcalProt = (m: Macros) => i18n.global.t('recipes.kcalProt', { kcal: fmt(m.kcal), protein: fmt(m.protein) });

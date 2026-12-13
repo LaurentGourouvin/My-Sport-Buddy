@@ -15,6 +15,26 @@ export function genderize(text: string, sex: 'male' | 'female'): string {
   return text.replace(/\{([^|{}]*)\|([^|{}]*)\}/g, (_, m: string, f: string) => (sex === 'female' ? f : m));
 }
 
+/** Ce qui rend un message personnel : accords, objectif de poids et prénom. */
+export interface MessageContext {
+  sex: 'male' | 'female';
+  targetWeightKg: number;
+  firstName: string;
+}
+
+/**
+ * Prépare un message pour l'utilisateur : accords {m|f}, puis variables {objectif} (poids visé) et {prenom}.
+ * Sans prénom connu, « Bravo {prenom}, … » devient « Bravo, … ».
+ */
+export function personalize(text: string, ctx: MessageContext): string {
+  const target = ctx.targetWeightKg.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  const name = ctx.firstName.trim();
+  return genderize(text, ctx.sex)
+    .replaceAll('{objectif}', target)
+    .replaceAll(' {prenom}', name ? ` ${name}` : '')
+    .replaceAll('{prenom}', name);
+}
+
 /** Hash simple et stable d'une chaîne (pour les séances enregistrées avant les messages). */
 export function stableHash(value: string): number {
   let h = 0;
