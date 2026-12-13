@@ -832,11 +832,11 @@
   "tour": {
     "intro": {
       "title": "A quick tour",
-      "text": "30 seconds to see where everything is. Skip any time and replay it from Settings."
+      "text": "One minute to see where everything is. Skip any time and replay it from Settings."
     },
     "home": {
       "title": "Home",
-      "text": "Today's session, your week and your phase at a glance, with one button to start."
+      "text": "Today's session in one tap, your level, your streak of complete weeks and the monthly challenge."
     },
     "calendar": {
       "title": "Calendar",
@@ -850,21 +850,25 @@
       "title": "Exercises",
       "text": "Every exercise with its machine, muscles, cues and a real video."
     },
+    "session": {
+      "title": "During a session",
+      "text": "Each set shows a load and rep target based on your last time: log it empty if you hit it. Rest starts on its own, and XP and badges land at the end."
+    },
     "nutrition": {
       "title": "Nutrition",
       "text": "Your daily calories and protein, and recipes calculated for you."
     },
     "progress": {
       "title": "Progress",
-      "text": "Your history month by month, your volume and your weight curve."
+      "text": "Your history and weight curve, your trophies and monthly recap, and the Body tab: measurements and private before / after photos."
     },
     "settings": {
       "title": "Settings",
-      "text": "Language, colours, profile. You can also replay this tour from there."
+      "text": "Profile, language, colours, installing on your phone and training reminders. You can also replay this tour from there."
     },
     "end": {
       "title": "Your turn!",
-      "text": "Your first session is waiting on Home. Enjoy your workout!"
+      "text": "Your next session is waiting on Home. Enjoy your workout!"
     },
     "next": "Next",
     "prev": "Previous",

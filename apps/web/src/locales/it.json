@@ -832,11 +832,11 @@
   "tour": {
     "intro": {
       "title": "Un rapido giro",
-      "text": "30 secondi per sapere dove si trova tutto. Puoi saltare quando vuoi e rivederlo dalle Impostazioni."
+      "text": "Un minuto per sapere dove si trova tutto. Puoi saltare quando vuoi e rivederlo dalle Impostazioni."
     },
     "home": {
       "title": "Home",
-      "text": "L'allenamento del giorno, la tua settimana e la tua fase a colpo d'occhio, con un pulsante per iniziare."
+      "text": "L'allenamento del giorno con un tocco, il tuo livello, la serie di settimane complete e la sfida del mese."
     },
     "calendar": {
       "title": "Calendario",
@@ -850,21 +850,25 @@
       "title": "Esercizi",
       "text": "Ogni esercizio con la sua macchina, i muscoli, le istruzioni e un video vero."
     },
+    "session": {
+      "title": "Durante l'allenamento",
+      "text": "Ogni serie mostra un obiettivo di carico e ripetizioni basato sull'ultima volta: convalidala vuota se l'hai raggiunto. Il recupero parte da solo, e XP e badge arrivano alla fine."
+    },
     "nutrition": {
       "title": "Alimentazione",
       "text": "Le tue calorie e proteine del giorno, e ricette calcolate automaticamente."
     },
     "progress": {
       "title": "Progressi",
-      "text": "Il tuo storico mese per mese, il volume e la curva del peso."
+      "text": "Il tuo storico e la curva del peso, i trofei e il riepilogo del mese, e la scheda Corpo: misure e foto private prima / dopo."
     },
     "settings": {
       "title": "Impostazioni",
-      "text": "Lingua, colori, profilo. Da lì puoi anche rivedere questa visita."
+      "text": "Profilo, lingua, colori, installazione sul telefono e promemoria di allenamento. Da qui puoi anche rivedere questa visita."
     },
     "end": {
       "title": "Tocca a te!",
-      "text": "Il tuo primo allenamento ti aspetta nella Home. Buon allenamento!"
+      "text": "Il prossimo allenamento ti aspetta nella Home. Buon allenamento!"
     },
     "next": "Avanti",
     "prev": "Indietro",
