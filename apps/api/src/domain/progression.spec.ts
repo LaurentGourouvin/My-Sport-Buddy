@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lastLogWith, nextTarget, parseRepRange, ProgressionInput, sanitizeIncrements, workoutTargets } from './progression';
+import { lastLogWith, loadFor, nextTarget, parseRepRange, ProgressionInput, sanitizeIncrements, workoutTargets } from './progression';
 import { WorkoutLog } from './progress';
 
 const sets = (...pairs: [number, number][]) => pairs.map(([weightKg, reps], setIndex) => ({ exerciseId: 'press', setIndex, weightKg, reps }));
@@ -75,7 +75,7 @@ test('workout targets use the latest log with the exercise, null for timed work'
   assert.equal(lastLogWith(logs, 'press')?.date, '2026-12-10');
   const targets = workoutTargets(
     { id: 'a', name: 'A', exercises: [{ exerciseId: 'press', sets: 3, reps: '8-12', restSeconds: 90 }, { exerciseId: 'plank', sets: 2, reps: '30 s', restSeconds: 30 }] },
-    logs, () => 2.5,
+    logs, () => ({ incrementKg: 2.5, bodyweight: false }),
   );
   assert.equal(targets[0]?.sets[0].weightKg, 42.5);
   assert.equal(targets[1], null);
@@ -83,4 +83,14 @@ test('workout targets use the latest log with the exercise, null for timed work'
 
 test('increments are sanitized', () => {
   assert.deepEqual(sanitizeIncrements({ press: 5, row: 3, 'bad id!': 2.5, curl: '2' }), { press: 5 });
+});
+
+test('bodyweight: no load to find, reps only, until a weight step is chosen', () => {
+  assert.deepEqual(loadFor('poids du corps', undefined), { incrementKg: 0, bodyweight: true });
+  assert.deepEqual(loadFor('poids du corps', 2.5), { incrementKg: 2.5, bodyweight: false });
+  assert.deepEqual(loadFor('machine', undefined), { incrementKg: 5, bodyweight: false });
+  const t = nextTarget(input({ last: null, incrementKg: 0, bodyweight: true }));
+  assert.equal(t.reason, 'firstTimeBodyweight');
+  assert.equal(t.bodyweight, true);
+  assert.deepEqual(t.sets[0], { weightKg: 0, reps: 8 });
 });

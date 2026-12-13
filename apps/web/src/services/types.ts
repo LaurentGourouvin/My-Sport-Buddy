@@ -73,6 +73,8 @@ export interface ExerciseTarget {
   reason: string;
   repRange: [number, number];
   incrementKg: number;
+  /** Poids du corps sans lest : progression en reps seulement. */
+  bodyweight: boolean;
   basedOn: string | null;
   /** weightKg null : charge à trouver (première fois). */
   sets: { weightKg: number | null; reps: number }[];

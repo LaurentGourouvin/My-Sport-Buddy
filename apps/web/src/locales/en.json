@@ -551,6 +551,7 @@
   "progression": {
     "action": {
       "start": "Find your weight",
+      "startBodyweight": "Aim for {low} clean reps",
       "increase": "Add weight",
       "reps": "Go for one more rep",
       "hold": "Keep the same weight",
@@ -558,6 +559,7 @@
     },
     "reason": {
       "firstTime": "First time: pick a weight you can lift cleanly {low} to {high} times, keeping 1 to 2 reps in reserve.",
+      "firstTimeBodyweight": "First time: do {low} to {high} clean reps without going to failure. Then one more rep each session.",
       "allTop": "Every set reached {high} reps last time: +{inc} kg, and back to {low} reps.",
       "belowTop": "Same weight, one more rep per set. Once every set reaches {high} reps, the weight goes up.",
       "hard": "Your last session was hard: consolidate before going up.",
@@ -565,7 +567,10 @@
       "askedLighter": "You asked to go lighter: about −10%, and back to {low} reps.",
       "askedHeavier": "You asked to go heavier: +{inc} kg, and back to {low} reps.",
       "askedReps": "You asked for more reps: same weight, one more rep per set.",
-      "beyondRange": "Top of the range reached with no weight to add: go for one more rep per set."
+      "beyondRange": "Top of the range reached with no weight to add: go for one more rep per set.",
+      "belowTopBodyweight": "One more rep per set. Once every set reaches {high} reps, keep going up or add weight.",
+      "askedRepsBodyweight": "You asked for more reps: one more per set.",
+      "askedLighterBodyweight": "You asked to go lighter: back to {low} reps per set."
     },
     "reps": "{reps} reps",
     "sameLoad": "{kg} kg · {reps} reps",
@@ -574,7 +579,8 @@
     "increment": "Step",
     "incrementHelp": "Smallest weight jump available on this equipment",
     "incrementKg": "+{n} kg",
-    "noIncrement": "none"
+    "noIncrement": "none",
+    "addLoad": "Add weight"
   },
   "programs": {
     "eyebrow": "Training",

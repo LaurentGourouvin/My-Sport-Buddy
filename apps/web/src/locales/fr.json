@@ -551,6 +551,7 @@
   "progression": {
     "action": {
       "start": "Trouve ta charge",
+      "startBodyweight": "Vise {low} reps propres",
       "increase": "Monte la charge",
       "reps": "Vise une rep de plus",
       "hold": "Garde la même charge",
@@ -558,6 +559,7 @@
     },
     "reason": {
       "firstTime": "Première fois : prends une charge que tu soulèves proprement {low} à {high} fois, en gardant 1 à 2 reps en réserve.",
+      "firstTimeBodyweight": "Première fois : fais {low} à {high} reps propres, sans aller jusqu'à l'échec. Ensuite, une rep de plus à chaque séance.",
       "allTop": "Toutes tes séries ont atteint {high} reps la dernière fois : +{inc} kg, et tu repars à {low} reps.",
       "belowTop": "Même charge, une rep de plus par série. Quand toutes les séries font {high} reps, on monte la charge.",
       "hard": "Ta dernière séance était dure : on consolide avant de monter.",
@@ -565,7 +567,10 @@
       "askedLighter": "Tu as demandé d'alléger : environ −10 %, et tu repars à {low} reps.",
       "askedHeavier": "Tu as demandé plus lourd : +{inc} kg, et tu repars à {low} reps.",
       "askedReps": "Tu as demandé plus de reps : même charge, une rep de plus par série.",
-      "beyondRange": "Haut de la fourchette atteint sans charge à ajouter : vise une rep de plus par série."
+      "beyondRange": "Haut de la fourchette atteint sans charge à ajouter : vise une rep de plus par série.",
+      "belowTopBodyweight": "Une rep de plus par série. Une fois {high} reps partout, tu peux continuer à monter ou ajouter du lest.",
+      "askedRepsBodyweight": "Tu as demandé plus de reps : une de plus par série.",
+      "askedLighterBodyweight": "Tu as demandé d'alléger : tu repars à {low} reps par série."
     },
     "reps": "{reps} reps",
     "sameLoad": "{kg} kg · {reps} reps",
@@ -574,7 +579,8 @@
     "increment": "Palier",
     "incrementHelp": "Plus petit écart de charge possible sur ce matériel",
     "incrementKg": "+{n} kg",
-    "noIncrement": "aucun"
+    "noIncrement": "aucun",
+    "addLoad": "Ajouter du lest"
   },
   "programs": {
     "eyebrow": "Entraînement",
