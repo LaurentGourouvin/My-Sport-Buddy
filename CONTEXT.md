@@ -75,7 +75,7 @@ Règle : **ne jamais inventer d'identifiant de vidéo YouTube**. Si l'ID exact n
 Fond sombre. 4 thèmes au choix : noir/cyan (défaut), noir/orange, noir/violet, bleu/violet.
 Deux designs au choix dans Réglages, chacun avec les 4 couleurs :
 - **Legacy** (défaut) : le design d'origine, sportif, titres Oswald en majuscules, angles plus marqués.
-- **Moderne** : titres Inter en casse normale, cartes en verre fumé, boutons en pilule, menu flottant (seul l'onglet actif affiche son nom sur mobile), halos de couleur en fond, transitions entre les pages (dans le sens de la navigation) et micro-animations (entrée des blocs, série validée, barres qui se remplissent). Si le téléphone demande moins d'animations, tout mouvement est coupé.
+- **Moderne** : fond et surfaces teintés par la couleur du thème avec de grands halos qui dérivent, titres Inter en casse normale (grands titres en dégradé), cartes en verre arrondies, icônes de titre dans des tuiles en dégradé, boutons et onglets en pilule, menu flottant (en bas sur mobile, seul l'onglet actif affiche son nom ; en haut sur desktop, sans barre latérale), transitions entre les pages (dans le sens de la navigation) et micro-animations (entrée des blocs, série validée, barres qui se remplissent). Si le téléphone demande moins d'animations, tout mouvement est coupé.
 
 ## Hébergement
 Serveur personnel **OVH**, déploiement par **images Docker** (`docker compose`), HTTPS automatique via Caddy.

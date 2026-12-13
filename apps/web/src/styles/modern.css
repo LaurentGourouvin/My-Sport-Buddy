@@ -8,47 +8,74 @@
  * Tout mouvement est coupé si le téléphone demande moins d'animations (prefers-reduced-motion).
  */
 
+/*
+ * Jetons : fond et surfaces teintés par la couleur du thème. --surface reste opaque (fenêtres, barres collantes) ;
+ * les cartes utilisent --glass, translucide, pour laisser passer les halos du fond.
+ */
 :root[data-design='modern'] {
-  --radius: 24px;
+  --bg: color-mix(in srgb, var(--accent-2) 16%, #05060a);
+  --surface: color-mix(in srgb, var(--accent-2) 14%, #10121a);
+  --surface-2: color-mix(in srgb, var(--accent-2) 18%, #1a1d28);
+  --border: rgb(255 255 255 / 0.08);
+  --radius: 28px;
   --radius-sm: 16px;
   --font-display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --line: color-mix(in srgb, var(--text) 9%, transparent);
-  --glass: color-mix(in srgb, var(--surface) 72%, transparent);
-  --shadow: 0 1px 0 inset color-mix(in srgb, var(--text) 5%, transparent), 0 14px 34px -18px rgb(0 0 0 / 0.75);
-  --glow: 0 10px 28px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+  --line: rgb(255 255 255 / 0.08);
+  --fill: rgb(255 255 255 / 0.08);
+  --glass: rgb(255 255 255 / 0.055);
+  --shadow: 0 1px 0 inset rgb(255 255 255 / 0.07), 0 20px 40px -24px rgb(0 0 0 / 0.8);
+  --glow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 75%, transparent);
+  --text-gradient: linear-gradient(100deg, var(--text) 30%, var(--accent));
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --nav-gap: 10px;
-  /* Place réservée au menu flottant : sa hauteur (68 px) + l'écart avec le bas de l'écran. */
+  /* Place réservée au menu flottant du bas (mobile) : sa hauteur (68 px) + l'écart avec le bord. */
   --nav-h: 78px;
+  --topbar-h: 64px;
 }
 
-/* Fond : deux halos de la couleur du thème qui dérivent lentement derrière le contenu. */
+/* Fond : grands halos de la couleur du thème qui dérivent lentement derrière le contenu. */
 :root[data-design='modern'] body { transition: background-color 0.4s; }
 :root[data-design='modern'] body::before {
   content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(40vmax 40vmax at 15% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(45vmax 45vmax at 90% 85%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 70%);
+    radial-gradient(38vmax 38vmax at 12% 8%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    radial-gradient(50vmax 50vmax at 95% 90%, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent 70%),
+    radial-gradient(30vmax 30vmax at 80% 25%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
   animation: modern-drift 28s ease-in-out infinite alternate;
 }
 
-/* Typographie : titres en Inter très gras, casse normale. */
+/* Typographie : Inter très serré, casse normale, grands titres en dégradé. */
 :where(:root[data-design='modern']) :is(h1, h2, h3, .display) {
   text-transform: none; letter-spacing: -0.025em; font-weight: 800;
 }
-:where(:root[data-design='modern']) h1 { font-size: 2rem; letter-spacing: -0.035em; }
+:where(:root[data-design='modern']) h1 {
+  font-size: 2.4rem; letter-spacing: -0.045em; line-height: 1.05;
+  background: var(--text-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 :where(:root[data-design='modern']) h2 { font-size: 1.1rem; font-weight: 700; }
-:where(:root[data-design='modern']) .eyebrow { letter-spacing: 0.08em; }
+/* Sur-titres : plus discrets ; celui d'un en-tête de page devient une petite pastille. */
+:where(:root[data-design='modern']) .eyebrow { letter-spacing: 0.06em; }
+:root[data-design='modern'] :is(.ph, .hello) .eyebrow {
+  display: inline-block; width: fit-content; padding: 0.25rem 0.7rem; border-radius: 999px;
+  font-size: 0.68rem; background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
 @media (min-width: 1024px) {
-  :where(:root[data-design='modern']) h1 { font-size: 2.7rem; }
+  :where(:root[data-design='modern']) h1 { font-size: 3.2rem; }
 }
 
-/* Cartes : verre fumé, bord fin, ombre douce. */
+/* Cartes : verre, sans bord marqué, plus d'air ; l'icône du titre dans une tuile en dégradé. */
 :where(:root[data-design='modern']) .card {
-  background: var(--glass); border-color: var(--line); box-shadow: var(--shadow);
+  background: var(--glass); border-color: var(--line); box-shadow: var(--shadow); padding: 1.35rem;
+  backdrop-filter: blur(2px);
   transition: transform 0.35s var(--ease-out), border-color 0.25s, box-shadow 0.35s;
 }
+:where(:root[data-design='modern']) .card-title { gap: 0.7rem; margin-bottom: 1rem; }
+:root[data-design='modern'] .card-title > svg {
+  box-sizing: content-box; flex: none; padding: 8px; border-radius: 12px;
+  background: var(--gradient); color: var(--on-accent); box-shadow: var(--glow);
+}
+:where(:root[data-design='modern']) .stack { gap: 1.25rem; }
 @media (hover: hover) {
   :where(:root[data-design='modern']) :is(a, button).card:hover {
     transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, transparent);
@@ -63,45 +90,71 @@
   transition: transform 0.35s var(--ease-spring), filter 0.2s, box-shadow 0.3s;
 }
 :where(:root[data-design='modern']) .btn:not(.btn-ghost, .btn-danger) { box-shadow: var(--glow); }
-:where(:root[data-design='modern']) .btn-ghost { background: color-mix(in srgb, var(--text) 6%, transparent); border-color: var(--line); }
+:where(:root[data-design='modern']) .btn-ghost { background: var(--fill); border-color: transparent; }
 :where(:root[data-design='modern']) :is(.btn, .icon-btn, button.chip):active { transform: scale(0.94); transition-duration: 0.08s; }
 :where(:root[data-design='modern']) .icon-btn {
-  border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); border-color: var(--line);
+  border-radius: 999px; background: var(--fill); border-color: transparent;
   transition: transform 0.35s var(--ease-spring), border-color 0.2s;
 }
-:where(:root[data-design='modern']) .chip { border-color: var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); }
-:where(:root[data-design='modern']) .chip-accent { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: transparent; }
+:where(:root[data-design='modern']) .chip { border-color: transparent; background: var(--fill); }
+:where(:root[data-design='modern']) .chip-accent { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 :where(:root[data-design='modern']) button.chip { transition: transform 0.3s var(--ease-spring), background-color 0.2s; }
-:where(:root[data-design='modern']) button.chip.on { background: var(--accent); border-color: var(--accent); animation: modern-pop 0.35s var(--ease-spring); }
+:where(:root[data-design='modern']) button.chip.on {
+  background: var(--gradient); border-color: transparent; box-shadow: var(--glow); animation: modern-pop 0.35s var(--ease-spring);
+}
 
-/* Champs : plus ronds, halo au focus. */
+/* Champs : remplis, sans bord, halo au focus. */
 :where(:root[data-design='modern']) :is(input, select, textarea) {
-  border-color: var(--line); background: color-mix(in srgb, var(--bg) 65%, transparent);
+  border-color: transparent; background: rgb(0 0 0 / 0.28);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 :where(:root[data-design='modern']) :is(input, select, textarea):focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
 }
-:where(:root[data-design='modern']) .notice { border-color: transparent; }
+:where(:root[data-design='modern']) .notice { border-color: transparent; border-radius: var(--radius-sm); }
 
-/* Barres de progression : se remplissent à l'affichage. */
+/* Barres de progression : plus épaisses, se remplissent à l'affichage. */
+:where(:root[data-design='modern']) .progress { height: 10px; background: rgb(0 0 0 / 0.3); }
 :where(:root[data-design='modern']) .progress > span { transform-origin: left; animation: modern-fill 0.9s var(--ease-out) backwards; }
 
-/* Menu, mobile : barre flottante arrondie, onglet actif en pastille. */
+/* Composants clés : en-têtes, tuiles de chiffres, carte « prochaine séance », onglets. */
+:root[data-design='modern'] .ph { margin-bottom: 1.75rem; }
+:root[data-design='modern'] .ph .eyebrow { margin-bottom: 0.6rem; }
+:root[data-design='modern'] .tile { border-color: transparent; background: var(--glass); box-shadow: var(--shadow); padding: 1.2rem; }
+:root[data-design='modern'] .tile .ico { border-radius: 12px; background: var(--gradient); color: var(--on-accent); box-shadow: var(--glow); }
+:root[data-design='modern'] .tile .label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+:root[data-design='modern'] .tile .value {
+  font-size: 2.1rem; letter-spacing: -0.04em; font-weight: 800;
+  background: var(--text-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-design='modern'] .hero {
+  border-color: transparent; border-radius: var(--radius); box-shadow: var(--shadow), 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%),
+    radial-gradient(80% 100% at 0% 100%, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 70%),
+    var(--glass);
+}
+:root[data-design='modern'] .hero h2 { font-size: 2.6rem; letter-spacing: -0.05em; }
+:root[data-design='modern'] .tabs { border-color: transparent; border-radius: 999px; background: var(--glass); }
+:root[data-design='modern'] .tabs button { border-radius: 999px; }
+:root[data-design='modern'] .tabs button.on { background: var(--gradient); color: var(--on-accent); box-shadow: var(--glow); }
+
+/* Menu, mobile : barre flottante arrondie, seul l'onglet actif montre son nom. */
 :root[data-design='modern'] .nav {
   inset: auto var(--nav-gap) calc(var(--nav-gap) + env(safe-area-inset-bottom)) var(--nav-gap);
   height: calc(var(--nav-h) - var(--nav-gap)); padding: 0.4rem; align-items: stretch;
-  border: 1px solid var(--line); border-radius: 26px;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
   box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.8);
 }
 :root[data-design='modern'] .nav .link {
-  justify-content: center; border-radius: 18px; font-size: 0.64rem;
+  justify-content: center; border-radius: 999px; font-size: 0.64rem;
   transition: color 0.2s, background-color 0.3s var(--ease-out);
 }
-:root[data-design='modern'] .nav .link.active { background: color-mix(in srgb, var(--accent) 15%, transparent); }
-/* Mobile : seul l'onglet actif montre son nom (les autres le gardent pour les lecteurs d'écran) et s'élargit. */
+:root[data-design='modern'] .nav .link.active { color: var(--on-accent); background: var(--gradient); box-shadow: var(--glow); }
+:root[data-design='modern'] .nav .link.active .nav-icon { animation: modern-pop 0.45s var(--ease-spring); }
+:root[data-design='modern'] .nav .logo { border-radius: 12px; box-shadow: var(--glow); }
 @media (max-width: 1023px) {
   :root[data-design='modern'] .nav .link { transition: color 0.2s, background-color 0.3s var(--ease-out), flex-grow 0.4s var(--ease-out); }
   :root[data-design='modern'] .nav .link.active { flex-grow: 1.7; }
@@ -110,20 +163,29 @@
   }
   :root[data-design='modern'] .nav .link.active > span { animation: modern-rise 0.35s var(--ease-out) backwards; }
 }
-:root[data-design='modern'] .nav .link.active .nav-icon { animation: modern-pop 0.45s var(--ease-spring); }
-:root[data-design='modern'] .nav .logo { border-radius: 12px; box-shadow: var(--glow); }
 
-/* Menu, desktop : barre latérale en verre, détachée du bord. */
+/* Menu, desktop : plus de barre latérale, une barre flottante en haut, centrée. */
 @media (min-width: 1024px) {
+  :root[data-design='modern'] { --sidebar-w: 0px; }
+  :root[data-design='modern'] .container { padding-top: calc(var(--topbar-h) + var(--nav-gap) + 2.5rem); }
   :root[data-design='modern'] .nav {
-    inset: var(--nav-gap) auto var(--nav-gap) var(--nav-gap); width: calc(var(--sidebar-w) - var(--nav-gap) * 2);
-    height: auto; padding: 1.5rem 0.75rem; align-items: stretch;
+    inset: var(--nav-gap) auto auto 50%; transform: translateX(-50%); width: min(1100px, calc(100% - 2 * var(--nav-gap)));
+    height: var(--topbar-h); flex-direction: row; align-items: center; gap: 0.25rem; padding: 0 0.6rem 0 1rem;
   }
-  :root[data-design='modern'] .nav .brand { font-family: var(--font-display); text-transform: none; letter-spacing: -0.03em; font-weight: 800; }
-  :root[data-design='modern'] .nav .link { justify-content: flex-start; font-size: 0.95rem; border-radius: 14px; }
-  :root[data-design='modern'] .nav .link:hover .nav-icon { transform: translateX(2px); }
-  :root[data-design='modern'] .nav .nav-icon { transition: transform 0.3s var(--ease-spring); }
-  :root[data-design='modern'] .nav .link.active { color: var(--on-accent); background: var(--gradient); box-shadow: var(--glow); }
+  :root[data-design='modern'] .nav .brand {
+    margin: 0 1rem 0 0; font-size: 1.2rem; text-transform: none; letter-spacing: -0.03em; font-weight: 800;
+  }
+  :root[data-design='modern'] .nav .logo { width: 30px; height: 30px; }
+  :root[data-design='modern'] .nav .link { width: auto; gap: 0.5rem; padding: 0.55rem 0.9rem; font-size: 0.9rem; }
+  :root[data-design='modern'] .nav .link:hover { background: var(--surface-2); }
+  :root[data-design='modern'] .nav .link.active:hover { background: var(--gradient); }
+  :root[data-design='modern'] .nav .nav-icon { width: 18px; height: 18px; transition: transform 0.3s var(--ease-spring); }
+  :root[data-design='modern'] .nav .link:hover .nav-icon { transform: translateY(-2px); }
+  :root[data-design='modern'] .nav .link.settings > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  :root[data-design='modern'] .nav .link.settings { padding: 0.4rem; }
+  :root[data-design='modern'] .nav .avatar { width: 32px; height: 32px; }
 }
 
 /* Séance : une série validée « claque », un exercice terminé s'illumine. */
