@@ -7,8 +7,10 @@ import { EQUIVALENCE_ICONS, RATING_ICONS } from '../services/feedback';
 import { BADGE_ICONS } from '../services/gamification';
 import { durationHeadline, formatDuration } from '../services/format';
 import { enumLabel } from '../services/labels';
+import { formatRange, summarizeSets } from '../services/sets';
 import type { SetLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from '../stores/training';
+import MuscleMap from './MuscleMap.vue';
 
 /** Récap complet d'une séance : utilisé en fin de séance et depuis le calendrier ou l'historique. */
 const props = defineProps<{ recap: WorkoutRecap; programName?: string; showFeedback?: boolean; animate?: boolean; showReward?: boolean }>();
@@ -27,13 +29,25 @@ const reward = computed(() => (props.showReward ? props.recap.reward ?? null : n
 const REWARD_PARTS = ['session', 'tonnage', 'records', 'fullWeek'] as const;
 const prIds = computed(() => new Set(summary.value.personalRecords.map((p) => p.exerciseId)));
 
-/** Exercices dans l'ordre de la séance, avec leurs séries triées. */
+/** Exercices dans l'ordre de la séance : schéma des muscles, « 4 × 7–9 · 62,5 kg », détail série par série en infobulle. */
 const exercises = computed(() => {
   const groups = new Map<string, SetLog[]>();
   for (const set of log.value.sets) groups.set(set.exerciseId, [...(groups.get(set.exerciseId) ?? []), set]);
-  return [...groups].map(([exerciseId, sets]) => ({ exerciseId, sets: sets.toSorted((a, b) => a.setIndex - b.setIndex) }));
+  return [...groups].map(([exerciseId, sets]) => {
+    const sorted = sets.toSorted((a, b) => a.setIndex - b.setIndex);
+    const { count, reps, load } = summarizeSets(sorted);
+    return {
+      exerciseId,
+      exercise: training.exerciseById(exerciseId),
+      volume: t('recap.setsReps', { n: count, reps: formatRange(reps) }),
+      load: load && t('common.kg', { n: formatRange(load) }),
+      detail: sorted.map(setLabel).join(' · '),
+    };
+  });
 });
-const setLabel = (set: SetLog) => (set.weightKg ? `${formatNumber(set.weightKg)} kg × ${set.reps}` : `${set.reps}`);
+function setLabel(set: SetLog) {
+  return set.weightKg ? t('workout.setKg', { kg: formatNumber(set.weightKg, 2), reps: set.reps }) : String(set.reps);
+}
 </script>
 
 <template>
@@ -100,13 +114,19 @@ const setLabel = (set: SetLog) => (set.weightKg ? `${formatNumber(set.weightKg)}
       <div class="card-title"><ListChecks :size="18" /><h2>{{ t('recap.exercises') }}</h2></div>
       <ul class="exos">
         <li v-for="e in exercises" :key="e.exerciseId">
-          <div class="exo-head">
-            <RouterLink :to="`/exercices/${e.exerciseId}`">{{ exerciseName(e.exerciseId) }}</RouterLink>
-            <Medal v-if="prIds.has(e.exerciseId)" :size="15" class="pr-mark" :aria-label="t('recap.record')" />
-          </div>
-          <div class="row wrap sets">
-            <span v-for="set in e.sets" :key="set.setIndex" class="set">{{ setLabel(set) }}</span>
-          </div>
+          <RouterLink :to="`/exercices/${e.exerciseId}`" class="exo">
+            <MuscleMap v-if="e.exercise" :primary="e.exercise.primaryMuscles" :secondary="e.exercise.secondaryMuscles" compact class="thumb" />
+            <span class="exo-body">
+              <span class="exo-head">
+                <span class="name">{{ exerciseName(e.exerciseId) }}</span>
+                <Medal v-if="prIds.has(e.exerciseId)" :size="15" class="pr-mark" :aria-label="t('recap.record')" />
+              </span>
+              <span class="exo-sets" :title="e.detail">
+                <strong>{{ e.volume }}</strong>
+                <span v-if="e.load" class="load">{{ e.load }}</span>
+              </span>
+            </span>
+          </RouterLink>
         </li>
       </ul>
     </section>
@@ -163,12 +183,16 @@ const setLabel = (set: SetLog) => (set.weightKg ? `${formatNumber(set.weightKg)}
 .prs li { display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--bg); }
 .prs strong { color: var(--accent-text); font-family: var(--font-display); font-size: 1.2rem; grid-row: span 2; align-self: center; }
 .exos { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-.exos li { display: grid; gap: 0.35rem; padding: 0.65rem 0.8rem; border-radius: 12px; background: var(--bg); }
-.exo-head { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
-.exo-head a { color: var(--text); }
-.pr-mark { color: var(--accent-text); flex: none; }
-.sets { gap: 0.3rem; }
-.set { font-size: 0.8rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--surface-2); font-variant-numeric: tabular-nums; }
+.exos li { border-radius: 12px; background: var(--bg); }
+.exo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem 0.55rem 0.55rem; color: var(--text); }
+.thumb { width: 64px; padding-block: 0.3rem; }
+.exo-body { display: grid; gap: 0.2rem; min-width: 0; }
+.exo-head { font-weight: 600; line-height: 1.25; }
+.pr-mark { color: var(--accent-text); margin-left: 0.35rem; vertical-align: -2px; }
+.exo-sets { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-variant-numeric: tabular-nums; }
+.exo-sets strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent-text); }
+.load { color: var(--muted); font-weight: 600; }
+.load::before { content: '·'; margin-right: 0.5rem; }
 .fb { display: grid; gap: 0.45rem; }
 .fb p { margin: 0; }
 .accent { color: var(--accent-text); }

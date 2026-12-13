@@ -24,8 +24,9 @@ const options = () => ({
     { name: 'secondaire', muscles: toBodyParts(props.secondary) as never[], frequency: 1 },
     { name: 'principal', muscles: toBodyParts(props.primary) as never[], frequency: 2 },
   ],
-  bodyColor: 'var(--surface-2)',
-  highlightedColors: ['color-mix(in srgb, var(--accent) 45%, var(--surface-2))', 'var(--accent)'],
+  // Couleurs réglables par design (--muscle-*, voir modern.css) ; par défaut celles du design Legacy, sombre.
+  bodyColor: 'var(--muscle-body, var(--surface-2))',
+  highlightedColors: ['var(--muscle-secondary, color-mix(in srgb, var(--accent) 45%, var(--surface-2)))', 'var(--muscle-primary, var(--accent))'],
   svgStyle: { overflow: 'visible' },
 });
 
@@ -52,5 +53,5 @@ figure { margin: 0; display: grid; justify-items: center; gap: 0.25rem; }
 .compact .body { max-width: 44px; }
 .compact { gap: 0.15rem; }
 figcaption { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-.body :deep(polygon) { stroke: var(--bg); stroke-width: 0.4; }
+.body :deep(polygon) { stroke: var(--muscle-stroke, var(--bg)); stroke-width: 0.4; }
 </style>
