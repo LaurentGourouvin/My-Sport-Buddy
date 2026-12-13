@@ -1,0 +1,244 @@
+/*
+ * Design « Moderne » : une couche posée sur main.css (design Legacy), active quand <html data-design="modern">.
+ * Direction choisie par Laurent (« Clair ») : fond clair, cartes blanches, titres noirs massifs, éléments noirs
+ * relevés par la couleur vive du thème (lime, cyan…), menu en pilule noire flottante.
+ * Mêmes composants que Legacy : on change des jetons et quelques règles.
+ * --accent sert aux aplats ; --accent-text (accent foncé) au texte, pour rester lisible sur fond clair.
+ * Classes communes (card, btn, chip…) : :where(), sans poids en plus, donc un composant qui les personnalise garde la main.
+ * Menu, en-têtes, tuiles, séance : :root en tête, pour passer devant le CSS « scoped » des composants.
+ * Animations : transitions entre les pages (App.vue), entrée des blocs, retours au toucher.
+ * Tout mouvement est coupé si le téléphone demande moins d'animations (prefers-reduced-motion).
+ */
+
+:root[data-design='modern'] {
+  color-scheme: light;
+  --bg: #f2f2ee;
+  --surface: #ffffff;
+  --surface-2: #ebebe5;
+  --border: #dfdfd8;
+  --text: #0b0b0c;
+  --muted: #6b6b64;
+  --ink: #0b0b0c;
+  --accent-text: color-mix(in srgb, var(--accent) 45%, #0b0b0c);
+  --gradient: linear-gradient(var(--accent), var(--accent));
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --radius: 24px;
+  --radius-sm: 14px;
+  --font-display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Menu du bas : pilule de 60 px à 12 px du bord. */
+  --nav-gap: 12px;
+  --nav-h: 84px;
+  --topbar-h: 60px;
+}
+/* Îlot sombre (carte de la séance du jour, menu) : mêmes noms de variables, valeurs inversées. */
+:root[data-design='modern'] :is(.hero, .nav) {
+  --surface-2: #26272b;
+  --border: #303136;
+  --text: #ffffff;
+  --muted: #a3a39c;
+  --accent-text: var(--accent);
+  color: var(--text);
+}
+
+/*
+ * Appli installée sur iPhone : la barre d'état garde un texte blanc (black-translucent, lu au lancement seulement).
+ * On peint donc la zone de l'encoche en noir pour que l'heure et la batterie restent lisibles.
+ */
+:root[data-design='modern'] body::before {
+  content: ''; position: fixed; inset: 0 0 auto 0; z-index: 60; height: env(safe-area-inset-top); background: var(--ink);
+}
+
+/* Typographie : Inter noir très gras et serré, sur-titres discrets en casse normale. */
+:where(:root[data-design='modern']) :is(h1, h2, h3, .display) {
+  text-transform: none; letter-spacing: -0.025em; font-weight: 800;
+}
+:where(:root[data-design='modern']) h1 { font-size: 2.5rem; letter-spacing: -0.055em; line-height: 0.98; font-weight: 900; }
+:where(:root[data-design='modern']) h2 { font-size: 1.12rem; }
+:where(:root[data-design='modern']) .eyebrow { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: 0.8rem; font-weight: 600; }
+@media (min-width: 1024px) {
+  :where(:root[data-design='modern']) h1 { font-size: 3.4rem; }
+}
+:root[data-design='modern'] :is(.ph, .hello) h1 { margin-top: 0.2rem; }
+
+/* Cartes : blanches, sans bord, coins arrondis ; l'icône du titre dans un rond noir à pictogramme vif. */
+:where(:root[data-design='modern']) .card {
+  border-color: transparent; padding: 1.3rem; box-shadow: var(--shadow);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.3s;
+}
+:where(:root[data-design='modern']) .card-title { gap: 0.7rem; margin-bottom: 1rem; }
+:root[data-design='modern'] .card-title > svg {
+  box-sizing: content-box; flex: none; padding: 8px; border-radius: 50%; background: var(--ink); color: var(--accent);
+}
+:where(:root[data-design='modern']) .stack { gap: 1rem; }
+@media (hover: hover) {
+  :where(:root[data-design='modern']) :is(a, button).card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgb(0 0 0 / 0.3); }
+}
+:where(:root[data-design='modern']) :is(a, button).card:active { transform: scale(0.985); }
+
+/* Boutons : pilules ; l'action principale en aplat vif, texte noir. */
+:where(:root[data-design='modern']) .btn {
+  border-radius: 999px; text-transform: none; letter-spacing: -0.01em; font-weight: 800; font-size: 0.95rem; min-height: 50px;
+  transition: transform 0.35s var(--ease-spring), filter 0.2s;
+}
+:where(:root[data-design='modern']) .btn:hover { filter: brightness(1.04); }
+:where(:root[data-design='modern']) .btn-sm { min-height: 38px; }
+:where(:root[data-design='modern']) .btn-ghost { background: var(--surface-2); border-color: transparent; color: var(--text); }
+:where(:root[data-design='modern']) .btn-danger { color: #dc2626; border-color: #fca5a5; }
+:where(:root[data-design='modern']) :is(.btn, .icon-btn, button.chip):active { transform: scale(0.94); transition-duration: 0.08s; }
+:where(:root[data-design='modern']) .icon-btn {
+  border-radius: 50%; background: var(--surface-2); border-color: transparent;
+  transition: transform 0.35s var(--ease-spring);
+}
+:root[data-design='modern'] .settings-btn { background: var(--ink); color: #fff; }
+:where(:root[data-design='modern']) .chip { border-color: transparent; background: var(--surface-2); padding: 0.3rem 0.8rem; }
+:where(:root[data-design='modern']) .chip-accent { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+:where(:root[data-design='modern']) button.chip { transition: transform 0.3s var(--ease-spring), background-color 0.2s; }
+:where(:root[data-design='modern']) button.chip.on { background: var(--ink); color: var(--accent); border-color: var(--ink); animation: modern-pop 0.35s var(--ease-spring); }
+
+/* Champs : remplis, sans bord, liseré noir au focus. */
+:where(:root[data-design='modern']) :is(input, select, textarea) { border-color: transparent; background: var(--surface-2); }
+:where(:root[data-design='modern']) :is(input, select, textarea):focus { outline: 2px solid var(--ink); outline-offset: 0; }
+:where(:root[data-design='modern']) .notice { border-color: transparent; background: var(--accent-soft); }
+
+/* Barres de progression : épaisses, se remplissent à l'affichage. */
+:where(:root[data-design='modern']) .progress { height: 10px; }
+:where(:root[data-design='modern']) .progress > span { transform-origin: left; animation: modern-fill 0.9s var(--ease-out) backwards; }
+
+/* Tuiles de chiffres : gros chiffre noir, petit libellé dessous ; la première de chaque rangée en aplat vif. */
+:root[data-design='modern'] .tile { border-color: transparent; padding: 1.15rem; box-shadow: var(--shadow); }
+:root[data-design='modern'] .tile .ico { border-radius: 50%; background: var(--ink); color: var(--accent); }
+:root[data-design='modern'] .tile .label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; order: 3; }
+:root[data-design='modern'] .tile .value { font-size: 2.2rem; letter-spacing: -0.05em; font-weight: 900; }
+:root[data-design='modern'] .tile .hint { order: 4; }
+:root[data-design='modern'] .tile:first-child { background: var(--accent); color: var(--on-accent); }
+:root[data-design='modern'] .tile:first-child :is(.label, .hint, .value small) { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
+
+/* La séance du jour : grand bloc noir, anneau de couleur vive en décor, bouton vif. */
+:root[data-design='modern'] .hero { border: 0; border-radius: 28px; padding: 1.5rem; background: var(--ink); }
+:root[data-design='modern'] .hero::before {
+  content: ''; position: absolute; right: -40px; top: -40px; width: 170px; height: 170px; border-radius: 50%;
+  border: 24px solid var(--accent); opacity: 0.9; pointer-events: none;
+}
+:root[data-design='modern'] .hero > * { position: relative; }
+:root[data-design='modern'] .hero h2 { font-size: 3rem; font-weight: 900; letter-spacing: -0.06em; }
+:root[data-design='modern'] .hero .chip-accent { font-size: 0.72rem; font-weight: 800; }
+@media (min-width: 720px) {
+  :root[data-design='modern'] .hero { padding: 2.25rem; }
+  :root[data-design='modern'] .hero h2 { font-size: 4rem; }
+  :root[data-design='modern'] .hero::before { width: 240px; height: 240px; border-width: 32px; }
+}
+
+/* Réglages : les pastilles de couleur portent data-theme (couleurs sombres) ; leur fond reste celui du design clair. */
+:root[data-design='modern'] .themes .choice { --bg: #ebebe5; --surface-2: #ebebe5; --text: #0b0b0c; }
+
+/* Onglets : piste grise, onglet actif en noir. */
+:root[data-design='modern'] .tabs { border-color: transparent; border-radius: 999px; background: var(--surface-2); }
+:root[data-design='modern'] .tabs button { border-radius: 999px; }
+:root[data-design='modern'] .tabs button.on { background: var(--ink); color: #fff; font-weight: 700; }
+
+/* Semaine : jours faits en noir, jours prévus en vif. */
+:root[data-design='modern'] .ws-dot { width: 40px; height: 40px; border-radius: 14px; }
+:root[data-design='modern'] .ws-day.done .ws-dot { background: var(--ink); color: var(--accent); }
+:root[data-design='modern'] .ws-day.planned .ws-dot { border: 0; background: var(--accent); color: var(--on-accent); }
+
+/* Menu, mobile : pilule noire flottante, l'onglet actif dans un rond vif (noms lus par les lecteurs d'écran). */
+:root[data-design='modern'] .nav {
+  inset: auto var(--nav-gap) calc(var(--nav-gap) + env(safe-area-inset-bottom)) var(--nav-gap);
+  height: calc(var(--nav-h) - 2 * var(--nav-gap)); padding: 0 0.5rem; align-items: center;
+  border: 0; border-radius: 999px; background: var(--ink); box-shadow: 0 16px 34px -14px rgb(0 0 0 / 0.55);
+}
+:root[data-design='modern'] .nav .link { color: var(--muted); transition: color 0.2s; }
+:root[data-design='modern'] .nav .logo { border-radius: 50%; }
+@media (max-width: 1023px) {
+  :root[data-design='modern'] .nav .link > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  :root[data-design='modern'] .nav .link { padding: 0; }
+  :root[data-design='modern'] .nav .nav-icon { box-sizing: content-box; padding: 11px; border-radius: 50%; transition: background-color 0.25s, color 0.25s; }
+  :root[data-design='modern'] .nav .link.active .nav-icon { background: var(--accent); color: var(--on-accent); animation: modern-pop 0.45s var(--ease-spring); }
+}
+
+/* Menu, desktop : plus de barre latérale, la même pilule noire en haut, centrée ; l'onglet actif en vif. */
+@media (min-width: 1024px) {
+  :root[data-design='modern'] { --sidebar-w: 0px; }
+  :root[data-design='modern'] .container { padding-top: calc(var(--topbar-h) + var(--nav-gap) + 2.5rem); }
+  :root[data-design='modern'] .nav {
+    inset: var(--nav-gap) auto auto 50%; transform: translateX(-50%); width: min(1100px, calc(100% - 2 * var(--nav-gap)));
+    height: var(--topbar-h); flex-direction: row; gap: 0.25rem; padding: 0 0.5rem 0 1rem;
+  }
+  :root[data-design='modern'] .nav .brand { margin: 0 1rem 0 0; font-size: 1.2rem; text-transform: none; letter-spacing: -0.03em; font-weight: 900; }
+  :root[data-design='modern'] .nav .logo { width: 30px; height: 30px; }
+  :root[data-design='modern'] .nav .link { width: auto; gap: 0.5rem; padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
+  :root[data-design='modern'] .nav .link:hover { background: var(--surface-2); color: var(--text); }
+  :root[data-design='modern'] .nav .link.active,
+  :root[data-design='modern'] .nav .link.active:hover { color: var(--on-accent); background: var(--accent); }
+  :root[data-design='modern'] .nav .nav-icon { width: 18px; height: 18px; transition: transform 0.3s var(--ease-spring); }
+  :root[data-design='modern'] .nav .link:hover .nav-icon { transform: translateY(-2px); }
+  :root[data-design='modern'] .nav .link.settings > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  :root[data-design='modern'] .nav .link.settings { padding: 0.35rem; }
+  :root[data-design='modern'] .nav .avatar { width: 32px; height: 32px; }
+}
+
+/* Séance : une série validée « claque », un exercice terminé s'illumine. */
+:root[data-design='modern'] .set.done { animation: modern-pop 0.4s var(--ease-spring); }
+:where(:root[data-design='modern']) .card.complete { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* Fenêtres (récap, choix d'exercice, ingrédients, photos) : montent en douceur. */
+:root[data-design='modern'] .sheet { animation: modern-sheet 0.45s var(--ease-out) backwards; }
+:root[data-design='modern'] dialog::backdrop { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/*
+ * Entrée des blocs d'une page, l'un après l'autre. « backwards » : aucun transform ne reste après l'animation
+ * (un transform casserait les éléments en position: fixed à l'intérieur).
+ */
+:root[data-design='modern'] .page > *,
+:root[data-design='modern'] .page > .stack > * {
+  animation: modern-rise 0.5s var(--ease-out) backwards;
+}
+:root[data-design='modern'] .page > :nth-child(2) { animation-delay: 0.04s; }
+:root[data-design='modern'] .page > :nth-child(3) { animation-delay: 0.08s; }
+:root[data-design='modern'] .page > :nth-child(4) { animation-delay: 0.12s; }
+:root[data-design='modern'] .page > :nth-child(5) { animation-delay: 0.16s; }
+:root[data-design='modern'] .page > :nth-child(n + 6) { animation-delay: 0.2s; }
+
+/* Transitions entre les pages (classes posées par <Transition> dans App.vue). */
+.page-forward-enter-active, .page-back-enter-active, .page-fade-enter-active {
+  transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
+}
+.page-forward-leave-active, .page-back-leave-active, .page-fade-leave-active {
+  transition: opacity 0.14s ease-in, transform 0.14s ease-in;
+}
+.page-forward-enter-from, .page-back-leave-to { opacity: 0; transform: translateX(28px); }
+.page-forward-leave-to, .page-back-enter-from { opacity: 0; transform: translateX(-28px); }
+.page-fade-enter-from { opacity: 0; transform: translateY(10px) scale(0.99); }
+.page-fade-leave-to { opacity: 0; }
+
+@keyframes modern-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes modern-pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes modern-fill {
+  from { transform: scaleX(0); }
+}
+@keyframes modern-sheet {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+/* Moins d'animations demandé : plus aucun mouvement, les pages changent sans transition. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design='modern'] *,
+  :root[data-design='modern'] *::before,
+  :root[data-design='modern'] *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

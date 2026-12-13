@@ -15,7 +15,7 @@ defineProps<{ icon: Component; label: string; value: string | number; unit?: str
 <style scoped>
 .tile { display: grid; gap: 0.2rem; padding: 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
 .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; margin-bottom: 0.4rem;
-  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent-text); }
 .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
 .value { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
 .value small { font-size: 0.95rem; color: var(--muted); font-weight: 500; }

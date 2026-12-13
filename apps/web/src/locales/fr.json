@@ -761,6 +761,7 @@
     "eyebrow": "Compte",
     "title": "Réglages",
     "language": "Langue",
+    "design": "Design",
     "colors": "Couleurs",
     "profile": "Profil",
     "height": "Taille (cm)",
@@ -812,10 +813,21 @@
     "choose": "Choisir ce programme",
     "adapt": "L'adapter"
   },
+  "design": {
+    "legacy": {
+      "title": "Legacy",
+      "desc": "Le design d'origine : sportif, carré, en majuscules."
+    },
+    "modern": {
+      "title": "Moderne",
+      "desc": "Fond clair, titres noirs massifs, une couleur vive, animations entre les pages."
+    }
+  },
   "theme": {
     "cyan": "Noir / Cyan",
     "orange": "Noir / Orange",
     "violet": "Noir / Violet",
+    "lime": "Noir / Lime",
     "blue-violet": "Bleu / Violet"
   },
   "timer": {

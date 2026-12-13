@@ -308,9 +308,9 @@ function abandon() {
 .ex-head { display: flex; gap: 0.8rem; align-items: center; }
 .thumb { width: 62px; flex: none; background: var(--bg); border-radius: 12px; padding: 0.3rem; }
 .ex-title { display: grid; min-width: 0; }
-.num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 0.85rem; }
+.num { font-family: var(--font-display); color: var(--accent-text); font-weight: 700; font-size: 0.85rem; }
 .name { color: var(--text); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
-.name:hover { color: var(--accent); }
+.name:hover { color: var(--accent-text); }
 .targets { gap: 0.35rem; }
 .history { color: var(--muted); }
 .history svg { vertical-align: -2px; margin-right: 0.2rem; }

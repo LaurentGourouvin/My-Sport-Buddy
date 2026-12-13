@@ -97,6 +97,6 @@ function pick(e: Exercise) {
 .item.in { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
 .thumb { width: 56px; flex: none; }
 .txt { flex: 1; display: grid; min-width: 0; }
-.add { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); color: var(--accent); flex: none; }
+.add { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); color: var(--accent-text); flex: none; }
 .item.in .add { background: var(--gradient); color: var(--on-accent); }
 </style>

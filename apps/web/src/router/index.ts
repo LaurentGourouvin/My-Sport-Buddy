@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { pageTransitionsEnabled } from '../services/navigation';
 import { useAuthStore } from '../stores/auth';
 import { useTrainingStore } from '../stores/training';
 
 export const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  // Changement de page animé : App.vue remonte en haut une fois l'ancienne page sortie.
+  scrollBehavior: (to, from) => (pageTransitionsEnabled() && to.name !== from.name ? false : { top: 0 }),
   routes: [
     { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { public: true } },
     { path: '/', name: 'home', component: () => import('../views/DashboardView.vue') },

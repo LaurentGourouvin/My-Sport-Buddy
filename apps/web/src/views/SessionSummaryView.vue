@@ -106,7 +106,7 @@ legend { padding: 0; margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 600;
 .ratings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-bottom: 0.4rem; }
 .ratings button { display: grid; justify-items: center; gap: 0.2rem; padding: 0.6rem 0.2rem; border-radius: 12px; cursor: pointer;
   background: var(--bg); border: 1px solid var(--border); color: var(--muted); font: inherit; font-size: 0.75rem; font-weight: 600; }
-.ratings button.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.ratings button.on { border-color: var(--accent); color: var(--accent-text); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
 .next { gap: 0.35rem; margin-bottom: 0.4rem; }
 .next .chip { min-height: 36px; padding: 0 0.85rem; }
 .save { min-height: 54px; }

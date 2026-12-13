@@ -128,15 +128,15 @@ async function remove() {
 .head { gap: 0.6rem; }
 .portions { display: inline-flex; align-items: center; gap: 0.25rem; padding-left: 0.6rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--muted); }
 .portions span { color: var(--text); font-weight: 700; font-size: 0.9rem; min-width: 5.5rem; text-align: center; }
-.portions button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--accent); cursor: pointer; display: grid; place-items: center; }
+.portions button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--accent-text); cursor: pointer; display: grid; place-items: center; }
 .body { margin-top: 0.75rem; align-items: start; }
 .ing { list-style: none; margin: 0; padding: 0; }
 .ing li { display: grid; grid-template-columns: 64px 1fr; gap: 0 0.6rem; padding: 0.55rem 0; border-bottom: 1px solid var(--surface-2); }
 .ing li:last-child { border-bottom: 0; }
-.g { font-family: var(--font-display); font-weight: 700; color: var(--accent); grid-row: span 2; font-size: 1.05rem; }
+.g { font-family: var(--font-display); font-weight: 700; color: var(--accent-text); grid-row: span 2; font-size: 1.05rem; }
 .n { font-weight: 500; line-height: 1.3; }
 .adj { margin-top: 0.6rem; }
 .steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
-.steps li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 700; }
+.steps li::marker { color: var(--accent-text); font-family: var(--font-display); font-weight: 700; }
 .source { font-size: 0.72rem; margin-top: 1rem; }
 </style>

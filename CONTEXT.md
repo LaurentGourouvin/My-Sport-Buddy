@@ -72,7 +72,10 @@ Chaque exercice contient : machine/matériel (typique d'une salle Keepcool), mus
 Règle : **ne jamais inventer d'identifiant de vidéo YouTube**. Si l'ID exact n'a pas été vérifié, on stocke une recherche YouTube ciblée sur la chaîne (`video.searchUrl`) et on laisse `video.youtubeId` vide.
 
 ## Identité visuelle
-Fond sombre. 4 thèmes au choix : noir/cyan (défaut), noir/orange, noir/violet, bleu/violet.
+Fond sombre. 5 couleurs au choix : noir/cyan (défaut), noir/orange, noir/violet, noir/lime, bleu/violet.
+Deux designs au choix dans Réglages, chacun avec les 5 couleurs :
+- **Legacy** (défaut) : le design d'origine, sportif, titres Oswald en majuscules, angles plus marqués.
+- **Moderne** (direction « Clair » choisie par Laurent sur maquettes, inspirée des applis de sport type Nike Run Club) : fond clair, cartes blanches sans bord, titres Inter noirs très gras, éléments noirs relevés par la couleur vive du thème (boutons, jours prévus, tuile principale), carte de la séance du jour en bloc noir avec anneau de couleur, onglets et boutons en pilule, menu en pilule noire flottante (en bas sur mobile, en haut sur desktop), zone de l'encoche peinte en noir dans l'appli installée. Transitions entre les pages (dans le sens de la navigation) et micro-animations (entrée des blocs, série validée, barres qui se remplissent) ; coupées si le téléphone demande moins d'animations.
 
 ## Hébergement
 Serveur personnel **OVH**, déploiement par **images Docker** (`docker compose`), HTTPS automatique via Caddy.

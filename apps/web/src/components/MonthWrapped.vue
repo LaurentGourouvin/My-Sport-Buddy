@@ -60,13 +60,13 @@ const delta = computed(() => props.data.sessions - props.data.previous.sessions)
 .wrapped { display: grid; gap: 0.85rem; }
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 @media (min-width: 720px) { .big { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.big > div { display: grid; gap: 0.15rem; padding: 0.75rem; border-radius: 14px; background: var(--bg); color: var(--accent); }
+.big > div { display: grid; gap: 0.15rem; padding: 0.75rem; border-radius: 14px; background: var(--bg); color: var(--accent-text); }
 .big strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--text); line-height: 1.1; }
 .big span { font-size: 0.78rem; color: var(--muted); }
 .trend { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; color: var(--muted); }
-.trend.up { color: var(--accent); }
+.trend.up { color: var(--accent-text); }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
 .facts li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: start; }
-.facts li > svg { color: var(--accent); margin-top: 2px; }
+.facts li > svg { color: var(--accent-text); margin-top: 2px; }
 .won { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 </style>

@@ -82,7 +82,7 @@ const ex = computed(() => training.exerciseById(String(route.params.id)));
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface)), var(--surface));
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
 }
-.video-link svg { color: var(--accent); flex: none; }
+.video-link svg { color: var(--accent-text); flex: none; }
 .video-link > span { display: grid; }
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 0.6rem; align-items: start; }

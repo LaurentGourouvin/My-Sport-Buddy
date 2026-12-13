@@ -63,7 +63,7 @@ const summary = computed(() => {
 .hint.increase, .hint.reps { border-left-color: var(--accent); }
 .hint.deload { border-left-color: var(--work); }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
-.increase .head svg, .reps .head svg { color: var(--accent); }
+.increase .head svg, .reps .head svg { color: var(--accent-text); }
 .goal { font-family: var(--font-display); font-weight: 700; margin-left: auto; font-variant-numeric: tabular-nums; }
 .step { display: flex; align-items: center; gap: 0.5rem; }
 .add-load { justify-self: start; }

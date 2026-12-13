@@ -1,18 +1,17 @@
 <script setup lang="ts">
+import type { Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CalendarDays, Dumbbell, House, ListChecks, Settings, Salad, TrendingUp, Zap } from '@lucide/vue';
+import { isNavActive, NAV_LINKS, type NavId } from '../services/navigation';
 import { useAuthStore } from '../stores/auth';
 
 const auth = useAuthStore();
 const { t } = useI18n();
-const links = [
-  { to: '/', id: 'home', icon: House },
-  { to: '/calendrier', id: 'calendar', icon: CalendarDays },
-  { to: '/programme', id: 'programs', icon: ListChecks },
-  { to: '/exercices', id: 'exercises', icon: Dumbbell },
-  { to: '/nutrition', id: 'nutrition', icon: Salad },
-  { to: '/progression', id: 'progress', icon: TrendingUp },
-];
+const icons: Record<NavId, Component> = {
+  home: House, calendar: CalendarDays, programs: ListChecks, exercises: Dumbbell, nutrition: Salad, progress: TrendingUp, settings: Settings,
+};
+/** Réglages a sa place à part (en bas de la barre latérale, avec l'avatar). */
+const links = NAV_LINKS.filter((l) => l.id !== 'settings').map((l) => ({ ...l, icon: icons[l.id] }));
 </script>
 
 <template>
@@ -27,9 +26,9 @@ const links = [
       :to="l.to"
       class="link"
       :data-tour="l.id"
-      :class="{ active: l.to === '/' ? $route.path === '/' : $route.path.startsWith(l.to) }"
+      :class="{ active: isNavActive(l.to, $route.path) }"
     >
-      <component :is="l.icon" :size="22" :stroke-width="2" />
+      <component :is="l.icon" :size="22" :stroke-width="2" class="nav-icon" />
       <span>{{ t(`nav.${l.id}`) }}</span>
     </RouterLink>
     <div class="spacer" />
@@ -56,7 +55,7 @@ const links = [
   display: flex; flex-direction: column; align-items: center; gap: 0.2rem; flex: 1;
   color: var(--muted); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0;
 }
-.link.active { color: var(--accent); }
+.link.active { color: var(--accent-text); }
 
 /* Desktop : barre latérale. */
 @media (min-width: 1024px) {
@@ -76,7 +75,7 @@ const links = [
     font-size: 0.95rem; font-weight: 500;
   }
   .link:hover { background: var(--surface-2); color: var(--text); }
-  .link.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .link.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
 }
 .avatar { width: 22px; height: 22px; border-radius: 50%; }
 </style>

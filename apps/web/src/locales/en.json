@@ -761,6 +761,7 @@
     "eyebrow": "Account",
     "title": "Settings",
     "language": "Language",
+    "design": "Design",
     "colors": "Colours",
     "profile": "Profile",
     "height": "Height (cm)",
@@ -812,10 +813,21 @@
     "choose": "Choose this program",
     "adapt": "Customize"
   },
+  "design": {
+    "legacy": {
+      "title": "Legacy",
+      "desc": "The original design: sporty, square, all caps."
+    },
+    "modern": {
+      "title": "Modern",
+      "desc": "Light background, bold black titles, one vivid colour, animated page transitions."
+    }
+  },
   "theme": {
     "cyan": "Black / Cyan",
     "orange": "Black / Orange",
     "violet": "Black / Purple",
+    "lime": "Black / Lime",
     "blue-violet": "Blue / Purple"
   },
   "timer": {

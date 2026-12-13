@@ -65,7 +65,7 @@ const usedCategories = computed(() => CATEGORIES.filter((c) => store.recipes.som
 
 <style scoped>
 h2.row { gap: 0.5rem; }
-.accent { color: var(--accent); }
+.accent { color: var(--accent-text); }
 .chips { gap: 0.35rem; }
 .ideas { margin-top: 2rem; }
 </style>

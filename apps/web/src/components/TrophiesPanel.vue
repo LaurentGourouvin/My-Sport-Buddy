@@ -58,7 +58,7 @@ watch(() => props.months.length, () => loadWrapped(month.value));
 <style scoped>
 .card { margin-bottom: 1rem; }
 .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-.sum { display: grid; justify-items: center; text-align: center; gap: 0.15rem; color: var(--accent); }
+.sum { display: grid; justify-items: center; text-align: center; gap: 0.15rem; color: var(--accent-text); }
 .sum strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--text); text-transform: uppercase; }
 .full { grid-column: 1 / -1; }
 .how { margin: 0; }
