@@ -27,13 +27,13 @@ onMounted(async () => {
   await nextTick();
   dialog.value?.showModal();
   document.body.style.overflow = 'hidden';
-  load();
+  await load();
 });
 onBeforeUnmount(() => (document.body.style.overflow = ''));
 </script>
 
 <template>
-  <dialog ref="dialog" class="modal" aria-label="Récap de la séance" @close="emit('close')" @click.self="dialog?.close()">
+  <dialog ref="dialog" class="modal" aria-label="Récap de la séance" @close="emit('close')" @click.self="dialog?.close()" @keydown.esc="dialog?.close()">
     <div class="sheet">
       <div class="bar"><button class="icon-btn close" aria-label="Fermer" @click="dialog?.close()"><X :size="18" /></button></div>
       <WorkoutRecapView v-if="recap" :recap="recap" :program-name="programName" show-feedback animate />
