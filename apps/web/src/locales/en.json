@@ -630,7 +630,11 @@
     "demoDone": "{sessions} sessions and {weights} weigh-ins generated. Active program: “Démo · Push / Pull / Legs”.",
     "demoError": "Couldn't generate: developer account only.",
     "signedInAs": "Signed in as {email}",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "firstName": "First name",
+    "guide": "Help",
+    "replayTour": "Replay the guided tour",
+    "redoOnboarding": "Redo the setup"
   },
   "summary": {
     "feeling": "How did it feel?",
@@ -665,6 +669,90 @@
     "resume": "Resume",
     "pause": "Pause",
     "close": "Close timer"
+  },
+  "tour": {
+    "intro": {
+      "title": "A quick tour",
+      "text": "30 seconds to see where everything is. Skip any time and replay it from Settings."
+    },
+    "home": {
+      "title": "Home",
+      "text": "Today's session, your week and your phase at a glance, with one button to start."
+    },
+    "calendar": {
+      "title": "Calendar",
+      "text": "Your sessions planned on your training days. Pin a session to a weekday or move a rest day."
+    },
+    "programs": {
+      "title": "Programs",
+      "text": "The goal-based catalog, the 12-month plan and your own programs. One click to activate one."
+    },
+    "exercises": {
+      "title": "Exercises",
+      "text": "Every exercise with its machine, muscles, cues and a real video."
+    },
+    "nutrition": {
+      "title": "Nutrition",
+      "text": "Your daily calories and protein, and recipes calculated for you."
+    },
+    "progress": {
+      "title": "Progress",
+      "text": "Your history month by month, your volume and your weight curve."
+    },
+    "settings": {
+      "title": "Settings",
+      "text": "Language, colours, profile. You can also replay this tour from there."
+    },
+    "end": {
+      "title": "Your turn!",
+      "text": "Your first session is waiting on Home. Enjoy your workout!"
+    },
+    "next": "Next",
+    "prev": "Previous",
+    "skip": "Skip the tour",
+    "finish": "Finish",
+    "stepOf": "Step {n} of {total}"
+  },
+  "welcome": {
+    "eyebrow": "Welcome",
+    "hello": "Hi {name}!",
+    "helloAnon": "Hi!",
+    "lead": "Four quick questions so the app is truly yours: the right wording, accurate calories, the right program, the right days. You can change everything later in Settings.",
+    "progress": "Step {n} of {total}",
+    "steps": {
+      "you": "You",
+      "body": "Weight",
+      "program": "Program",
+      "rhythm": "Schedule"
+    },
+    "you": {
+      "title": "Let's get to know you",
+      "firstName": "First name",
+      "sexHint": "Used for the wording of end-of-session messages and to calculate your calorie needs.",
+      "bodyHint": "Age and height are only used to calculate calories."
+    },
+    "body": {
+      "title": "Your starting point",
+      "weight": "Current weight (kg)",
+      "gain": "Goal: +{n} kg",
+      "lose": "Goal: −{n} kg",
+      "keep": "Goal: keep your weight",
+      "hint": "This becomes your first weigh-in. After that, the weekly average matters more than the daily number."
+    },
+    "program": {
+      "goal": "Your goal",
+      "choose": "Your program",
+      "keep": "Keep my current program",
+      "keepText": "Nothing changes there.",
+      "baseText": "Restart, hypertrophy then endurance: the full year, phase by phase.",
+      "perWeek": "{n} sessions / wk",
+      "hint": "You can switch, customize it or build your own in Programs."
+    },
+    "rhythm": {
+      "days": "Your training days",
+      "daysHint": "Your program has {n} sessions per week. Sessions rotate in order over these days."
+    },
+    "finish": "Let's go"
   },
   "workout": {
     "then": "Then {name}",

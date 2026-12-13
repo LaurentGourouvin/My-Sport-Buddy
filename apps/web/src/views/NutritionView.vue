@@ -5,13 +5,11 @@ import { useI18n } from 'vue-i18n';
 import NutritionTabs from '../components/NutritionTabs.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { api } from '../services/api';
-import type { NutritionAdvice, NutritionTargets } from '../services/types';
+import { ACTIVITY_LEVELS as ACTIVITIES, NUTRITION_GOALS as GOALS, type NutritionAdvice, type NutritionTargets } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 
 const training = useTrainingStore();
 const { t } = useI18n();
-const ACTIVITIES = ['sedentary', 'light', 'moderate', 'high'] as const;
-const GOALS = ['bulk', 'maintain', 'cut'] as const;
 const advice = ref<NutritionAdvice | null>(null);
 const targets = ref<NutritionTargets | null>(null);
 const sectionIcons: Record<string, unknown> = { principes: Flame, proteines: Beef, 'glucides-lipides': Wheat, complements: Pill, seances: Droplets };
@@ -29,6 +27,7 @@ onMounted(async () => {
   if (p?.heightCm) form.heightCm = p.heightCm;
   if (p?.birthYear) form.age = new Date().getFullYear() - p.birthYear;
   if (p?.sex) form.sex = p.sex;
+  if (p) Object.assign(form, { activity: p.activityLevel, goal: p.nutritionGoal });
   advice.value = await api<NutritionAdvice>('/nutrition/advice');
   await compute();
 });

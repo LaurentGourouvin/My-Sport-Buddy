@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { Database, Languages, LogOut, Palette, User } from '@lucide/vue';
+import { Compass, Database, Languages, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import PageHeader from '../components/PageHeader.vue';
 import { LOCALES, setLocale, type Locale } from '../i18n';
 import { api } from '../services/api';
-import type { UserProfile } from '../services/types';
+import { ACTIVITY_LEVELS, NUTRITION_GOALS, type UserProfile } from '../services/types';
 import { useAuthStore } from '../stores/auth';
 import { useProgramsStore } from '../stores/programs';
 import { THEMES, useThemeStore } from '../stores/theme';
@@ -18,8 +18,9 @@ const auth = useAuthStore();
 const training = useTrainingStore();
 const programs = useProgramsStore();
 const router = useRouter();
-const form = reactive<Pick<UserProfile, 'heightCm' | 'birthYear' | 'sex' | 'programStartDate' | 'targetWeightKg'>>({
-  heightCm: null, birthYear: null, sex: 'male', programStartDate: '', targetWeightKg: 80,
+const PROFILE_FIELDS = ['firstName', 'heightCm', 'birthYear', 'sex', 'programStartDate', 'targetWeightKg', 'activityLevel', 'nutritionGoal'] as const;
+const form = reactive<Pick<UserProfile, (typeof PROFILE_FIELDS)[number]>>({
+  firstName: null, heightCm: null, birthYear: null, sex: 'male', programStartDate: '', targetWeightKg: 80, activityLevel: 'moderate', nutritionGoal: 'bulk',
 });
 const saved = ref(false);
 const devLogin = ref(false);
@@ -30,7 +31,7 @@ onMounted(async () => {
   api<{ devLogin: boolean }>('/auth/options').then((o) => (devLogin.value = o.devLogin)).catch(() => undefined);
   await training.loadDashboard();
   const p = training.profile;
-  if (p) Object.assign(form, { heightCm: p.heightCm, birthYear: p.birthYear, sex: p.sex, programStartDate: p.programStartDate, targetWeightKg: p.targetWeightKg });
+  if (p) Object.assign(form, Object.fromEntries(PROFILE_FIELDS.map((k) => [k, p[k]])));
 });
 
 /** Change la langue puis recharge les contenus servis par l'API dans cette langue. */
@@ -40,7 +41,7 @@ async function changeLocale(next: Locale) {
 }
 
 async function save() {
-  await training.saveProfile({ ...form, heightCm: form.heightCm || null, birthYear: form.birthYear || null });
+  await training.saveProfile({ ...form, heightCm: form.heightCm || null, birthYear: form.birthYear || null, firstName: form.firstName?.trim() || null });
   saved.value = true;
 }
 
@@ -59,6 +60,12 @@ async function generateDemo() {
     demoBusy.value = false;
   }
 }
+/** Relance la visite guidée (elle s'affiche dès que tourDoneAt est vide) depuis l'accueil. */
+async function replayTour() {
+  await training.saveProfile({ tourDoneAt: null });
+  await router.push('/');
+}
+
 async function logout() {
   await auth.logout();
   router.push('/login');
@@ -88,6 +95,7 @@ async function logout() {
   <section class="card">
     <div class="card-title"><User :size="18" /><h2>{{ t('settings.profile') }}</h2></div>
     <form class="fields" @submit.prevent="save" @input="saved = false">
+      <div class="full"><label for="fn">{{ t('settings.firstName') }}</label><input id="fn" v-model="form.firstName" maxlength="40" /></div>
       <div><label for="h">{{ t('settings.height') }}</label><input id="h" v-model.number="form.heightCm" type="number" /></div>
       <div><label for="b">{{ t('settings.birthYear') }}</label><input id="b" v-model.number="form.birthYear" type="number" /></div>
       <div><label for="s">{{ t('settings.start') }}</label><input id="s" v-model="form.programStartDate" type="date" /></div>
@@ -99,9 +107,28 @@ async function logout() {
           <option value="female">{{ t('settings.sex.female') }}</option>
         </select>
       </div>
+      <div>
+        <label for="act">{{ t('nutrition.activity') }}</label>
+        <select id="act" v-model="form.activityLevel">
+          <option v-for="a in ACTIVITY_LEVELS" :key="a" :value="a">{{ t(`nutrition.act.${a}`) }}</option>
+        </select>
+      </div>
+      <div>
+        <label for="ng">{{ t('nutrition.goalLabel') }}</label>
+        <select id="ng" v-model="form.nutritionGoal">
+          <option v-for="g in NUTRITION_GOALS" :key="g" :value="g">{{ t(`nutrition.goal.${g}`) }}</option>
+        </select>
+      </div>
       <button class="btn" type="submit">{{ t('common.save') }}</button>
       <p v-if="saved" class="notice small full">{{ t('settings.saved') }}</p>
     </form>
+  </section>
+  <section class="card">
+    <div class="card-title"><Compass :size="18" /><h2>{{ t('settings.guide') }}</h2></div>
+    <div class="row-buttons">
+      <button class="btn btn-ghost" @click="replayTour"><Compass :size="18" /> {{ t('settings.replayTour') }}</button>
+      <RouterLink class="btn btn-ghost" to="/bienvenue"><RotateCcw :size="18" /> {{ t('settings.redoOnboarding') }}</RouterLink>
+    </div>
   </section>
   <section v-if="devLogin" class="card">
     <div class="card-title"><Database :size="18" /><h2>{{ t('settings.demo') }}</h2></div>
@@ -133,4 +160,6 @@ label.choice { margin: 0; font-weight: 400; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: end; }
 .fields .btn { grid-column: 1 / -1; }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.row-buttons .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
 </style>

@@ -6,12 +6,12 @@ import { useAuthStore } from '../stores/auth';
 const auth = useAuthStore();
 const { t } = useI18n();
 const links = [
-  { to: '/', label: 'nav.home', icon: House },
-  { to: '/calendrier', label: 'nav.calendar', icon: CalendarDays },
-  { to: '/programme', label: 'nav.programs', icon: ListChecks },
-  { to: '/exercices', label: 'nav.exercises', icon: Dumbbell },
-  { to: '/nutrition', label: 'nav.nutrition', icon: Salad },
-  { to: '/progression', label: 'nav.progress', icon: TrendingUp },
+  { to: '/', id: 'home', icon: House },
+  { to: '/calendrier', id: 'calendar', icon: CalendarDays },
+  { to: '/programme', id: 'programs', icon: ListChecks },
+  { to: '/exercices', id: 'exercises', icon: Dumbbell },
+  { to: '/nutrition', id: 'nutrition', icon: Salad },
+  { to: '/progression', id: 'progress', icon: TrendingUp },
 ];
 </script>
 
@@ -26,13 +26,14 @@ const links = [
       :key="l.to"
       :to="l.to"
       class="link"
+      :data-tour="l.id"
       :class="{ active: l.to === '/' ? $route.path === '/' : $route.path.startsWith(l.to) }"
     >
       <component :is="l.icon" :size="22" :stroke-width="2" />
-      <span>{{ t(l.label) }}</span>
+      <span>{{ t(`nav.${l.id}`) }}</span>
     </RouterLink>
     <div class="spacer" />
-    <RouterLink to="/reglages" class="link settings" :class="{ active: $route.path === '/reglages' }">
+    <RouterLink to="/reglages" data-tour="settings" class="link settings" :class="{ active: $route.path === '/reglages' }">
       <img v-if="auth.user?.picture" :src="auth.user.picture" alt="" class="avatar" referrerpolicy="no-referrer" />
       <Settings v-else :size="22" />
       <span>{{ t('nav.settings') }}</span>

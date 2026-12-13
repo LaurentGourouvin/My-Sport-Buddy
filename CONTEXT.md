@@ -34,6 +34,7 @@ L'application est son **coach de poche** : quoi faire à la salle, sur quelle ma
 Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
 
 ## Fonctionnalités clés
+- **Première connexion** : tant que le profil n'est pas complété (`onboardedAt` vide), toute page renvoie vers `/bienvenue`, un assistant en 4 étapes sans menu : toi (prénom, accords, année de naissance, taille), poids (première pesée, poids visé), objectif et programme (plan 12 mois, modèle du catalogue pour cet objectif, ou garder l'actuel), rythme (jours suggérés selon le nombre de séances, activité, date de début). L'objectif nutrition est déduit de l'objectif choisi. Ensuite, une **visite guidée** met en lumière chaque entrée du menu (`data-tour`) ; passable (Échap) et relançable depuis Réglages (`tourDoneAt` remis à vide). Réglages permet aussi de refaire l'assistant.
 - **Catalogue de programmes** : 11 programmes prêts à l'emploi par objectif (prise de muscle, force, perte de poids, remise en forme, CrossFit, course, vélo), en salle, à la maison ou en extérieur. « Choisir » le copie dans Mes programmes et l'active en un clic.
 - **Exercices** : musculation en salle (Keepcool), mais aussi CrossFit, course à pied, vélo et cardio.
 - **Programmes perso** : création guidée en 3 étapes (départ, infos, séances). L'utilisateur crée ses séances (exercices, séries, reps, temps de repos), ou part d'une phase du plan 12 mois. Un programme perso peut être « actif » : l'accueil propose alors sa prochaine séance.

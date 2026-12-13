@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
+import { useTrainingStore } from '../stores/training';
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -22,6 +23,7 @@ export const router = createRouter({
     { path: '/nutrition/recettes/:id', name: 'recipe', component: () => import('../views/RecipeView.vue') },
     { path: '/nutrition/recettes/:id/modifier', name: 'recipe-edit', component: () => import('../views/RecipeEditorView.vue') },
     { path: '/progression', name: 'progress', component: () => import('../views/ProgressView.vue') },
+    { path: '/bienvenue', name: 'welcome', component: () => import('../views/WelcomeView.vue'), meta: { bare: true } },
     { path: '/reglages', name: 'settings', component: () => import('../views/SettingsView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
@@ -32,4 +34,8 @@ router.beforeEach(async (to) => {
   if (!auth.checked) await auth.fetchMe();
   if (!to.meta.public && !auth.user) return { name: 'login' };
   if (to.name === 'login' && auth.user) return { name: 'home' };
+  // Première connexion : on complète le profil avant tout le reste.
+  if (auth.user && !to.meta.public && to.name !== 'welcome' && !(await useTrainingStore().loadProfile()).onboardedAt) {
+    return { name: 'welcome' };
+  }
 });

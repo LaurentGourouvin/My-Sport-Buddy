@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, toRaw } from 'vue';
 import { i18n } from '../i18n';
 import { api } from '../services/api';
-import type { CustomProgram, HistoryPage, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
+import type { CustomProgram, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
 
 export const BASE_PROGRAM_ID = 'base';
@@ -28,6 +28,15 @@ export const useProgramsStore = defineStore('programs', () => {
       ? await api<CustomProgram>(`/custom-programs/${program.id}`, { method: 'PUT', body })
       : await api<CustomProgram>('/custom-programs', { method: 'POST', body });
     await load(true);
+    return saved;
+  }
+
+  /** Copie un modèle du catalogue dans « Mes programmes » et l'active. */
+  async function adoptTemplate(tpl: ProgramTemplate): Promise<CustomProgram> {
+    const saved = await save({
+      name: tpl.name, description: tpl.summary, workouts: structuredClone(toRaw(tpl).workouts), durationWeeks: tpl.durationWeeks,
+    });
+    await useTrainingStore().saveProfile({ activeCustomProgramId: saved.id! });
     return saved;
   }
 
@@ -87,5 +96,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, remove, logWorkout, saveFeedback, recap, history, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, adoptTemplate, remove, logWorkout, saveFeedback, recap, history, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
 });

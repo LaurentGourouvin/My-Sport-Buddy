@@ -22,7 +22,18 @@ export interface UserProfile {
   weekPlan: Record<string, string>;
   /** Date → séance `programId/workoutId`, ou "rest". */
   dayPlan: Record<string, string>;
+  /** Prénom choisi à l'accueil ; null = celui du compte Google. */
+  firstName: string | null;
+  activityLevel: ActivityLevel;
+  nutritionGoal: NutritionGoal;
+  /** null = l'accueil s'affiche ; tourDoneAt null = la visite guidée se lance. */
+  onboardedAt: string | null;
+  tourDoneAt: string | null;
 }
+export const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'high'] as const;
+export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];
+export const NUTRITION_GOALS = ['bulk', 'maintain', 'cut'] as const;
+export type NutritionGoal = (typeof NUTRITION_GOALS)[number];
 export interface WeightEntry { id?: string; date: string; weightKg: number }
 export interface WeightHistory { entries: WeightEntry[]; weekly: { weekStart: string; avgKg: number }[] }
 

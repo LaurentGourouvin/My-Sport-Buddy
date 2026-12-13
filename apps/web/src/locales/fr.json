@@ -630,7 +630,11 @@
     "demoDone": "{sessions} séances et {weights} pesées générées. Programme actif : « Démo · Push / Pull / Legs ».",
     "demoError": "Génération impossible : réservé au compte de développement.",
     "signedInAs": "Connecté en tant que {email}",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "firstName": "Prénom",
+    "guide": "Aide",
+    "replayTour": "Revoir la visite guidée",
+    "redoOnboarding": "Refaire la configuration"
   },
   "summary": {
     "feeling": "Ton ressenti",
@@ -665,6 +669,90 @@
     "resume": "Reprendre",
     "pause": "Pause",
     "close": "Fermer le chrono"
+  },
+  "tour": {
+    "intro": {
+      "title": "Petit tour du propriétaire",
+      "text": "30 secondes pour savoir où tout se trouve. Tu peux passer à tout moment et relancer la visite depuis Réglages."
+    },
+    "home": {
+      "title": "Accueil",
+      "text": "La séance du jour, ta semaine et ta phase en un coup d'œil. Un bouton pour lancer la séance."
+    },
+    "calendar": {
+      "title": "Calendrier",
+      "text": "Tes séances planifiées sur tes jours d'entraînement. Tu peux fixer une séance à un jour ou déplacer un repos."
+    },
+    "programs": {
+      "title": "Programmes",
+      "text": "Le catalogue par objectif, le plan 12 mois et tes programmes perso. Un clic pour en activer un."
+    },
+    "exercises": {
+      "title": "Exercices",
+      "text": "Chaque exercice avec sa machine, ses muscles, ses consignes et une vraie vidéo."
+    },
+    "nutrition": {
+      "title": "Nutrition",
+      "text": "Tes calories et protéines du jour, et tes recettes calculées automatiquement."
+    },
+    "progress": {
+      "title": "Progrès",
+      "text": "Ton historique mois par mois, ton tonnage et ta courbe de poids."
+    },
+    "settings": {
+      "title": "Réglages",
+      "text": "Langue, couleurs, profil. C'est aussi là que tu peux revoir cette visite."
+    },
+    "end": {
+      "title": "À toi de jouer !",
+      "text": "Ta première séance t'attend sur l'accueil. Bon entraînement !"
+    },
+    "next": "Suivant",
+    "prev": "Précédent",
+    "skip": "Passer la visite",
+    "finish": "Terminer",
+    "stepOf": "Étape {n} sur {total}"
+  },
+  "welcome": {
+    "eyebrow": "Bienvenue",
+    "hello": "Salut {name} !",
+    "helloAnon": "Salut !",
+    "lead": "Quatre questions rapides pour que l'appli soit vraiment à toi : messages accordés, calories justes, bon programme, bons jours. Tu pourras tout changer dans Réglages.",
+    "progress": "Étape {n} sur {total}",
+    "steps": {
+      "you": "Toi",
+      "body": "Poids",
+      "program": "Programme",
+      "rhythm": "Rythme"
+    },
+    "you": {
+      "title": "Faisons connaissance",
+      "firstName": "Prénom",
+      "sexHint": "Pour accorder les messages de fin de séance et calculer tes besoins en calories.",
+      "bodyHint": "L'âge et la taille servent au calcul des calories, rien d'autre."
+    },
+    "body": {
+      "title": "Ton point de départ",
+      "weight": "Poids actuel (kg)",
+      "gain": "Objectif : +{n} kg",
+      "lose": "Objectif : −{n} kg",
+      "keep": "Objectif : garder ton poids",
+      "hint": "Ce poids devient ta première pesée. Ensuite, la moyenne de la semaine compte plus que le chiffre du jour."
+    },
+    "program": {
+      "goal": "Ton objectif",
+      "choose": "Ton programme",
+      "keep": "Garder mon programme actuel",
+      "keepText": "Rien ne change de ce côté.",
+      "baseText": "Reprise, hypertrophie puis endurance : l'année complète, phase par phase.",
+      "perWeek": "{n} séances / sem.",
+      "hint": "Tu pourras en changer, le personnaliser ou créer le tien dans Programmes."
+    },
+    "rhythm": {
+      "days": "Tes jours d'entraînement",
+      "daysHint": "Ton programme prévoit {n} séances par semaine. Les séances tournent dans l'ordre sur ces jours."
+    },
+    "finish": "C'est parti"
   },
   "workout": {
     "then": "Puis {name}",
