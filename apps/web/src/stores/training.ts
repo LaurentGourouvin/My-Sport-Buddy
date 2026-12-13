@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { api } from '../services/api';
+import { useAuthStore } from './auth';
 import type { Exercise, Phase, ProgramTemplate, UserProfile, WeightHistory } from '../services/types';
 
 export const useTrainingStore = defineStore('training', () => {
@@ -27,6 +28,11 @@ export const useTrainingStore = defineStore('training', () => {
       api<WeightHistory>('/weights'),
     ]);
   }
+  /** Profil seul (garde de navigation : accueil à faire ?). */
+  async function loadProfile(force = false) {
+    if (!profile.value || force) profile.value = await api<UserProfile>('/profile');
+    return profile.value;
+  }
   async function saveProfile(patch: Partial<UserProfile>) {
     profile.value = await api<UserProfile>('/profile', { method: 'PATCH', body: JSON.stringify(patch) });
   }
@@ -34,7 +40,9 @@ export const useTrainingStore = defineStore('training', () => {
     await api('/weights', { method: 'POST', body: JSON.stringify({ date, weightKg }) });
     weights.value = await api<WeightHistory>('/weights');
   }
+  /** Prénom affiché : celui du profil, sinon le premier mot du nom Google (même règle que l'API). */
+  const firstName = computed(() => profile.value?.firstName?.trim() || useAuthStore().user?.name.trim().split(/\s+/)[0] || '');
   const exerciseById = (id: string) => exercises.value.find((e) => e.id === id);
 
-  return { exercises, phases, templates, currentPhase, profile, weights, loadCatalog, loadDashboard, saveProfile, addWeight, exerciseById };
+  return { exercises, phases, templates, currentPhase, profile, weights, firstName, loadCatalog, loadDashboard, loadProfile, saveProfile, addWeight, exerciseById };
 });

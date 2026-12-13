@@ -7,7 +7,7 @@ import {
   WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout, HistoryPage, historyPage,
 } from '../domain/progress';
 import { Locale } from '../domain/locale';
-import { AuthUser, firstNameOf } from '../domain/user';
+import { AuthUser, displayFirstName } from '../domain/user';
 import { ProfileService } from './profile.service';
 
 export interface WorkoutRecap {
@@ -76,8 +76,9 @@ export class ProgressService {
     }
     const message = id === null ? null : await this.encouragements.findOne(id);
     if (!message) return null;
-    const { sex, targetWeightKg } = await this.profiles.get(user.email);
-    return personalize(messageText(message, locale), { locale, sex, targetWeightKg, firstName: firstNameOf(user) });
+    const profile = await this.profiles.get(user.email);
+    const { sex, targetWeightKg } = profile;
+    return personalize(messageText(message, locale), { locale, sex, targetWeightKg, firstName: displayFirstName(profile, user) });
   }
 
   async updateFeedback(email: string, id: string, feedback: Pick<WorkoutLog, 'rating' | 'nextTime' | 'comment'>): Promise<WorkoutLog> {

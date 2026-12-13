@@ -1,3 +1,5 @@
+import { ActivityLevel, NutritionGoal } from './nutrition';
+
 export interface AuthUser {
   email: string;
   name: string;
@@ -29,7 +31,19 @@ export interface UserProfile {
   weekPlan: Record<string, string>;
   /** Changements ponctuels : date YYYY-MM-DD → séance `programId/workoutId`, ou "rest" pour un repos. */
   dayPlan: Record<string, string>;
+  /** Prénom choisi à l'accueil ; null = celui du compte Google. */
+  firstName: string | null;
+  activityLevel: ActivityLevel;
+  nutritionGoal: NutritionGoal;
+  /** Fin de l'accueil (profil complété). null = l'accueil s'affiche à la connexion. */
+  onboardedAt: string | null;
+  /** Visite guidée terminée ou passée. null = elle se lance (ou se relance depuis Réglages). */
+  tourDoneAt: string | null;
 }
+
+/** Prénom utilisé dans les messages : celui du profil, sinon le premier mot du nom Google. */
+export const displayFirstName = (profile: Pick<UserProfile, 'firstName'>, user: Pick<AuthUser, 'name'>) =>
+  profile.firstName?.trim() || firstNameOf(user);
 
 const WORKOUT_KEY = /^[\w-]{1,60}\/[\w-]{1,40}$/;
 const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;

@@ -247,3 +247,10 @@ test('historyPage filters by month, groups by week and paginates', async () => {
   const empty = historyPage([], {});
   assert.deepEqual([empty.month, empty.total, empty.pageCount, empty.weeks.length], [null, 0, 1, 0]);
 });
+
+test('displayFirstName prefers the profile first name', async () => {
+  const { displayFirstName } = await import('./user');
+  assert.equal(displayFirstName({ firstName: ' Lolo ' }, { name: 'Laurent G' }), 'Lolo');
+  assert.equal(displayFirstName({ firstName: null }, { name: 'Laurent G' }), 'Laurent');
+  assert.equal(displayFirstName({ firstName: '  ' }, { name: 'Laurent G' }), 'Laurent');
+});

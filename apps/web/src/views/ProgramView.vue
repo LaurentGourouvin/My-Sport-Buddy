@@ -74,10 +74,7 @@ async function remove(id: string, name: string) {
 async function choose(tpl: ProgramTemplate) {
   busy.value = true;
   try {
-    const saved = await programs.save({
-      name: tpl.name, description: tpl.summary, workouts: JSON.parse(JSON.stringify(tpl.workouts)), durationWeeks: tpl.durationWeeks,
-    });
-    await activate(saved.id!);
+    await programs.adoptTemplate(tpl);
     flash.value = t('programs.activated', { name: tpl.name });
     setTab('mine');
   } finally {

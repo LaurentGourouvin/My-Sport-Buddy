@@ -9,11 +9,9 @@ import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useAc
 import { formatDate, formatNumber } from '../i18n';
 import { relativeDay, weekday, weekdayName } from '../services/schedule';
 import { useSessionStore } from '../stores/session';
-import { useAuthStore } from '../stores/auth';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
-const auth = useAuthStore();
 const { t } = useI18n();
 const training = useTrainingStore();
 const programs = useProgramsStore();
@@ -40,7 +38,6 @@ onMounted(async () => {
   await Promise.all([training.loadCatalog(), training.loadDashboard(), programs.load()]);
 });
 
-const firstName = computed(() => auth.user?.name.split(' ')[0] ?? '');
 const todayLabel = computed(() => formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }));
 const shortDay = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:00`)), 'short');
 const lastWeight = computed(() => training.weights.entries.at(-1)?.weightKg ?? null);
@@ -68,9 +65,9 @@ const nextMuscles = computed(() => {
   <header class="hello row between">
     <div>
       <p class="eyebrow">{{ todayLabel }}</p>
-      <h1>{{ t('dashboard.hello', { name: firstName }) }}</h1>
+      <h1>{{ t('dashboard.hello', { name: training.firstName }) }}</h1>
     </div>
-    <RouterLink to="/reglages" class="icon-btn settings-btn" :aria-label="t('dashboard.settings')"><Settings :size="18" /></RouterLink>
+    <RouterLink to="/reglages" data-tour="settings" class="icon-btn settings-btn" :aria-label="t('dashboard.settings')"><Settings :size="18" /></RouterLink>
   </header>
 
   <ProgramMilestoneCard />

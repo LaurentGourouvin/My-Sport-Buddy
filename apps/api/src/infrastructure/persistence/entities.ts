@@ -15,6 +15,11 @@ export class UserProfileEntity {
   @Column({ type: 'jsonb', default: () => "'[0,2,4]'" }) trainingDays!: number[];
   @Column({ type: 'jsonb', default: () => "'{}'" }) weekPlan!: Record<string, string>;
   @Column({ type: 'jsonb', default: () => "'{}'" }) dayPlan!: Record<string, string>;
+  @Column({ type: 'varchar', length: 40, nullable: true }) firstName!: string | null;
+  @Column({ type: 'varchar', default: 'moderate' }) activityLevel!: 'sedentary' | 'light' | 'moderate' | 'high';
+  @Column({ type: 'varchar', default: 'bulk' }) nutritionGoal!: 'bulk' | 'maintain' | 'cut';
+  @Column({ type: 'timestamptz', nullable: true }) onboardedAt!: string | null;
+  @Column({ type: 'timestamptz', nullable: true }) tourDoneAt!: string | null;
 }
 
 @Entity('weight_entry')

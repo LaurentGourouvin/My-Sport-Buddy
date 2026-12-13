@@ -2,6 +2,7 @@ import { Type } from 'class-transformer';
 import {
   ArrayMaxSize, ArrayMinSize, IsArray, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
 } from 'class-validator';
+import { ActivityLevel, NutritionGoal } from '../../domain/nutrition';
 import { NextTime } from '../../domain/progress';
 
 export class AddWeightDto {
@@ -52,6 +53,12 @@ export class UpdateProfileDto {
   /** Validé finement par sanitizeWeekPlan / sanitizeDayPlan. */
   @IsOptional() @IsObject() weekPlan?: Record<string, string>;
   @IsOptional() @IsObject() dayPlan?: Record<string, string>;
+  @IsOptional() @IsString() @MaxLength(40) firstName?: string | null;
+  @IsOptional() @IsIn(['sedentary', 'light', 'moderate', 'high']) activityLevel?: ActivityLevel;
+  @IsOptional() @IsIn(['bulk', 'maintain', 'cut']) nutritionGoal?: NutritionGoal;
+  /** Horodatages posés par le client ; null (accepté par IsOptional) relance l'accueil ou la visite. */
+  @IsOptional() @IsDateString() onboardedAt?: string | null;
+  @IsOptional() @IsDateString() tourDoneAt?: string | null;
 }
 
 export class NutritionQueryDto {
