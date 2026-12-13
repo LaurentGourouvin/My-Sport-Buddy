@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ArrowLeft, BookmarkPlus, Clock, ListOrdered, Minus, Pencil, Plus, Trash2, Users, Wheat } from '@lucide/vue';
+import { BookmarkPlus, Clock, ListOrdered, Minus, Pencil, Plus, Trash2, Users, Wheat } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import MacroSummary from '../components/MacroSummary.vue';
+import BackButton from '../components/BackButton.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { api } from '../services/api';
 import { categoryOf, divide, fmt, macrosFor, sum, type Recipe } from '../services/recipes';
@@ -64,7 +65,7 @@ async function remove() {
 </script>
 
 <template>
-  <RouterLink to="/nutrition/recettes" class="back muted small"><ArrowLeft :size="16" /> Recettes</RouterLink>
+  <BackButton fallback="/nutrition/recettes" />
 
   <div v-if="notFound" class="card empty"><p>Recette introuvable.</p></div>
 
@@ -120,7 +121,6 @@ async function remove() {
 </template>
 
 <style scoped>
-.back { display: inline-flex; align-items: center; gap: 0.3rem; margin-bottom: 0.75rem; }
 .meta { gap: 0.9rem; }
 .meta .row { gap: 0.3rem; }
 .head { gap: 0.6rem; }

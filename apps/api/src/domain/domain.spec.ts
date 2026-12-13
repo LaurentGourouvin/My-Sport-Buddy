@@ -84,3 +84,18 @@ test('program templates reference existing exercises and have unique ids', async
     for (const w of t.workouts) for (const pe of w.exercises) assert.ok(ids.has(pe.exerciseId), `${t.id}: ${pe.exerciseId}`);
   }
 });
+
+test('workout summary: volume, fun comparisons and personal records', async () => {
+  const { summarizeWorkout } = await import('./progress');
+  const history = [{ userEmail: 'a', date: '2026-12-01', workoutId: 'x', sets: [{ exerciseId: 'leg-press', setIndex: 0, reps: 10, weightKg: 100 }] }];
+  const sets = [
+    { exerciseId: 'leg-press', setIndex: 0, reps: 10, weightKg: 110 },
+    { exerciseId: 'leg-press', setIndex: 1, reps: 10, weightKg: 110 },
+    { exerciseId: 'plank', setIndex: 0, reps: 0, weightKg: 0 },
+  ];
+  const s = summarizeWorkout(sets, history);
+  assert.equal(s.volumeKg, 2200);
+  assert.deepEqual(s.comparisons.find((c) => c.id === 'car'), { id: 'car', label: 'voiture', count: 1.8 });
+  assert.equal(s.comparisons.some((c) => c.id === 'elephant'), false);
+  assert.deepEqual(s.personalRecords, [{ exerciseId: 'leg-press', weightKg: 110, previousKg: 100 }]);
+});

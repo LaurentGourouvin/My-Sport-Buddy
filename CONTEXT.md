@@ -37,6 +37,9 @@ Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
 - **Catalogue de programmes** : 11 programmes prêts à l'emploi par objectif (prise de muscle, force, perte de poids, remise en forme, CrossFit, course, vélo), en salle, à la maison ou en extérieur. « Choisir » le copie dans Mes programmes et l'active en un clic.
 - **Exercices** : musculation en salle (Keepcool), mais aussi CrossFit, course à pied, vélo et cardio.
 - **Programmes perso** : création guidée en 3 étapes (départ, infos, séances). L'utilisateur crée ses séances (exercices, séries, reps, temps de repos), ou part d'une phase du plan 12 mois. Un programme perso peut être « actif » : l'accueil propose alors sa prochaine séance.
+- **Déroulé d'une séance** : « Lancer la séance » (chrono global, état gardé dans le navigateur) → validation des séries → « Séance terminée » → écran de célébration (durée, tonnage, équivalences voitures/motos/sumos…, records) → ressenti (1 à 5), « la prochaine fois » et commentaire, visibles dans Progrès et le calendrier.
+- **Calendrier** : l'utilisateur choisit ses jours d'entraînement ; les séances du programme actif y tournent dans l'ordre, en reprenant après la dernière faite. L'accueil affiche « Aujourd'hui » ou la prochaine séance.
+- **Chrono d'effort** : les exercices dont les reps sont une durée (« 30 s », « 20 min ») ont un bouton qui lance un compte à rebours ; à la fin, la série est validée et le repos démarre.
 - **Chrono de repos** : se lance quand on valide une série, avec le temps de repos défini dans le programme (+/-15 s, pause, vibration et bip à la fin).
 - **Schéma du corps** : chaque exercice montre les muscles principaux (couleur pleine) et secondaires (atténués), face et dos.
 - **Suivi des charges** : on affiche la dernière performance et on suggère +2,5 kg quand toutes les séries atteignent le haut de la fourchette.

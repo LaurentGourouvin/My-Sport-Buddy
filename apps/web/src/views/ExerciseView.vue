@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ArrowLeft, CircleAlert, ListOrdered, PlayCircle, Target, Wrench } from '@lucide/vue';
+import { CircleAlert, ListOrdered, PlayCircle, Target, Wrench } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
+import BackButton from '../components/BackButton.vue';
 import DisciplineIcon from '../components/DisciplineIcon.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import { useTrainingStore } from '../stores/training';
@@ -14,7 +15,7 @@ const ex = computed(() => t.exerciseById(String(route.params.id)));
 
 <template>
   <article v-if="ex">
-    <button class="back" @click="$router.back()"><ArrowLeft :size="18" /> Retour</button>
+    <BackButton fallback="/exercices" />
     <header class="head">
       <span class="eyebrow cat"><DisciplineIcon :discipline="ex.discipline" :size="14" /> {{ ex.discipline }} · {{ ex.category }}</span>
       <h1>{{ ex.name }}</h1>
@@ -62,8 +63,6 @@ const ex = computed(() => t.exerciseById(String(route.params.id)));
 </template>
 
 <style scoped>
-.back { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0; margin-bottom: 1rem; }
-.back:hover { color: var(--text); }
 .head { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
 .cat { display: inline-flex; align-items: center; gap: 0.35rem; }
 .layout { display: grid; gap: 1rem; }

@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { api } from '../services/api';
-import type { CustomProgram, ResolvedWorkout, WorkoutLog } from '../services/types';
+import type { CustomProgram, ResolvedWorkout, WorkoutLog, WorkoutSummary } from '../services/types';
 import { useTrainingStore } from './training';
 
 export const BASE_PROGRAM_ID = 'base';
@@ -34,8 +34,14 @@ export const useProgramsStore = defineStore('programs', () => {
     await load(true);
   }
 
-  async function logWorkout(log: WorkoutLog) {
-    await api('/workouts', { method: 'POST', body: JSON.stringify(log) });
+  async function logWorkout(log: WorkoutLog): Promise<{ log: WorkoutLog; summary: WorkoutSummary }> {
+    const result = await api<{ log: WorkoutLog; summary: WorkoutSummary }>('/workouts', { method: 'POST', body: JSON.stringify(log) });
+    logs.value = await api<WorkoutLog[]>('/workouts');
+    return result;
+  }
+
+  async function saveFeedback(id: string, feedback: Pick<WorkoutLog, 'rating' | 'nextTime' | 'comment'>) {
+    await api(`/workouts/${id}`, { method: 'PATCH', body: JSON.stringify(feedback) });
     logs.value = await api<WorkoutLog[]>('/workouts');
   }
 
@@ -69,5 +75,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, remove, logWorkout, allWorkouts, findWorkout, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, remove, logWorkout, saveFeedback, allWorkouts, findWorkout, lastSets, sessionsThisWeek };
 });

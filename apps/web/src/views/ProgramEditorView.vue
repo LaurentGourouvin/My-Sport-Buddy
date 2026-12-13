@@ -125,7 +125,7 @@ async function save() {
 </script>
 
 <template>
-  <PageHeader eyebrow="Mon programme" :title="isEdit ? 'Modifier le programme' : 'Créer un programme'" />
+  <PageHeader eyebrow="Mon programme" :title="isEdit ? 'Modifier le programme' : 'Créer un programme'" back="/programme" />
 
   <ol v-if="!isEdit" class="steps" aria-label="Étapes">
     <li :class="{ on: step === 'start', done: step !== 'start' }"><span>1</span> Départ</li>

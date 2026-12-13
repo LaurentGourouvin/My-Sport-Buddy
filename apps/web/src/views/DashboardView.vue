@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { CalendarCheck, ChevronRight, Clock, Drumstick, Flame, Play, Scale, Target } from '@lucide/vue';
+import { CalendarCheck, CalendarDays, Check, ChevronRight, Clock, Drumstick, Flame, Moon, Play, Scale, Settings, Target } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import StatTile from '../components/StatTile.vue';
-import { estimateMinutes, useActiveProgram } from '../composables/useActiveProgram';
+import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
+import { WEEKDAYS, WEEKDAYS_LONG, weekday } from '../services/schedule';
+import { useSessionStore } from '../stores/session';
 import { useAuthStore } from '../stores/auth';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
@@ -11,7 +13,27 @@ import { useTrainingStore } from '../stores/training';
 const auth = useAuthStore();
 const t = useTrainingStore();
 const programs = useProgramsStore();
-const { active, nextWorkout } = useActiveProgram();
+const { active } = useActiveProgram();
+const session = useSessionStore();
+
+// Planning : 7 prochains jours (bandeau) et 14 prochains jours (séance du jour / prochaine séance).
+const week = usePlan(() => new Date(), () => 7);
+const upcoming = usePlan(() => new Date(), () => 14);
+const todayPlan = computed(() => upcoming.value[0]);
+const nextPlanned = computed(() => upcoming.value.find((d) => d.planned) ?? null);
+const nextWorkout = computed(() => nextPlanned.value?.planned ?? active.value?.workouts[0] ?? null);
+const heroTitle = computed(() => {
+  if (todayPlan.value?.planned) return "Aujourd'hui";
+  if (todayPlan.value?.done.length) return "C'est fait pour aujourd'hui";
+  return "Repos aujourd'hui";
+});
+const nextDayLabel = computed(() => {
+  const d = nextPlanned.value;
+  if (!d || d.isToday) return '';
+  const date = new Date(`${d.date}T12:00:00`);
+  const diff = Math.round((date.getTime() - new Date().setHours(12, 0, 0, 0)) / 86400000);
+  return diff === 1 ? 'demain' : WEEKDAYS_LONG[weekday(date)];
+});
 
 onMounted(async () => {
   await Promise.all([t.loadCatalog(), t.loadDashboard(), programs.load()]);
@@ -41,21 +63,31 @@ const nextMuscles = computed(() => {
 </script>
 
 <template>
-  <header class="hello">
-    <p class="eyebrow">{{ todayLabel }}</p>
-    <h1>Salut {{ firstName }}</h1>
+  <header class="hello row between">
+    <div>
+      <p class="eyebrow">{{ todayLabel }}</p>
+      <h1>Salut {{ firstName }}</h1>
+    </div>
+    <RouterLink to="/reglages" class="icon-btn settings-btn" aria-label="Réglages"><Settings :size="18" /></RouterLink>
   </header>
 
   <section v-if="active && nextWorkout" class="hero">
     <div class="hero-text">
       <span class="chip chip-accent">{{ active.custom ? 'Mon programme' : `Mois ${month} / 12` }} · {{ active.name }}</span>
-      <p class="eyebrow next">Prochaine séance</p>
+      <p class="eyebrow next row">
+        <Check v-if="todayPlan?.done.length && !todayPlan?.planned" :size="14" />
+        <Moon v-else-if="!todayPlan?.planned" :size="14" />
+        {{ heroTitle }}<template v-if="nextDayLabel"> · prochaine séance {{ nextDayLabel }}</template>
+      </p>
       <h2 class="display">{{ nextWorkout.name }}</h2>
       <div class="row wrap meta">
         <span class="row"><Flame :size="16" /> {{ nextWorkout.exercises.length }} exercice{{ nextWorkout.exercises.length > 1 ? 's' : '' }}</span>
         <span class="row"><Clock :size="16" /> ~{{ estimateMinutes(nextWorkout) }} min</span>
       </div>
-      <RouterLink :to="`/seance/${active.programId}/${nextWorkout.id}`" class="btn go"><Play :size="18" /> Commencer</RouterLink>
+      <RouterLink v-if="session.active" :to="`/seance/${session.active.key}`" class="btn go"><Play :size="18" /> Reprendre la séance en cours</RouterLink>
+      <RouterLink v-else :to="`/seance/${active.programId}/${nextWorkout.id}`" class="btn go">
+        <Play :size="18" /> {{ todayPlan?.planned ? 'Lancer la séance' : 'Voir la séance' }}
+      </RouterLink>
       <div class="row wrap others">
         <RouterLink
           v-for="w in active.workouts.filter((x) => x.id !== nextWorkout?.id)"
@@ -67,6 +99,20 @@ const nextMuscles = computed(() => {
     </div>
     <MuscleMap :primary="nextMuscles.primary" :secondary="nextMuscles.secondary" class="hero-map" />
   </section>
+
+  <RouterLink to="/calendrier" class="card weekstrip" aria-label="Ouvrir le calendrier">
+    <div class="row between ws-head">
+      <span class="row"><CalendarDays :size="18" class="accent" /><strong class="display">Mes 7 prochains jours</strong></span>
+      <span class="small link">Calendrier <ChevronRight :size="16" /></span>
+    </div>
+    <div class="ws-days">
+      <div v-for="d in week" :key="d.date" class="ws-day" :class="{ today: d.isToday, done: d.done.length, planned: d.planned }">
+        <span class="ws-name">{{ d.isToday ? 'Auj.' : WEEKDAYS[weekday(new Date(`${d.date}T12:00:00`))] }}</span>
+        <span class="ws-dot"><Check v-if="d.done.length" :size="14" :stroke-width="3" /><template v-else>{{ Number(d.date.slice(8)) }}</template></span>
+        <span class="ws-lbl">{{ d.done.length ? 'fait' : d.planned ? d.planned.name : '' }}</span>
+      </div>
+    </div>
+  </RouterLink>
 
   <section class="tiles">
     <StatTile :icon="Scale" label="Poids" :value="lastWeight ?? '—'" unit="kg" :hint="lastWeight ? undefined : 'Ajoute ta 1re pesée'" />
@@ -98,7 +144,20 @@ const nextMuscles = computed(() => {
 </template>
 
 <style scoped>
-.hello { margin-bottom: 1.25rem; }
+.hello { margin-bottom: 1.25rem; align-items: flex-start; }
+@media (min-width: 1024px) { .settings-btn { display: none; } }
+.accent { color: var(--accent); }
+.weekstrip { display: grid; gap: 0.75rem; margin-bottom: 1rem; color: var(--text); }
+.weekstrip:hover { border-color: var(--accent); }
+.ws-head .row { gap: 0.5rem; }
+.ws-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.ws-day { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+.ws-name { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.ws-dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); font-weight: 700; font-size: 0.85rem; }
+.ws-day.planned .ws-dot { border: 2px solid var(--accent); }
+.ws-day.done .ws-dot { background: var(--gradient); color: var(--on-accent); }
+.ws-day.today .ws-name { color: var(--accent); }
+.ws-lbl { font-size: 0.62rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hello .eyebrow { text-transform: capitalize; }
 .hero {
   position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 120px; gap: 1rem; align-items: center;

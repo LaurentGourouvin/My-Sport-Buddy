@@ -21,7 +21,10 @@ export class TypeOrmWeightRepository implements WeightRepository {
 export class TypeOrmWorkoutLogRepository implements WorkoutLogRepository {
   constructor(@InjectRepository(WorkoutLogEntity) private readonly repo: Repository<WorkoutLogEntity>) {}
   findByUser(userEmail: string): Promise<WorkoutLog[]> {
-    return this.repo.find({ where: { userEmail }, order: { date: 'DESC' } });
+    return this.repo.find({ where: { userEmail }, order: { date: 'DESC', createdAt: 'DESC' } });
+  }
+  findOne(userEmail: string, id: string): Promise<WorkoutLog | null> {
+    return this.repo.findOne({ where: { userEmail, id } });
   }
   save(log: WorkoutLog): Promise<WorkoutLog> {
     return this.repo.save(this.repo.create(log));
