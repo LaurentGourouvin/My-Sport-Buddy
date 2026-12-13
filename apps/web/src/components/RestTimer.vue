@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { Flame, Pause, Play, Timer, X } from '@lucide/vue';
 import { computed } from 'vue';
 import { formatClock } from '../services/format';
@@ -6,6 +7,7 @@ import { useTimerStore } from '../stores/timer';
 
 defineProps<{ raised?: boolean }>();
 const timer = useTimerStore();
+const { t } = useI18n();
 const R = 26;
 const C = 2 * Math.PI * R;
 const dash = computed(() => `${C * timer.ratio} ${C}`);
@@ -21,19 +23,19 @@ const dash = computed(() => `${C * timer.ratio} ${C}`);
       <div class="info">
         <span class="label">
           <Flame v-if="timer.mode === 'work'" :size="14" /><Timer v-else :size="14" />
-          {{ timer.finished ? (timer.mode === 'work' ? 'Bravo, c\'est fini' : 'Repos terminé') : timer.label }}
+          {{ timer.finished ? t(timer.mode === 'work' ? 'timer.workDone' : 'timer.restDone') : timer.label }}
         </span>
-        <span class="clock">{{ timer.finished ? (timer.mode === 'work' ? 'OK !' : 'GO !') : formatClock(timer.remaining) }}</span>
+        <span class="clock">{{ timer.finished ? t(timer.mode === 'work' ? 'timer.ok' : 'timer.go') : formatClock(timer.remaining) }}</span>
       </div>
       <div class="controls">
         <template v-if="!timer.finished">
-          <button class="icon-btn" aria-label="Retirer 15 secondes" @click="timer.add(-15)">−15</button>
-          <button class="icon-btn" aria-label="Ajouter 15 secondes" @click="timer.add(15)">+15</button>
-          <button class="icon-btn" :aria-label="timer.paused ? 'Reprendre' : 'Pause'" @click="timer.togglePause()">
+          <button class="icon-btn" :aria-label="t('timer.minus15')" @click="timer.add(-15)">−15</button>
+          <button class="icon-btn" :aria-label="t('timer.plus15')" @click="timer.add(15)">+15</button>
+          <button class="icon-btn" :aria-label="t(timer.paused ? 'timer.resume' : 'timer.pause')" @click="timer.togglePause()">
             <Play v-if="timer.paused" :size="18" /><Pause v-else :size="18" />
           </button>
         </template>
-        <button class="icon-btn" aria-label="Fermer le chrono" @click="timer.stop()"><X :size="18" /></button>
+        <button class="icon-btn" :aria-label="t('timer.close')" @click="timer.stop()"><X :size="18" /></button>
       </div>
     </aside>
   </Transition>

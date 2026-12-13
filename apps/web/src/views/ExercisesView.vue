@@ -1,53 +1,45 @@
 <script setup lang="ts">
 import { Search, SearchX } from '@lucide/vue';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DisciplineIcon from '../components/DisciplineIcon.vue';
 import ExerciseCard from '../components/ExerciseCard.vue';
 import PageHeader from '../components/PageHeader.vue';
+import { useExerciseFilter } from '../composables/useExerciseFilter';
 import { DISCIPLINES } from '../services/catalog';
+import { enumLabel } from '../services/labels';
 import { useTrainingStore } from '../stores/training';
 
-const t = useTrainingStore();
-onMounted(() => t.loadCatalog());
-
-const search = ref('');
-const muscle = ref('');
-const discipline = ref('');
-const muscles = computed(() => [...new Set(t.exercises.flatMap((e) => e.primaryMuscles))].sort());
-const filtered = computed(() =>
-  t.exercises.filter(
-    (e) =>
-      (!muscle.value || e.primaryMuscles.includes(muscle.value) || e.secondaryMuscles.includes(muscle.value)) &&
-      (!discipline.value || e.discipline === discipline.value) &&
-      (!search.value || `${e.name} ${e.equipment}`.toLowerCase().includes(search.value.toLowerCase())),
-  ),
-);
+const training = useTrainingStore();
+const { t } = useI18n();
+onMounted(() => training.loadCatalog());
+const { search, muscle, discipline, muscles, filtered } = useExerciseFilter(computed(() => training.exercises), { includeSecondary: true });
 </script>
 
 <template>
-  <PageHeader eyebrow="Bibliothèque" title="Exercices" :subtitle="`${t.exercises.length} exercices : musculation en salle, CrossFit, course à pied, vélo et cardio.`" />
+  <PageHeader :eyebrow="t('exercises.eyebrow')" :title="t('exercises.title')" :subtitle="t('exercises.subtitle', { n: training.exercises.length })" />
 
   <div class="filters">
     <div class="search">
       <Search :size="18" />
-      <input v-model="search" type="search" placeholder="Presse, poulie, curl…" aria-label="Rechercher un exercice" />
+      <input v-model="search" type="search" :placeholder="t('exercises.searchPlaceholder')" :aria-label="t('exercises.searchLabel')" />
     </div>
-    <select v-model="muscle" aria-label="Filtrer par muscle">
-      <option value="">Tous les muscles</option>
-      <option v-for="m in muscles" :key="m" :value="m">{{ m }}</option>
+    <select v-model="muscle" :aria-label="t('exercises.muscleFilter')">
+      <option value="">{{ t('picker.allMuscles') }}</option>
+      <option v-for="m in muscles" :key="m" :value="m">{{ enumLabel('muscle', m) }}</option>
     </select>
   </div>
   <div class="row wrap cats">
-    <button class="chip" :class="{ on: !discipline }" @click="discipline = ''">Tout ({{ t.exercises.length }})</button>
-    <button v-for="d in DISCIPLINES" :key="d.id" class="chip" :class="{ on: discipline === d.id }" @click="discipline = d.id">
-      <DisciplineIcon :discipline="d.id" :size="14" /> {{ d.label }}
+    <button class="chip" :class="{ on: !discipline }" @click="discipline = ''">{{ t('exercises.allCount', { n: training.exercises.length }) }}</button>
+    <button v-for="d in DISCIPLINES" :key="d" class="chip" :class="{ on: discipline === d }" @click="discipline = d">
+      <DisciplineIcon :discipline="d" :size="14" /> {{ enumLabel('discipline', d) }}
     </button>
   </div>
 
   <div v-if="filtered.length" class="grid grid-2">
     <ExerciseCard v-for="e in filtered" :key="e.id" :exercise="e" />
   </div>
-  <div v-else class="card empty"><SearchX :size="32" /><p>Aucun exercice ne correspond.</p></div>
+  <div v-else class="card empty"><SearchX :size="32" /><p>{{ t('exercises.none') }}</p></div>
 </template>
 
 <style scoped>

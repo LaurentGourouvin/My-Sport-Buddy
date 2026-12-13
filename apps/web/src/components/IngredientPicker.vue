@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { ArrowLeft, Check, Info, PackagePlus, Plus, Search, Star, X } from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { fmt, macrosFor, type Ingredient } from '../services/recipes';
@@ -6,6 +7,8 @@ import { useRecipesStore } from '../stores/recipes';
 
 const emit = defineEmits<{ pick: [ingredient: Ingredient, grams: number]; close: [] }>();
 const store = useRecipesStore();
+const { t } = useI18n();
+const per100 = (i: Ingredient) => t('ingredient.per100', { kcal: fmt(i.per100g.kcal), protein: fmt(i.per100g.protein) });
 
 type Step = 'browse' | 'quantity' | 'create';
 const step = ref<Step>('browse');
@@ -63,8 +66,8 @@ function startCreate() {
 }
 
 function customProblem(): string {
-  if (!custom.name.trim()) return 'Donne un nom à ton ingrédient.';
-  if (custom.protein + custom.carbs + custom.fat > 100) return 'Protéines + glucides + lipides ne peuvent pas dépasser 100 g.';
+  if (!custom.name.trim()) return t('ingredient.errName');
+  if (custom.protein + custom.carbs + custom.fat > 100) return t('ingredient.errMacros');
   return '';
 }
 
@@ -77,65 +80,65 @@ async function saveCustom() {
     });
     await choose(created);
   } catch {
-    custom.error = 'Enregistrement impossible. Vérifie les valeurs.';
+    custom.error = t('ingredient.errSave');
   }
 }
 </script>
 
 <template>
   <div class="overlay" @click.self="emit('close')" @keydown.esc="emit('close')">
-    <dialog open class="sheet" aria-label="Ajouter un ingrédient">
+    <dialog open class="sheet" :aria-label="t('ingredient.add')">
       <!-- 1. Chercher -->
       <template v-if="step === 'browse'">
         <header class="row between">
-          <h2>Ajouter un ingrédient</h2>
-          <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+          <h2>{{ t('ingredient.add') }}</h2>
+          <button class="icon-btn" :aria-label="t('common.close')" @click="emit('close')"><X :size="18" /></button>
         </header>
         <div class="search">
           <Search :size="18" />
-          <label for="ing-search" class="sr-only">Rechercher un aliment</label>
-          <input id="ing-search" ref="searchInput" v-model="query" type="search" placeholder="Poulet, riz, flocons d'avoine…" />
+          <label for="ing-search" class="sr-only">{{ t('ingredient.searchLabel') }}</label>
+          <input id="ing-search" ref="searchInput" v-model="query" type="search" :placeholder="t('ingredient.searchPlaceholder')" />
         </div>
         <div class="list">
           <template v-if="searching">
-            <p v-if="!loading && !results.length" class="muted small hint">Aucun aliment trouvé pour « {{ query }} ».</p>
+            <p v-if="!loading && !results.length" class="muted small hint">{{ t('ingredient.none', { q: query }) }}</p>
             <button v-for="i in results" :key="i.id" class="item" @click="choose(i)">
               <span class="txt">
                 <strong>{{ i.name }}</strong>
-                <span class="muted small">{{ fmt(i.per100g.kcal) }} kcal · {{ fmt(i.per100g.protein) }} g prot. / 100 g</span>
+                <span class="muted small">{{ per100(i) }}</span>
               </span>
-              <Star v-if="i.source === 'custom'" :size="16" class="mine" aria-label="Mon ingrédient" />
+              <Star v-if="i.source === 'custom'" :size="16" class="mine" :aria-label="t('ingredient.mine')" />
               <Plus :size="20" class="plus" />
             </button>
           </template>
           <template v-else-if="store.shortcuts">
             <template v-if="store.shortcuts.mine.length">
-              <p class="eyebrow">Mes ingrédients</p>
+              <p class="eyebrow">{{ t('ingredient.mineTitle') }}</p>
               <button v-for="i in store.shortcuts.mine" :key="i.id" class="item" @click="choose(i)">
-                <span class="txt"><strong>{{ i.name }}</strong><span class="muted small">{{ fmt(i.per100g.kcal) }} kcal · {{ fmt(i.per100g.protein) }} g prot. / 100 g</span></span>
+                <span class="txt"><strong>{{ i.name }}</strong><span class="muted small">{{ per100(i) }}</span></span>
                 <Plus :size="20" class="plus" />
               </button>
             </template>
-            <p class="eyebrow">Aliments courants</p>
+            <p class="eyebrow">{{ t('ingredient.common') }}</p>
             <button v-for="i in store.shortcuts.common" :key="i.id" class="item" @click="choose(i)">
-              <span class="txt"><strong>{{ i.name }}</strong><span class="muted small">{{ fmt(i.per100g.kcal) }} kcal · {{ fmt(i.per100g.protein) }} g prot. / 100 g</span></span>
+              <span class="txt"><strong>{{ i.name }}</strong><span class="muted small">{{ per100(i) }}</span></span>
               <Plus :size="20" class="plus" />
             </button>
           </template>
         </div>
         <footer class="foot">
-          <button class="btn btn-ghost btn-block" @click="startCreate"><PackagePlus :size="18" /> Créer un ingrédient</button>
-          <p class="muted small center">Introuvable ? Whey, produit du commerce : recopie son étiquette.</p>
-          <p v-if="store.shortcuts" class="muted source">Valeurs pour 100 g : {{ store.shortcuts.source.label }} ({{ store.shortcuts.source.licence }}).</p>
+          <button class="btn btn-ghost btn-block" @click="startCreate"><PackagePlus :size="18" /> {{ t('ingredient.create') }}</button>
+          <p class="muted small center">{{ t('ingredient.notFound') }}</p>
+          <p v-if="store.shortcuts" class="muted source">{{ t('ingredient.source', { label: store.shortcuts.source.label, licence: store.shortcuts.source.licence }) }}</p>
         </footer>
       </template>
 
       <!-- 2. Quantité -->
       <template v-else-if="step === 'quantity' && chosen">
         <header class="row between">
-          <button class="icon-btn" aria-label="Retour" @click="step = 'browse'"><ArrowLeft :size="18" /></button>
-          <h2 class="grow">Quantité</h2>
-          <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+          <button class="icon-btn" :aria-label="t('common.back')" @click="step = 'browse'"><ArrowLeft :size="18" /></button>
+          <h2 class="grow">{{ t('ingredient.quantity') }}</h2>
+          <button class="icon-btn" :aria-label="t('common.close')" @click="emit('close')"><X :size="18" /></button>
         </header>
         <div class="qty stack">
           <div>
@@ -143,7 +146,7 @@ async function saveCustom() {
             <p class="muted small">{{ chosen.category }}</p>
           </div>
           <div>
-            <label for="grams">Poids en grammes</label>
+            <label for="grams">{{ t('ingredient.grams') }}</label>
             <div class="grams">
               <input id="grams" ref="gramsInput" v-model.number="grams" type="number" inputmode="numeric" min="1" max="5000" @keyup.enter="confirm" />
               <span>g</span>
@@ -154,33 +157,33 @@ async function saveCustom() {
           </div>
           <div v-if="preview" class="preview">
             <div><strong>{{ fmt(preview.kcal) }}</strong><span>kcal</span></div>
-            <div><strong>{{ fmt(preview.protein) }}</strong><span>prot. (g)</span></div>
-            <div><strong>{{ fmt(preview.carbs) }}</strong><span>gluc. (g)</span></div>
-            <div><strong>{{ fmt(preview.fat) }}</strong><span>lip. (g)</span></div>
+            <div><strong>{{ fmt(preview.protein) }}</strong><span>{{ t('ingredient.proteinG') }}</span></div>
+            <div><strong>{{ fmt(preview.carbs) }}</strong><span>{{ t('ingredient.carbsG') }}</span></div>
+            <div><strong>{{ fmt(preview.fat) }}</strong><span>{{ t('ingredient.fatG') }}</span></div>
           </div>
-          <p class="notice small"><Info :size="16" /> Pèse l'aliment dans l'état indiqué (cru, cuit, égoutté) : les valeurs changent beaucoup à la cuisson.</p>
+          <p class="notice small"><Info :size="16" /> {{ t('ingredient.weighHint') }}</p>
         </div>
-        <button class="btn btn-block" :disabled="!grams || grams <= 0" @click="confirm"><Check :size="18" /> Ajouter à la recette</button>
+        <button class="btn btn-block" :disabled="!grams || grams <= 0" @click="confirm"><Check :size="18" /> {{ t('ingredient.addToRecipe') }}</button>
       </template>
 
       <!-- 3. Ingrédient perso -->
       <template v-else-if="step === 'create'">
         <header class="row between">
-          <button class="icon-btn" aria-label="Retour" @click="step = 'browse'"><ArrowLeft :size="18" /></button>
-          <h2 class="grow">Nouvel ingrédient</h2>
-          <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+          <button class="icon-btn" :aria-label="t('common.back')" @click="step = 'browse'"><ArrowLeft :size="18" /></button>
+          <h2 class="grow">{{ t('ingredient.newTitle') }}</h2>
+          <button class="icon-btn" :aria-label="t('common.close')" @click="emit('close')"><X :size="18" /></button>
         </header>
         <form class="stack create" @submit.prevent="saveCustom">
-          <p class="muted small">Recopie le tableau nutritionnel de l'emballage, colonne « pour 100 g ».</p>
-          <div><label for="cname">Nom</label><input id="cname" v-model="custom.name" maxlength="120" placeholder="Ex. Whey isolate vanille" /></div>
+          <p class="muted small">{{ t('ingredient.labelHint') }}</p>
+          <div><label for="cname">{{ t('ingredient.name') }}</label><input id="cname" v-model="custom.name" maxlength="120" :placeholder="t('ingredient.namePlaceholder')" /></div>
           <div class="grid4">
-            <div><label for="ck">Énergie (kcal)</label><input id="ck" v-model.number="custom.kcal" type="number" inputmode="decimal" step="0.1" min="0" max="900" /></div>
-            <div><label for="cp">Protéines (g)</label><input id="cp" v-model.number="custom.protein" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
-            <div><label for="cc">Glucides (g)</label><input id="cc" v-model.number="custom.carbs" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
-            <div><label for="cf">Lipides (g)</label><input id="cf" v-model.number="custom.fat" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+            <div><label for="ck">{{ t('ingredient.energy') }}</label><input id="ck" v-model.number="custom.kcal" type="number" inputmode="decimal" step="0.1" min="0" max="900" /></div>
+            <div><label for="cp">{{ t('ingredient.protein') }}</label><input id="cp" v-model.number="custom.protein" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+            <div><label for="cc">{{ t('ingredient.carbs') }}</label><input id="cc" v-model.number="custom.carbs" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+            <div><label for="cf">{{ t('ingredient.fat') }}</label><input id="cf" v-model.number="custom.fat" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
           </div>
           <p v-if="custom.error" class="notice small">{{ custom.error }}</p>
-          <button class="btn btn-block" type="submit"><Check :size="18" /> Enregistrer et choisir la quantité</button>
+          <button class="btn btn-block" type="submit"><Check :size="18" /> {{ t('ingredient.saveAndChoose') }}</button>
         </form>
       </template>
     </dialog>

@@ -1,37 +1,40 @@
 <script setup lang="ts">
 import { CircleAlert, ListOrdered, PlayCircle, Target, Wrench } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import BackButton from '../components/BackButton.vue';
 import DisciplineIcon from '../components/DisciplineIcon.vue';
 import MuscleMap from '../components/MuscleMap.vue';
+import { enumLabel } from '../services/labels';
 import { useTrainingStore } from '../stores/training';
 
 const route = useRoute();
-const t = useTrainingStore();
-onMounted(() => t.loadCatalog());
-const ex = computed(() => t.exerciseById(String(route.params.id)));
+const training = useTrainingStore();
+const { t } = useI18n();
+onMounted(() => training.loadCatalog());
+const ex = computed(() => training.exerciseById(String(route.params.id)));
 </script>
 
 <template>
   <article v-if="ex">
     <BackButton fallback="/exercices" />
     <header class="head">
-      <span class="eyebrow cat"><DisciplineIcon :discipline="ex.discipline" :size="14" /> {{ ex.discipline }} · {{ ex.category }}</span>
+      <span class="eyebrow cat"><DisciplineIcon :discipline="ex.discipline" :size="14" /> {{ enumLabel('discipline', ex.discipline) }} · {{ enumLabel('category', ex.category) }}</span>
       <h1>{{ ex.name }}</h1>
       <p class="row muted"><Wrench :size="16" /> {{ ex.equipment }}</p>
     </header>
 
     <div class="layout">
       <section class="card muscles">
-        <div class="card-title"><Target :size="18" /><h2>Muscles travaillés</h2></div>
+        <div class="card-title"><Target :size="18" /><h2>{{ t('exercises.muscles') }}</h2></div>
         <MuscleMap :primary="ex.primaryMuscles" :secondary="ex.secondaryMuscles" />
         <div class="legend">
-          <div><span class="dot primary" /> Principaux</div>
-          <div class="row wrap"><span v-for="m in ex.primaryMuscles" :key="m" class="chip chip-accent">{{ m }}</span></div>
+          <div><span class="dot primary" /> {{ t('exercises.primary') }}</div>
+          <div class="row wrap"><span v-for="m in ex.primaryMuscles" :key="m" class="chip chip-accent">{{ enumLabel('muscle', m) }}</span></div>
           <template v-if="ex.secondaryMuscles.length">
-            <div><span class="dot secondary" /> Secondaires</div>
-            <div class="row wrap"><span v-for="m in ex.secondaryMuscles" :key="m" class="chip">{{ m }}</span></div>
+            <div><span class="dot secondary" /> {{ t('exercises.secondary') }}</div>
+            <div class="row wrap"><span v-for="m in ex.secondaryMuscles" :key="m" class="chip">{{ enumLabel('muscle', m) }}</span></div>
           </template>
         </div>
       </section>
@@ -46,15 +49,15 @@ const ex = computed(() => t.exerciseById(String(route.params.id)));
         </div>
         <a v-else :href="ex.video.searchUrl" target="_blank" rel="noopener" class="video-link">
           <PlayCircle :size="40" />
-          <span><strong>Voir la démonstration</strong><span class="muted small">Vidéo de {{ ex.video.channel }} sur YouTube</span></span>
+          <span><strong>{{ t('exercises.watchDemo') }}</strong><span class="muted small">{{ t('exercises.videoBy', { channel: ex.video.channel }) }}</span></span>
         </a>
 
         <section class="card">
-          <div class="card-title"><ListOrdered :size="18" /><h2>Comment faire</h2></div>
+          <div class="card-title"><ListOrdered :size="18" /><h2>{{ t('exercises.howTo') }}</h2></div>
           <ol class="steps"><li v-for="s in ex.instructions" :key="s">{{ s }}</li></ol>
         </section>
         <section class="card">
-          <div class="card-title"><CircleAlert :size="18" /><h2>Erreurs fréquentes</h2></div>
+          <div class="card-title"><CircleAlert :size="18" /><h2>{{ t('exercises.mistakes') }}</h2></div>
           <ul class="mistakes"><li v-for="m in ex.commonMistakes" :key="m">{{ m }}</li></ul>
         </section>
       </div>

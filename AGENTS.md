@@ -5,7 +5,15 @@ Lire aussi `CONTEXT.md` (métier) et `SKILLS.md` (recettes pas à pas).
 
 ## Langue
 - Code, noms de variables, commits : **anglais**.
-- Textes affichés à l'utilisateur, docs, contenu des exercices : **français**.
+- Textes affichés à l'utilisateur, docs, contenu des exercices : **français** à la source.
+- L'interface existe en **français, anglais, italien** (vue-i18n). Aucun texte en dur dans les composants :
+  - clés dans `apps/web/src/locales/{fr,en,it}.json` (mêmes clés dans les 3 fichiers, regroupées par écran : `dashboard.*`, `calendar.*`…, partagées dans `common.*`) ;
+  - `const { t } = useI18n()` dans les composants, `i18n.global.t` dans les services ;
+  - pluriels : `"{n} séance | {n} séances"` + `t('clé', n)` (en français, 0 est au singulier) ;
+  - dates/nombres : `formatDate`, `formatNumber` de `src/i18n` (jamais `toLocaleDateString('fr-FR')`), jours : `weekdayName`, `relativeDay` (`services/schedule.ts`) ;
+  - valeurs venant des données (« prise de muscle », « vélo », muscles…) : on garde la valeur comme id et on affiche `enumLabel(kind, valeur)` (`services/labels.ts`, clés `enum.*`).
+  - le français est dans le bundle, l'anglais et l'italien sont chargés à la demande ; l'API reçoit `Accept-Language`.
+- Messages d'encouragement (`encouragements.json`) : variables `{m|f}` (accord), `{objectif}` (poids visé), `{prenom}` ; ajouter les nouveaux messages **à la fin** (les ids suivent l'ordre du fichier).
 
 ## Stack
 | Couche | Techno |

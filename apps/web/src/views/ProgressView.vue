@@ -1,25 +1,27 @@
 <script setup lang="ts">
-import {
-  CalendarCheck, Clock, Dumbbell, FaceAngry, FaceGrinning, FaceNeutral, FaceSlightlyFrowning, FaceSlightlySmiling,
-  ChevronRight, History, LineChart, MessageSquareText, Scale, Weight,
-} from '@lucide/vue';
+import { CalendarCheck, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import BarChart from '../components/BarChart.vue';
 import PageHeader from '../components/PageHeader.vue';
 import RecapModal from '../components/RecapModal.vue';
 import StatTile from '../components/StatTile.vue';
 import WeightChart from '../components/WeightChart.vue';
+import { formatDate, formatNumber } from '../i18n';
+import { RATING_ICONS } from '../services/feedback';
 import { formatClock } from '../services/format';
+import { enumLabel } from '../services/labels';
 import { addDays, isoDate, startOfWeek } from '../services/schedule';
 import type { WorkoutLog } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
-const t = useTrainingStore();
+const { t } = useI18n();
+const training = useTrainingStore();
 const programs = useProgramsStore();
 const tab = ref<'sessions' | 'weight'>('sessions');
 const recapId = ref<string | null>(null);
-onMounted(() => Promise.all([t.loadDashboard(), t.loadCatalog(), programs.load()]));
+onMounted(() => Promise.all([training.loadDashboard(), training.loadCatalog(), programs.load()]));
 
 // ---------- Séances ----------
 const volumeOf = (l: WorkoutLog) => Math.round(l.sets.reduce((v, s) => v + s.weightKg * s.reps, 0));
@@ -37,83 +39,83 @@ const perWeek = computed(() => {
     const to = isoDate(addDays(from, 6));
     const f = isoDate(from);
     return {
-      label: from.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }),
+      label: formatDate(from, { day: 'numeric', month: 'short' }),
       value: logs.value.filter((l) => l.date >= f && l.date <= to).length,
       highlight: i === 7,
-      title: `Semaine du ${from.toLocaleDateString('fr-FR')}`,
+      title: t('progress.weekOf', { date: formatDate(from) }),
     };
   });
 });
 const volumeBars = computed(() =>
   [...logs.value].slice(0, 10).reverse().map((l, i, arr) => ({
-    label: new Date(`${l.date}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'numeric' }),
+    label: formatDate(l.date, { day: 'numeric', month: 'numeric' }),
     value: volumeOf(l),
     highlight: i === arr.length - 1,
-    title: `${l.workoutName ?? ''} · ${volumeOf(l).toLocaleString('fr-FR')} kg`,
+    title: `${programs.logName(l)} · ${fmtKg(volumeOf(l))}`,
   })),
 );
-const fmtKg = (n: number) => (n >= 10000 ? `${(n / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} t` : `${n.toLocaleString('fr-FR')} kg`);
-const FACES = [FaceAngry, FaceSlightlyFrowning, FaceNeutral, FaceSlightlySmiling, FaceGrinning];
-const workoutName = (l: WorkoutLog) => l.workoutName ?? programs.allWorkouts.find((w) => w.key === l.workoutId)?.workout.name ?? 'Séance';
-const dateLabel = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+function fmtKg(n: number) {
+  return n >= 10000 ? t('progress.tons', { n: formatNumber(n / 1000) }) : t('common.kg', { n: formatNumber(n, 0) });
+}
+const dateLabel = (d: string) => formatDate(d, { weekday: 'short', day: 'numeric', month: 'short' });
 
 // ---------- Poids ----------
 const date = ref(new Date().toISOString().slice(0, 10));
 const weight = ref<number | null>(null);
 async function add() {
   if (!weight.value) return;
-  await t.addWeight(date.value, weight.value);
+  await training.addWeight(date.value, weight.value);
   weight.value = null;
 }
 </script>
 
 <template>
-  <PageHeader eyebrow="Suivi" title="Progression" subtitle="Tes séances, ton tonnage et ton poids, semaine après semaine." />
+  <PageHeader :eyebrow="t('progress.eyebrow')" :title="t('progress.title')" :subtitle="t('progress.subtitle')" />
 
   <div class="tabs" role="tablist">
-    <button role="tab" :aria-selected="tab === 'sessions'" :class="{ on: tab === 'sessions' }" @click="tab = 'sessions'"><Dumbbell :size="16" /> Séances</button>
-    <button role="tab" :aria-selected="tab === 'weight'" :class="{ on: tab === 'weight' }" @click="tab = 'weight'"><Scale :size="16" /> Poids</button>
+    <button role="tab" :aria-selected="tab === 'sessions'" :class="{ on: tab === 'sessions' }" @click="tab = 'sessions'"><Dumbbell :size="16" /> {{ t('progress.tab.sessions') }}</button>
+    <button role="tab" :aria-selected="tab === 'weight'" :class="{ on: tab === 'weight' }" @click="tab = 'weight'"><Scale :size="16" /> {{ t('progress.tab.weight') }}</button>
   </div>
 
   <template v-if="tab === 'sessions'">
     <section class="tiles">
-      <StatTile :icon="CalendarCheck" label="Séances" :value="logs.length" :hint="`${thisMonth} ce mois-ci`" />
-      <StatTile :icon="Weight" label="Tonnage total" :value="fmtKg(totalVolume)" />
-      <StatTile :icon="Clock" label="Temps d'entraînement" :value="`${Math.floor(totalMinutes / 60)} h ${String(totalMinutes % 60).padStart(2, '0')}`" />
-      <StatTile :icon="Dumbbell" label="Séries" :value="logs.reduce((n, l) => n + l.sets.length, 0)" />
+      <StatTile :icon="CalendarCheck" :label="t('progress.sessions')" :value="logs.length" :hint="t('progress.thisMonth', { n: thisMonth })" />
+      <StatTile :icon="Weight" :label="t('progress.totalVolume')" :value="fmtKg(totalVolume)" />
+      <StatTile :icon="Clock" :label="t('progress.trainingTime')" :value="t('progress.hours', { h: Math.floor(totalMinutes / 60), m: String(totalMinutes % 60).padStart(2, '0') })" />
+      <StatTile :icon="Dumbbell" :label="t('progress.sets')" :value="logs.reduce((n, l) => n + l.sets.length, 0)" />
     </section>
 
     <div class="grid grid-2">
       <section class="card">
-        <div class="card-title"><CalendarCheck :size="18" /><h2>Séances par semaine</h2></div>
+        <div class="card-title"><CalendarCheck :size="18" /><h2>{{ t('progress.perWeek') }}</h2></div>
         <BarChart :bars="perWeek" />
       </section>
       <section class="card">
-        <div class="card-title"><Weight :size="18" /><h2>Tonnage par séance</h2></div>
+        <div class="card-title"><Weight :size="18" /><h2>{{ t('progress.volumePerSession') }}</h2></div>
         <BarChart v-if="volumeBars.length" :bars="volumeBars" unit=" kg" />
-        <p v-else class="muted">Termine une séance pour voir ton tonnage.</p>
+        <p v-else class="muted">{{ t('progress.volumeEmpty') }}</p>
       </section>
     </div>
 
     <section class="card history">
-      <div class="card-title"><History :size="18" /><h2>Historique</h2></div>
-      <p v-if="!logs.length" class="muted">Aucune séance enregistrée pour l'instant.</p>
+      <div class="card-title"><History :size="18" /><h2>{{ t('progress.history') }}</h2></div>
+      <p v-if="!logs.length" class="muted">{{ t('progress.historyEmpty') }}</p>
       <ul>
         <li v-for="l in logs" :key="l.id" class="log">
-          <button class="log-head" :aria-label="`Voir le récap : ${workoutName(l)}, ${dateLabel(l.date)}`" @click="recapId = l.id ?? null">
+          <button class="log-head" :aria-label="t('progress.seeRecap', { name: programs.logName(l), date: dateLabel(l.date) })" @click="recapId = l.id ?? null">
             <span class="face" :class="{ none: !l.rating }">
-              <component :is="FACES[(l.rating ?? 3) - 1]" :size="22" />
+              <component :is="RATING_ICONS[l.rating ?? 3]" :size="22" />
             </span>
             <div class="log-title">
-              <strong>{{ workoutName(l) }}</strong>
+              <strong>{{ programs.logName(l) }}</strong>
               <span class="muted small">
                 {{ dateLabel(l.date) }}<template v-if="l.durationSeconds"> · {{ formatClock(l.durationSeconds) }}</template>
-                · {{ l.sets.length }} séries<template v-if="volumeOf(l)"> · {{ fmtKg(volumeOf(l)) }}</template>
+                · {{ t('common.setsCount', l.sets.length) }}<template v-if="volumeOf(l)"> · {{ fmtKg(volumeOf(l)) }}</template>
               </span>
             </div>
             <ChevronRight :size="18" class="go" />
           </button>
-          <span v-if="l.nextTime" class="chip chip-accent next">Prochaine fois : {{ l.nextTime }}</span>
+          <span v-if="l.nextTime" class="chip chip-accent next">{{ t('progress.nextTime', { v: enumLabel('nextTime', l.nextTime) }) }}</span>
           <p v-if="l.comment" class="comment"><MessageSquareText :size="14" /> {{ l.comment }}</p>
         </li>
       </ul>
@@ -122,29 +124,29 @@ async function add() {
 
   <template v-else>
     <section class="card">
-      <div class="card-title"><Scale :size="18" /><h2>Nouvelle pesée</h2></div>
-      <p class="muted small" style="margin-bottom: 0.75rem">Le matin, à jeun, après les toilettes. La moyenne de la semaine compte, pas le chiffre du jour.</p>
+      <div class="card-title"><Scale :size="18" /><h2>{{ t('progress.newWeight') }}</h2></div>
+      <p class="muted small" style="margin-bottom: 0.75rem">{{ t('progress.weightTip') }}</p>
       <form class="row" @submit.prevent="add">
-        <input v-model="date" type="date" aria-label="Date" />
-        <input v-model.number="weight" type="number" step="0.1" inputmode="decimal" placeholder="kg" aria-label="Poids en kg" />
-        <button class="btn" type="submit">Ajouter</button>
+        <input v-model="date" type="date" :aria-label="t('progress.date')" />
+        <input v-model.number="weight" type="number" step="0.1" inputmode="decimal" placeholder="kg" :aria-label="t('progress.weightKg')" />
+        <button class="btn" type="submit">{{ t('progress.add') }}</button>
       </form>
     </section>
     <section class="card">
-      <div class="card-title"><LineChart :size="18" /><h2>Moyenne par semaine</h2></div>
-      <WeightChart v-if="t.weights.weekly.length > 0" :points="t.weights.weekly" :target="t.profile?.targetWeightKg ?? 80" />
-      <p v-else class="muted">Pas encore de données.</p>
+      <div class="card-title"><LineChart :size="18" /><h2>{{ t('progress.weeklyAvg') }}</h2></div>
+      <WeightChart v-if="training.weights.weekly.length > 0" :points="training.weights.weekly" :target="training.profile?.targetWeightKg ?? 80" />
+      <p v-else class="muted">{{ t('progress.noData') }}</p>
       <ul class="list">
-        <li v-for="w in [...t.weights.weekly].reverse()" :key="w.weekStart">
-          <span class="muted">Semaine du {{ new Date(w.weekStart).toLocaleDateString('fr-FR') }}</span>
-          <strong>{{ w.avgKg }} kg</strong>
+        <li v-for="w in [...training.weights.weekly].reverse()" :key="w.weekStart">
+          <span class="muted">{{ t('progress.weekOf', { date: formatDate(w.weekStart) }) }}</span>
+          <strong>{{ t('common.kg', { n: formatNumber(w.avgKg) }) }}</strong>
         </li>
       </ul>
     </section>
   </template>
   <RecapModal
     v-if="recapId" :log-id="recapId"
-    :program-name="programs.allWorkouts.find((w) => w.key === logs.find((l) => l.id === recapId)?.workoutId)?.programName"
+    :program-name="programs.programNameOf(logs.find((l) => l.id === recapId)?.workoutId ?? '')"
     @close="recapId = null"
   />
 </template>

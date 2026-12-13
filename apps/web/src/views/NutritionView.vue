@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { Apple, Beef, Calculator, Droplets, Flame, Info, Pill, Utensils, Wheat } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import NutritionTabs from '../components/NutritionTabs.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { api } from '../services/api';
 import type { NutritionAdvice, NutritionTargets } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 
-const t = useTrainingStore();
+const training = useTrainingStore();
+const { t } = useI18n();
+const ACTIVITIES = ['sedentary', 'light', 'moderate', 'high'] as const;
+const GOALS = ['bulk', 'maintain', 'cut'] as const;
 const advice = ref<NutritionAdvice | null>(null);
 const targets = ref<NutritionTargets | null>(null);
 const sectionIcons: Record<string, unknown> = { principes: Flame, proteines: Beef, 'glucides-lipides': Wheat, complements: Pill, seances: Droplets };
@@ -19,9 +23,9 @@ async function compute() {
 }
 
 onMounted(async () => {
-  await t.loadDashboard();
-  const p = t.profile;
-  if (t.weights.entries.length) form.weightKg = t.weights.entries.at(-1)!.weightKg;
+  await training.loadDashboard();
+  const p = training.profile;
+  if (training.weights.entries.length) form.weightKg = training.weights.entries.at(-1)!.weightKg;
   if (p?.heightCm) form.heightCm = p.heightCm;
   if (p?.birthYear) form.age = new Date().getFullYear() - p.birthYear;
   if (p?.sex) form.sex = p.sex;
@@ -31,53 +35,47 @@ onMounted(async () => {
 </script>
 
 <template>
-  <PageHeader eyebrow="Prise de masse" title="Nutrition" subtitle="Ce que tu manges fait la moitié du travail." />
+  <PageHeader :eyebrow="t('nutrition.eyebrow')" :title="t('nutrition.title')" :subtitle="t('nutrition.subtitle')" />
   <NutritionTabs />
   <p v-if="advice" class="notice small disclaimer"><Info :size="16" /> {{ advice.disclaimer }}</p>
 
   <section class="card calc">
-    <div class="card-title"><Calculator :size="18" /><h2>Mes objectifs du jour</h2></div>
+    <div class="card-title"><Calculator :size="18" /><h2>{{ t('nutrition.myTargets') }}</h2></div>
     <form class="fields" @submit.prevent="compute">
-      <div><label for="w">Poids (kg)</label><input id="w" v-model.number="form.weightKg" type="number" step="0.1" inputmode="decimal" /></div>
-      <div><label for="h">Taille (cm)</label><input id="h" v-model.number="form.heightCm" type="number" inputmode="numeric" /></div>
-      <div><label for="a">Âge</label><input id="a" v-model.number="form.age" type="number" inputmode="numeric" /></div>
-      <div><label for="act">Activité</label>
+      <div><label for="w">{{ t('nutrition.weight') }}</label><input id="w" v-model.number="form.weightKg" type="number" step="0.1" inputmode="decimal" /></div>
+      <div><label for="h">{{ t('nutrition.height') }}</label><input id="h" v-model.number="form.heightCm" type="number" inputmode="numeric" /></div>
+      <div><label for="a">{{ t('nutrition.age') }}</label><input id="a" v-model.number="form.age" type="number" inputmode="numeric" /></div>
+      <div><label for="act">{{ t('nutrition.activity') }}</label>
         <select id="act" v-model="form.activity">
-          <option value="sedentary">Bureau, peu actif</option>
-          <option value="light">Léger (1-2 séances)</option>
-          <option value="moderate">Modéré (3-4 séances)</option>
-          <option value="high">Élevé (5+ séances / métier physique)</option>
+          <option v-for="a in ACTIVITIES" :key="a" :value="a">{{ t(`nutrition.act.${a}`) }}</option>
         </select>
       </div>
-      <div><label for="g">Objectif</label>
+      <div><label for="g">{{ t('nutrition.goalLabel') }}</label>
         <select id="g" v-model="form.goal">
-          <option value="bulk">Prise de masse</option>
-          <option value="maintain">Maintien</option>
-          <option value="cut">Sèche</option>
+          <option v-for="g in GOALS" :key="g" :value="g">{{ t(`nutrition.goal.${g}`) }}</option>
         </select>
       </div>
-      <button class="btn" type="submit">Calculer</button>
+      <button class="btn" type="submit">{{ t('nutrition.compute') }}</button>
     </form>
 
     <div v-if="targets" class="stats">
-      <div><strong>{{ targets.targetKcal }}</strong><span>kcal / jour</span></div>
-      <div><strong>{{ targets.proteinG }} g</strong><span>protéines</span></div>
-      <div><strong>{{ targets.carbsG }} g</strong><span>glucides</span></div>
-      <div><strong>{{ targets.fatG }} g</strong><span>lipides</span></div>
+      <div><strong>{{ targets.targetKcal }}</strong><span>{{ t('nutrition.kcalDay') }}</span></div>
+      <div><strong>{{ targets.proteinG }} g</strong><span>{{ t('nutrition.protein') }}</span></div>
+      <div><strong>{{ targets.carbsG }} g</strong><span>{{ t('nutrition.carbs') }}</span></div>
+      <div><strong>{{ targets.fatG }} g</strong><span>{{ t('nutrition.fat') }}</span></div>
     </div>
     <p v-if="targets && form.goal === 'bulk'" class="muted">
-      Maintenance estimée {{ targets.maintenanceKcal }} kcal. Prise visée : {{ targets.weeklyGainKg[0] }} à {{ targets.weeklyGainKg[1] }} kg par semaine.
-      Si ta moyenne hebdo stagne 2 semaines, ajoute 150 kcal.
+      {{ t('nutrition.bulkHint', { kcal: targets.maintenanceKcal, min: targets.weeklyGainKg[0], max: targets.weeklyGainKg[1] }) }}
     </p>
   </section>
 
   <template v-if="advice">
     <section class="card">
-      <div class="card-title"><Utensils :size="18" /><h2>Journée type</h2></div>
+      <div class="card-title"><Utensils :size="18" /><h2>{{ t('nutrition.sampleDay') }}</h2></div>
       <div v-for="m in advice.sampleDay" :key="m.moment" class="meal">
         <strong>{{ m.moment }}</strong>
         <span>{{ m.example }}</span>
-        <span class="chip chip-accent">{{ m.proteinG }} g prot.</span>
+        <span class="chip chip-accent">{{ t('nutrition.proteinShort', { n: m.proteinG }) }}</span>
       </div>
     </section>
     <div class="grid grid-2">

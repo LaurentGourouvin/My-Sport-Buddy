@@ -1,13 +1,26 @@
+import { formatDate, i18n } from '../i18n';
 import type { Workout, WorkoutLog } from './types';
 
-export const WEEKDAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-export const WEEKDAYS_LONG = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+/** Indices des jours de la semaine : 0 = lundi … 6 = dimanche. */
+export const WEEK = [0, 1, 2, 3, 4, 5, 6] as const;
 
 export const isoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 /** 0 = lundi … 6 = dimanche. */
 export const weekday = (d: Date) => (d.getDay() + 6) % 7;
 export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 export const startOfWeek = (d: Date) => addDays(d, -weekday(d));
+
+const A_MONDAY = new Date(2024, 0, 1);
+/** Nom du jour dans la langue courante (« lun. » / « lundi », « Mon » / « Monday »…). */
+export const weekdayName = (day: number, style: 'short' | 'long' = 'long') => formatDate(addDays(A_MONDAY, day), { weekday: style });
+
+/** « aujourd'hui », « demain » ou le nom du jour, pour une date YYYY-MM-DD à venir. */
+export function relativeDay(date: string, today = new Date()): string {
+  const diff = Math.round((new Date(`${date}T12:00:00`).getTime() - new Date(today).setHours(12, 0, 0, 0)) / 86400000);
+  if (diff === 0) return i18n.global.t('common.todayLower');
+  if (diff === 1) return i18n.global.t('common.tomorrow');
+  return weekdayName(weekday(new Date(`${date}T12:00:00`)));
+}
 
 /** D'où vient la séance prévue : rotation automatique, jour fixe de la semaine type, ou changement ponctuel. */
 export type PlanSource = 'auto' | 'week' | 'day';

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import createBodyHighlighter, { type BodyHighlighterInstance } from 'body-highlighter';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { toBodyParts } from '../services/muscles';
+import { muscleList } from '../services/labels';
 
 /**
  * Schéma anatomique face + dos. Muscles principaux en couleur pleine, secondaires atténués.
@@ -12,6 +14,7 @@ const props = withDefaults(defineProps<{ primary: string[]; secondary?: string[]
   compact: false,
 });
 
+const { t } = useI18n();
 const front = ref<HTMLElement>();
 const back = ref<HTMLElement>();
 const instances: BodyHighlighterInstance[] = [];
@@ -35,9 +38,10 @@ onBeforeUnmount(() => instances.forEach((i) => i.destroy()));
 </script>
 
 <template>
-  <div class="map" :class="{ compact }" role="img" :aria-label="`Muscles travaillés : ${[...primary, ...secondary].join(', ')}`">
-    <figure><div ref="front" class="body" /><figcaption v-if="!compact">Face</figcaption></figure>
-    <figure><div ref="back" class="body" /><figcaption v-if="!compact">Dos</figcaption></figure>
+  <div class="map" :class="{ compact }">
+    <p class="sr-only">{{ t('common.musclesWorked', { list: muscleList([...primary, ...secondary]) }) }}</p>
+    <figure aria-hidden="true"><div ref="front" class="body" /><figcaption v-if="!compact">{{ t('common.front') }}</figcaption></figure>
+    <figure aria-hidden="true"><div ref="back" class="body" /><figcaption v-if="!compact">{{ t('common.backSide') }}</figcaption></figure>
   </div>
 </template>
 

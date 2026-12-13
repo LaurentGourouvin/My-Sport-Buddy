@@ -20,7 +20,8 @@ export class LogWorkoutDto {
   @IsDateString() date!: string;
   @IsString() @MaxLength(100) workoutId!: string;
   @IsOptional() @IsString() @MaxLength(80) workoutName?: string;
-  @IsArray() @ArrayMaxSize(200) @ValidateNested({ each: true }) @Type(() => SetLogDto) sets!: SetLogDto[];
+  /** Une séance sans aucune série n'est pas enregistrée (rien à célébrer). */
+  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(200) @ValidateNested({ each: true }) @Type(() => SetLogDto) sets!: SetLogDto[];
   @IsOptional() @IsDateString() startedAt?: string;
   @IsOptional() @IsInt() @Min(0) @Max(6 * 3600) durationSeconds?: number;
   @IsOptional() @IsInt() @Min(1) @Max(5) rating?: number;

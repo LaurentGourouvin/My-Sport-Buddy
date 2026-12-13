@@ -1,55 +1,60 @@
 <script setup lang="ts">
-import { Database, LogOut, Palette, User } from '@lucide/vue';
+import { Database, Languages, LogOut, Palette, User } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
-import { api } from '../services/api';
-import { useProgramsStore } from '../stores/programs';
-import PageHeader from '../components/PageHeader.vue';
+import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import PageHeader from '../components/PageHeader.vue';
+import { LOCALES, setLocale, type Locale } from '../i18n';
+import { api } from '../services/api';
+import type { UserProfile } from '../services/types';
 import { useAuthStore } from '../stores/auth';
+import { useProgramsStore } from '../stores/programs';
 import { THEMES, useThemeStore } from '../stores/theme';
 import { useTrainingStore } from '../stores/training';
 
+const { t, locale } = useI18n();
 const theme = useThemeStore();
 const auth = useAuthStore();
-const t = useTrainingStore();
-const router = useRouter();
-const form = reactive({ heightCm: 0, birthYear: 0, programStartDate: '', targetWeightKg: 80 });
-
+const training = useTrainingStore();
 const programs = useProgramsStore();
+const router = useRouter();
+const form = reactive<Pick<UserProfile, 'heightCm' | 'birthYear' | 'sex' | 'programStartDate' | 'targetWeightKg'>>({
+  heightCm: null, birthYear: null, sex: 'male', programStartDate: '', targetWeightKg: 80,
+});
+const saved = ref(false);
 const devLogin = ref(false);
 const demoBusy = ref(false);
 const demoMsg = ref('');
 
 onMounted(async () => {
   api<{ devLogin: boolean }>('/auth/options').then((o) => (devLogin.value = o.devLogin)).catch(() => undefined);
-  await t.loadDashboard();
-  if (t.profile) Object.assign(form, {
-    heightCm: t.profile.heightCm ?? 0,
-    birthYear: t.profile.birthYear ?? 0,
-    programStartDate: t.profile.programStartDate,
-    targetWeightKg: t.profile.targetWeightKg,
-  });
+  await training.loadDashboard();
+  const p = training.profile;
+  if (p) Object.assign(form, { heightCm: p.heightCm, birthYear: p.birthYear, sex: p.sex, programStartDate: p.programStartDate, targetWeightKg: p.targetWeightKg });
 });
 
-async function save() {
-  await t.saveProfile({
-    heightCm: form.heightCm || null,
-    birthYear: form.birthYear || null,
-    programStartDate: form.programStartDate,
-    targetWeightKg: form.targetWeightKg,
-  });
+/** Change la langue puis recharge les contenus servis par l'API dans cette langue. */
+async function changeLocale(next: Locale) {
+  await setLocale(next);
+  await Promise.all([training.loadCatalog(true), programs.load(true)]);
 }
+
+async function save() {
+  await training.saveProfile({ ...form, heightCm: form.heightCm || null, birthYear: form.birthYear || null });
+  saved.value = true;
+}
+
 /** Compte dev uniquement : remplace séances et pesées par un historique fictif de 11 semaines. */
 async function generateDemo() {
-  if (!window.confirm('Remplacer les séances et pesées de ce compte par des données de démo ?')) return;
+  if (!window.confirm(t('settings.demoConfirm'))) return;
   demoBusy.value = true;
   demoMsg.value = '';
   try {
     const r = await api<{ sessions: number; weights: number }>('/dev/demo-data', { method: 'POST' });
-    await Promise.all([t.loadDashboard(), programs.load(true)]);
-    demoMsg.value = `${r.sessions} séances et ${r.weights} pesées générées. Programme actif : « Démo · Push / Pull / Legs ».`;
+    await Promise.all([training.loadDashboard(), programs.load(true)]);
+    demoMsg.value = t('settings.demoDone', { sessions: r.sessions, weights: r.weights });
   } catch {
-    demoMsg.value = 'Génération impossible : réservé au compte de développement.';
+    demoMsg.value = t('settings.demoError');
   } finally {
     demoBusy.value = false;
   }
@@ -61,49 +66,70 @@ async function logout() {
 </script>
 
 <template>
-  <PageHeader eyebrow="Compte" title="Réglages" />
+  <PageHeader :eyebrow="t('settings.eyebrow')" :title="t('settings.title')" />
   <section class="card">
-    <div class="card-title"><Palette :size="18" /><h2>Couleurs</h2></div>
-    <div class="themes">
-      <button v-for="th in THEMES" :key="th.id" :data-theme="th.id" class="theme" :class="{ on: theme.theme === th.id }" @click="theme.theme = th.id">
-        <span class="swatch" />{{ th.label }}
+    <div class="card-title"><Languages :size="18" /><h2>{{ t('settings.language') }}</h2></div>
+    <fieldset class="choices">
+      <legend class="sr-only">{{ t('settings.language') }}</legend>
+      <label v-for="l in LOCALES" :key="l.code" class="choice" :class="{ on: locale === l.code }" :lang="l.code">
+        <input type="radio" name="locale" class="sr-only" :value="l.code" :checked="locale === l.code" @change="changeLocale(l.code)" />
+        {{ l.label }}
+      </label>
+    </fieldset>
+  </section>
+  <section class="card">
+    <div class="card-title"><Palette :size="18" /><h2>{{ t('settings.colors') }}</h2></div>
+    <div class="choices themes">
+      <button v-for="th in THEMES" :key="th" :data-theme="th" class="choice" :class="{ on: theme.theme === th }" @click="theme.theme = th">
+        <span class="swatch" />{{ t(`theme.${th}`) }}
       </button>
     </div>
   </section>
   <section class="card">
-    <div class="card-title"><User :size="18" /><h2>Profil</h2></div>
-    <form class="fields" @submit.prevent="save">
-      <div><label for="h">Taille (cm)</label><input id="h" v-model.number="form.heightCm" type="number" /></div>
-      <div><label for="b">Année de naissance</label><input id="b" v-model.number="form.birthYear" type="number" /></div>
-      <div><label for="s">Début du programme</label><input id="s" v-model="form.programStartDate" type="date" /></div>
-      <div><label for="tw">Poids visé (kg)</label><input id="tw" v-model.number="form.targetWeightKg" type="number" step="0.5" /></div>
-      <button class="btn" type="submit">Enregistrer</button>
+    <div class="card-title"><User :size="18" /><h2>{{ t('settings.profile') }}</h2></div>
+    <form class="fields" @submit.prevent="save" @input="saved = false">
+      <div><label for="h">{{ t('settings.height') }}</label><input id="h" v-model.number="form.heightCm" type="number" /></div>
+      <div><label for="b">{{ t('settings.birthYear') }}</label><input id="b" v-model.number="form.birthYear" type="number" /></div>
+      <div><label for="s">{{ t('settings.start') }}</label><input id="s" v-model="form.programStartDate" type="date" /></div>
+      <div><label for="tw">{{ t('settings.target') }}</label><input id="tw" v-model.number="form.targetWeightKg" type="number" step="0.5" /></div>
+      <div class="full">
+        <label for="sx">{{ t('settings.sexLabel') }}</label>
+        <select id="sx" v-model="form.sex">
+          <option value="male">{{ t('settings.sex.male') }}</option>
+          <option value="female">{{ t('settings.sex.female') }}</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">{{ t('common.save') }}</button>
+      <p v-if="saved" class="notice small full">{{ t('settings.saved') }}</p>
     </form>
   </section>
   <section v-if="devLogin" class="card">
-    <div class="card-title"><Database :size="18" /><h2>Données de démo</h2></div>
-    <p class="muted small">
-      Compte de développement uniquement. Crée 11 semaines d'historique (séances avec charges qui progressent, ressentis,
-      commentaires, pesées) sur un programme Push / Pull / Legs presque terminé, pour voir les stats, le calendrier et le rappel de fin de programme.
-    </p>
-    <button class="btn btn-ghost" style="margin-top: 0.75rem" :disabled="demoBusy" @click="generateDemo"><Database :size="18" /> Générer les données de démo</button>
-    <p v-if="demoMsg" class="notice small" style="margin-top: 0.75rem">{{ demoMsg }}</p>
+    <div class="card-title"><Database :size="18" /><h2>{{ t('settings.demo') }}</h2></div>
+    <p class="muted small">{{ t('settings.demoText') }}</p>
+    <button class="btn btn-ghost gap" :disabled="demoBusy" @click="generateDemo"><Database :size="18" /> {{ t('settings.demoButton') }}</button>
+    <p v-if="demoMsg" class="notice small gap">{{ demoMsg }}</p>
   </section>
   <section class="card">
-    <p class="muted">Connecté en tant que {{ auth.user?.email }}</p>
-    <button class="btn btn-ghost" style="margin-top: 0.75rem" @click="logout"><LogOut :size="18" /> Se déconnecter</button>
+    <p class="muted">{{ t('settings.signedInAs', { email: auth.user?.email }) }}</p>
+    <button class="btn btn-ghost gap" @click="logout"><LogOut :size="18" /> {{ t('settings.logout') }}</button>
   </section>
 </template>
 
 <style scoped>
 .card { margin-bottom: 0.75rem; }
-.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.themes { grid-template-columns: 1fr 1fr; }
 @media (min-width: 768px) { .themes { grid-template-columns: repeat(4, 1fr); } }
-.theme {
+.choice {
   display: flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0.5rem 0.75rem;
   background: var(--bg); color: var(--text); border: 2px solid var(--surface-2); border-radius: 12px; cursor: pointer; font-size: 0.9rem;
 }
-.theme.on { border-color: var(--accent); }
+.choice.on { border-color: var(--accent); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset.choices { border: 0; padding: 0; margin: 0; min-width: 0; }
+label.choice { margin: 0; font-weight: 400; }
+.gap { margin-top: 0.75rem; }
+.full { grid-column: 1 / -1; }
 .swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: end; }
 .fields .btn { grid-column: 1 / -1; }

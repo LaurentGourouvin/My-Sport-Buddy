@@ -1,29 +1,24 @@
 <script setup lang="ts">
-import { FaceAngry, FaceGrinning, FaceNeutral, FaceSlightlyFrowning, FaceSlightlySmiling, MessageSquareText, Trophy } from '@lucide/vue';
+import { MessageSquareText, Trophy } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import WorkoutRecapView from '../components/WorkoutRecapView.vue';
+import { NEXT_TIMES, RATING_ICONS, RATINGS } from '../services/feedback';
+import { enumLabel } from '../services/labels';
 import type { NextTime } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { useSessionStore } from '../stores/session';
 import { useTrainingStore } from '../stores/training';
 
 const router = useRouter();
+const { t } = useI18n();
 const session = useSessionStore();
 const programs = useProgramsStore();
-const t = useTrainingStore();
-onMounted(() => t.loadCatalog());
+const training = useTrainingStore();
+onMounted(() => training.loadCatalog());
 
 const result = computed(() => session.result);
-
-const RATINGS = [
-  { value: 1, label: 'Dur', icon: FaceAngry },
-  { value: 2, label: 'Bof', icon: FaceSlightlyFrowning },
-  { value: 3, label: 'Correct', icon: FaceNeutral },
-  { value: 4, label: 'Bien', icon: FaceSlightlySmiling },
-  { value: 5, label: 'Top', icon: FaceGrinning },
-];
-const NEXT: NextTime[] = ['augmenter la charge', 'plus de reps', 'garder pareil', 'alléger'];
 
 const rating = ref<number | null>(null);
 const nextTime = ref<NextTime | null>(null);
@@ -66,32 +61,32 @@ async function done() {
     <WorkoutRecapView :recap="result" :program-name="result.programName" animate />
 
     <section class="card feedback">
-      <div class="card-title"><MessageSquareText :size="18" /><h2>Ton ressenti</h2></div>
+      <div class="card-title"><MessageSquareText :size="18" /><h2>{{ t('summary.feeling') }}</h2></div>
       <fieldset>
-      <legend>Tu as aimé cette séance ?</legend>
+      <legend>{{ t('summary.liked') }}</legend>
       <div class="ratings">
-        <button v-for="r in RATINGS" :key="r.value" :class="{ on: rating === r.value }" @click="rating = r.value">
-          <component :is="r.icon" :size="26" /><span>{{ r.label }}</span>
+        <button v-for="r in RATINGS" :key="r" :class="{ on: rating === r }" @click="rating = r">
+          <component :is="RATING_ICONS[r]" :size="26" /><span>{{ t(`rating.${r}`) }}</span>
         </button>
       </div>
       </fieldset>
       <fieldset>
-      <legend>La prochaine fois…</legend>
+      <legend>{{ t('summary.nextTime') }}</legend>
       <div class="row wrap next">
-        <button v-for="n in NEXT" :key="n" class="chip" :class="{ on: nextTime === n }" @click="nextTime = nextTime === n ? null : n">{{ n }}</button>
+        <button v-for="n in NEXT_TIMES" :key="n" class="chip" :class="{ on: nextTime === n }" @click="nextTime = nextTime === n ? null : n">{{ enumLabel('nextTime', n) }}</button>
       </div>
       </fieldset>
-      <label for="comment">Commentaire (optionnel)</label>
-      <textarea id="comment" v-model="comment" maxlength="1000" placeholder="Ex. presse trop facile, monter à 90 kg. Épaule un peu sensible au développé." />
+      <label for="comment">{{ t('summary.comment') }}</label>
+      <textarea id="comment" v-model="comment" maxlength="1000" :placeholder="t('summary.commentPlaceholder')" />
     </section>
 
-    <button class="btn btn-block save" :disabled="saving" @click="done">Enregistrer et voir ma progression</button>
+    <button class="btn btn-block save" :disabled="saving" @click="done">{{ t('summary.save') }}</button>
   </div>
 
   <div v-else class="card empty">
     <Trophy :size="36" />
-    <p>Pas de séance à afficher.</p>
-    <RouterLink to="/" class="btn">Retour à l'accueil</RouterLink>
+    <p>{{ t('summary.none') }}</p>
+    <RouterLink to="/" class="btn">{{ t('summary.home') }}</RouterLink>
   </div>
 </template>
 

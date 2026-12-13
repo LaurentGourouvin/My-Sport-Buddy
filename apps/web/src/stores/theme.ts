@@ -1,13 +1,9 @@
 import { defineStore } from 'pinia';
 import { ref, watchEffect } from 'vue';
 
-export const THEMES = [
-  { id: 'cyan', label: 'Noir / Cyan' },
-  { id: 'orange', label: 'Noir / Orange' },
-  { id: 'violet', label: 'Noir / Violet' },
-  { id: 'blue-violet', label: 'Bleu / Violet' },
-] as const;
-export type ThemeId = (typeof THEMES)[number]['id'];
+/** Libellés : theme.<id> dans les traductions. */
+export const THEMES = ['cyan', 'orange', 'violet', 'blue-violet'] as const;
+export type ThemeId = (typeof THEMES)[number];
 
 export const useThemeStore = defineStore('theme', () => {
   const theme = ref<ThemeId>((localStorage.getItem('theme') as ThemeId) ?? 'cyan');

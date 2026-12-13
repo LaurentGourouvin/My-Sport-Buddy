@@ -4,6 +4,9 @@ export interface AuthUser {
   picture?: string;
 }
 
+/** Prénom affiché : premier mot du nom Google. */
+export const firstNameOf = (user: Pick<AuthUser, 'name'>) => user.name.trim().split(/\s+/)[0] ?? '';
+
 /** Inscriptions fermées : seule la liste blanche peut se connecter. */
 export function isEmailAllowed(email: string | undefined, allowList: string[]): boolean {
   if (!email) return false;

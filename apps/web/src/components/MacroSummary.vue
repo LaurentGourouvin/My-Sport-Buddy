@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { computed } from 'vue';
 import { energySplit, fmt, type Macros } from '../services/recipes';
 
+const { t } = useI18n();
 const props = defineProps<{ macros: Macros; label?: string; compact?: boolean }>();
 const split = computed(() => energySplit(props.macros));
 </script>
@@ -9,12 +11,12 @@ const split = computed(() => energySplit(props.macros));
 <template>
   <div class="ms" :class="{ compact }">
     <div class="kcal">
-      <strong>{{ fmt(macros.kcal) }}</strong><span>{{ label ? `kcal ${label}` : 'kcal' }}</span>
+      <strong>{{ fmt(macros.kcal) }}</strong><span>{{ label ? t('macros.kcalLabel', { label }) : t('macros.kcal') }}</span>
     </div>
     <div class="macros">
-      <span class="m p"><i />{{ fmt(macros.protein) }} g <small>prot.</small></span>
-      <span class="m c"><i />{{ fmt(macros.carbs) }} g <small>gluc.</small></span>
-      <span class="m f"><i />{{ fmt(macros.fat) }} g <small>lip.</small></span>
+      <span class="m p"><i />{{ fmt(macros.protein) }} g <small>{{ t('macros.protein') }}</small></span>
+      <span class="m c"><i />{{ fmt(macros.carbs) }} g <small>{{ t('macros.carbs') }}</small></span>
+      <span class="m f"><i />{{ fmt(macros.fat) }} g <small>{{ t('macros.fat') }}</small></span>
     </div>
     <!-- Répartition des calories : décoratif, les valeurs sont lisibles juste au-dessus. -->
     <div class="bar" aria-hidden="true">

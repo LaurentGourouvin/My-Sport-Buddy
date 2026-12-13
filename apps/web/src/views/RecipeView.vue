@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { BookmarkPlus, Clock, ListOrdered, Minus, Pencil, Plus, Trash2, Users, Wheat } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import MacroSummary from '../components/MacroSummary.vue';
 import BackButton from '../components/BackButton.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { api } from '../services/api';
-import { categoryOf, divide, fmt, macrosFor, sum, type Recipe } from '../services/recipes';
+import { categoryLabel, categoryOf, divide, fmt, kcalProt, macrosFor, sum, type Recipe } from '../services/recipes';
 import { useRecipesStore } from '../stores/recipes';
 
+const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = useRecipesStore();
@@ -58,7 +60,7 @@ async function addToMine() {
 }
 
 async function remove() {
-  if (!recipe.value?.id || !window.confirm(`Supprimer la recette « ${recipe.value.name} » ?`)) return;
+  if (!recipe.value?.id || !window.confirm(t('recipes.confirmDelete', { name: recipe.value.name }))) return;
   await store.remove(recipe.value.id);
   router.replace('/nutrition/recettes');
 }
@@ -67,56 +69,56 @@ async function remove() {
 <template>
   <BackButton fallback="/nutrition/recettes" />
 
-  <div v-if="notFound" class="card empty"><p>Recette introuvable.</p></div>
+  <div v-if="notFound" class="card empty"><p>{{ t('recipes.notFound') }}</p></div>
 
   <template v-else-if="recipe">
-    <PageHeader :eyebrow="ideaId ? 'Idée de recette' : categoryOf(recipe.category).label" :title="recipe.name">
+    <PageHeader :eyebrow="ideaId ? t('recipes.idea') : categoryLabel(recipe.category)" :title="recipe.name">
       <template v-if="ideaId">
-        <button class="btn" :disabled="busy" @click="addToMine"><BookmarkPlus :size="18" /> Ajouter à mes recettes</button>
+        <button class="btn" :disabled="busy" @click="addToMine"><BookmarkPlus :size="18" /> {{ t('recipes.addToMine') }}</button>
       </template>
       <template v-else>
-        <RouterLink :to="`/nutrition/recettes/${recipe.id}/modifier`" class="btn btn-ghost"><Pencil :size="16" /> Modifier</RouterLink>
-        <button class="icon-btn" aria-label="Supprimer la recette" @click="remove"><Trash2 :size="16" /></button>
+        <RouterLink :to="`/nutrition/recettes/${recipe.id}/modifier`" class="btn btn-ghost"><Pencil :size="16" /> {{ t('common.edit') }}</RouterLink>
+        <button class="icon-btn" :aria-label="t('recipes.deleteRecipe')" @click="remove"><Trash2 :size="16" /></button>
       </template>
     </PageHeader>
 
     <section class="card stack">
       <div class="row between wrap head">
         <div class="row meta muted small">
-          <span class="row"><component :is="categoryOf(recipe.category).icon" :size="14" /> {{ categoryOf(recipe.category).label }}</span>
-          <span v-if="recipe.prepMinutes" class="row"><Clock :size="14" /> {{ recipe.prepMinutes }} min</span>
+          <span class="row"><component :is="categoryOf(recipe.category).icon" :size="14" /> {{ categoryLabel(recipe.category) }}</span>
+          <span v-if="recipe.prepMinutes" class="row"><Clock :size="14" /> {{ t('common.min', { n: recipe.prepMinutes }) }}</span>
         </div>
         <div class="portions">
           <Users :size="16" />
-          <button aria-label="Moins de portions" @click="portions = Math.max(1, portions - 1)"><Minus :size="16" /></button>
-          <span>{{ portions }} portion{{ portions > 1 ? 's' : '' }}</span>
-          <button aria-label="Plus de portions" @click="portions = Math.min(20, portions + 1)"><Plus :size="16" /></button>
+          <button :aria-label="t('recipes.fewerPortions')" @click="portions = Math.max(1, portions - 1)"><Minus :size="16" /></button>
+          <span>{{ t('recipes.portions', portions) }}</span>
+          <button :aria-label="t('recipes.morePortions')" @click="portions = Math.min(20, portions + 1)"><Plus :size="16" /></button>
         </div>
       </div>
-      <MacroSummary :macros="perPortion" :label="portions > 1 ? 'par portion' : ''" />
-      <p v-if="portions > 1" class="muted small">Total : {{ fmt(total.kcal) }} kcal · {{ fmt(total.protein) }} g de protéines.</p>
+      <MacroSummary :macros="perPortion" :label="portions > 1 ? t('recipes.perServing') : ''" />
+      <p v-if="portions > 1" class="muted small">{{ t('recipes.total', { kcal: fmt(total.kcal), protein: fmt(total.protein) }) }}</p>
     </section>
 
     <div class="grid grid-2 body">
       <section class="card">
-        <div class="card-title"><Wheat :size="18" /><h2>Ingrédients</h2></div>
+        <div class="card-title"><Wheat :size="18" /><h2>{{ t('recipes.ingredients') }}</h2></div>
         <ul class="ing">
           <li v-for="l in lines" :key="l.ingredientId">
-            <span class="g">{{ l.grams }} g</span>
+            <span class="g">{{ t('recipes.grams', { n: l.grams }) }}</span>
             <span class="n">{{ l.ingredient.name }}</span>
-            <span class="k muted small">{{ fmt(l.macros.kcal) }} kcal · {{ fmt(l.macros.protein) }} g P</span>
+            <span class="k muted small">{{ kcalProt(l.macros) }}</span>
           </li>
         </ul>
-        <p v-if="portions !== recipe.servings" class="notice small adj">Quantités ajustées pour {{ portions }} portion{{ portions > 1 ? 's' : '' }} (recette de base : {{ recipe.servings }}).</p>
+        <p v-if="portions !== recipe.servings" class="notice small adj">{{ t('recipes.adjusted', { n: portions, base: recipe.servings }, portions) }}</p>
       </section>
 
       <section v-if="steps.length" class="card">
-        <div class="card-title"><ListOrdered :size="18" /><h2>Préparation</h2></div>
+        <div class="card-title"><ListOrdered :size="18" /><h2>{{ t('recipes.preparation') }}</h2></div>
         <ol class="steps"><li v-for="(s, i) in steps" :key="i">{{ s }}</li></ol>
       </section>
     </div>
 
-    <p class="muted source">Valeurs nutritionnelles : table Ciqual de l'Anses (pour les aliments de la base), estimations indicatives.</p>
+    <p class="muted source">{{ t('recipes.source') }}</p>
   </template>
 </template>
 

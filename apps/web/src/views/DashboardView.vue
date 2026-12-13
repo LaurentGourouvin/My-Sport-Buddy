@@ -1,18 +1,21 @@
 <script setup lang="ts">
 import { CalendarCheck, CalendarDays, Check, ChevronRight, Clock, Drumstick, Flame, Moon, Play, Scale, Settings, Target } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
 import MuscleMap from '../components/MuscleMap.vue';
 import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
 import StatTile from '../components/StatTile.vue';
 import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
-import { WEEKDAYS, WEEKDAYS_LONG, weekday } from '../services/schedule';
+import { formatDate, formatNumber } from '../i18n';
+import { relativeDay, weekday, weekdayName } from '../services/schedule';
 import { useSessionStore } from '../stores/session';
 import { useAuthStore } from '../stores/auth';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
 const auth = useAuthStore();
-const t = useTrainingStore();
+const { t } = useI18n();
+const training = useTrainingStore();
 const programs = useProgramsStore();
 const { active } = useActiveProgram();
 const session = useSessionStore();
@@ -24,41 +27,39 @@ const todayPlan = computed(() => upcoming.value[0]);
 const nextPlanned = computed(() => upcoming.value.find((d) => d.planned) ?? null);
 const nextWorkout = computed(() => nextPlanned.value?.planned ?? active.value?.workouts[0] ?? null);
 const heroTitle = computed(() => {
-  if (todayPlan.value?.planned) return "Aujourd'hui";
-  if (todayPlan.value?.done.length) return "C'est fait pour aujourd'hui";
-  return "Repos aujourd'hui";
+  if (todayPlan.value?.planned) return t('dashboard.heroToday');
+  if (todayPlan.value?.done.length) return t('dashboard.heroDone');
+  return t('dashboard.heroRest');
 });
 const nextDayLabel = computed(() => {
   const d = nextPlanned.value;
-  if (!d || d.isToday) return '';
-  const date = new Date(`${d.date}T12:00:00`);
-  const diff = Math.round((date.getTime() - new Date().setHours(12, 0, 0, 0)) / 86400000);
-  return diff === 1 ? 'demain' : WEEKDAYS_LONG[weekday(date)];
+  return !d || d.isToday ? '' : relativeDay(d.date);
 });
 
 onMounted(async () => {
-  await Promise.all([t.loadCatalog(), t.loadDashboard(), programs.load()]);
+  await Promise.all([training.loadCatalog(), training.loadDashboard(), programs.load()]);
 });
 
 const firstName = computed(() => auth.user?.name.split(' ')[0] ?? '');
-const todayLabel = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-const lastWeight = computed(() => t.weights.entries.at(-1)?.weightKg ?? null);
-const startWeight = computed(() => t.weights.entries[0]?.weightKg ?? null);
-const target = computed(() => t.profile?.targetWeightKg ?? 80);
+const todayLabel = computed(() => formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }));
+const shortDay = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:00`)), 'short');
+const lastWeight = computed(() => training.weights.entries.at(-1)?.weightKg ?? null);
+const startWeight = computed(() => training.weights.entries[0]?.weightKg ?? null);
+const target = computed(() => training.profile?.targetWeightKg ?? 80);
 const weightProgress = computed(() => {
   if (!lastWeight.value || !startWeight.value || target.value <= startWeight.value) return 0;
   return Math.min(100, Math.max(0, ((lastWeight.value - startWeight.value) / (target.value - startWeight.value)) * 100));
 });
 const month = computed(() => {
-  if (!t.profile) return 1;
-  const s = new Date(t.profile.programStartDate);
+  if (!training.profile) return 1;
+  const s = new Date(training.profile.programStartDate);
   const n = new Date();
   return Math.min(12, Math.max(1, (n.getFullYear() - s.getFullYear()) * 12 + n.getMonth() - s.getMonth() + 1));
 });
 const nextMuscles = computed(() => {
   const w = nextWorkout.value;
   if (!w) return { primary: [], secondary: [] };
-  const ex = w.exercises.map((e) => t.exerciseById(e.exerciseId)).filter((e) => !!e);
+  const ex = w.exercises.map((e) => training.exerciseById(e.exerciseId)).filter((e) => !!e);
   return { primary: [...new Set(ex.flatMap((e) => e.primaryMuscles))], secondary: [...new Set(ex.flatMap((e) => e.secondaryMuscles))] };
 });
 </script>
@@ -67,29 +68,29 @@ const nextMuscles = computed(() => {
   <header class="hello row between">
     <div>
       <p class="eyebrow">{{ todayLabel }}</p>
-      <h1>Salut {{ firstName }}</h1>
+      <h1>{{ t('dashboard.hello', { name: firstName }) }}</h1>
     </div>
-    <RouterLink to="/reglages" class="icon-btn settings-btn" aria-label="Réglages"><Settings :size="18" /></RouterLink>
+    <RouterLink to="/reglages" class="icon-btn settings-btn" :aria-label="t('dashboard.settings')"><Settings :size="18" /></RouterLink>
   </header>
 
   <ProgramMilestoneCard />
 
   <section v-if="active && nextWorkout" class="hero">
     <div class="hero-text">
-      <span class="chip chip-accent">{{ active.custom ? 'Mon programme' : `Mois ${month} / 12` }} · {{ active.name }}</span>
+      <span class="chip chip-accent">{{ active.custom ? t('dashboard.myProgram') : t('dashboard.monthOf', { m: month }) }} · {{ active.name }}</span>
       <p class="eyebrow next row">
         <Check v-if="todayPlan?.done.length && !todayPlan?.planned" :size="14" />
         <Moon v-else-if="!todayPlan?.planned" :size="14" />
-        {{ heroTitle }}<template v-if="nextDayLabel"> · prochaine séance {{ nextDayLabel }}</template>
+        {{ heroTitle }}<template v-if="nextDayLabel"> · {{ t('dashboard.nextSession', { day: nextDayLabel }) }}</template>
       </p>
       <h2 class="display">{{ nextWorkout.name }}</h2>
       <div class="row wrap meta">
-        <span class="row"><Flame :size="16" /> {{ nextWorkout.exercises.length }} exercice{{ nextWorkout.exercises.length > 1 ? 's' : '' }}</span>
-        <span class="row"><Clock :size="16" /> ~{{ estimateMinutes(nextWorkout) }} min</span>
+        <span class="row"><Flame :size="16" /> {{ t('common.exercisesCount', nextWorkout.exercises.length) }}</span>
+        <span class="row"><Clock :size="16" /> {{ t('common.approxMin', { n: estimateMinutes(nextWorkout) }) }}</span>
       </div>
-      <RouterLink v-if="session.active" :to="`/seance/${session.active.key}`" class="btn go"><Play :size="18" /> Reprendre la séance en cours</RouterLink>
+      <RouterLink v-if="session.active" :to="`/seance/${session.active.key}`" class="btn go"><Play :size="18" /> {{ t('dashboard.resume') }}</RouterLink>
       <RouterLink v-else :to="`/seance/${active.programId}/${nextWorkout.id}`" class="btn go">
-        <Play :size="18" /> {{ todayPlan?.planned ? 'Lancer la séance' : 'Voir la séance' }}
+        <Play :size="18" /> {{ t(todayPlan?.planned ? 'common.startSession' : 'common.viewSession') }}
       </RouterLink>
       <div class="row wrap others">
         <RouterLink
@@ -103,45 +104,44 @@ const nextMuscles = computed(() => {
     <MuscleMap :primary="nextMuscles.primary" :secondary="nextMuscles.secondary" class="hero-map" />
   </section>
 
-  <RouterLink to="/calendrier" class="card weekstrip" aria-label="Ouvrir le calendrier">
+  <RouterLink to="/calendrier" class="card weekstrip" :aria-label="t('dashboard.openCalendar')">
     <div class="row between ws-head">
-      <span class="row"><CalendarDays :size="18" class="accent" /><strong class="display">Mes 7 prochains jours</strong></span>
-      <span class="small link">Calendrier <ChevronRight :size="16" /></span>
+      <span class="row"><CalendarDays :size="18" class="accent" /><strong class="display">{{ t('dashboard.next7') }}</strong></span>
+      <span class="small link">{{ t('dashboard.calendar') }} <ChevronRight :size="16" /></span>
     </div>
     <div class="ws-days">
       <div v-for="d in week" :key="d.date" class="ws-day" :class="{ today: d.isToday, done: d.done.length, planned: d.planned }">
-        <span class="ws-name">{{ d.isToday ? 'Auj.' : WEEKDAYS[weekday(new Date(`${d.date}T12:00:00`))] }}</span>
+        <span class="ws-name">{{ d.isToday ? t('common.todayShort') : shortDay(d.date) }}</span>
         <span class="ws-dot"><Check v-if="d.done.length" :size="14" :stroke-width="3" /><template v-else>{{ Number(d.date.slice(8)) }}</template></span>
-        <span class="ws-lbl">{{ d.done.length ? 'fait' : d.planned ? d.planned.name : '' }}</span>
+        <span class="ws-lbl">{{ d.done.length ? t('dashboard.done') : d.planned ? d.planned.name : '' }}</span>
       </div>
     </div>
   </RouterLink>
 
   <section class="tiles">
-    <StatTile :icon="Scale" label="Poids" :value="lastWeight ?? '—'" unit="kg" :hint="lastWeight ? undefined : 'Ajoute ta 1re pesée'" />
-    <StatTile :icon="Target" label="Objectif" :value="target" unit="kg"
-      :hint="lastWeight ? `encore ${Math.max(0, target - lastWeight).toFixed(1)} kg` : undefined" />
-    <StatTile :icon="CalendarCheck" label="Séances 7 j" :value="programs.sessionsThisWeek" :hint="`objectif ${t.profile?.trainingDays.length ?? 3}`" />
-    <StatTile :icon="Drumstick" label="Protéines / jour" :value="Math.round((lastWeight ?? 71) * 2)" unit="g" />
+    <StatTile :icon="Scale" :label="t('dashboard.weight')" :value="lastWeight ?? '—'" unit="kg" :hint="lastWeight ? undefined : t('dashboard.firstWeighIn')" />
+    <StatTile :icon="Target" :label="t('dashboard.goal')" :value="target" unit="kg"
+      :hint="lastWeight ? t('dashboard.remaining', { n: formatNumber(Math.max(0, target - lastWeight)) }) : undefined" />
+    <StatTile :icon="CalendarCheck" :label="t('dashboard.sessions7')" :value="programs.sessionsThisWeek" :hint="t('dashboard.goalN', { n: training.profile?.trainingDays.length ?? 3 })" />
+    <StatTile :icon="Drumstick" :label="t('dashboard.proteinDay')" :value="Math.round((lastWeight ?? 71) * 2)" unit="g" />
   </section>
 
   <div class="grid grid-2">
     <section class="card">
-      <div class="card-title"><Target :size="18" /><h2>Vers {{ target }} kg</h2></div>
+      <div class="card-title"><Target :size="18" /><h2>{{ t('dashboard.towards', { n: target }) }}</h2></div>
       <div class="progress"><span :style="{ width: `${weightProgress}%` }" /></div>
       <p class="muted small gap">
-        <template v-if="startWeight && lastWeight">Départ {{ startWeight }} kg · aujourd'hui {{ lastWeight }} kg</template>
-        <template v-else>Pèse-toi le matin à jeun pour suivre ta courbe.</template>
+        {{ startWeight && lastWeight ? t('dashboard.startToday', { start: startWeight, now: lastWeight }) : t('dashboard.weighTip') }}
       </p>
-      <RouterLink to="/progression" class="link">Ajouter une pesée <ChevronRight :size="16" /></RouterLink>
+      <RouterLink to="/progression" class="link">{{ t('dashboard.addWeight') }} <ChevronRight :size="16" /></RouterLink>
     </section>
     <section class="card">
-      <div class="card-title"><CalendarCheck :size="18" /><h2>Ton année</h2></div>
+      <div class="card-title"><CalendarCheck :size="18" /><h2>{{ t('dashboard.year') }}</h2></div>
       <div class="months">
         <span v-for="m in 12" :key="m" :class="{ done: m < month, now: m === month }">{{ m }}</span>
       </div>
-      <p class="muted small gap">Mois 1 reprise · 2 à 10 hypertrophie · 11 et 12 endurance</p>
-      <RouterLink to="/programme" class="link">Voir les programmes <ChevronRight :size="16" /></RouterLink>
+      <p class="muted small gap">{{ t('dashboard.yearPlan') }}</p>
+      <RouterLink to="/programme" class="link">{{ t('dashboard.seePrograms') }} <ChevronRight :size="16" /></RouterLink>
     </section>
   </div>
 </template>

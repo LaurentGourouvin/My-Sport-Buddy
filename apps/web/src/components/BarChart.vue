@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { formatNumber } from '../i18n';
 
 /** Petit histogramme accessible (barres CSS), sans librairie. */
 const props = defineProps<{ bars: { label: string; value: number; title?: string; highlight?: boolean }[]; unit?: string }>();
@@ -11,7 +12,7 @@ const max = computed(() => Math.max(1, ...props.bars.map((b) => b.value)));
   <figcaption class="sr-only">{{ bars.map((b) => `${b.label} : ${b.value}${unit ?? ''}`).join(', ') }}</figcaption>
   <div class="chart" aria-hidden="true">
     <div v-for="b in bars" :key="b.label" class="col" :title="b.title ?? `${b.value}${unit ?? ''}`">
-      <span class="val">{{ b.value ? b.value.toLocaleString('fr-FR') : '' }}</span>
+      <span class="val">{{ b.value ? formatNumber(b.value) : '' }}</span>
       <span class="bar" :class="{ hl: b.highlight }" :style="{ height: `${(b.value / max) * 100}%` }" />
       <span class="lbl">{{ b.label }}</span>
     </div>

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import { i18n } from '../i18n';
 import { api } from '../services/api';
 import type { CustomProgram, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
@@ -62,6 +63,11 @@ export const useProgramsStore = defineStore('programs', () => {
 
   const findWorkout = (programId: string, workoutId: string) =>
     allWorkouts.value.find((w) => w.key === `${programId}/${workoutId}`);
+  const byKey = (key: string) => allWorkouts.value.find((w) => w.key === key);
+  /** Nom à afficher pour une séance faite : celui enregistré, sinon celui du programme. */
+  const logName = (log: Pick<WorkoutLog, 'workoutId' | 'workoutName'>) =>
+    log.workoutName ?? byKey(log.workoutId)?.workout.name ?? i18n.global.t('calendar.session');
+  const programNameOf = (workoutId: string) => byKey(workoutId)?.programName;
 
   /** Dernières séries enregistrées pour un exercice (séance la plus récente qui le contient). */
   function lastSets(exerciseId: string) {
@@ -78,5 +84,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, remove, logWorkout, saveFeedback, recap, allWorkouts, findWorkout, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, remove, logWorkout, saveFeedback, recap, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
 });

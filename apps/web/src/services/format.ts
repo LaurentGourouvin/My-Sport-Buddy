@@ -1,3 +1,6 @@
+import { i18n } from '../i18n';
+import { stableHash } from './hash';
+
 export const formatRest = (seconds: number) => {
   if (seconds < 60) return `${seconds} s`;
   const m = Math.floor(seconds / 60);
@@ -20,21 +23,10 @@ export const formatDuration = (seconds: number) => {
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 };
 
-const DURATION_LINES = [
-  (d: string) => `Séance bouclée en ${d}`,
-  (d: string) => `${d} de sueur, zéro regret`,
-  (d: string) => `Pliée en ${d} chrono`,
-  (d: string) => `Mission accomplie en ${d}`,
-  (d: string) => `${d} d'effort, et pas une seconde de trop`,
-  (d: string) => `${d} rien que pour toi`,
-  (d: string) => `Affaire réglée en ${d}`,
-  (d: string) => `${d} au compteur, et quel compteur`,
-];
+const DURATION_LINES = 8; // recap.headline.0 … 7 dans les traductions
 
 /** Titre de fin de séance basé sur le chrono global ; `seed` garde la même phrase pour une même séance. */
 export function durationHeadline(seconds: number | null | undefined, seed: string): string | null {
   if (!seconds) return null;
-  let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  return DURATION_LINES[h % DURATION_LINES.length](formatDuration(seconds));
+  return i18n.global.t(`recap.headline.${stableHash(seed) % DURATION_LINES}`, { d: formatDuration(seconds) });
 }

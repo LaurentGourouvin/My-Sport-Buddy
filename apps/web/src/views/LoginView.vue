@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { Dumbbell, Salad, Timer, TrendingUp, Zap } from '@lucide/vue';
 import { onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { api } from '../services/api';
 
 const route = useRoute();
+const { t } = useI18n();
 const devLogin = ref(false);
 onMounted(async () => {
   try {
@@ -14,10 +16,10 @@ onMounted(async () => {
   }
 });
 const features = [
-  { icon: Dumbbell, text: 'Exercices sur machines, muscles ciblés et consignes' },
-  { icon: Timer, text: 'Chrono de repos calé sur ton programme' },
-  { icon: Salad, text: 'Plan nutrition prise de masse' },
-  { icon: TrendingUp, text: 'Suivi du poids et des charges' },
+  { icon: Dumbbell, key: 'login.f1' },
+  { icon: Timer, key: 'login.f2' },
+  { icon: Salad, key: 'login.f3' },
+  { icon: TrendingUp, key: 'login.f4' },
 ];
 </script>
 
@@ -25,19 +27,19 @@ const features = [
   <section class="login">
     <div class="hero">
       <span class="logo"><Zap :size="28" :stroke-width="2.5" /></span>
-      <p class="eyebrow">12 mois pour transformer ton corps</p>
+      <p class="eyebrow">{{ t('login.tagline') }}</p>
       <h1>Reprise<span>.</span></h1>
-      <p class="muted lead">Ton coach de salle : quoi faire, sur quelle machine, combien de temps de repos, et quoi manger.</p>
+      <p class="muted lead">{{ t('login.lead') }}</p>
     </div>
     <ul class="features">
-      <li v-for="f in features" :key="f.text"><component :is="f.icon" :size="18" /> {{ f.text }}</li>
+      <li v-for="f in features" :key="f.key"><component :is="f.icon" :size="18" /> {{ t(f.key) }}</li>
     </ul>
     <div class="actions">
-      <a class="btn btn-block" href="/api/auth/google">Se connecter avec Google</a>
-      <a v-if="devLogin" class="btn btn-ghost btn-block" href="/api/auth/dev-login">Connexion de développement</a>
+      <a class="btn btn-block" href="/api/auth/google">{{ t('login.google') }}</a>
+      <a v-if="devLogin" class="btn btn-ghost btn-block" href="/api/auth/dev-login">{{ t('login.dev') }}</a>
     </div>
     <p v-if="route.query.error === 'forbidden'" class="notice">
-      Ce compte Google n'est pas autorisé. Les inscriptions sont fermées.
+      {{ t('login.forbidden') }}
     </p>
   </section>
 </template>
