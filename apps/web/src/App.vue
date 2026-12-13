@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import AppNav from './components/AppNav.vue';
 import GuidedTour from './components/GuidedTour.vue';
 import RestTimer from './components/RestTimer.vue';
+import { needsTour } from './services/tour';
 import { useAuthStore } from './stores/auth';
 import { useSessionStore } from './stores/session';
 import { useThemeStore } from './stores/theme';
@@ -16,7 +17,7 @@ const route = useRoute();
 const training = useTrainingStore();
 /** L'accueil (première connexion) s'affiche sans menu, pour rester concentré. */
 const withNav = computed(() => !!auth.user && !route.meta.bare);
-const showTour = computed(() => withNav.value && !!training.profile?.onboardedAt && !training.profile.tourDoneAt && route.name !== 'workout');
+const showTour = computed(() => withNav.value && needsTour(training.profile) && route.name !== 'workout');
 </script>
 
 <template>

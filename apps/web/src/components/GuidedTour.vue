@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight, CalendarDays, Dumbbell, House, ListChecks, PartyPopper, Salad, Settings, Sparkles, TrendingUp, X } from '@lucide/vue';
+import { ArrowLeft, ArrowRight, CalendarDays, Dumbbell, Flame, House, ListChecks, PartyPopper, Salad, Settings, Sparkles, TrendingUp, X } from '@lucide/vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTrainingStore } from '../stores/training';
 
 /**
  * Visite guidée : met en lumière chaque entrée du menu (attribut `data-tour` d'AppNav) avec une bulle d'explication.
- * Une étape sans cible visible s'affiche au centre de l'écran.
+ * Une étape sans cible visible (intro, séance, fin) s'affiche au centre de l'écran.
  */
 const STEPS: { id: string; icon: Component }[] = [
   { id: 'intro', icon: Sparkles },
@@ -14,6 +14,7 @@ const STEPS: { id: string; icon: Component }[] = [
   { id: 'calendar', icon: CalendarDays },
   { id: 'programs', icon: ListChecks },
   { id: 'exercises', icon: Dumbbell },
+  { id: 'session', icon: Flame },
   { id: 'nutrition', icon: Salad },
   { id: 'progress', icon: TrendingUp },
   { id: 'settings', icon: Settings },

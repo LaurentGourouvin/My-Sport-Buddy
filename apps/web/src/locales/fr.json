@@ -832,11 +832,11 @@
   "tour": {
     "intro": {
       "title": "Petit tour du propriétaire",
-      "text": "30 secondes pour savoir où tout se trouve. Tu peux passer à tout moment et relancer la visite depuis Réglages."
+      "text": "Une minute pour savoir où tout se trouve. Tu peux passer à tout moment et revoir la visite depuis Réglages."
     },
     "home": {
       "title": "Accueil",
-      "text": "La séance du jour, ta semaine et ta phase en un coup d'œil. Un bouton pour lancer la séance."
+      "text": "La séance du jour en un bouton, ton niveau, ta série de semaines complètes et le défi du mois."
     },
     "calendar": {
       "title": "Calendrier",
@@ -850,21 +850,25 @@
       "title": "Exercices",
       "text": "Chaque exercice avec sa machine, ses muscles, ses consignes et une vraie vidéo."
     },
+    "session": {
+      "title": "Pendant la séance",
+      "text": "Chaque série affiche un objectif de charge et de reps calculé sur ta dernière fois : valide-la vide si tu l'as atteint. Le repos se lance tout seul, et l'XP et les badges tombent à la fin."
+    },
     "nutrition": {
       "title": "Nutrition",
       "text": "Tes calories et protéines du jour, et tes recettes calculées automatiquement."
     },
     "progress": {
       "title": "Progrès",
-      "text": "Ton historique mois par mois, ton tonnage et ta courbe de poids."
+      "text": "Ton historique et ta courbe de poids, tes trophées et le bilan du mois, et l'onglet Corps : mensurations et photos privées en avant / après."
     },
     "settings": {
       "title": "Réglages",
-      "text": "Langue, couleurs, profil. C'est aussi là que tu peux revoir cette visite."
+      "text": "Profil, langue, couleurs, installation sur ton téléphone et rappels d'entraînement. C'est aussi là que tu peux revoir cette visite."
     },
     "end": {
       "title": "À toi de jouer !",
-      "text": "Ta première séance t'attend sur l'accueil. Bon entraînement !"
+      "text": "Ta prochaine séance t'attend sur l'accueil. Bon entraînement !"
     },
     "next": "Suivant",
     "prev": "Précédent",
