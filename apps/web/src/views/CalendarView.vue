@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { CalendarCheck, Check, ChevronLeft, ChevronRight, CircleHelp, Dumbbell, Flag, MessageSquareText, Moon, Pin, Play } from '@lucide/vue';
+import { CalendarCheck, Check, ChevronLeft, ChevronRight, CircleHelp, Dumbbell, Flag, MessageSquareText, Moon, Pin, Play, Trophy } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import PageHeader from '../components/PageHeader.vue';
 import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
+import RecapModal from '../components/RecapModal.vue';
 import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
 import { formatClock } from '../services/format';
 import { isoDate, sessionLetter, startOfWeek, WEEKDAYS, WEEKDAYS_LONG } from '../services/schedule';
@@ -31,6 +32,13 @@ const keyOf = (w: Workout) => `${active.value?.programId}/${w.id}`;
 const letterOf = (w: Workout) => sessionLetter(active.value?.workouts.findIndex((x) => x.id === w.id) ?? 0);
 const isEnd = (date: string) => milestone.value?.endDate === date;
 const saving = ref(false);
+/** Récap ouvert (id de séance). Toucher un jour où une séance a été faite l'ouvre directement. */
+const recapId = ref<string | null>(null);
+function pick(day: { date: string; done: { id?: string }[] }) {
+  selected.value = day.date;
+  if (day.done.length === 1 && day.done[0].id) recapId.value = day.done[0].id;
+}
+const programNameOf = (workoutId: string) => programs.allWorkouts.find((w) => w.key === workoutId)?.programName;
 
 /** Semaine type : fixe une séance à un jour de la semaine ('' = dans l'ordre). */
 async function setWeekday(day: number, key: string) {
@@ -129,7 +137,7 @@ const workoutLabel = (workoutId: string, fallback?: string | null) =>
       <button
         v-for="d in plan" :key="d.date" class="day"
         :class="{ out: !inMonth(d.date), today: d.isToday, sel: d.date === selected, done: d.done.length, planned: d.planned, training: d.trainingDay, end: isEnd(d.date) }"
-        @click="selected = d.date"
+        @click="pick(d)"
       >
         <span class="n">{{ Number(d.date.slice(8)) }}</span>
         <Check v-if="d.done.length" :size="14" class="mark" />
@@ -158,6 +166,7 @@ const workoutLabel = (workoutId: string, fallback?: string | null) =>
         <template v-if="log.nextTime"> · prochaine fois : {{ log.nextTime }}</template>
       </p>
       <p v-if="log.comment" class="comment"><MessageSquareText :size="14" /> {{ log.comment }}</p>
+      <button v-if="log.id" class="btn btn-ghost btn-sm" @click="recapId = log.id!"><Trophy :size="16" /> Voir le récap</button>
     </div>
     <template v-if="selectedDay.planned && active">
       <span class="w-eyebrow">
@@ -186,6 +195,12 @@ const workoutLabel = (workoutId: string, fallback?: string | null) =>
       </select>
     </div>
   </section>
+
+  <RecapModal
+    v-if="recapId" :log-id="recapId"
+    :program-name="programNameOf(selectedDay?.done.find((l) => l.id === recapId)?.workoutId ?? '')"
+    @close="recapId = null"
+  />
 </template>
 
 <style scoped>
@@ -229,7 +244,7 @@ const workoutLabel = (workoutId: string, fallback?: string | null) =>
 .w-eyebrow { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
 .change { display: grid; gap: 0.3rem; width: 100%; max-width: 420px; padding-top: 0.4rem; border-top: 1px solid var(--border); }
 .detail { display: grid; gap: 0.6rem; justify-items: start; }
-.done-log { display: grid; gap: 0.3rem; }
+.done-log { display: grid; gap: 0.3rem; justify-items: start; }
 .done-log h2 { display: flex; align-items: center; gap: 0.4rem; }
 .done-log h2 svg { color: var(--accent); }
 .comment { display: flex; gap: 0.4rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--bg); font-size: 0.9rem; }

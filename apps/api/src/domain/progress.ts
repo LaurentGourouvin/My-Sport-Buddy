@@ -35,6 +35,8 @@ export interface WorkoutLog {
   rating?: number | null;
   nextTime?: NextTime | null;
   comment?: string | null;
+  /** Message d'encouragement tiré à la fin de la séance. */
+  encouragementId?: number | null;
 }
 
 export interface WorkoutLogRepository {

@@ -39,6 +39,7 @@ export class WorkoutLogEntity {
   @Column({ type: 'smallint', nullable: true }) rating!: number | null;
   @Column({ type: 'varchar', nullable: true }) nextTime!: NextTime | null;
   @Column({ type: 'text', nullable: true }) comment!: string | null;
+  @Column({ type: 'int', nullable: true }) encouragementId!: number | null;
   @CreateDateColumn() createdAt!: Date;
 }
 
@@ -55,4 +56,12 @@ export class CustomProgramEntity {
   @UpdateDateColumn() updatedAt!: Date;
 }
 
-export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity];
+/** Messages d'encouragement affichés en fin de séance (chargés depuis encouragements.data.ts au démarrage). */
+@Entity('encouragement')
+export class EncouragementEntity {
+  @PrimaryColumn({ type: 'int' }) id!: number;
+  @Column() category!: string;
+  @Column({ type: 'text' }) text!: string;
+}
+
+export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity, EncouragementEntity];

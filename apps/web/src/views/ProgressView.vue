@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import {
   CalendarCheck, Clock, Dumbbell, FaceAngry, FaceGrinning, FaceNeutral, FaceSlightlyFrowning, FaceSlightlySmiling,
-  History, LineChart, MessageSquareText, Scale, Weight,
+  ChevronRight, History, LineChart, MessageSquareText, Scale, Weight,
 } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import BarChart from '../components/BarChart.vue';
 import PageHeader from '../components/PageHeader.vue';
+import RecapModal from '../components/RecapModal.vue';
 import StatTile from '../components/StatTile.vue';
 import WeightChart from '../components/WeightChart.vue';
 import { formatClock } from '../services/format';
@@ -17,6 +18,7 @@ import { useTrainingStore } from '../stores/training';
 const t = useTrainingStore();
 const programs = useProgramsStore();
 const tab = ref<'sessions' | 'weight'>('sessions');
+const recapId = ref<string | null>(null);
 onMounted(() => Promise.all([t.loadDashboard(), t.loadCatalog(), programs.load()]));
 
 // ---------- Séances ----------
@@ -98,7 +100,7 @@ async function add() {
       <p v-if="!logs.length" class="muted">Aucune séance enregistrée pour l'instant.</p>
       <ul>
         <li v-for="l in logs" :key="l.id" class="log">
-          <div class="log-head">
+          <button class="log-head" :aria-label="`Voir le récap : ${workoutName(l)}, ${dateLabel(l.date)}`" @click="recapId = l.id ?? null">
             <span class="face" :class="{ none: !l.rating }">
               <component :is="FACES[(l.rating ?? 3) - 1]" :size="22" />
             </span>
@@ -109,7 +111,8 @@ async function add() {
                 · {{ l.sets.length }} séries<template v-if="volumeOf(l)"> · {{ fmtKg(volumeOf(l)) }}</template>
               </span>
             </div>
-          </div>
+            <ChevronRight :size="18" class="go" />
+          </button>
           <span v-if="l.nextTime" class="chip chip-accent next">Prochaine fois : {{ l.nextTime }}</span>
           <p v-if="l.comment" class="comment"><MessageSquareText :size="14" /> {{ l.comment }}</p>
         </li>
@@ -139,6 +142,11 @@ async function add() {
       </ul>
     </section>
   </template>
+  <RecapModal
+    v-if="recapId" :log-id="recapId"
+    :program-name="programs.allWorkouts.find((w) => w.key === logs.find((l) => l.id === recapId)?.workoutId)?.programName"
+    @close="recapId = null"
+  />
 </template>
 
 <style scoped>
@@ -152,7 +160,9 @@ async function add() {
 @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 .history ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .log { display: grid; gap: 0.45rem; padding: 0.75rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); justify-items: start; }
-.log-head { display: flex; gap: 0.7rem; align-items: center; width: 100%; }
+.log-head { display: flex; gap: 0.7rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.log-head .go { margin-left: auto; color: var(--muted); flex: none; }
+.log-head:hover .go { color: var(--accent); }
 .face { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); flex: none; }
 .face.none { background: var(--surface-2); color: var(--muted); opacity: 0.6; }
 .log-title { display: grid; min-width: 0; }

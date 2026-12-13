@@ -1,14 +1,28 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import {
+  eligibleIds, ENCOURAGEMENT_REPOSITORY, EncouragementRepository, genderize, pickEncouragementId, stableHash,
+} from '../domain/encouragement';
+import {
   WEIGHT_REPOSITORY, WeightEntry, WeightRepository, weeklyAverages,
   WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout,
 } from '../domain/progress';
+
+import { ProfileService } from './profile.service';
+
+export interface WorkoutRecap {
+  log: WorkoutLog;
+  summary: WorkoutSummary;
+  /** Message d'encouragement, déjà accordé selon le profil. */
+  encouragement: string | null;
+}
 
 @Injectable()
 export class ProgressService {
   constructor(
     @Inject(WEIGHT_REPOSITORY) private readonly weights: WeightRepository,
     @Inject(WORKOUT_LOG_REPOSITORY) private readonly workouts: WorkoutLogRepository,
+    @Inject(ENCOURAGEMENT_REPOSITORY) private readonly encouragements: EncouragementRepository,
+    private readonly profiles: ProfileService,
   ) {}
 
   async weightHistory(email: string) {
@@ -24,11 +38,38 @@ export class ProgressService {
     return this.workouts.findByUser(email);
   }
 
-  /** Enregistre la séance et renvoie le résumé (tonnage, équivalences, records) pour l'écran de célébration. */
-  async logWorkout(email: string, log: Omit<WorkoutLog, 'userEmail' | 'id'>): Promise<{ log: WorkoutLog; summary: WorkoutSummary }> {
+  /** Enregistre la séance et renvoie le récap (tonnage, équivalences, records, message) pour l'écran de célébration. */
+  async logWorkout(email: string, log: Omit<WorkoutLog, 'userEmail' | 'id' | 'encouragementId'>): Promise<WorkoutRecap> {
     const history = await this.workouts.findByUser(email);
-    const saved = await this.workouts.save({ ...log, userEmail: email });
-    return { log: saved, summary: summarizeWorkout(log.sets, history) };
+    // On évite de ressortir un des 60 derniers messages.
+    const recent = history.slice(0, 60).map((l) => l.encouragementId).filter((id): id is number => typeof id === 'number');
+    const summary = summarizeWorkout(log.sets, history);
+    const encouragementId = pickEncouragementId(eligibleIds(await this.encouragements.catalog(), summary.volumeKg), recent);
+    const saved = await this.workouts.save({ ...log, userEmail: email, encouragementId });
+    return { log: saved, summary, encouragement: await this.encouragementText(email, saved, summary.volumeKg) };
+  }
+
+  /** Récap d'une séance passée : records comparés aux séances d'avant, pas à celles d'après. */
+  async recap(email: string, id: string): Promise<WorkoutRecap> {
+    const history = await this.workouts.findByUser(email); // du plus récent au plus ancien
+    const index = history.findIndex((l) => l.id === id);
+    if (index === -1) throw new NotFoundException('Séance introuvable');
+    const log = history[index];
+    const summary = summarizeWorkout(log.sets, history.slice(index + 1));
+    return { log, summary, encouragement: await this.encouragementText(email, log, summary.volumeKg) };
+  }
+
+  private async encouragementText(email: string, log: WorkoutLog, volumeKg: number): Promise<string | null> {
+    let id = log.encouragementId ?? null;
+    if (id === null) {
+      // Séances enregistrées avant les messages : un message stable, dérivé de l'id de la séance.
+      const ids = eligibleIds(await this.encouragements.catalog(), volumeKg);
+      id = ids.length ? ids[stableHash(log.id ?? log.date) % ids.length] : null;
+    }
+    const message = id === null ? null : await this.encouragements.findOne(id);
+    if (!message) return null;
+    const { sex } = await this.profiles.get(email);
+    return genderize(message.text, sex);
   }
 
   async updateFeedback(email: string, id: string, feedback: Pick<WorkoutLog, 'rating' | 'nextTime' | 'comment'>): Promise<WorkoutLog> {
