@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronRight } from '@lucide/vue';
+import { enumLabel } from '../services/labels';
 import type { Exercise } from '../services/types';
 import DisciplineIcon from './DisciplineIcon.vue';
 import MuscleMap from './MuscleMap.vue';
@@ -11,11 +12,11 @@ defineProps<{ exercise: Exercise }>();
   <RouterLink :to="`/exercices/${exercise.id}`" class="card ex">
     <MuscleMap :primary="exercise.primaryMuscles" :secondary="exercise.secondaryMuscles" compact class="thumb" />
     <div class="body">
-      <span class="eyebrow cat"><DisciplineIcon :discipline="exercise.discipline" :size="13" /> {{ exercise.discipline }} · {{ exercise.category }}</span>
+      <span class="eyebrow cat"><DisciplineIcon :discipline="exercise.discipline" :size="13" /> {{ enumLabel('discipline', exercise.discipline) }} · {{ enumLabel('category', exercise.category) }}</span>
       <h3>{{ exercise.name }}</h3>
       <p class="muted small">{{ exercise.equipment }}</p>
       <div class="row wrap tags">
-        <span v-for="m in exercise.primaryMuscles" :key="m" class="chip chip-accent">{{ m }}</span>
+        <span v-for="m in exercise.primaryMuscles" :key="m" class="chip chip-accent">{{ enumLabel('muscle', m) }}</span>
       </div>
     </div>
     <ChevronRight :size="20" class="chev" />

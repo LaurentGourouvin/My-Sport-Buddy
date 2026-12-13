@@ -1,0 +1,263 @@
+{
+  "charts": {
+    "weightLabel": "Average weekly weight",
+    "target": "target {n} kg"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save",
+    "continue": "Continue",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create",
+    "loading": "Loading…",
+    "search": "Search",
+    "all": "Show all",
+    "kg": "{n} kg",
+    "min": "{n} min",
+    "exercisesCount": "{n} exercise | {n} exercises",
+    "exosShort": "{n} exercise | {n} exercises",
+    "setsCount": "{n} set | {n} sets",
+    "sessionsCount": "{n} session | {n} sessions",
+    "daysCount": "{n} day | {n} days",
+    "weeksCount": "{n} week | {n} weeks",
+    "approxMin": "~{n} min",
+    "today": "Today",
+    "todayShort": "Today",
+    "tomorrow": "tomorrow",
+    "front": "Front",
+    "backSide": "Back",
+    "musclesWorked": "Muscles worked: {list}",
+    "error": "Something went wrong. Please try again."
+  },
+  "enum": {
+    "discipline": {
+      "musculation": "Strength",
+      "crossfit": "CrossFit",
+      "course": "Running",
+      "velo": "Cycling",
+      "cardio": "Gym cardio"
+    },
+    "goal": {
+      "prise_de_muscle": "muscle gain",
+      "force": "strength",
+      "perte_de_poids": "weight loss",
+      "remise_en_forme": "getting fit",
+      "crossfit": "crossfit",
+      "course": "running",
+      "velo": "cycling"
+    },
+    "goalAction": {
+      "prise_de_muscle": "Build muscle",
+      "force": "Get stronger",
+      "perte_de_poids": "Lose weight",
+      "remise_en_forme": "Get back in shape",
+      "crossfit": "CrossFit",
+      "course": "Run",
+      "velo": "Ride a bike"
+    },
+    "location": {
+      "salle": "At the gym",
+      "maison": "At home",
+      "exterieur": "Outdoors"
+    },
+    "level": {
+      "debutant": "beginner",
+      "intermediaire": "intermediate"
+    },
+    "category": {
+      "cardio": "cardio",
+      "machine": "machine",
+      "poids_du_corps": "bodyweight",
+      "poids_libre": "free weights",
+      "poulie": "cable"
+    },
+    "muscle": {
+      "pectoraux": "chest",
+      "haut_du_dos": "upper back",
+      "grand_dorsal": "lats",
+      "deltoides_anterieurs": "front delts",
+      "deltoides_lateraux": "side delts",
+      "deltoides_posterieurs": "rear delts",
+      "biceps": "biceps",
+      "triceps": "triceps",
+      "avant_bras": "forearms",
+      "quadriceps": "quads",
+      "ischio_jambiers": "hamstrings",
+      "fessiers": "glutes",
+      "mollets": "calves",
+      "abdominaux": "abs",
+      "lombaires": "lower back",
+      "systeme_cardio_vasculaire": "cardiovascular system"
+    },
+    "nextTime": {
+      "augmenter_la_charge": "add weight",
+      "plus_de_reps": "more reps",
+      "garder_pareil": "keep the same",
+      "alleger": "go lighter"
+    },
+    "equiv": {
+      "elephant": "elephant | elephants",
+      "car": "car | cars",
+      "piano": "grand piano | grand pianos",
+      "motorbike": "motorbike | motorbikes",
+      "sumo": "sumo wrestler | sumo wrestlers",
+      "washing-machine": "washing machine | washing machines"
+    }
+  },
+  "ingredient": {
+    "add": "Add an ingredient",
+    "searchLabel": "Search for a food",
+    "searchPlaceholder": "Chicken, rice, oats…",
+    "none": "No food found for “{q}”.",
+    "per100": "{kcal} kcal · {protein} g protein / 100 g",
+    "mine": "My ingredient",
+    "mineTitle": "My ingredients",
+    "common": "Common foods",
+    "create": "Create an ingredient",
+    "notFound": "Can't find it? Whey or a store product: copy its label.",
+    "source": "Values per 100 g: {label} ({licence}).",
+    "quantity": "Quantity",
+    "grams": "Weight in grams",
+    "kcal": "kcal",
+    "proteinG": "protein (g)",
+    "carbsG": "carbs (g)",
+    "fatG": "fat (g)",
+    "weighHint": "Weigh the food in the stated state (raw, cooked, drained): values change a lot with cooking.",
+    "addToRecipe": "Add to recipe",
+    "newTitle": "New ingredient",
+    "labelHint": "Copy the nutrition table from the packaging, “per 100 g” column.",
+    "name": "Name",
+    "namePlaceholder": "E.g. Vanilla whey isolate",
+    "energy": "Energy (kcal)",
+    "protein": "Protein (g)",
+    "carbs": "Carbs (g)",
+    "fat": "Fat (g)",
+    "saveAndChoose": "Save and choose the quantity",
+    "errName": "Give your ingredient a name.",
+    "errMacros": "Protein + carbs + fat can't exceed 100 g.",
+    "errSave": "Couldn't save. Check the values."
+  },
+  "macros": {
+    "kcal": "kcal",
+    "kcalLabel": "kcal {label}",
+    "protein": "prot.",
+    "carbs": "carbs",
+    "fat": "fat"
+  },
+  "milestone": {
+    "kind": {
+      "phase": "End of phase",
+      "plan": "End of the 12-month plan",
+      "program": "End of program"
+    },
+    "ended": "{what}: it's done!",
+    "today": "{what} today",
+    "inDays": "{what} in {n} day | {what} in {n} days",
+    "snooze": "Remind me in 3 days",
+    "phaseText": "“{name}” ends on {date}. Next up: {next}, which starts automatically. A good time to review your weights and body weight.",
+    "programText": "“{name}” ends on {date} (week {week} / {total}). Choose what's next: your sessions, records and stats stay in Progress whatever you do.",
+    "programEndedText": "“{name}” ended on {date} (week {week} / {total}). Choose what's next: your sessions, records and stats stay in Progress whatever you do.",
+    "extend": "Extend by 4 weeks",
+    "restart": "Do another cycle",
+    "nextPhase": "See the next phase",
+    "change": "Change program",
+    "goals": "Review my goals"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "calendar": "Calendar",
+    "programs": "Programs",
+    "exercises": "Exercises",
+    "nutrition": "Nutrition",
+    "progress": "Progress",
+    "settings": "Settings"
+  },
+  "nutritionTabs": {
+    "label": "Nutrition",
+    "goals": "Goals",
+    "recipes": "Recipes"
+  },
+  "picker": {
+    "dialog": "Choose exercises",
+    "addTo": "Add to “{name}”",
+    "title": "Pick your exercises",
+    "hint": "Tap an exercise to add it. Add as many as you like, then press “Done”.",
+    "searchPlaceholder": "Search…",
+    "muscle": "Muscle",
+    "allMuscles": "All muscles",
+    "all": "All",
+    "alreadyIn": "Already in the session",
+    "add": "Add",
+    "done": "Done",
+    "added": "{n} added | {n} added"
+  },
+  "rating": {
+    "1": "Tough",
+    "2": "Meh",
+    "3": "OK",
+    "4": "Good",
+    "5": "Great"
+  },
+  "recap": {
+    "dialog": "Session recap",
+    "loading": "Loading recap…",
+    "loadError": "Couldn't load this session's recap.",
+    "finished": "Session done!",
+    "session": "Session",
+    "headline": [
+      "Session wrapped up in {d}",
+      "{d} of sweat, zero regrets",
+      "Done and dusted in {d}",
+      "Mission accomplished in {d}",
+      "{d} of effort, not a second wasted",
+      "{d} just for you",
+      "Sorted in {d}",
+      "{d} on the clock, and what a clock"
+    ],
+    "duration": "duration",
+    "lifted": "lifted in total",
+    "sets": "sets",
+    "reps": "reps",
+    "equivalent": "You lifted the equivalent of…",
+    "records": "Records broken",
+    "before": "was {kg} kg",
+    "firstTime": "first time",
+    "exercises": "Exercises",
+    "record": "Record",
+    "feeling": "How it felt",
+    "nextTime": "Next time: {v}",
+    "empty": "No sets were logged for this session."
+  },
+  "summary": {
+    "feeling": "How did it feel?",
+    "liked": "Did you enjoy this session?",
+    "nextTime": "Next time…",
+    "comment": "Comment (optional)",
+    "commentPlaceholder": "E.g. leg press too easy, go up to 90 kg. Shoulder a bit sore on the bench press.",
+    "save": "Save and see my progress",
+    "none": "No session to show.",
+    "home": "Back to home"
+  },
+  "template": {
+    "perWeek": "{n} sessions / week",
+    "showSessions": "Show sessions",
+    "hideSessions": "Hide sessions",
+    "choose": "Choose this program",
+    "adapt": "Customize"
+  },
+  "timer": {
+    "workDone": "Well done, that's it",
+    "restDone": "Rest over",
+    "ok": "OK!",
+    "go": "GO!",
+    "minus15": "Remove 15 seconds",
+    "plus15": "Add 15 seconds",
+    "resume": "Resume",
+    "pause": "Pause",
+    "close": "Close timer"
+  }
+}

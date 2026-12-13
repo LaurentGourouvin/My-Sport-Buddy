@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { CalendarDays, ChevronDown, Clock, MapPin, Signal } from '@lucide/vue';
 import { ref } from 'vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
-import { LOCATIONS } from '../services/catalog';
+import { enumLabel } from '../services/labels';
 import type { ProgramTemplate } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 import GoalIcon from './GoalIcon.vue';
 
 defineProps<{ template: ProgramTemplate; busy?: boolean }>();
 const emit = defineEmits<{ choose: []; customize: [] }>();
-const t = useTrainingStore();
+const training = useTrainingStore();
+const { t } = useI18n();
 const open = ref(false);
 </script>
 
@@ -18,27 +20,27 @@ const open = ref(false);
     <div class="top">
       <span class="goal"><GoalIcon :goal="template.goal" :size="22" /></span>
       <div>
-        <p class="eyebrow">{{ template.goal }}</p>
+        <p class="eyebrow">{{ enumLabel('goal', template.goal) }}</p>
         <h2>{{ template.name }}</h2>
       </div>
     </div>
     <p class="muted">{{ template.summary }}</p>
     <div class="row wrap facts">
-      <span class="chip"><CalendarDays :size="14" /> {{ template.sessionsPerWeek }} séances / sem.</span>
-      <span class="chip"><Clock :size="14" /> {{ template.durationWeeks }} semaines</span>
-      <span class="chip"><Signal :size="14" /> {{ template.level }}</span>
-      <span class="chip"><MapPin :size="14" /> {{ LOCATIONS[template.location] }}</span>
+      <span class="chip"><CalendarDays :size="14" /> {{ t('template.perWeek', { n: template.sessionsPerWeek }) }}</span>
+      <span class="chip"><Clock :size="14" /> {{ t('common.weeksCount', template.durationWeeks) }}</span>
+      <span class="chip"><Signal :size="14" /> {{ enumLabel('level', template.level) }}</span>
+      <span class="chip"><MapPin :size="14" /> {{ enumLabel('location', template.location) }}</span>
     </div>
 
     <button class="details-toggle" :aria-expanded="open" @click="open = !open">
-      <ChevronDown :size="16" :class="{ rot: open }" /> {{ open ? 'Masquer' : 'Voir' }} les séances
+      <ChevronDown :size="16" :class="{ rot: open }" /> {{ t(open ? 'template.hideSessions' : 'template.showSessions') }}
     </button>
     <div v-if="open" class="details">
       <div v-for="w in template.workouts" :key="w.id" class="w">
-        <strong>{{ w.name }}</strong> <span class="muted small">· ~{{ estimateMinutes(w) }} min</span>
+        <strong>{{ w.name }}</strong> <span class="muted small">· {{ t('common.approxMin', { n: estimateMinutes(w) }) }}</span>
         <ul>
           <li v-for="(pe, i) in w.exercises" :key="i">
-            {{ t.exerciseById(pe.exerciseId)?.name ?? pe.exerciseId }}
+            {{ training.exerciseById(pe.exerciseId)?.name ?? pe.exerciseId }}
             <span class="muted">— {{ pe.sets > 1 ? `${pe.sets} × ` : '' }}{{ pe.reps }}</span>
           </li>
         </ul>
@@ -47,8 +49,8 @@ const open = ref(false);
     </div>
 
     <div class="actions">
-      <button class="btn" :disabled="busy" @click="emit('choose')">Choisir ce programme</button>
-      <button class="btn btn-ghost" :disabled="busy" @click="emit('customize')">L'adapter</button>
+      <button class="btn" :disabled="busy" @click="emit('choose')">{{ t('template.choose') }}</button>
+      <button class="btn btn-ghost" :disabled="busy" @click="emit('customize')">{{ t('template.adapt') }}</button>
     </div>
   </article>
 </template>

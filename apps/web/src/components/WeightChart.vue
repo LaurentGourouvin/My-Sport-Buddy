@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { computed } from 'vue';
 
+const { t } = useI18n();
 const props = defineProps<{ points: { weekStart: string; avgKg: number }[]; target: number }>();
 const W = 320;
 const H = 140;
@@ -22,9 +24,9 @@ const chart = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${W} ${H}`" role="img" aria-label="Évolution du poids moyen par semaine" class="chart">
+  <svg :viewBox="`0 0 ${W} ${H}`" role="img" :aria-label="t('charts.weightLabel')" class="chart">
     <line :x1="P" :x2="W - P" :y1="chart.targetY" :y2="chart.targetY" class="target" />
-    <text :x="W - P" :y="chart.targetY - 4" text-anchor="end" class="lbl">objectif {{ target }} kg</text>
+    <text :x="W - P" :y="chart.targetY - 4" text-anchor="end" class="lbl">{{ t('charts.target', { n: target }) }}</text>
     <text :x="2" :y="P" class="lbl">{{ chart.max }}</text>
     <text :x="2" :y="H - P" class="lbl">{{ chart.min }}</text>
     <path :d="chart.path" class="line" />

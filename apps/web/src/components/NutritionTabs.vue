@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { BookOpen, Target } from '@lucide/vue';
+const { t } = useI18n();
 </script>
 
 <template>
-  <nav class="tabs" aria-label="Nutrition">
-    <RouterLink to="/nutrition" class="tab" :class="{ on: $route.path === '/nutrition' }"><Target :size="16" /> Objectifs</RouterLink>
+  <nav class="tabs" :aria-label="t('nutritionTabs.label')">
+    <RouterLink to="/nutrition" class="tab" :class="{ on: $route.path === '/nutrition' }"><Target :size="16" /> {{ t('nutritionTabs.goals') }}</RouterLink>
     <RouterLink to="/nutrition/recettes" class="tab" :class="{ on: $route.path.startsWith('/nutrition/recettes') }">
-      <BookOpen :size="16" /> Recettes
+      <BookOpen :size="16" /> {{ t('nutritionTabs.recipes') }}
     </RouterLink>
   </nav>
 </template>

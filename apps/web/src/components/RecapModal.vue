@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { LoaderCircle, X } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import type { WorkoutRecap } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import WorkoutRecapView from './WorkoutRecapView.vue';
@@ -9,6 +10,7 @@ import WorkoutRecapView from './WorkoutRecapView.vue';
 const props = defineProps<{ logId: string; programName?: string }>();
 const emit = defineEmits<{ close: [] }>();
 const programs = useProgramsStore();
+const { t } = useI18n();
 const recap = ref<WorkoutRecap | null>(null);
 const error = ref('');
 const dialog = ref<HTMLDialogElement | null>(null);
@@ -19,7 +21,7 @@ async function load() {
   try {
     recap.value = await programs.recap(props.logId);
   } catch {
-    error.value = 'Impossible de charger le récap de cette séance.';
+    error.value = t('recap.loadError');
   }
 }
 watch(() => props.logId, load);
@@ -33,12 +35,12 @@ onBeforeUnmount(() => (document.body.style.overflow = ''));
 </script>
 
 <template>
-  <dialog ref="dialog" class="modal" aria-label="Récap de la séance" @close="emit('close')" @click.self="dialog?.close()" @keydown.esc="dialog?.close()">
+  <dialog ref="dialog" class="modal" :aria-label="t('recap.dialog')" @close="emit('close')" @click.self="dialog?.close()" @keydown.esc="dialog?.close()">
     <div class="sheet">
-      <div class="bar"><button class="icon-btn close" aria-label="Fermer" @click="dialog?.close()"><X :size="18" /></button></div>
+      <div class="bar"><button class="icon-btn close" :aria-label="t('common.close')" @click="dialog?.close()"><X :size="18" /></button></div>
       <WorkoutRecapView v-if="recap" :recap="recap" :program-name="programName" show-feedback animate />
       <p v-else-if="error" class="notice">{{ error }}</p>
-      <p v-else class="loading muted"><LoaderCircle :size="22" class="spin" /> Chargement du récap…</p>
+      <p v-else class="loading muted"><LoaderCircle :size="22" class="spin" /> {{ t('recap.loading') }}</p>
     </div>
   </dialog>
 </template>

@@ -1,5 +1,6 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/oswald';
+@import '@fontsource-variable/fraunces/wght-italic.css';
 
 /* Thèmes : toujours passer par ces variables. */
 :root,
@@ -53,6 +54,7 @@
   --work: #f97316; /* chrono d'effort, distinct du repos */
   --radius-sm: 12px;
   --font-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
+  --font-quote: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
   --nav-h: 68px;

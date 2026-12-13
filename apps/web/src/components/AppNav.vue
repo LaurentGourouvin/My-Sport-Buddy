@@ -1,20 +1,22 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { CalendarDays, Dumbbell, House, ListChecks, Settings, Salad, TrendingUp, Zap } from '@lucide/vue';
 import { useAuthStore } from '../stores/auth';
 
 const auth = useAuthStore();
+const { t } = useI18n();
 const links = [
-  { to: '/', label: 'Accueil', icon: House },
-  { to: '/calendrier', label: 'Calendrier', icon: CalendarDays },
-  { to: '/programme', label: 'Programmes', icon: ListChecks },
-  { to: '/exercices', label: 'Exercices', icon: Dumbbell },
-  { to: '/nutrition', label: 'Nutrition', icon: Salad },
-  { to: '/progression', label: 'Progrès', icon: TrendingUp },
+  { to: '/', label: 'nav.home', icon: House },
+  { to: '/calendrier', label: 'nav.calendar', icon: CalendarDays },
+  { to: '/programme', label: 'nav.programs', icon: ListChecks },
+  { to: '/exercices', label: 'nav.exercises', icon: Dumbbell },
+  { to: '/nutrition', label: 'nav.nutrition', icon: Salad },
+  { to: '/progression', label: 'nav.progress', icon: TrendingUp },
 ];
 </script>
 
 <template>
-  <nav class="nav" aria-label="Navigation principale">
+  <nav class="nav" :aria-label="t('nav.main')">
     <RouterLink to="/" class="brand">
       <span class="logo"><Zap :size="18" :stroke-width="2.5" /></span>
       <span>Reprise</span>
@@ -27,13 +29,13 @@ const links = [
       :class="{ active: l.to === '/' ? $route.path === '/' : $route.path.startsWith(l.to) }"
     >
       <component :is="l.icon" :size="22" :stroke-width="2" />
-      <span>{{ l.label }}</span>
+      <span>{{ t(l.label) }}</span>
     </RouterLink>
     <div class="spacer" />
     <RouterLink to="/reglages" class="link settings" :class="{ active: $route.path === '/reglages' }">
       <img v-if="auth.user?.picture" :src="auth.user.picture" alt="" class="avatar" referrerpolicy="no-referrer" />
       <Settings v-else :size="22" />
-      <span>Réglages</span>
+      <span>{{ t('nav.settings') }}</span>
     </RouterLink>
   </nav>
 </template>

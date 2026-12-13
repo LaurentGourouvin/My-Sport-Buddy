@@ -11,8 +11,9 @@ export const useTrainingStore = defineStore('training', () => {
   const profile = ref<UserProfile | null>(null);
   const weights = ref<WeightHistory>({ entries: [], weekly: [] });
 
-  async function loadCatalog() {
-    if (exercises.value.length) return;
+  /** `force` : recharge (ex. après un changement de langue, les contenus étant traduits par l'API). */
+  async function loadCatalog(force = false) {
+    if (exercises.value.length && !force) return;
     [exercises.value, phases.value, templates.value] = await Promise.all([
       api<Exercise[]>('/exercises'),
       api<Phase[]>('/programs'),

@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { ArrowLeft } from '@lucide/vue';
 import { useRouter } from 'vue-router';
 
 /** Revient à la page précédente de l'app ; sinon (lien direct, rechargement) va vers `fallback`. */
-const props = withDefaults(defineProps<{ fallback?: string; label?: string }>(), { fallback: '/', label: 'Retour' });
+const props = withDefaults(defineProps<{ fallback?: string; label?: string }>(), { fallback: '/', label: undefined });
+const { t } = useI18n();
 const router = useRouter();
 
 function goBack() {
@@ -13,7 +15,7 @@ function goBack() {
 </script>
 
 <template>
-  <button type="button" class="back" @click="goBack"><ArrowLeft :size="18" /> {{ label }}</button>
+  <button type="button" class="back" @click="goBack"><ArrowLeft :size="18" /> {{ label ?? t('common.back') }}</button>
 </template>
 
 <style scoped>

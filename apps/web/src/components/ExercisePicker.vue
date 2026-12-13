@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { Check, Plus, Search, X } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { DISCIPLINES } from '../services/catalog';
+import { useExerciseFilter } from '../composables/useExerciseFilter';
+import { enumLabel, muscleList } from '../services/labels';
 import type { Exercise } from '../services/types';
 import DisciplineIcon from './DisciplineIcon.vue';
 import MuscleMap from './MuscleMap.vue';
@@ -10,19 +13,9 @@ import MuscleMap from './MuscleMap.vue';
 const props = defineProps<{ exercises: Exercise[]; target: string; alreadyIn: string[] }>();
 const emit = defineEmits<{ pick: [exercise: Exercise]; close: [] }>();
 
-const search = ref('');
-const muscle = ref('');
-const discipline = ref('');
+const { t } = useI18n();
+const { search, muscle, discipline, muscles, filtered } = useExerciseFilter(computed(() => props.exercises));
 const added = ref<string[]>([]);
-const muscles = computed(() => [...new Set(props.exercises.flatMap((e) => e.primaryMuscles))].sort());
-const filtered = computed(() =>
-  props.exercises.filter(
-    (e) =>
-      (!discipline.value || e.discipline === discipline.value) &&
-      (!muscle.value || e.primaryMuscles.includes(muscle.value)) &&
-      (!search.value || `${e.name} ${e.equipment}`.toLowerCase().includes(search.value.toLowerCase())),
-  ),
-);
 const isIn = (id: string) => added.value.includes(id) || props.alreadyIn.includes(id);
 
 function pick(e: Exercise) {
@@ -33,29 +26,29 @@ function pick(e: Exercise) {
 
 <template>
   <div class="overlay" @click.self="emit('close')">
-    <div class="sheet" role="dialog" aria-label="Choisir des exercices">
+    <div class="sheet" role="dialog" :aria-label="t('picker.dialog')">
       <header class="row between">
         <div>
-          <p class="eyebrow">Ajouter à « {{ target }} »</p>
-          <h2>Choisis tes exercices</h2>
+          <p class="eyebrow">{{ t('picker.addTo', { name: target }) }}</p>
+          <h2>{{ t('picker.title') }}</h2>
         </div>
-        <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+        <button class="icon-btn" :aria-label="t('common.close')" @click="emit('close')"><X :size="18" /></button>
       </header>
-      <p class="muted small">Touche un exercice pour l'ajouter. Tu peux en ajouter plusieurs, puis appuie sur « Terminé ».</p>
+      <p class="muted small">{{ t('picker.hint') }}</p>
       <div class="filters">
         <div class="search">
           <Search :size="18" />
-          <input v-model="search" type="search" placeholder="Rechercher…" aria-label="Rechercher" />
+          <input v-model="search" type="search" :placeholder="t('picker.searchPlaceholder')" :aria-label="t('common.search')" />
         </div>
-        <select v-model="muscle" aria-label="Muscle">
-          <option value="">Tous les muscles</option>
-          <option v-for="m in muscles" :key="m" :value="m">{{ m }}</option>
+        <select v-model="muscle" :aria-label="t('picker.muscle')">
+          <option value="">{{ t('picker.allMuscles') }}</option>
+          <option v-for="m in muscles" :key="m" :value="m">{{ enumLabel('muscle', m) }}</option>
         </select>
       </div>
       <div class="row chips">
-        <button class="chip" :class="{ on: !discipline }" @click="discipline = ''">Tout</button>
-        <button v-for="d in DISCIPLINES" :key="d.id" class="chip" :class="{ on: discipline === d.id }" @click="discipline = d.id">
-          <DisciplineIcon :discipline="d.id" :size="14" /> {{ d.label }}
+        <button class="chip" :class="{ on: !discipline }" @click="discipline = ''">{{ t('picker.all') }}</button>
+        <button v-for="d in DISCIPLINES" :key="d" class="chip" :class="{ on: discipline === d }" @click="discipline = d">
+          <DisciplineIcon :discipline="d" :size="14" /> {{ enumLabel('discipline', d) }}
         </button>
       </div>
       <ul class="list">
@@ -64,16 +57,16 @@ function pick(e: Exercise) {
             <MuscleMap :primary="e.primaryMuscles" :secondary="e.secondaryMuscles" compact class="thumb" />
             <span class="txt">
               <strong>{{ e.name }}</strong>
-              <span class="muted small">{{ e.primaryMuscles.join(', ') }}</span>
+              <span class="muted small">{{ muscleList(e.primaryMuscles) }}</span>
             </span>
-            <span class="add" :aria-label="isIn(e.id) ? 'Déjà dans la séance' : 'Ajouter'">
+            <span class="add" :aria-label="t(isIn(e.id) ? 'picker.alreadyIn' : 'picker.add')">
               <Check v-if="isIn(e.id)" :size="18" /><Plus v-else :size="18" />
             </span>
           </button>
         </li>
       </ul>
       <button class="btn btn-block" @click="emit('close')">
-        Terminé<template v-if="added.length"> · {{ added.length }} ajouté{{ added.length > 1 ? 's' : '' }}</template>
+        {{ t('picker.done') }}<template v-if="added.length"> · {{ t('picker.added', added.length) }}</template>
       </button>
     </div>
   </div>

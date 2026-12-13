@@ -1,0 +1,263 @@
+{
+  "charts": {
+    "weightLabel": "Évolution du poids moyen par semaine",
+    "target": "objectif {n} kg"
+  },
+  "common": {
+    "back": "Retour",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "continue": "Continuer",
+    "close": "Fermer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "create": "Créer",
+    "loading": "Chargement…",
+    "search": "Rechercher",
+    "all": "Tout voir",
+    "kg": "{n} kg",
+    "min": "{n} min",
+    "exercisesCount": "{n} exercice | {n} exercices",
+    "exosShort": "{n} exo | {n} exos",
+    "setsCount": "{n} série | {n} séries",
+    "sessionsCount": "{n} séance | {n} séances",
+    "daysCount": "{n} jour | {n} jours",
+    "weeksCount": "{n} semaine | {n} semaines",
+    "approxMin": "~{n} min",
+    "today": "Aujourd'hui",
+    "todayShort": "Auj.",
+    "tomorrow": "demain",
+    "front": "Face",
+    "backSide": "Dos",
+    "musclesWorked": "Muscles travaillés : {list}",
+    "error": "Une erreur est survenue. Réessaie."
+  },
+  "enum": {
+    "discipline": {
+      "musculation": "Musculation",
+      "crossfit": "CrossFit",
+      "course": "Course",
+      "velo": "Vélo",
+      "cardio": "Cardio salle"
+    },
+    "goal": {
+      "prise_de_muscle": "prise de muscle",
+      "force": "force",
+      "perte_de_poids": "perte de poids",
+      "remise_en_forme": "remise en forme",
+      "crossfit": "crossfit",
+      "course": "course",
+      "velo": "vélo"
+    },
+    "goalAction": {
+      "prise_de_muscle": "Prendre du muscle",
+      "force": "Devenir plus fort",
+      "perte_de_poids": "Perdre du poids",
+      "remise_en_forme": "Me remettre en forme",
+      "crossfit": "CrossFit",
+      "course": "Courir",
+      "velo": "Faire du vélo"
+    },
+    "location": {
+      "salle": "En salle",
+      "maison": "À la maison",
+      "exterieur": "En extérieur"
+    },
+    "level": {
+      "debutant": "débutant",
+      "intermediaire": "intermédiaire"
+    },
+    "category": {
+      "cardio": "cardio",
+      "machine": "machine",
+      "poids_du_corps": "poids du corps",
+      "poids_libre": "poids libre",
+      "poulie": "poulie"
+    },
+    "muscle": {
+      "pectoraux": "pectoraux",
+      "haut_du_dos": "haut du dos",
+      "grand_dorsal": "grand dorsal",
+      "deltoides_anterieurs": "deltoïdes antérieurs",
+      "deltoides_lateraux": "deltoïdes latéraux",
+      "deltoides_posterieurs": "deltoïdes postérieurs",
+      "biceps": "biceps",
+      "triceps": "triceps",
+      "avant_bras": "avant-bras",
+      "quadriceps": "quadriceps",
+      "ischio_jambiers": "ischio-jambiers",
+      "fessiers": "fessiers",
+      "mollets": "mollets",
+      "abdominaux": "abdominaux",
+      "lombaires": "lombaires",
+      "systeme_cardio_vasculaire": "système cardio-vasculaire"
+    },
+    "nextTime": {
+      "augmenter_la_charge": "augmenter la charge",
+      "plus_de_reps": "plus de reps",
+      "garder_pareil": "garder pareil",
+      "alleger": "alléger"
+    },
+    "equiv": {
+      "elephant": "éléphant | éléphants",
+      "car": "voiture | voitures",
+      "piano": "piano à queue | pianos à queue",
+      "motorbike": "moto | motos",
+      "sumo": "sumo | sumos",
+      "washing-machine": "machine à laver | machines à laver"
+    }
+  },
+  "ingredient": {
+    "add": "Ajouter un ingrédient",
+    "searchLabel": "Rechercher un aliment",
+    "searchPlaceholder": "Poulet, riz, flocons d'avoine…",
+    "none": "Aucun aliment trouvé pour « {q} ».",
+    "per100": "{kcal} kcal · {protein} g prot. / 100 g",
+    "mine": "Mon ingrédient",
+    "mineTitle": "Mes ingrédients",
+    "common": "Aliments courants",
+    "create": "Créer un ingrédient",
+    "notFound": "Introuvable ? Whey, produit du commerce : recopie son étiquette.",
+    "source": "Valeurs pour 100 g : {label} ({licence}).",
+    "quantity": "Quantité",
+    "grams": "Poids en grammes",
+    "kcal": "kcal",
+    "proteinG": "prot. (g)",
+    "carbsG": "gluc. (g)",
+    "fatG": "lip. (g)",
+    "weighHint": "Pèse l'aliment dans l'état indiqué (cru, cuit, égoutté) : les valeurs changent beaucoup à la cuisson.",
+    "addToRecipe": "Ajouter à la recette",
+    "newTitle": "Nouvel ingrédient",
+    "labelHint": "Recopie le tableau nutritionnel de l'emballage, colonne « pour 100 g ».",
+    "name": "Nom",
+    "namePlaceholder": "Ex. Whey isolate vanille",
+    "energy": "Énergie (kcal)",
+    "protein": "Protéines (g)",
+    "carbs": "Glucides (g)",
+    "fat": "Lipides (g)",
+    "saveAndChoose": "Enregistrer et choisir la quantité",
+    "errName": "Donne un nom à ton ingrédient.",
+    "errMacros": "Protéines + glucides + lipides ne peuvent pas dépasser 100 g.",
+    "errSave": "Enregistrement impossible. Vérifie les valeurs."
+  },
+  "macros": {
+    "kcal": "kcal",
+    "kcalLabel": "kcal {label}",
+    "protein": "prot.",
+    "carbs": "gluc.",
+    "fat": "lip."
+  },
+  "milestone": {
+    "kind": {
+      "phase": "Fin de phase",
+      "plan": "Fin du plan 12 mois",
+      "program": "Fin du programme"
+    },
+    "ended": "{what} : c'est terminé !",
+    "today": "{what} aujourd'hui",
+    "inDays": "{what} dans {n} jour | {what} dans {n} jours",
+    "snooze": "Me le rappeler dans 3 jours",
+    "phaseText": "« {name} » se termine le {date}. Ensuite : {next}, qui démarre toute seule. C'est le bon moment pour faire le point sur tes charges et ton poids.",
+    "programText": "« {name} » se termine le {date} (semaine {week} / {total}). Choisis la suite : tes séances, records et stats restent dans Progrès quoi que tu fasses.",
+    "programEndedText": "« {name} » s'est terminé le {date} (semaine {week} / {total}). Choisis la suite : tes séances, records et stats restent dans Progrès quoi que tu fasses.",
+    "extend": "Prolonger de 4 semaines",
+    "restart": "Refaire un cycle",
+    "nextPhase": "Voir la phase suivante",
+    "change": "Changer de programme",
+    "goals": "Revoir mes objectifs"
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "home": "Accueil",
+    "calendar": "Calendrier",
+    "programs": "Programmes",
+    "exercises": "Exercices",
+    "nutrition": "Nutrition",
+    "progress": "Progrès",
+    "settings": "Réglages"
+  },
+  "nutritionTabs": {
+    "label": "Nutrition",
+    "goals": "Objectifs",
+    "recipes": "Recettes"
+  },
+  "picker": {
+    "dialog": "Choisir des exercices",
+    "addTo": "Ajouter à « {name} »",
+    "title": "Choisis tes exercices",
+    "hint": "Touche un exercice pour l'ajouter. Tu peux en ajouter plusieurs, puis appuie sur « Terminé ».",
+    "searchPlaceholder": "Rechercher…",
+    "muscle": "Muscle",
+    "allMuscles": "Tous les muscles",
+    "all": "Tout",
+    "alreadyIn": "Déjà dans la séance",
+    "add": "Ajouter",
+    "done": "Terminé",
+    "added": "{n} ajouté | {n} ajoutés"
+  },
+  "rating": {
+    "1": "Dur",
+    "2": "Bof",
+    "3": "Correct",
+    "4": "Bien",
+    "5": "Top"
+  },
+  "recap": {
+    "dialog": "Récap de la séance",
+    "loading": "Chargement du récap…",
+    "loadError": "Impossible de charger le récap de cette séance.",
+    "finished": "Séance terminée !",
+    "session": "Séance",
+    "headline": [
+      "Séance bouclée en {d}",
+      "{d} de sueur, zéro regret",
+      "Pliée en {d} chrono",
+      "Mission accomplie en {d}",
+      "{d} d'effort, et pas une seconde de trop",
+      "{d} rien que pour toi",
+      "Affaire réglée en {d}",
+      "{d} au compteur, et quel compteur"
+    ],
+    "duration": "durée",
+    "lifted": "soulevés au total",
+    "sets": "séries",
+    "reps": "répétitions",
+    "equivalent": "Tu as soulevé l'équivalent de…",
+    "records": "Records battus",
+    "before": "avant {kg} kg",
+    "firstTime": "première fois",
+    "exercises": "Exercices",
+    "record": "Record",
+    "feeling": "Ton ressenti",
+    "nextTime": "La prochaine fois : {v}",
+    "empty": "Aucune série enregistrée pour cette séance."
+  },
+  "summary": {
+    "feeling": "Ton ressenti",
+    "liked": "Tu as aimé cette séance ?",
+    "nextTime": "La prochaine fois…",
+    "comment": "Commentaire (optionnel)",
+    "commentPlaceholder": "Ex. presse trop facile, monter à 90 kg. Épaule un peu sensible au développé.",
+    "save": "Enregistrer et voir ma progression",
+    "none": "Pas de séance à afficher.",
+    "home": "Retour à l'accueil"
+  },
+  "template": {
+    "perWeek": "{n} séances / sem.",
+    "showSessions": "Voir les séances",
+    "hideSessions": "Masquer les séances",
+    "choose": "Choisir ce programme",
+    "adapt": "L'adapter"
+  },
+  "timer": {
+    "workDone": "Bravo, c'est fini",
+    "restDone": "Repos terminé",
+    "ok": "OK !",
+    "go": "GO !",
+    "minus15": "Retirer 15 secondes",
+    "plus15": "Ajouter 15 secondes",
+    "resume": "Reprendre",
+    "pause": "Pause",
+    "close": "Fermer le chrono"
+  }
+}
