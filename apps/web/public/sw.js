@@ -19,7 +19,8 @@ self.addEventListener('activate', (event) => {
 
 async function networkFirstPage(request) {
   try {
-    const response = await fetch(request);
+    // no-cache : toujours revalider auprès du serveur, jamais une page périmée du cache HTTP.
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) await (await caches.open(CACHE)).put('/', response.clone());
     return response;
   } catch {
