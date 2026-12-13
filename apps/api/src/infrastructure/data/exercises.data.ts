@@ -1,4 +1,5 @@
 import { Exercise, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
+import { CROSSFIT_EXERCISES, ENDURANCE_EXERCISES } from './exercises-extra.data';
 
 /**
  * Catalogue d'exercices. Machines typiques d'un club Keepcool (plateau guidé + poulies + poids libres + cardio).
@@ -15,7 +16,7 @@ const video = (channel: string, query: string) => ({
   searchUrl: youtubeSearchUrl(channel, query),
 });
 
-export const EXERCISES: Exercise[] = [
+const GYM_EXERCISES: Omit<Exercise, 'discipline'>[] = [
   // ---------- Pectoraux ----------
   {
     id: 'machine-chest-press',
@@ -430,4 +431,10 @@ export const EXERCISES: Exercise[] = [
     commonMistakes: ['Intensité trop basse sur les efforts', 'Sauter l\'échauffement'],
     video: video(JN, 'HIIT cardio'),
   },
+];
+
+export const EXERCISES: Exercise[] = [
+  ...GYM_EXERCISES.map((e): Exercise => ({ ...e, discipline: e.category === 'cardio' ? 'cardio' : 'musculation' })),
+  ...CROSSFIT_EXERCISES,
+  ...ENDURANCE_EXERCISES,
 ];

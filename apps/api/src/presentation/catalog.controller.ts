@@ -11,8 +11,8 @@ export class CatalogController {
   constructor(private readonly catalog: CatalogService, private readonly profiles: ProfileService) {}
 
   @Get('exercises')
-  list(@Query('muscle') muscle?: string, @Query('category') category?: string) {
-    return this.catalog.listExercises({ muscle, category });
+  list(@Query('muscle') muscle?: string, @Query('category') category?: string, @Query('discipline') discipline?: string) {
+    return this.catalog.listExercises({ muscle, category, discipline });
   }
 
   @Get('exercises/:id')
@@ -28,6 +28,11 @@ export class CatalogController {
   @Get('programs')
   programs() {
     return this.catalog.listPhases();
+  }
+
+  @Get('program-templates')
+  templates() {
+    return this.catalog.listTemplates();
   }
 
   @Get('programs/current')

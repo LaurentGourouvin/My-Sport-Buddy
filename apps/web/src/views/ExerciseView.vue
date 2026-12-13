@@ -2,7 +2,7 @@
 import { ArrowLeft, CircleAlert, ListOrdered, PlayCircle, Target, Wrench } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import CategoryIcon from '../components/CategoryIcon.vue';
+import DisciplineIcon from '../components/DisciplineIcon.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import { useTrainingStore } from '../stores/training';
 
@@ -16,7 +16,7 @@ const ex = computed(() => t.exerciseById(String(route.params.id)));
   <article v-if="ex">
     <button class="back" @click="$router.back()"><ArrowLeft :size="18" /> Retour</button>
     <header class="head">
-      <span class="eyebrow cat"><CategoryIcon :category="ex.category" :size="14" /> {{ ex.category }}</span>
+      <span class="eyebrow cat"><DisciplineIcon :discipline="ex.discipline" :size="14" /> {{ ex.discipline }} · {{ ex.category }}</span>
       <h1>{{ ex.name }}</h1>
       <p class="row muted"><Wrench :size="16" /> {{ ex.equipment }}</p>
     </header>

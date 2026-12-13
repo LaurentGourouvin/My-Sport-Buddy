@@ -52,7 +52,7 @@ const nextMuscles = computed(() => {
       <p class="eyebrow next">Prochaine séance</p>
       <h2 class="display">{{ nextWorkout.name }}</h2>
       <div class="row wrap meta">
-        <span class="row"><Flame :size="16" /> {{ nextWorkout.exercises.length }} exercices</span>
+        <span class="row"><Flame :size="16" /> {{ nextWorkout.exercises.length }} exercice{{ nextWorkout.exercises.length > 1 ? 's' : '' }}</span>
         <span class="row"><Clock :size="16" /> ~{{ estimateMinutes(nextWorkout) }} min</span>
       </div>
       <RouterLink :to="`/seance/${active.programId}/${nextWorkout.id}`" class="btn go"><Play :size="18" /> Commencer</RouterLink>

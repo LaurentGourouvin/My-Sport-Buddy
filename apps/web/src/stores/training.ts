@@ -1,18 +1,23 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { api } from '../services/api';
-import type { Exercise, Phase, UserProfile, WeightHistory } from '../services/types';
+import type { Exercise, Phase, ProgramTemplate, UserProfile, WeightHistory } from '../services/types';
 
 export const useTrainingStore = defineStore('training', () => {
   const exercises = ref<Exercise[]>([]);
   const phases = ref<Phase[]>([]);
+  const templates = ref<ProgramTemplate[]>([]);
   const currentPhase = ref<Phase | null>(null);
   const profile = ref<UserProfile | null>(null);
   const weights = ref<WeightHistory>({ entries: [], weekly: [] });
 
   async function loadCatalog() {
     if (exercises.value.length) return;
-    [exercises.value, phases.value] = await Promise.all([api<Exercise[]>('/exercises'), api<Phase[]>('/programs')]);
+    [exercises.value, phases.value, templates.value] = await Promise.all([
+      api<Exercise[]>('/exercises'),
+      api<Phase[]>('/programs'),
+      api<ProgramTemplate[]>('/program-templates'),
+    ]);
   }
   async function loadDashboard() {
     [currentPhase.value, profile.value, weights.value] = await Promise.all([
@@ -30,5 +35,5 @@ export const useTrainingStore = defineStore('training', () => {
   }
   const exerciseById = (id: string) => exercises.value.find((e) => e.id === id);
 
-  return { exercises, phases, currentPhase, profile, weights, loadCatalog, loadDashboard, saveProfile, addWeight, exerciseById };
+  return { exercises, phases, templates, currentPhase, profile, weights, loadCatalog, loadDashboard, saveProfile, addWeight, exerciseById };
 });

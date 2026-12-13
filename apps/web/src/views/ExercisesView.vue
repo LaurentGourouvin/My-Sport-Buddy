@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Search, SearchX } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
-import CategoryIcon from '../components/CategoryIcon.vue';
+import DisciplineIcon from '../components/DisciplineIcon.vue';
 import ExerciseCard from '../components/ExerciseCard.vue';
 import PageHeader from '../components/PageHeader.vue';
+import { DISCIPLINES } from '../services/catalog';
 import { useTrainingStore } from '../stores/training';
 
 const t = useTrainingStore();
@@ -11,21 +12,20 @@ onMounted(() => t.loadCatalog());
 
 const search = ref('');
 const muscle = ref('');
-const category = ref('');
+const discipline = ref('');
 const muscles = computed(() => [...new Set(t.exercises.flatMap((e) => e.primaryMuscles))].sort());
-const categories = computed(() => [...new Set(t.exercises.map((e) => e.category))]);
 const filtered = computed(() =>
   t.exercises.filter(
     (e) =>
       (!muscle.value || e.primaryMuscles.includes(muscle.value) || e.secondaryMuscles.includes(muscle.value)) &&
-      (!category.value || e.category === category.value) &&
+      (!discipline.value || e.discipline === discipline.value) &&
       (!search.value || `${e.name} ${e.equipment}`.toLowerCase().includes(search.value.toLowerCase())),
   ),
 );
 </script>
 
 <template>
-  <PageHeader eyebrow="Bibliothèque" title="Exercices" :subtitle="`${t.exercises.length} exercices sur les machines et le matériel d'une salle Keepcool.`" />
+  <PageHeader eyebrow="Bibliothèque" title="Exercices" :subtitle="`${t.exercises.length} exercices : musculation en salle, CrossFit, course à pied, vélo et cardio.`" />
 
   <div class="filters">
     <div class="search">
@@ -38,9 +38,9 @@ const filtered = computed(() =>
     </select>
   </div>
   <div class="row wrap cats">
-    <button class="chip" :class="{ on: !category }" @click="category = ''">Tout</button>
-    <button v-for="c in categories" :key="c" class="chip" :class="{ on: category === c }" @click="category = c">
-      <CategoryIcon :category="c" :size="14" /> {{ c }}
+    <button class="chip" :class="{ on: !discipline }" @click="discipline = ''">Tout ({{ t.exercises.length }})</button>
+    <button v-for="d in DISCIPLINES" :key="d.id" class="chip" :class="{ on: discipline === d.id }" @click="discipline = d.id">
+      <DisciplineIcon :discipline="d.id" :size="14" /> {{ d.label }}
     </button>
   </div>
 
@@ -56,5 +56,6 @@ const filtered = computed(() =>
 .search { position: relative; }
 .search svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .search input { padding-left: 2.6rem; }
-.cats { gap: 0.35rem; margin-bottom: 1rem; text-transform: capitalize; }
+.cats { gap: 0.35rem; margin-bottom: 1rem; }
+.cats .chip { min-height: 36px; padding: 0 0.85rem; font-size: 0.85rem; }
 </style>

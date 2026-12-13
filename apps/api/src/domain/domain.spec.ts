@@ -55,7 +55,9 @@ test('catalog integrity: unique ids, programs reference existing exercises, no i
   for (const phase of PHASES) for (const w of phase.workouts) for (const pe of w.exercises) {
     assert.ok(ids.has(pe.exerciseId), `${pe.exerciseId} manquant`);
   }
-  for (const e of EXERCISES) assert.ok(e.video.searchUrl.startsWith('https://www.youtube.com/'));
+  for (const e of EXERCISES) {
+    assert.ok(e.video.searchUrl.startsWith('https://www.youtube.com/'));
+  }
 });
 
 test('dev login is never enabled in production', async () => {
@@ -71,4 +73,14 @@ test('custom program validation reports unknown exercises', async () => {
     { exerciseId: 'nope', sets: 3, reps: '10', restSeconds: 90 },
   ] }] };
   assert.deepEqual(unknownExerciseIds(program, new Set(['leg-press'])), ['nope']);
+});
+
+test('program templates reference existing exercises and have unique ids', async () => {
+  const { PROGRAM_TEMPLATES } = await import('../infrastructure/data/program-templates.data');
+  const ids = new Set(EXERCISES.map((e) => e.id));
+  assert.equal(new Set(PROGRAM_TEMPLATES.map((t) => t.id)).size, PROGRAM_TEMPLATES.length);
+  for (const t of PROGRAM_TEMPLATES) {
+    assert.ok(t.workouts.length > 0, t.id);
+    for (const w of t.workouts) for (const pe of w.exercises) assert.ok(ids.has(pe.exerciseId), `${t.id}: ${pe.exerciseId}`);
+  }
 });

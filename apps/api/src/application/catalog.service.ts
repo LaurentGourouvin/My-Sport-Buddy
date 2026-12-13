@@ -1,16 +1,18 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Exercise, Muscle } from '../domain/exercise';
-import { Phase } from '../domain/program';
+import { Phase, ProgramTemplate } from '../domain/program';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
 import { PHASES } from '../infrastructure/data/programs.data';
+import { PROGRAM_TEMPLATES } from '../infrastructure/data/program-templates.data';
 
 @Injectable()
 export class CatalogService {
-  listExercises(filter?: { muscle?: string; category?: string }): Exercise[] {
+  listExercises(filter?: { muscle?: string; category?: string; discipline?: string }): Exercise[] {
     return EXERCISES.filter(
       (e) =>
         (!filter?.muscle || [...e.primaryMuscles, ...e.secondaryMuscles].includes(filter.muscle as Muscle)) &&
-        (!filter?.category || e.category === filter.category),
+        (!filter?.category || e.category === filter.category) &&
+        (!filter?.discipline || e.discipline === filter.discipline),
     );
   }
 
@@ -22,6 +24,10 @@ export class CatalogService {
 
   listMuscles(): string[] {
     return Object.values(Muscle);
+  }
+
+  listTemplates(): ProgramTemplate[] {
+    return PROGRAM_TEMPLATES;
   }
 
   listPhases(): Phase[] {
