@@ -1,0 +1,847 @@
+{
+ "machine-chest-press": {
+  "name": "Chest press alla macchina",
+  "equipment": "Macchina chest press convergente",
+  "instructions": [
+   "Regola il sedile in modo che le maniglie siano all'altezza di metà petto.",
+   "Schiena contro lo schienale, scapole addotte e basse.",
+   "Spingi espirando fino a braccia quasi tese, senza bloccare i gomiti.",
+   "Torna lentamente (2-3 s) finché senti l'allungamento dei pettorali."
+  ],
+  "commonMistakes": [
+   "Sedile troppo alto (lavorano le spalle)",
+   "Staccare le spalle dallo schienale",
+   "Escursione troppo corta"
+  ]
+ },
+ "incline-dumbbell-press": {
+  "name": "Distensioni su panca inclinata con manubri",
+  "equipment": "Panca regolabile (30°) + manubri",
+  "instructions": [
+   "Inclina la panca a circa 30°.",
+   "Manubri sopra il petto, scapole addotte, piedi a terra.",
+   "Scendi con i manubri ai lati della parte alta del petto, gomiti a ~45° dal busto.",
+   "Spingi avvicinando leggermente i manubri, senza farli sbattere."
+  ],
+  "commonMistakes": [
+   "Panca troppo inclinata (> 45°)",
+   "Gomiti a 90° dal corpo",
+   "Rimbalzo in basso"
+  ]
+ },
+ "pec-deck": {
+  "name": "Pec deck (butterfly)",
+  "equipment": "Macchina pec deck / butterfly",
+  "instructions": [
+   "Maniglie all'altezza delle spalle, gomiti leggermente flessi e fissi.",
+   "Avvicina le braccia ad arco contraendo i pettorali.",
+   "Torna lentamente fino a un allungamento confortevole."
+  ],
+  "commonMistakes": [
+   "Spingere con le braccia invece di stringere",
+   "Aprire troppo indietro"
+  ]
+ },
+ "cable-crossover": {
+  "name": "Croci ai cavi (crossover)",
+  "equipment": "Stazione cavi crossover",
+  "instructions": [
+   "Carrucole all'altezza delle spalle, un passo avanti, busto leggermente inclinato.",
+   "Braccia leggermente flesse, porta le mani davanti alla parte bassa del petto.",
+   "Tieni la contrazione 1 s poi torna lentamente."
+  ],
+  "commonMistakes": [
+   "Troppo carico che fa piegare i gomiti",
+   "Dondolare il busto"
+  ]
+ },
+ "lat-pulldown": {
+  "name": "Lat machine",
+  "equipment": "Lat machine, barra larga",
+  "instructions": [
+   "Blocca le cosce sotto i rulli, mani un po' più larghe delle spalle.",
+   "Petto in fuori, tira la barra verso la parte alta del petto pensando «gomiti verso i fianchi».",
+   "Risali lentamente fino a braccia tese per allungare i dorsali."
+  ],
+  "commonMistakes": [
+   "Tirare dietro la nuca",
+   "Inclinarsi molto indietro",
+   "Tirare con i bicipiti"
+  ]
+ },
+ "seated-cable-row": {
+  "name": "Pulley basso da seduto",
+  "equipment": "Cavo basso, maniglia a triangolo",
+  "instructions": [
+   "Seduto, piedi sulle pedane, ginocchia leggermente flesse, schiena dritta.",
+   "Tira la maniglia verso l'ombelico stringendo le scapole.",
+   "Torna lasciando avanzare leggermente le spalle, senza arrotondare la zona lombare."
+  ],
+  "commonMistakes": [
+   "Dondolare il busto avanti e indietro",
+   "Alzare le spalle"
+  ]
+ },
+ "machine-row": {
+  "name": "Rematore alla macchina (appoggio al petto)",
+  "equipment": "Macchina rematore con appoggio pettorale",
+  "instructions": [
+   "Regola l'appoggio per raggiungere le maniglie a braccia tese.",
+   "Petto contro l'appoggio, tira portando i gomiti indietro.",
+   "Stringi le scapole 1 s, torna lentamente."
+  ],
+  "commonMistakes": [
+   "Staccare il petto dall'appoggio",
+   "Escursione parziale"
+  ]
+ },
+ "back-extension": {
+  "name": "Iperestensioni a 45°",
+  "equipment": "Panca per lombari a 45°",
+  "instructions": [
+   "Bordo del cuscino all'altezza delle anche, caviglie bloccate.",
+   "Scendi con il busto a schiena neutra, poi risali contraendo i glutei.",
+   "Fermati quando il corpo è allineato, senza iperestendere."
+  ],
+  "commonMistakes": [
+   "Inarcare molto in alto",
+   "Movimento veloce e a slancio"
+  ]
+ },
+ "machine-shoulder-press": {
+  "name": "Shoulder press alla macchina",
+  "equipment": "Macchina shoulder press",
+  "instructions": [
+   "Maniglie all'altezza del mento alla partenza, schiena contro lo schienale.",
+   "Spingi verso l'alto senza bloccare i gomiti.",
+   "Scendi lentamente fino all'altezza del mento."
+  ],
+  "commonMistakes": [
+   "Inarcare la schiena",
+   "Scendere troppo in basso troppo in fretta"
+  ]
+ },
+ "cable-lateral-raise": {
+  "name": "Alzate laterali (manubri o cavo)",
+  "equipment": "Manubri leggeri o cavo basso",
+  "instructions": [
+   "In piedi, leggermente inclinato in avanti, gomiti leggermente flessi.",
+   "Alza le braccia lateralmente fino all'altezza delle spalle, «spingendo via i muri».",
+   "Scendi in 2-3 s. Carico leggero, tante ripetizioni."
+  ],
+  "commonMistakes": [
+   "Slancio del busto",
+   "Alzare i trapezi",
+   "Troppo pesante"
+  ]
+ },
+ "reverse-pec-deck": {
+  "name": "Reverse pec deck (alzate posteriori alla macchina)",
+  "equipment": "Macchina pec deck in posizione inversa",
+  "instructions": [
+   "Di fronte alla macchina, maniglie all'altezza delle spalle.",
+   "Apri le braccia all'indietro, gomiti leggermente flessi.",
+   "Torna lentamente senza far toccare i pesi."
+  ],
+  "commonMistakes": [
+   "Stringere le scapole invece di aprire le braccia",
+   "Troppo pesante"
+  ]
+ },
+ "cable-curl": {
+  "name": "Curl bicipiti al cavo",
+  "equipment": "Cavo basso, barra dritta o EZ",
+  "instructions": [
+   "In piedi di fronte al cavo, gomiti aderenti al corpo.",
+   "Fletti i gomiti senza portarli in avanti.",
+   "Scendi lentamente fino a braccia tese."
+  ],
+  "commonMistakes": [
+   "Dondolare la schiena",
+   "Portare avanti i gomiti"
+  ]
+ },
+ "incline-dumbbell-curl": {
+  "name": "Curl su panca inclinata con manubri",
+  "equipment": "Panca inclinata (45-60°) + manubri",
+  "instructions": [
+   "Seduto sulla panca inclinata, braccia pendenti dietro il busto.",
+   "Solleva i manubri tenendo i gomiti fermi.",
+   "Scendi completamente per allungare il bicipite."
+  ],
+  "commonMistakes": [
+   "Portare avanti le spalle",
+   "Mezze ripetizioni"
+  ]
+ },
+ "triceps-pushdown": {
+  "name": "Pushdown tricipiti al cavo alto",
+  "equipment": "Cavo alto, corda o barra",
+  "instructions": [
+   "Gomiti aderenti al corpo, busto leggermente inclinato.",
+   "Spingi verso il basso fino a braccia tese aprendo la corda a fine movimento.",
+   "Risali fino a ~90° senza staccare i gomiti."
+  ],
+  "commonMistakes": [
+   "Gomiti che si muovono",
+   "Usare il peso del corpo"
+  ]
+ },
+ "overhead-cable-extension": {
+  "name": "Estensioni tricipiti sopra la testa al cavo",
+  "equipment": "Cavo, corda",
+  "instructions": [
+   "Di spalle al cavo, corda dietro la testa, un piede avanti.",
+   "Distendi le braccia in avanti e verso l'alto.",
+   "Torna lentamente allungando il tricipite dietro la testa."
+  ],
+  "commonMistakes": [
+   "Gomiti che si aprono molto",
+   "Inarcare la schiena"
+  ]
+ },
+ "leg-press": {
+  "name": "Leg press",
+  "equipment": "Leg press a 45°",
+  "instructions": [
+   "Piedi alla larghezza delle spalle al centro della pedana.",
+   "Sblocca, scendi finché le ginocchia vanno verso il petto senza staccare la zona lombare.",
+   "Spingi con talloni e centro del piede, senza bloccare le ginocchia."
+  ],
+  "commonMistakes": [
+   "Glutei che si staccano in basso",
+   "Ginocchia che rientrano",
+   "Bloccare le ginocchia"
+  ]
+ },
+ "hack-squat": {
+  "name": "Squat guidato (Smith machine o hack squat)",
+  "equipment": "Smith machine o macchina hack squat",
+  "instructions": [
+   "Piedi leggermente davanti alla barra, alla larghezza delle spalle.",
+   "Scendi controllando fino ad avere le cosce almeno parallele.",
+   "Risali spingendo il pavimento, ginocchia in linea con i piedi."
+  ],
+  "commonMistakes": [
+   "Talloni che si sollevano",
+   "Schiena che si arrotonda in basso"
+  ]
+ },
+ "leg-extension": {
+  "name": "Leg extension",
+  "equipment": "Macchina leg extension",
+  "instructions": [
+   "Ginocchia allineate con l'asse della macchina, rullo sopra le caviglie.",
+   "Distendi le gambe, tieni 1 s in alto.",
+   "Scendi lentamente."
+  ],
+  "commonMistakes": [
+   "Slancio",
+   "Sollevare i glutei dal sedile"
+  ]
+ },
+ "seated-leg-curl": {
+  "name": "Leg curl da seduto",
+  "equipment": "Macchina leg curl da seduto (o sdraiato)",
+  "instructions": [
+   "Ginocchia allineate con l'asse, fermacosce ben stretto.",
+   "Fletti le gambe al massimo.",
+   "Torna lentamente fino a gambe tese."
+  ],
+  "commonMistakes": [
+   "Escursione parziale",
+   "Anche che si sollevano"
+  ]
+ },
+ "romanian-deadlift": {
+  "name": "Stacco rumeno con manubri",
+  "equipment": "Manubri o bilanciere",
+  "instructions": [
+   "In piedi, ginocchia leggermente flesse, pesi contro le cosce.",
+   "Spingi le anche indietro, schiena neutra, pesi che scivolano lungo le gambe.",
+   "Scendi fino all'allungamento dei femorali (circa metà tibia), poi risali spingendo le anche in avanti."
+  ],
+  "commonMistakes": [
+   "Schiena arrotondata",
+   "Piegare le ginocchia come in uno squat",
+   "Pesi lontani dalle gambe"
+  ]
+ },
+ "hip-thrust-machine": {
+  "name": "Hip thrust (macchina o bilanciere)",
+  "equipment": "Macchina hip thrust o panca + bilanciere",
+  "instructions": [
+   "Parte alta della schiena contro la panca, piedi piatti, tibie verticali in alto.",
+   "Spingi il bacino verso l'alto contraendo i glutei, mento rientrato.",
+   "Scendi controllando."
+  ],
+  "commonMistakes": [
+   "Inarcare la zona lombare",
+   "Piedi troppo lontani"
+  ]
+ },
+ "standing-calf-raise": {
+  "name": "Polpacci in piedi (macchina)",
+  "equipment": "Macchina polpacci in piedi o leg press",
+  "instructions": [
+   "Avampiede sul gradino, talloni nel vuoto.",
+   "Abbassa i talloni al massimo (pausa 1-2 s in allungamento).",
+   "Sali il più in alto possibile."
+  ],
+  "commonMistakes": [
+   "Rimbalzare",
+   "Escursione ridotta"
+  ]
+ },
+ "cable-crunch": {
+  "name": "Crunch al cavo alto",
+  "equipment": "Cavo alto, corda",
+  "instructions": [
+   "In ginocchio di fronte al cavo, corda all'altezza della fronte.",
+   "Arrotola la colonna portando i gomiti verso le cosce.",
+   "Risali lentamente, le anche restano ferme."
+  ],
+  "commonMistakes": [
+   "Tirare con le braccia",
+   "Muovere le anche"
+  ]
+ },
+ "plank": {
+  "name": "Plank",
+  "equipment": "Tappetino",
+  "instructions": [
+   "Avambracci a terra sotto le spalle, corpo allineato.",
+   "Contrai glutei e addominali, respira normalmente.",
+   "Tieni da 30 a 60 s."
+  ],
+  "commonMistakes": [
+   "Bacino troppo alto o che cede",
+   "Trattenere il respiro"
+  ]
+ },
+ "incline-walk": {
+  "name": "Camminata in salita sul tapis roulant",
+  "equipment": "Tapis roulant",
+  "instructions": [
+   "Pendenza 8-12%, velocità 4,5-5,5 km/h.",
+   "Non tenerti alle barre.",
+   "Zona 2: riesci a parlare con frasi complete."
+  ],
+  "commonMistakes": [
+   "Tenersi alle maniglie",
+   "Andare troppo veloce e uscire dalla zona 2"
+  ]
+ },
+ "rowing-machine": {
+  "name": "Vogatore",
+  "equipment": "Vogatore (tipo Concept2)",
+  "instructions": [
+   "Ordine della spinta: gambe, poi busto, poi braccia.",
+   "Ritorno: braccia, busto, gambe.",
+   "Resistenza 4-6, cadenza 20-26 colpi/min."
+  ],
+  "commonMistakes": [
+   "Tirare prima con le braccia",
+   "Resistenza al massimo"
+  ]
+ },
+ "stationary-bike-intervals": {
+  "name": "Bici: intervalli",
+  "equipment": "Cyclette / spinning",
+  "instructions": [
+   "5 min di riscaldamento facile.",
+   "8-10 × (30 s intensi / 90 s facili).",
+   "5 min di defaticamento."
+  ],
+  "commonMistakes": [
+   "Intensità troppo bassa negli sforzi",
+   "Saltare il riscaldamento"
+  ]
+ },
+ "burpee": {
+  "name": "Burpee",
+  "equipment": "Nessuno",
+  "instructions": [
+   "In piedi, appoggia le mani a terra davanti ai piedi.",
+   "Salta con i piedi indietro in plank, petto a terra.",
+   "Spingi, riporta i piedi sotto di te con un salto.",
+   "Salta battendo le mani sopra la testa."
+  ],
+  "commonMistakes": [
+   "Schiena che cede in plank",
+   "Atterrare a gambe tese"
+  ]
+ },
+ "air-squat": {
+  "name": "Squat a corpo libero (air squat)",
+  "equipment": "Nessuno",
+  "instructions": [
+   "Piedi alla larghezza delle spalle, punte leggermente aperte.",
+   "Anche indietro e in basso, petto alto.",
+   "Scendi sotto il parallelo, talloni a terra.",
+   "Risali spingendo il pavimento, anche distese in alto."
+  ],
+  "commonMistakes": [
+   "Talloni che si sollevano",
+   "Ginocchia che rientrano",
+   "Escursione troppo corta"
+  ]
+ },
+ "push-up": {
+  "name": "Piegamenti sulle braccia",
+  "equipment": "Nessuno (ginocchia a terra per iniziare)",
+  "instructions": [
+   "Mani un po' più larghe delle spalle, corpo contratto.",
+   "Porta il petto a terra, gomiti a ~45°.",
+   "Spingi fino a braccia tese senza perdere la tenuta."
+  ],
+  "commonMistakes": [
+   "Bacino che cede",
+   "Gomiti a 90° dal corpo",
+   "Mezze ripetizioni"
+  ]
+ },
+ "pull-up": {
+  "name": "Trazione alla sbarra (pull-up)",
+  "equipment": "Sbarra (elastico o macchina assistita per iniziare)",
+  "instructions": [
+   "Presa prona, un po' più larga delle spalle.",
+   "Parti a braccia tese, spalle attive.",
+   "Tira finché il mento supera la sbarra.",
+   "Scendi controllando fino a braccia tese."
+  ],
+  "commonMistakes": [
+   "Dondolare le gambe (salvo kipping voluto)",
+   "Escursione parziale"
+  ]
+ },
+ "kettlebell-swing": {
+  "name": "Kettlebell swing",
+  "equipment": "Kettlebell",
+  "instructions": [
+   "Piedi un po' più larghi delle spalle, kettlebell davanti a te.",
+   "Inclina il busto, porta la kettlebell tra le gambe.",
+   "Spingi le anche in avanti con decisione: sono loro a far salire il peso.",
+   "Braccia rilassate, la kettlebell sale all'altezza degli occhi (o sopra la testa nella versione americana)."
+  ],
+  "commonMistakes": [
+   "Fare uno squat invece di un hip hinge",
+   "Sollevare con le braccia",
+   "Schiena arrotondata"
+  ]
+ },
+ "thruster": {
+  "name": "Thruster",
+  "equipment": "Bilanciere o manubri",
+  "instructions": [
+   "Bilanciere in posizione da front squat, gomiti alti.",
+   "Squat completo.",
+   "Risali veloce e concatena una spinta sopra la testa.",
+   "Riporta il bilanciere sulle spalle entrando nello squat successivo."
+  ],
+  "commonMistakes": [
+   "Gomiti che cadono in basso",
+   "Spingere con le braccia prima della fine dello squat"
+  ]
+ },
+ "wall-ball": {
+  "name": "Wall ball",
+  "equipment": "Palla medica + muro (bersaglio a 2,7-3 m)",
+  "instructions": [
+   "Palla contro il petto, di fronte al muro a ~50 cm.",
+   "Squat completo.",
+   "Risalendo, lancia la palla verso il bersaglio.",
+   "Riprendila e concatena subito lo squat successivo."
+  ],
+  "commonMistakes": [
+   "Squat troppo corto",
+   "Lanciare solo con le braccia"
+  ]
+ },
+ "box-jump": {
+  "name": "Box jump",
+  "equipment": "Box (50-60 cm, più basso per iniziare)",
+  "instructions": [
+   "In piedi a 30 cm dal box.",
+   "Slancia le braccia e salta spingendo forte.",
+   "Atterra con i piedi piatti al centro del box, ginocchia flesse.",
+   "Distendi le anche in alto, scendi camminando."
+  ],
+  "commonMistakes": [
+   "Box troppo alto",
+   "Scendere saltando all'indietro (rischio per il tendine d'Achille)"
+  ]
+ },
+ "jump-rope": {
+  "name": "Salto della corda (singoli / double under)",
+  "equipment": "Corda per saltare",
+  "instructions": [
+   "Gomiti vicini al corpo, la corda gira con i polsi.",
+   "Piccoli salti sull'avampiede.",
+   "Double under: un salto un po' più alto, due giri di corda."
+  ],
+  "commonMistakes": [
+   "Girare con le braccia",
+   "Saltare troppo in alto"
+  ]
+ },
+ "barbell-deadlift": {
+  "name": "Stacco da terra con bilanciere",
+  "equipment": "Bilanciere olimpico + dischi",
+  "instructions": [
+   "Bilanciere sopra metà piede, presa appena fuori dalle gambe.",
+   "Tibie contro il bilanciere, schiena piatta, petto alto.",
+   "Spingi il pavimento con le gambe, il bilanciere sfiora le cosce.",
+   "Anche distese in alto, scendi controllando."
+  ],
+  "commonMistakes": [
+   "Schiena arrotondata",
+   "Bilanciere lontano dal corpo",
+   "Anche che salgono prima delle spalle"
+  ]
+ },
+ "back-squat": {
+  "name": "Squat con bilanciere (back squat)",
+  "equipment": "Rack + bilanciere",
+  "instructions": [
+   "Bilanciere sui trapezi, presa stretta, gomiti sotto il bilanciere.",
+   "Respira, contrai il core, anche indietro e in basso.",
+   "Scendi almeno al parallelo.",
+   "Risali tenendo il petto alto."
+  ],
+  "commonMistakes": [
+   "Ginocchia che rientrano",
+   "Talloni che si sollevano",
+   "Busto che si sbilancia in avanti"
+  ]
+ },
+ "front-squat": {
+  "name": "Front squat",
+  "equipment": "Rack + bilanciere",
+  "instructions": [
+   "Bilanciere sulla parte anteriore delle spalle, gomiti alti.",
+   "Scendi con il busto dritto, ginocchia in avanti.",
+   "Risali tenendo i gomiti alti."
+  ],
+  "commonMistakes": [
+   "Gomiti che cadono",
+   "Schiena che si arrotonda"
+  ]
+ },
+ "push-press": {
+  "name": "Push press",
+  "equipment": "Bilanciere o manubri",
+  "instructions": [
+   "Bilanciere sulla parte anteriore delle spalle.",
+   "Piccola flessione delle ginocchia (dip), busto dritto.",
+   "Spingi con le gambe poi finisci con le braccia, bilanciere sopra la testa.",
+   "La testa passa «nella finestra» a fine movimento."
+  ],
+  "commonMistakes": [
+   "Dip troppo profondo",
+   "Schiena molto inarcata in alto"
+  ]
+ },
+ "power-clean": {
+  "name": "Girata (power clean)",
+  "equipment": "Bilanciere olimpico + dischi",
+  "instructions": [
+   "Posizione di partenza dello stacco da terra.",
+   "Porta il bilanciere alle cosce, poi estensione esplosiva delle anche.",
+   "Scrollata di spalle e tirati sotto il bilanciere.",
+   "Ricezione in quarto di squat, bilanciere sulle spalle, gomiti alti."
+  ],
+  "commonMistakes": [
+   "Tirare con le braccia troppo presto",
+   "Bilanciere che si allontana dal corpo"
+  ]
+ },
+ "dumbbell-snatch": {
+  "name": "Strappo a un braccio con manubrio",
+  "equipment": "Manubrio o kettlebell",
+  "instructions": [
+   "Manubrio a terra tra i piedi.",
+   "Estensione esplosiva delle anche.",
+   "Tira il manubrio vicino al corpo e blocca il braccio sopra la testa.",
+   "Scendi controllando, cambia braccio."
+  ],
+  "commonMistakes": [
+   "Sollevare con il braccio",
+   "Schiena arrotondata alla partenza"
+  ]
+ },
+ "ring-dip": {
+  "name": "Dip (parallele o anelli)",
+  "equipment": "Parallele o anelli",
+  "instructions": [
+   "Braccia tese, spalle basse.",
+   "Scendi finché le spalle sono un po' sotto i gomiti.",
+   "Spingi fino a braccia tese."
+  ],
+  "commonMistakes": [
+   "Spalle che salgono alle orecchie",
+   "Discesa troppo profonda all'inizio"
+  ]
+ },
+ "sit-up": {
+  "name": "Sit-up (AbMat)",
+  "equipment": "Tappetino (AbMat facoltativo)",
+  "instructions": [
+   "Sdraiato, piante dei piedi unite, ginocchia aperte.",
+   "Braccia sopra la testa.",
+   "Arrotola il busto e tocca il pavimento davanti ai piedi.",
+   "Scendi controllando fino a toccare dietro la testa."
+  ],
+  "commonMistakes": [
+   "Tirare la nuca",
+   "Movimento a scatti"
+  ]
+ },
+ "toes-to-bar": {
+  "name": "Toes to bar",
+  "equipment": "Sbarra per trazioni",
+  "instructions": [
+   "Appeso, spalle attive.",
+   "Piccolo slancio (kip): petto avanti poi indietro.",
+   "Porta i piedi fino a toccare la sbarra.",
+   "Versione principiante: sollevamento delle ginocchia."
+  ],
+  "commonMistakes": [
+   "Slancio incontrollato",
+   "Braccia piegate"
+  ]
+ },
+ "mountain-climber": {
+  "name": "Mountain climber",
+  "equipment": "Nessuno",
+  "instructions": [
+   "Posizione da piegamento, braccia tese.",
+   "Porta alternativamente le ginocchia verso il petto, velocemente.",
+   "Bacino basso e stabile."
+  ],
+  "commonMistakes": [
+   "Glutei troppo alti",
+   "Spalle dietro le mani"
+  ]
+ },
+ "walking-lunge": {
+  "name": "Affondi camminati",
+  "equipment": "Nessuno o manubri",
+  "instructions": [
+   "Fai un grande passo in avanti.",
+   "Scendi finché il ginocchio posteriore sfiora il pavimento.",
+   "Spingi sul piede anteriore e continua con l'altra gamba."
+  ],
+  "commonMistakes": [
+   "Ginocchio anteriore che rientra",
+   "Passo troppo corto"
+  ]
+ },
+ "goblet-squat": {
+  "name": "Goblet squat",
+  "equipment": "Manubrio o kettlebell",
+  "instructions": [
+   "Tieni il peso contro il petto, gomiti verso il basso.",
+   "Scendi tra le gambe, busto dritto.",
+   "Risali spingendo il pavimento."
+  ],
+  "commonMistakes": [
+   "Busto che crolla",
+   "Talloni che si sollevano"
+  ]
+ },
+ "bulgarian-split-squat": {
+  "name": "Squat bulgaro",
+  "equipment": "Panca + manubri",
+  "instructions": [
+   "Piede posteriore appoggiato su una panca, piede anteriore un grande passo avanti.",
+   "Scendi in verticale fino ad avere la coscia parallela.",
+   "Risali spingendo sul piede anteriore."
+  ],
+  "commonMistakes": [
+   "Piede anteriore troppo vicino alla panca",
+   "Perdere l'equilibrio: inizia senza carico"
+  ]
+ },
+ "barbell-bench-press": {
+  "name": "Panca piana con bilanciere",
+  "equipment": "Panca + bilanciere (con assistente o sicure)",
+  "instructions": [
+   "Occhi sotto il bilanciere, scapole addotte, piedi ben piantati.",
+   "Porta il bilanciere alla parte bassa del petto, gomiti a ~45°.",
+   "Spingi in linea leggermente obliqua verso le spalle."
+  ],
+  "commonMistakes": [
+   "Glutei che si staccano",
+   "Rimbalzo sul petto",
+   "Polsi piegati"
+  ]
+ },
+ "face-pull": {
+  "name": "Face pull",
+  "equipment": "Cavo alto + corda",
+  "instructions": [
+   "Cavo all'altezza del viso, presa dal basso.",
+   "Tira la corda verso la fronte allargando le mani.",
+   "Gomiti alti, torna lentamente."
+  ],
+  "commonMistakes": [
+   "Troppo pesante, la schiena compensa",
+   "Gomiti bassi"
+  ]
+ },
+ "farmer-carry": {
+  "name": "Camminata del contadino (farmer's walk)",
+  "equipment": "Manubri o kettlebell pesanti",
+  "instructions": [
+   "Un peso in ogni mano, braccia tese.",
+   "Spalle basse, busto dritto.",
+   "Cammina a passi piccoli e rapidi sulla distanza indicata."
+  ],
+  "commonMistakes": [
+   "Spalle che si chiudono in avanti",
+   "Inclinarsi da un lato"
+  ]
+ },
+ "assault-bike": {
+  "name": "Air bike (assault bike)",
+  "equipment": "Air bike",
+  "instructions": [
+   "Regola la sella: gamba quasi tesa in basso.",
+   "Spingi e tira con le braccia insieme alle gambe.",
+   "Dosa lo sforzo: la resistenza aumenta con la velocità."
+  ],
+  "commonMistakes": [
+   "Partire troppo veloce",
+   "Dimenticare le braccia"
+  ]
+ },
+ "easy-run": {
+  "name": "Corsa lenta (zona 2)",
+  "equipment": "Scarpe da corsa",
+  "instructions": [
+   "Ritmo a cui riesci a parlare con frasi complete.",
+   "Passo corto e leggero, appoggio del piede sotto il corpo.",
+   "Inizia con 20-30 min; alterna camminata e corsa se serve."
+  ],
+  "commonMistakes": [
+   "Correre troppo veloce ogni volta",
+   "Falcate lunghe che attaccano di tallone"
+  ]
+ },
+ "run-intervals": {
+  "name": "Ripetute brevi (30/30)",
+  "equipment": "Scarpe da corsa, pista o terreno piano",
+  "instructions": [
+   "Riscaldamento 15 min di corsa lenta.",
+   "Da 10 a 20 × (30 s veloce / 30 s trotto).",
+   "Defaticamento 10 min."
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sulle prime",
+   "Saltare il riscaldamento"
+  ]
+ },
+ "tempo-run": {
+  "name": "Corsa alla soglia (tempo run)",
+  "equipment": "Scarpe da corsa",
+  "instructions": [
+   "Riscaldamento 15 min.",
+   "2 × 10 min o 20 min continui a ritmo «comodamente impegnativo» (solo poche parole).",
+   "Defaticamento 10 min."
+  ],
+  "commonMistakes": [
+   "Trasformare il tempo run in una corsa a tutta"
+  ]
+ },
+ "hill-repeats": {
+  "name": "Salite",
+  "equipment": "Una salita di 100-200 m",
+  "instructions": [
+   "Riscaldamento 15 min.",
+   "Da 6 a 10 salite di 30-60 s, sforzo sostenuto, busto leggermente inclinato.",
+   "Discesa camminando o trottando = recupero."
+  ],
+  "commonMistakes": [
+   "Passi troppo lunghi in salita",
+   "Scendere correndo veloce"
+  ]
+ },
+ "long-run": {
+  "name": "Lungo",
+  "equipment": "Scarpe da corsa, acqua",
+  "instructions": [
+   "Ritmo facile, ancora più lento della corsa lenta.",
+   "Aumenta al massimo del 10% a settimana.",
+   "Idratati oltre 1 h."
+  ],
+  "commonMistakes": [
+   "Allungare troppo in fretta",
+   "Ritmo troppo veloce"
+  ]
+ },
+ "road-ride-endurance": {
+  "name": "Uscita in bici di resistenza",
+  "equipment": "Bici da strada o mountain bike, casco",
+  "instructions": [
+   "Ritmo facile, riesci a chiacchierare.",
+   "Cadenza 80-95 pedalate/min, rapporti agili in salita.",
+   "Da 1 a 3 h; mangia ogni 45 min oltre 1 h 30."
+  ],
+  "commonMistakes": [
+   "Rapporto duro a bassa cadenza",
+   "Dimenticare di bere e mangiare"
+  ]
+ },
+ "bike-sweet-spot": {
+  "name": "Rulli: sweet spot",
+  "equipment": "Rulli o bici da spinning",
+  "instructions": [
+   "Riscaldamento 10 min.",
+   "3 × 10 min a sforzo sostenuto ma gestibile (8/10), 5 min facili tra uno e l'altro.",
+   "Defaticamento 5-10 min."
+  ],
+  "commonMistakes": [
+   "Intensità troppo alta fin dall'inizio"
+  ]
+ },
+ "bike-hill-climb": {
+  "name": "Salita in bici",
+  "equipment": "Bici",
+  "instructions": [
+   "Dosa lo sforzo dai piedi della salita.",
+   "Seduto la maggior parte del tempo, in piedi sui pedali per rilanciare.",
+   "Mantieni una cadenza > 70 pedalate/min."
+  ],
+  "commonMistakes": [
+   "Partire troppo veloce",
+   "Rapporto troppo duro"
+  ]
+ },
+ "stair-climber": {
+  "name": "Stepper / scale",
+  "equipment": "Stair climber",
+  "instructions": [
+   "Non appoggiarti alle maniglie.",
+   "Appoggia tutto il piede sul gradino.",
+   "15-25 min in zona 2."
+  ],
+  "commonMistakes": [
+   "Appendersi alle maniglie",
+   "Velocità troppo alta"
+  ]
+ },
+ "elliptical": {
+  "name": "Ellittica",
+  "equipment": "Ellittica",
+  "instructions": [
+   "Spingi e tira con braccia e gambe.",
+   "Tieni il busto dritto.",
+   "Zona 2: 20-40 min."
+  ],
+  "commonMistakes": [
+   "Resistenza a zero",
+   "Appoggiarsi alle maniglie"
+  ]
+ }
+}

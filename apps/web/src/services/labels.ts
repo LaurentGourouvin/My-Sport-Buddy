@@ -2,7 +2,7 @@ import { i18n } from '../i18n';
 
 /** Les valeurs venant des données (« prise de muscle », « vélo »…) deviennent des clés : sans accents ni espaces. */
 export const slug = (value: string) =>
-  value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9-]+/g, '_');
+  value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
 export type EnumKind = 'discipline' | 'goal' | 'goalAction' | 'location' | 'level' | 'category' | 'muscle' | 'nextTime';
 

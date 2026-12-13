@@ -2,9 +2,11 @@ import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards } f
 import { CustomProgramService } from '../application/custom-program.service';
 import { ProfileService } from '../application/profile.service';
 import { ProgressService } from '../application/progress.service';
+import { Locale } from '../domain/locale';
 import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
+import { Lang } from './locale.decorator';
 import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto } from './dto';
 
 @Controller()
@@ -44,13 +46,13 @@ export class ProgressController {
   }
 
   @Post('workouts')
-  logWorkout(@CurrentUser() user: AuthUser, @Body() dto: LogWorkoutDto) {
-    return this.progress.logWorkout(user, dto);
+  logWorkout(@CurrentUser() user: AuthUser, @Lang() locale: Locale, @Body() dto: LogWorkoutDto) {
+    return this.progress.logWorkout(user, locale, dto);
   }
 
   @Get('workouts/:id/recap')
-  recap(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
-    return this.progress.recap(user, id);
+  recap(@CurrentUser() user: AuthUser, @Lang() locale: Locale, @Param('id', ParseUUIDPipe) id: string) {
+    return this.progress.recap(user, locale, id);
   }
 
   @Patch('workouts/:id')

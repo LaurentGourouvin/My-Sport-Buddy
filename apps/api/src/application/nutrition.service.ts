@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
+import { Locale } from '../domain/locale';
 import { computeTargets, NutritionProfile } from '../domain/nutrition';
-import { NUTRITION_ADVICE, NUTRITION_DISCLAIMER, SAMPLE_DAY } from '../infrastructure/data/nutrition-advice.data';
+import { contentFor } from '../infrastructure/data/content';
 
 @Injectable()
 export class NutritionService {
@@ -8,7 +9,7 @@ export class NutritionService {
     return computeTargets(profile);
   }
 
-  advice() {
-    return { disclaimer: NUTRITION_DISCLAIMER, sections: NUTRITION_ADVICE, sampleDay: SAMPLE_DAY };
+  advice(locale: Locale) {
+    return contentFor(locale).advice;
   }
 }

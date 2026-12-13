@@ -13,7 +13,9 @@ Lire aussi `CONTEXT.md` (métier) et `SKILLS.md` (recettes pas à pas).
   - dates/nombres : `formatDate`, `formatNumber` de `src/i18n` (jamais `toLocaleDateString('fr-FR')`), jours : `weekdayName`, `relativeDay` (`services/schedule.ts`) ;
   - valeurs venant des données (« prise de muscle », « vélo », muscles…) : on garde la valeur comme id et on affiche `enumLabel(kind, valeur)` (`services/labels.ts`, clés `enum.*`).
   - le français est dans le bundle, l'anglais et l'italien sont chargés à la demande ; l'API reçoit `Accept-Language`.
-- Messages d'encouragement (`encouragements.json`) : variables `{m|f}` (accord), `{objectif}` (poids visé), `{prenom}` ; ajouter les nouveaux messages **à la fin** (les ids suivent l'ordre du fichier).
+- Contenus servis par l'API (exercices, phases, modèles, conseils nutrition, idées de recettes) : source française dans `infrastructure/data/*.data.ts`, traductions dans `infrastructure/data/i18n/{en,it}/*.json`, indexées par id et de même forme que la source (`applyOverlay`, `content.ts`). Un contenu ajouté en français doit l'être aussi en anglais et en italien : `content.spec.ts` échoue sinon. La langue vient de `@Lang()` (en-tête Accept-Language).
+- Aliments : noms anglais de Ciqual (`import-ciqual.mjs --en=<CSV anglais>`) ; l'italien affiche l'anglais, faute de table Ciqual italienne.
+- Messages d'encouragement (`encouragements.json` + `i18n/{en,it}/encouragements.json`, même ordre) : variables `{m|f}` (accord), `{objectif}` (poids visé), `{prenom}` ; ajouter les nouveaux messages **à la fin** (les ids suivent l'ordre du fichier).
 
 ## Stack
 | Couche | Techno |

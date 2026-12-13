@@ -1,0 +1,41 @@
+{
+ "sections": {
+  "principes": { "title": "The principles", "items": [
+   "Eat a little more than you burn: maintenance + 300 to 400 kcal per day.",
+   "Aim for +0.25 to +0.5% of your body weight per week (about 0.2 to 0.35 kg for you).",
+   "Weigh yourself in the morning on an empty stomach, after the bathroom, 3 to 7 times a week. Only the weekly average counts.",
+   "If the average doesn't move for 2 weeks, add 150 kcal (≈ a handful of almonds or a bowl of rice)."
+  ] },
+  "proteines": { "title": "Protein", "items": [
+   "1.6 to 2.2 g per kg of body weight per day, about 120 to 160 g for you.",
+   "Split into 3 to 5 servings of 30 to 40 g.",
+   "Sources: chicken, turkey, eggs, skyr / quark, tuna, salmon, lean beef, lentils, chickpeas, tofu.",
+   "Whey is simply a convenient food (≈ 25 g of protein per scoop), handy at breakfast or as a snack."
+  ] },
+  "glucides-lipides": { "title": "Carbs and fats", "items": [
+   "Carbs fuel your sessions: rice, pasta, potatoes, oats, wholemeal bread, fruit.",
+   "Fats: about 0.8 to 1 g/kg (olive oil, nuts, avocado, oily fish).",
+   "If you struggle to eat enough: dense foods (peanut butter, dried fruit, added oil, smoothies)."
+  ] },
+  "complements": { "title": "Supplements", "items": [
+   "Creatine monohydrate 3 to 5 g per day, every day, at any time: the most studied supplement for strength and muscle.",
+   "Whey: optional, convenient.",
+   "Vitamin D in winter: check with your doctor (blood test).",
+   "The rest (BCAAs, fat burners, boosters) is useless for your goal."
+  ] },
+  "seances": { "title": "Around your sessions", "items": [
+   "A meal with protein + carbs 1 to 3 h before the session.",
+   "After the session: a normal meal with 30 to 40 g of protein in the following hours is enough.",
+   "Drink 30 to 40 ml of water per kg per day (≈ 2.5 L), more while training.",
+   "Sleep 7 to 9 h: that's when muscle is built."
+  ] }
+ },
+ "disclaimer": "General advice for gaining mass, not medical advice. If you have a health problem, see a doctor or a dietitian.",
+ "sampleDay": [
+  { "moment": "Breakfast", "example": "80 g of oats, 1 banana, 300 ml of milk, 1 scoop of whey" },
+  { "moment": "Lunch", "example": "150 g of chicken, 100 g of rice (raw), vegetables, 1 tbsp of olive oil" },
+  { "moment": "Snack", "example": "200 g of skyr, 30 g of almonds, 1 piece of fruit" },
+  { "moment": "Dinner", "example": "150 g of salmon or 5% beef, 300 g of potatoes, vegetables" },
+  { "moment": "Before bed (optional)", "example": "200 g of quark + honey" }
+ ]
+}

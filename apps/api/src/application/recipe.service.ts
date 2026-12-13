@@ -1,10 +1,12 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Locale } from '../domain/locale';
 import {
-  Ingredient, INGREDIENT_REPOSITORY, IngredientRepository, Macros, macrosForGrams, Recipe, RECIPE_REPOSITORY,
-  RecipeDetail, recipeNutrition, RecipeRepository, unknownIngredientIds,
+  CUSTOM_CATEGORY, Ingredient, INGREDIENT_REPOSITORY, IngredientRepository, localizeIngredient, Macros, macrosForGrams, Recipe,
+  RECIPE_REPOSITORY, RecipeDetail, recipeNutrition, RecipeRepository, unknownIngredientIds,
 } from '../domain/recipe';
 import { CIQUAL_LICENCE, CIQUAL_SOURCE } from '../infrastructure/data/ciqual.data';
-import { COMMON_CIQUAL_CODES, RECIPE_IDEAS } from '../infrastructure/data/recipe-ideas.data';
+import { contentFor } from '../infrastructure/data/content';
+import { COMMON_CIQUAL_CODES } from '../infrastructure/data/recipe-ideas.data';
 
 export type RecipeInput = Omit<Recipe, 'id' | 'userEmail'>;
 export interface CustomIngredientInput { name: string; per100g: Macros }
@@ -18,24 +20,26 @@ export class RecipeService {
 
   // --- Ingrédients ---
 
-  searchIngredients(email: string, query: string, limit = 30): Promise<Ingredient[]> {
-    return this.ingredients.search(email, query, limit);
+  async searchIngredients(email: string, locale: Locale, query: string, limit = 30): Promise<Ingredient[]> {
+    return (await this.ingredients.search(email, query, limit)).map((i) => localizeIngredient(i, locale));
   }
 
-  async commonIngredients(email: string) {
+  async commonIngredients(email: string, locale: Locale) {
     const [common, mine] = await Promise.all([
       this.ingredients.findByCiqualCodes(COMMON_CIQUAL_CODES),
       this.ingredients.findCustom(email),
     ]);
     const order = new Map(COMMON_CIQUAL_CODES.map((c, i) => [c, i]));
     common.sort((a, b) => (order.get(a.ciqualCode!) ?? 0) - (order.get(b.ciqualCode!) ?? 0));
-    return { mine, common, source: { label: CIQUAL_SOURCE, licence: CIQUAL_LICENCE } };
+    const localize = (list: Ingredient[]) => list.map((i) => localizeIngredient(i, locale));
+    return { mine: localize(mine), common: localize(common), source: { label: CIQUAL_SOURCE, licence: CIQUAL_LICENCE } };
   }
 
-  createIngredient(email: string, input: CustomIngredientInput): Promise<Ingredient> {
+  async createIngredient(email: string, locale: Locale, input: CustomIngredientInput): Promise<Ingredient> {
     const { protein, carbs, fat } = input.per100g;
     if (protein + carbs + fat > 100) throw new BadRequestException('Protéines + glucides + lipides dépassent 100 g pour 100 g.');
-    return this.ingredients.createCustom({ ...input, name: input.name.trim(), category: 'Mes ingrédients', userEmail: email });
+    const created = await this.ingredients.createCustom({ ...input, name: input.name.trim(), category: CUSTOM_CATEGORY.fr, userEmail: email });
+    return localizeIngredient(created, locale);
   }
 
   async deleteIngredient(email: string, id: string): Promise<void> {
@@ -47,42 +51,49 @@ export class RecipeService {
 
   // --- Recettes ---
 
-  async list(email: string): Promise<RecipeDetail[]> {
+  async list(email: string, locale: Locale): Promise<RecipeDetail[]> {
     const list = await this.recipes.findByUser(email);
-    const ingredients = await this.loadIngredients(email, list.flatMap((r) => r.items.map((i) => i.ingredientId)));
+    const ingredients = await this.loadIngredients(email, locale, list.flatMap((r) => r.items.map((i) => i.ingredientId)));
     return list.map((r) => this.detail(r, ingredients));
   }
 
-  async get(email: string, id: string): Promise<RecipeDetail> {
-    const recipe = await this.recipes.findOne(email, id);
-    if (!recipe) throw new NotFoundException('Recette introuvable');
-    return this.detail(recipe, await this.loadIngredients(email, recipe.items.map((i) => i.ingredientId)));
+  async get(email: string, locale: Locale, id: string): Promise<RecipeDetail> {
+    const recipe = await this.findOwn(email, id);
+    return this.detail(recipe, await this.loadIngredients(email, locale, recipe.items.map((i) => i.ingredientId)));
   }
 
-  async create(email: string, input: RecipeInput): Promise<RecipeDetail> {
+  async create(email: string, locale: Locale, input: RecipeInput): Promise<RecipeDetail> {
     await this.validate(email, input);
     const saved = await this.recipes.save({ ...input, userEmail: email });
-    return this.get(email, saved.id!);
+    return this.get(email, locale, saved.id!);
   }
 
-  async update(email: string, id: string, input: RecipeInput): Promise<RecipeDetail> {
-    await this.get(email, id);
+  async update(email: string, locale: Locale, id: string, input: RecipeInput): Promise<RecipeDetail> {
+    await this.findOwn(email, id);
     await this.validate(email, input);
     await this.recipes.save({ ...input, id, userEmail: email });
-    return this.get(email, id);
+    return this.get(email, locale, id);
   }
 
   async remove(email: string, id: string): Promise<void> {
-    await this.get(email, id);
+    await this.findOwn(email, id);
     await this.recipes.delete(email, id);
   }
 
+  private async findOwn(email: string, id: string): Promise<Recipe> {
+    const recipe = await this.recipes.findOne(email, id);
+    if (!recipe) throw new NotFoundException('Recette introuvable');
+    return recipe;
+  }
+
   /** Idées de recettes de départ, avec ingrédients résolus pour pouvoir les copier. */
-  async ideas(): Promise<RecipeDetail[]> {
-    const codes = [...new Set(RECIPE_IDEAS.flatMap((r) => r.items.map((i) => i.ciqualCode)))];
-    const byCode = new Map((await this.ingredients.findByCiqualCodes(codes)).map((i) => [i.ciqualCode!, i]));
-    const byId = new Map([...byCode.values()].map((i) => [i.id, i]));
-    return RECIPE_IDEAS.map((idea) => {
+  async ideas(locale: Locale): Promise<RecipeDetail[]> {
+    const { ideas } = contentFor(locale);
+    const codes = [...new Set(ideas.flatMap((r) => r.items.map((i) => i.ciqualCode)))];
+    const found = (await this.ingredients.findByCiqualCodes(codes)).map((i) => localizeIngredient(i, locale));
+    const byCode = new Map(found.map((i) => [i.ciqualCode!, i]));
+    const byId = new Map(found.map((i) => [i.id, i]));
+    return ideas.map((idea) => {
       const items = idea.items
         .filter((i) => byCode.has(i.ciqualCode))
         .map((i) => ({ ingredientId: byCode.get(i.ciqualCode)!.id, grams: i.grams }));
@@ -90,9 +101,9 @@ export class RecipeService {
     });
   }
 
-  private async loadIngredients(email: string, ids: string[]): Promise<Map<string, Ingredient>> {
+  private async loadIngredients(email: string, locale: Locale, ids: string[]): Promise<Map<string, Ingredient>> {
     const found = await this.ingredients.findVisible(email, [...new Set(ids)]);
-    return new Map(found.map((i) => [i.id, i]));
+    return new Map(found.map((i) => [i.id, localizeIngredient(i, locale)]));
   }
 
   private detail(recipe: Recipe, ingredients: Map<string, Ingredient>): RecipeDetail {

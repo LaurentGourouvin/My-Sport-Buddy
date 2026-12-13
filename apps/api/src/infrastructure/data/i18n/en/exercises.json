@@ -1,0 +1,847 @@
+{
+ "machine-chest-press": {
+  "name": "Machine chest press",
+  "equipment": "Converging chest press machine",
+  "instructions": [
+   "Set the seat so the handles are level with the middle of your chest.",
+   "Back against the pad, shoulder blades squeezed and down.",
+   "Push while breathing out until your arms are almost straight, without locking your elbows.",
+   "Come back slowly (2-3 s) until you feel the stretch in your chest."
+  ],
+  "commonMistakes": [
+   "Seat too high (shoulders take over)",
+   "Lifting the shoulders off the pad",
+   "Range of motion too short"
+  ]
+ },
+ "incline-dumbbell-press": {
+  "name": "Incline dumbbell press",
+  "equipment": "Adjustable bench (30°) + dumbbells",
+  "instructions": [
+   "Set the bench to about 30°.",
+   "Dumbbells above your chest, shoulder blades squeezed, feet on the floor.",
+   "Lower the dumbbells to the sides of your upper chest, elbows at ~45° from your torso.",
+   "Press while bringing the dumbbells slightly together, without clanking them."
+  ],
+  "commonMistakes": [
+   "Bench too steep (> 45°)",
+   "Elbows at 90° from the body",
+   "Bouncing at the bottom"
+  ]
+ },
+ "pec-deck": {
+  "name": "Pec deck (butterfly)",
+  "equipment": "Pec deck / butterfly machine",
+  "instructions": [
+   "Handles at shoulder height, elbows slightly bent and fixed.",
+   "Bring your arms together in an arc while squeezing your chest.",
+   "Come back slowly to a comfortable stretch."
+  ],
+  "commonMistakes": [
+   "Pushing with the arms instead of squeezing",
+   "Opening too far back"
+  ]
+ },
+ "cable-crossover": {
+  "name": "Cable crossover fly",
+  "equipment": "Cable crossover station",
+  "instructions": [
+   "Pulleys at shoulder height, one step forward, torso slightly leaning.",
+   "Arms slightly bent, bring your hands together in front of your lower chest.",
+   "Hold the squeeze for 1 s, then come back slowly."
+  ],
+  "commonMistakes": [
+   "Too much load, bending the elbows",
+   "Swinging the torso"
+  ]
+ },
+ "lat-pulldown": {
+  "name": "Lat pulldown",
+  "equipment": "Lat pulldown station, wide bar",
+  "instructions": [
+   "Lock your thighs under the pads, hands slightly wider than your shoulders.",
+   "Chest up, pull the bar to your upper chest thinking \"elbows to hips\".",
+   "Go back up slowly until your arms are straight to stretch the lats."
+  ],
+  "commonMistakes": [
+   "Pulling behind the neck",
+   "Leaning far back",
+   "Pulling with the biceps"
+  ]
+ },
+ "seated-cable-row": {
+  "name": "Seated cable row",
+  "equipment": "Low pulley, V-handle",
+  "instructions": [
+   "Seated, feet on the plates, knees slightly bent, back straight.",
+   "Pull the handle to your belly button while squeezing your shoulder blades.",
+   "Come back letting your shoulders move slightly forward, without rounding your lower back."
+  ],
+  "commonMistakes": [
+   "Rocking the torso back and forth",
+   "Shrugging"
+  ]
+ },
+ "machine-row": {
+  "name": "Chest-supported machine row",
+  "equipment": "Row machine with chest pad",
+  "instructions": [
+   "Adjust the pad so you reach the handles with straight arms.",
+   "Chest against the pad, pull by driving your elbows back.",
+   "Squeeze your shoulder blades for 1 s, come back slowly."
+  ],
+  "commonMistakes": [
+   "Lifting the chest off the pad",
+   "Partial range of motion"
+  ]
+ },
+ "back-extension": {
+  "name": "45° back extension",
+  "equipment": "45° back extension bench",
+  "instructions": [
+   "Edge of the pad at hip level, ankles locked in.",
+   "Lower your torso with a neutral back, then come up squeezing your glutes.",
+   "Stop when your body is aligned, without hyperextending."
+  ],
+  "commonMistakes": [
+   "Arching hard at the top",
+   "Fast, swinging movement"
+  ]
+ },
+ "machine-shoulder-press": {
+  "name": "Machine shoulder press",
+  "equipment": "Shoulder press machine",
+  "instructions": [
+   "Handles at chin height to start, back against the pad.",
+   "Press up without locking your elbows.",
+   "Lower slowly back to chin height."
+  ],
+  "commonMistakes": [
+   "Arching the back",
+   "Going down too low too fast"
+  ]
+ },
+ "cable-lateral-raise": {
+  "name": "Lateral raises (dumbbells or cable)",
+  "equipment": "Light dumbbells or low pulley",
+  "instructions": [
+   "Standing, leaning slightly forward, elbows slightly bent.",
+   "Raise your arms to the sides up to shoulder height, \"pushing the walls apart\".",
+   "Lower in 2-3 s. Light load, lots of reps."
+  ],
+  "commonMistakes": [
+   "Using torso momentum",
+   "Shrugging the traps",
+   "Too heavy"
+  ]
+ },
+ "reverse-pec-deck": {
+  "name": "Reverse pec deck",
+  "equipment": "Pec deck machine in reverse position",
+  "instructions": [
+   "Facing the machine, handles at shoulder height.",
+   "Open your arms backwards, elbows slightly bent.",
+   "Come back slowly without letting the weights touch."
+  ],
+  "commonMistakes": [
+   "Squeezing the shoulder blades instead of opening the arms",
+   "Too heavy"
+  ]
+ },
+ "cable-curl": {
+  "name": "Cable biceps curl",
+  "equipment": "Low pulley, straight or EZ bar",
+  "instructions": [
+   "Standing facing the pulley, elbows tucked against your body.",
+   "Bend your elbows without moving them forward.",
+   "Lower slowly until your arms are straight."
+  ],
+  "commonMistakes": [
+   "Swinging the back",
+   "Moving the elbows forward"
+  ]
+ },
+ "incline-dumbbell-curl": {
+  "name": "Incline dumbbell curl",
+  "equipment": "Incline bench (45-60°) + dumbbells",
+  "instructions": [
+   "Sitting on an incline bench, arms hanging behind your torso.",
+   "Curl the dumbbells up keeping your elbows still.",
+   "Lower all the way to stretch the biceps."
+  ],
+  "commonMistakes": [
+   "Rolling the shoulders forward",
+   "Half reps"
+  ]
+ },
+ "triceps-pushdown": {
+  "name": "Triceps pushdown",
+  "equipment": "High pulley, rope or bar",
+  "instructions": [
+   "Elbows tucked against your body, torso leaning slightly.",
+   "Push down until your arms are straight, spreading the rope at the end.",
+   "Come back up to ~90° without moving your elbows."
+  ],
+  "commonMistakes": [
+   "Elbows moving",
+   "Using body weight"
+  ]
+ },
+ "overhead-cable-extension": {
+  "name": "Overhead cable triceps extension",
+  "equipment": "Pulley, rope",
+  "instructions": [
+   "Back to the pulley, rope behind your head, one foot forward.",
+   "Extend your arms forward and up.",
+   "Come back slowly, stretching the triceps behind your head."
+  ],
+  "commonMistakes": [
+   "Elbows flaring out a lot",
+   "Arching the back"
+  ]
+ },
+ "leg-press": {
+  "name": "Leg press",
+  "equipment": "45° leg press",
+  "instructions": [
+   "Feet shoulder-width apart in the middle of the platform.",
+   "Unlock, lower until your knees come toward your chest without lifting your lower back.",
+   "Push through your heels and mid-foot, without locking your knees."
+  ],
+  "commonMistakes": [
+   "Hips lifting off at the bottom",
+   "Knees caving in",
+   "Locking the knees"
+  ]
+ },
+ "hack-squat": {
+  "name": "Guided squat (Smith machine or hack squat)",
+  "equipment": "Smith machine or hack squat machine",
+  "instructions": [
+   "Feet slightly in front of the bar, shoulder-width apart.",
+   "Lower under control until your thighs are at least parallel.",
+   "Come up by pushing the floor away, knees in line with your feet."
+  ],
+  "commonMistakes": [
+   "Heels lifting",
+   "Back rounding at the bottom"
+  ]
+ },
+ "leg-extension": {
+  "name": "Leg extension",
+  "equipment": "Leg extension machine",
+  "instructions": [
+   "Knees aligned with the machine's pivot, pad above your ankles.",
+   "Straighten your legs, hold 1 s at the top.",
+   "Lower slowly."
+  ],
+  "commonMistakes": [
+   "Using momentum",
+   "Lifting your hips off the seat"
+  ]
+ },
+ "seated-leg-curl": {
+  "name": "Seated leg curl",
+  "equipment": "Seated (or lying) leg curl machine",
+  "instructions": [
+   "Knees aligned with the pivot, thigh pad tight.",
+   "Bend your legs as far as possible.",
+   "Come back slowly until your legs are straight."
+  ],
+  "commonMistakes": [
+   "Partial range of motion",
+   "Hips lifting"
+  ]
+ },
+ "romanian-deadlift": {
+  "name": "Romanian deadlift with dumbbells",
+  "equipment": "Dumbbells or barbell",
+  "instructions": [
+   "Standing, knees slightly bent, weights against your thighs.",
+   "Push your hips back, neutral back, weights sliding along your legs.",
+   "Lower until you feel the hamstrings stretch (about mid-shin), then come up by driving your hips forward."
+  ],
+  "commonMistakes": [
+   "Rounded back",
+   "Bending the knees like a squat",
+   "Weights far from the legs"
+  ]
+ },
+ "hip-thrust-machine": {
+  "name": "Hip thrust (machine or barbell)",
+  "equipment": "Hip thrust machine or bench + barbell",
+  "instructions": [
+   "Upper back against the bench, feet flat, shins vertical at the top.",
+   "Drive your hips up squeezing your glutes, chin tucked.",
+   "Lower under control."
+  ],
+  "commonMistakes": [
+   "Arching the lower back",
+   "Feet too far away"
+  ]
+ },
+ "standing-calf-raise": {
+  "name": "Standing calf raise (machine)",
+  "equipment": "Standing calf machine or leg press",
+  "instructions": [
+   "Balls of the feet on the step, heels hanging off.",
+   "Lower your heels as far as possible (1-2 s pause in the stretch).",
+   "Rise as high as possible."
+  ],
+  "commonMistakes": [
+   "Bouncing",
+   "Reduced range of motion"
+  ]
+ },
+ "cable-crunch": {
+  "name": "Cable crunch",
+  "equipment": "High pulley, rope",
+  "instructions": [
+   "Kneeling facing the pulley, rope at forehead level.",
+   "Curl your spine bringing your elbows toward your thighs.",
+   "Come back up slowly, hips stay still."
+  ],
+  "commonMistakes": [
+   "Pulling with the arms",
+   "Moving the hips"
+  ]
+ },
+ "plank": {
+  "name": "Plank",
+  "equipment": "Mat",
+  "instructions": [
+   "Forearms on the floor under your shoulders, body aligned.",
+   "Squeeze glutes and abs, breathe normally.",
+   "Hold 30 to 60 s."
+  ],
+  "commonMistakes": [
+   "Hips too high or sagging",
+   "Holding your breath"
+  ]
+ },
+ "incline-walk": {
+  "name": "Incline treadmill walk",
+  "equipment": "Treadmill",
+  "instructions": [
+   "Incline 8-12%, speed 4.5-5.5 km/h.",
+   "Don't hold the rails.",
+   "Zone 2: you can talk in full sentences."
+  ],
+  "commonMistakes": [
+   "Holding the handles",
+   "Going too fast and leaving zone 2"
+  ]
+ },
+ "rowing-machine": {
+  "name": "Rowing machine",
+  "equipment": "Rowing machine (Concept2 type)",
+  "instructions": [
+   "Drive order: legs, then torso, then arms.",
+   "Recovery: arms, torso, legs.",
+   "Damper 4-6, 20-26 strokes/min."
+  ],
+  "commonMistakes": [
+   "Pulling with the arms first",
+   "Damper at maximum"
+  ]
+ },
+ "stationary-bike-intervals": {
+  "name": "Bike: intervals",
+  "equipment": "Stationary bike / spin bike",
+  "instructions": [
+   "5 min easy warm-up.",
+   "8 to 10 × (30 s hard / 90 s easy).",
+   "5 min cool-down."
+  ],
+  "commonMistakes": [
+   "Intensity too low on the efforts",
+   "Skipping the warm-up"
+  ]
+ },
+ "burpee": {
+  "name": "Burpee",
+  "equipment": "None",
+  "instructions": [
+   "Standing, put your hands on the floor in front of your feet.",
+   "Jump your feet back into a plank, chest to the floor.",
+   "Push up, jump your feet back under you.",
+   "Jump and clap your hands above your head."
+  ],
+  "commonMistakes": [
+   "Sagging back in the plank",
+   "Landing with straight legs"
+  ]
+ },
+ "air-squat": {
+  "name": "Air squat",
+  "equipment": "None",
+  "instructions": [
+   "Feet shoulder-width apart, toes slightly out.",
+   "Hips back and down, chest up.",
+   "Go below parallel, heels on the floor.",
+   "Come up by pushing the floor away, hips fully extended at the top."
+  ],
+  "commonMistakes": [
+   "Heels lifting",
+   "Knees caving in",
+   "Range of motion too short"
+  ]
+ },
+ "push-up": {
+  "name": "Push-ups",
+  "equipment": "None (knees on the floor to start)",
+  "instructions": [
+   "Hands slightly wider than your shoulders, body braced.",
+   "Lower your chest to the floor, elbows at ~45°.",
+   "Push until your arms are straight without losing the brace."
+  ],
+  "commonMistakes": [
+   "Hips sagging",
+   "Elbows at 90° from the body",
+   "Half reps"
+  ]
+ },
+ "pull-up": {
+  "name": "Pull-up",
+  "equipment": "Pull-up bar (band or assisted machine to start)",
+  "instructions": [
+   "Overhand grip, slightly wider than your shoulders.",
+   "Start with straight arms, shoulders engaged.",
+   "Pull until your chin passes above the bar.",
+   "Lower under control until your arms are straight."
+  ],
+  "commonMistakes": [
+   "Swinging the legs (unless intentional kipping)",
+   "Partial range of motion"
+  ]
+ },
+ "kettlebell-swing": {
+  "name": "Kettlebell swing",
+  "equipment": "Kettlebell",
+  "instructions": [
+   "Feet slightly wider than your shoulders, kettlebell in front of you.",
+   "Hinge your torso, send the kettlebell between your legs.",
+   "Snap your hips forward: they are what lifts the weight.",
+   "Arms relaxed, the kettlebell rises to eye level (or overhead in the American version)."
+  ],
+  "commonMistakes": [
+   "Squatting instead of hip hinging",
+   "Lifting with the arms",
+   "Rounded back"
+  ]
+ },
+ "thruster": {
+  "name": "Thruster",
+  "equipment": "Barbell or dumbbells",
+  "instructions": [
+   "Bar in front squat position, elbows high.",
+   "Full squat.",
+   "Drive up fast and flow into an overhead press.",
+   "Bring the bar back to your shoulders as you go into the next squat."
+  ],
+  "commonMistakes": [
+   "Elbows dropping at the bottom",
+   "Pressing with the arms before the squat is finished"
+  ]
+ },
+ "wall-ball": {
+  "name": "Wall ball",
+  "equipment": "Medicine ball + wall (target at 2.7-3 m)",
+  "instructions": [
+   "Ball against your chest, facing the wall at ~50 cm.",
+   "Full squat.",
+   "As you come up, throw the ball to the target.",
+   "Catch it and go straight into the next squat."
+  ],
+  "commonMistakes": [
+   "Squat too shallow",
+   "Throwing only with the arms"
+  ]
+ },
+ "box-jump": {
+  "name": "Box jump",
+  "equipment": "Box (50-60 cm, lower to start)",
+  "instructions": [
+   "Stand 30 cm from the box.",
+   "Swing your arms and jump, pushing hard.",
+   "Land with flat feet in the middle of the box, knees bent.",
+   "Extend your hips at the top, step down."
+  ],
+  "commonMistakes": [
+   "Box too high",
+   "Jumping back down (risk for the Achilles tendon)"
+  ]
+ },
+ "jump-rope": {
+  "name": "Jump rope (singles / double unders)",
+  "equipment": "Jump rope",
+  "instructions": [
+   "Elbows close to your body, the rope turns with your wrists.",
+   "Small jumps on the balls of your feet.",
+   "Double under: a slightly higher jump, two turns of the rope."
+  ],
+  "commonMistakes": [
+   "Turning with the arms",
+   "Jumping too high"
+  ]
+ },
+ "barbell-deadlift": {
+  "name": "Barbell deadlift",
+  "equipment": "Olympic barbell + plates",
+  "instructions": [
+   "Bar over mid-foot, grip just outside your legs.",
+   "Shins against the bar, flat back, chest up.",
+   "Push the floor away with your legs, the bar brushes your thighs.",
+   "Hips locked out at the top, lower under control."
+  ],
+  "commonMistakes": [
+   "Rounded back",
+   "Bar far from the body",
+   "Hips rising before the shoulders"
+  ]
+ },
+ "back-squat": {
+  "name": "Barbell back squat",
+  "equipment": "Squat rack + barbell",
+  "instructions": [
+   "Bar on your traps, narrow grip, elbows under the bar.",
+   "Breathe, brace, hips back and down.",
+   "Go down at least to parallel.",
+   "Come up keeping your chest high."
+  ],
+  "commonMistakes": [
+   "Knees caving in",
+   "Heels lifting",
+   "Torso pitching forward"
+  ]
+ },
+ "front-squat": {
+  "name": "Front squat",
+  "equipment": "Rack + barbell",
+  "instructions": [
+   "Bar on the front of your shoulders, elbows high.",
+   "Lower with an upright torso, knees forward.",
+   "Come up keeping your elbows high."
+  ],
+  "commonMistakes": [
+   "Elbows dropping",
+   "Back rounding"
+  ]
+ },
+ "push-press": {
+  "name": "Push press",
+  "equipment": "Barbell or dumbbells",
+  "instructions": [
+   "Bar on the front of your shoulders.",
+   "Small knee bend (dip), upright torso.",
+   "Drive with your legs then finish with your arms, bar overhead.",
+   "Head goes \"through the window\" at the end of the movement."
+  ],
+  "commonMistakes": [
+   "Dip too deep",
+   "Back very arched at the top"
+  ]
+ },
+ "power-clean": {
+  "name": "Power clean",
+  "equipment": "Olympic barbell + plates",
+  "instructions": [
+   "Deadlift starting position.",
+   "Lift the bar to your thighs, then explosively extend your hips.",
+   "Shrug and pull yourself under the bar.",
+   "Catch in a quarter squat, bar on the front of your shoulders, elbows high."
+  ],
+  "commonMistakes": [
+   "Pulling with the arms too early",
+   "Bar drifting away from the body"
+  ]
+ },
+ "dumbbell-snatch": {
+  "name": "Single-arm dumbbell snatch",
+  "equipment": "Dumbbell or kettlebell",
+  "instructions": [
+   "Dumbbell on the floor between your feet.",
+   "Explosive hip extension.",
+   "Pull the dumbbell close to your body and lock your arm overhead.",
+   "Lower under control, switch arms."
+  ],
+  "commonMistakes": [
+   "Lifting with the arm",
+   "Rounded back at the start"
+  ]
+ },
+ "ring-dip": {
+  "name": "Dips (bars or rings)",
+  "equipment": "Parallel bars or rings",
+  "instructions": [
+   "Arms straight, shoulders down.",
+   "Lower until your shoulders are slightly below your elbows.",
+   "Push until your arms are straight."
+  ],
+  "commonMistakes": [
+   "Shoulders rising to the ears",
+   "Going too deep at first"
+  ]
+ },
+ "sit-up": {
+  "name": "Sit-up (AbMat)",
+  "equipment": "Mat (AbMat optional)",
+  "instructions": [
+   "Lying down, soles of the feet together, knees open.",
+   "Arms above your head.",
+   "Curl your torso up and touch the floor in front of your feet.",
+   "Lower under control until you touch behind your head."
+  ],
+  "commonMistakes": [
+   "Pulling on the neck",
+   "Jerky movement"
+  ]
+ },
+ "toes-to-bar": {
+  "name": "Toes to bar",
+  "equipment": "Pull-up bar",
+  "instructions": [
+   "Hanging, shoulders engaged.",
+   "Small swing (kip): chest forward then back.",
+   "Bring your feet up until they touch the bar.",
+   "Beginner version: hanging knee raises."
+  ],
+  "commonMistakes": [
+   "Uncontrolled swing",
+   "Bent arms"
+  ]
+ },
+ "mountain-climber": {
+  "name": "Mountain climbers",
+  "equipment": "None",
+  "instructions": [
+   "Push-up position, arms straight.",
+   "Alternately drive your knees toward your chest, fast.",
+   "Hips low and stable."
+  ],
+  "commonMistakes": [
+   "Hips too high",
+   "Shoulders behind the hands"
+  ]
+ },
+ "walking-lunge": {
+  "name": "Walking lunges",
+  "equipment": "None or dumbbells",
+  "instructions": [
+   "Take a big step forward.",
+   "Lower until your back knee almost touches the floor.",
+   "Push off the front foot and continue with the other leg."
+  ],
+  "commonMistakes": [
+   "Front knee caving in",
+   "Step too short"
+  ]
+ },
+ "goblet-squat": {
+  "name": "Goblet squat",
+  "equipment": "Dumbbell or kettlebell",
+  "instructions": [
+   "Hold the weight against your chest, elbows pointing down.",
+   "Sit down between your legs, torso upright.",
+   "Come up by pushing the floor away."
+  ],
+  "commonMistakes": [
+   "Torso collapsing",
+   "Heels lifting"
+  ]
+ },
+ "bulgarian-split-squat": {
+  "name": "Bulgarian split squat",
+  "equipment": "Bench + dumbbells",
+  "instructions": [
+   "Back foot on a bench, front foot a big step ahead.",
+   "Lower straight down until your thigh is parallel.",
+   "Come up by pushing through the front foot."
+  ],
+  "commonMistakes": [
+   "Front foot too close to the bench",
+   "Losing balance: start without weight"
+  ]
+ },
+ "barbell-bench-press": {
+  "name": "Barbell bench press",
+  "equipment": "Bench + barbell (with a spotter or safeties)",
+  "instructions": [
+   "Eyes under the bar, shoulder blades squeezed, feet planted.",
+   "Lower the bar to your lower chest, elbows at ~45°.",
+   "Press in a slightly diagonal line toward your shoulders."
+  ],
+  "commonMistakes": [
+   "Hips lifting off",
+   "Bouncing off the chest",
+   "Bent wrists"
+  ]
+ },
+ "face-pull": {
+  "name": "Face pull",
+  "equipment": "High pulley + rope",
+  "instructions": [
+   "Pulley at face height, underhand grip.",
+   "Pull the rope toward your forehead while spreading your hands.",
+   "Elbows high, come back slowly."
+  ],
+  "commonMistakes": [
+   "Too heavy, the back compensates",
+   "Elbows low"
+  ]
+ },
+ "farmer-carry": {
+  "name": "Farmer's carry",
+  "equipment": "Heavy dumbbells or kettlebells",
+  "instructions": [
+   "One weight in each hand, arms straight.",
+   "Shoulders down, torso upright.",
+   "Walk with short, quick steps over the given distance."
+  ],
+  "commonMistakes": [
+   "Shoulders rounding forward",
+   "Leaning to one side"
+  ]
+ },
+ "assault-bike": {
+  "name": "Air bike (assault bike)",
+  "equipment": "Air bike",
+  "instructions": [
+   "Set the seat: leg almost straight at the bottom.",
+   "Push and pull with your arms at the same time as your legs.",
+   "Pace yourself: resistance increases with your speed."
+  ],
+  "commonMistakes": [
+   "Starting too fast",
+   "Forgetting the arms"
+  ]
+ },
+ "easy-run": {
+  "name": "Easy run (zone 2)",
+  "equipment": "Running shoes",
+  "instructions": [
+   "A pace where you can talk in full sentences.",
+   "Short, light strides, feet landing under your body.",
+   "Start with 20-30 min; alternate walking and running if needed."
+  ],
+  "commonMistakes": [
+   "Running too fast every time",
+   "Long strides landing on the heel"
+  ]
+ },
+ "run-intervals": {
+  "name": "Short intervals (30/30)",
+  "equipment": "Running shoes, track or flat ground",
+  "instructions": [
+   "15 min easy-run warm-up.",
+   "10 to 20 × (30 s fast / 30 s jog).",
+   "10 min cool-down."
+  ],
+  "commonMistakes": [
+   "Starting the first ones too fast",
+   "Skipping the warm-up"
+  ]
+ },
+ "tempo-run": {
+  "name": "Threshold run (tempo)",
+  "equipment": "Running shoes",
+  "instructions": [
+   "15 min warm-up.",
+   "2 × 10 min or 20 min continuous at a \"comfortably hard\" pace (only a few words).",
+   "10 min cool-down."
+  ],
+  "commonMistakes": [
+   "Turning the tempo into an all-out race"
+  ]
+ },
+ "hill-repeats": {
+  "name": "Hill repeats",
+  "equipment": "A 100-200 m hill",
+  "instructions": [
+   "15 min warm-up.",
+   "6 to 10 climbs of 30-60 s, solid effort, torso leaning slightly forward.",
+   "Walking or jogging back down = recovery."
+  ],
+  "commonMistakes": [
+   "Strides too long uphill",
+   "Running back down fast"
+  ]
+ },
+ "long-run": {
+  "name": "Long run",
+  "equipment": "Running shoes, water",
+  "instructions": [
+   "Easy pace, even slower than your easy run.",
+   "Increase by 10% per week at most.",
+   "Drink if you go beyond 1 h."
+  ],
+  "commonMistakes": [
+   "Increasing the distance too fast",
+   "Pace too fast"
+  ]
+ },
+ "road-ride-endurance": {
+  "name": "Endurance bike ride",
+  "equipment": "Road bike or mountain bike, helmet",
+  "instructions": [
+   "Easy pace, you can chat.",
+   "Cadence 80-95 rpm, low gears on climbs.",
+   "1 to 3 h; eat every 45 min beyond 1 h 30."
+  ],
+  "commonMistakes": [
+   "Big gear at low cadence",
+   "Forgetting to drink and eat"
+  ]
+ },
+ "bike-sweet-spot": {
+  "name": "Home trainer: sweet spot",
+  "equipment": "Home trainer or spin bike",
+  "instructions": [
+   "10 min warm-up.",
+   "3 × 10 min at a solid but sustainable effort (8/10), 5 min easy in between.",
+   "5-10 min cool-down."
+  ],
+  "commonMistakes": [
+   "Intensity too high from the start"
+  ]
+ },
+ "bike-hill-climb": {
+  "name": "Bike hill climb",
+  "equipment": "Bike",
+  "instructions": [
+   "Pace yourself from the bottom of the climb.",
+   "Seated most of the time, standing to accelerate.",
+   "Keep a cadence > 70 rpm."
+  ],
+  "commonMistakes": [
+   "Starting too fast",
+   "Gear too hard"
+  ]
+ },
+ "stair-climber": {
+  "name": "Stair climber",
+  "equipment": "Stair climber",
+  "instructions": [
+   "Don't lean on the handles.",
+   "Put your whole foot on the step.",
+   "15-25 min in zone 2."
+  ],
+  "commonMistakes": [
+   "Hanging on the handles",
+   "Speed too high"
+  ]
+ },
+ "elliptical": {
+  "name": "Elliptical trainer",
+  "equipment": "Elliptical",
+  "instructions": [
+   "Push and pull with both arms and legs.",
+   "Keep your torso upright.",
+   "Zone 2: 20-40 min."
+  ],
+  "commonMistakes": [
+   "Resistance at zero",
+   "Leaning on the handles"
+  ]
+ }
+}

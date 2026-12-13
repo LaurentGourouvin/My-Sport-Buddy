@@ -2,7 +2,7 @@ import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { normalizeSearch } from '../../domain/recipe';
-import { CIQUAL_FOODS, ciqualGroupLabel } from '../data/ciqual.data';
+import { CIQUAL_FOODS, CIQUAL_GROUPS_EN, ciqualGroupLabel } from '../data/ciqual.data';
 import { IngredientEntity } from './nutrition.entities';
 
 /**
@@ -20,15 +20,18 @@ export class IngredientSeeder implements OnApplicationBootstrap {
       ciqualCode: f.code,
       userEmail: null,
       name: f.name,
-      searchName: normalizeSearch(f.name),
+      // Recherche dans les deux langues : « poulet » et « chicken » trouvent le même aliment.
+      searchName: normalizeSearch(`${f.name} ${f.nameEn ?? ''}`),
       category: ciqualGroupLabel(f.group),
+      nameEn: f.nameEn,
+      categoryEn: f.nameEn ? ciqualGroupLabel(f.group, CIQUAL_GROUPS_EN) : null,
       kcal: f.kcal,
       protein: f.protein,
       carbs: f.carbs,
       fat: f.fat,
       fiber: f.fiber,
     }));
-    // Une seule requête : ~3 300 lignes × 10 colonnes reste sous la limite de 65 535 paramètres de Postgres.
+    // Une seule requête : ~3 300 lignes × 12 colonnes reste sous la limite de 65 535 paramètres de Postgres.
     await this.repo.upsert(rows, { conflictPaths: ['ciqualCode'], skipUpdateIfNoValuesChanged: true });
     this.logger.log(`${rows.length} ingrédients Ciqual à jour`);
   }

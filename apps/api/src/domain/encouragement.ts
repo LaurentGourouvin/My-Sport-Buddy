@@ -1,8 +1,16 @@
+import { Locale, TranslatedLocale } from './locale';
+
 export interface Encouragement {
   id: number;
   category: string;
+  /** Texte source, en français. */
   text: string;
+  translations: Partial<Record<TranslatedLocale, string>>;
 }
+
+/** Texte du message dans la langue demandée, le français s'il n'est pas traduit. */
+export const messageText = (message: Encouragement, locale: Locale): string =>
+  (locale === 'fr' ? undefined : message.translations[locale]) ?? message.text;
 
 export interface EncouragementRepository {
   catalog(): Promise<Pick<Encouragement, 'id' | 'category'>[]>;
@@ -17,6 +25,7 @@ export function genderize(text: string, sex: 'male' | 'female'): string {
 
 /** Ce qui rend un message personnel : accords, objectif de poids et prénom. */
 export interface MessageContext {
+  locale: Locale;
   sex: 'male' | 'female';
   targetWeightKg: number;
   firstName: string;
@@ -27,7 +36,7 @@ export interface MessageContext {
  * Sans prénom connu, « Bravo {prenom}, … » devient « Bravo, … ».
  */
 export function personalize(text: string, ctx: MessageContext): string {
-  const target = ctx.targetWeightKg.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  const target = ctx.targetWeightKg.toLocaleString(ctx.locale, { maximumFractionDigits: 1 });
   const name = ctx.firstName.trim();
   return genderize(text, ctx.sex)
     .replaceAll('{objectif}', target)

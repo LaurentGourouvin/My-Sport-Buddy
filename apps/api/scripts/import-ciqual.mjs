@@ -3,7 +3,9 @@
  * Converts the ANSES Ciqual table (tab-separated export, French version) into the compact JSON
  * file the API seeds its ingredient table from.
  *
- * Usage: node apps/api/scripts/import-ciqual.mjs <CIQUAL2025_FR_*.csv> [version]
+ * Usage: node apps/api/scripts/import-ciqual.mjs <CIQUAL2025_FR_*.csv> [--en=<CIQUAL2025_ENG_*.csv>] [version]
+ *
+ * With --en, the English names of foods and groups are added (used by the English and Italian interfaces).
  *
  * Source: Anses, Table de composition nutritionnelle des aliments Ciqual (https://ciqual.anses.fr),
  * Licence Ouverte / Etalab 2.0. A copy is mirrored by Open Food Facts in
@@ -13,9 +15,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [input, version = '2025'] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const enArg = args.find((a) => a.startsWith('--en='));
+const [input, version = '2025'] = args.filter((a) => a !== enArg);
 if (!input) {
-  console.error('Usage: node import-ciqual.mjs <CIQUAL_FR.csv> [version]');
+  console.error('Usage: node import-ciqual.mjs <CIQUAL_FR.csv> [--en=<CIQUAL_ENG.csv>] [version]');
   process.exit(1);
 }
 
@@ -57,6 +61,22 @@ function num(raw) {
   return Number.isFinite(n) ? Math.round(n * 10) / 10 : null;
 }
 
+/** English names by Ciqual code (foods) and group code, from the English export of the same version. */
+function readEnglish(path) {
+  const names = new Map();
+  const groups = {};
+  if (!path) return { names, groups };
+  const [h, ...r] = parseTsv(readFileSync(path, 'utf8'));
+  const at = (label) => h.findIndex((x) => x.startsWith(label));
+  const [code, name, group, groupName] = ['alim_code', 'alim_nom_eng', 'alim_grp_code', 'alim_grp_nom_eng'].map(at);
+  for (const row of r) {
+    names.set(Number(row[code]), row[name].trim());
+    groups[row[group]] = row[groupName];
+  }
+  return { names, groups };
+}
+const english = readEnglish(enArg?.slice('--en='.length));
+
 const [header, ...rows] = parseTsv(readFileSync(input, 'utf8'));
 const col = (label) => {
   const i = header.findIndex((h) => h.replace(/\s+/g, ' ').startsWith(label));
@@ -78,6 +98,7 @@ const C = {
 // Infant food (11) and the generic "average" placeholders (00) are not useful for recipes.
 const EXCLUDED_GROUPS = new Set(['00', '11']);
 const groups = {};
+const groupsEn = {};
 const foods = [];
 for (const r of rows) {
   const group = r[C.group];
@@ -86,10 +107,13 @@ for (const r of rows) {
   const protein = num(r[C.protein]);
   if (kcal === null || protein === null) continue; // unusable without energy and protein
   groups[group] = r[C.groupName];
-  // [code, name, group, kcal, protein, carbs, fat, fiber] per 100 g
+  if (english.groups[group]) groupsEn[group] = english.groups[group];
+  const code = Number(r[C.code]);
+  // [code, name, group, kcal, protein, carbs, fat, fiber, nameEn] per 100 g
   foods.push([
-    Number(r[C.code]), r[C.name].trim(), group,
+    code, r[C.name].trim(), group,
     kcal, protein, num(r[C.carbs]) ?? 0, num(r[C.fat]) ?? 0, num(r[C.fiber]) ?? 0,
+    english.names.get(code) || null,
   ]);
 }
 foods.sort((a, b) => a[0] - b[0]);
@@ -99,8 +123,9 @@ writeFileSync(out, JSON.stringify({
   source: `Anses. ${version}. Table de composition nutritionnelle des aliments Ciqual. https://ciqual.anses.fr`,
   licence: 'Licence Ouverte / Etalab 2.0',
   version,
-  columns: ['code', 'name', 'group', 'kcal', 'protein', 'carbs', 'fat', 'fiber'],
+  columns: ['code', 'name', 'group', 'kcal', 'protein', 'carbs', 'fat', 'fiber', 'nameEn'],
   groups,
+  groupsEn,
   foods,
 }) + '\n');
 console.log(`${foods.length} foods written to ${out}`);

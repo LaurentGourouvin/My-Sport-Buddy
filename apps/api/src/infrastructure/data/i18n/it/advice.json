@@ -1,0 +1,41 @@
+{
+ "sections": {
+  "principes": { "title": "I principi", "items": [
+   "Mangia un po' più di quanto consumi: mantenimento + 300-400 kcal al giorno.",
+   "Punta a +0,25-0,5% del tuo peso a settimana (circa 0,2-0,35 kg per te).",
+   "Pesati al mattino a digiuno, dopo il bagno, da 3 a 7 volte a settimana. Conta solo la media della settimana.",
+   "Se la media non si muove per 2 settimane, aggiungi 150 kcal (≈ una manciata di mandorle o una ciotola di riso)."
+  ] },
+  "proteines": { "title": "Proteine", "items": [
+   "Da 1,6 a 2,2 g per kg di peso al giorno, cioè circa 120-160 g per te.",
+   "Distribuisci in 3-5 pasti da 30-40 g.",
+   "Fonti: pollo, tacchino, uova, skyr / formaggio fresco magro, tonno, salmone, manzo magro, lenticchie, ceci, tofu.",
+   "Le whey sono solo un alimento pratico (≈ 25 g di proteine per dose), utili a colazione o come spuntino."
+  ] },
+  "glucides-lipides": { "title": "Carboidrati e grassi", "items": [
+   "I carboidrati alimentano i tuoi allenamenti: riso, pasta, patate, fiocchi d'avena, pane integrale, frutta.",
+   "Grassi: circa 0,8-1 g/kg (olio d'oliva, frutta secca, avocado, pesce grasso).",
+   "Se fai fatica a mangiare abbastanza: alimenti densi (burro di arachidi, frutta essiccata, olio aggiunto, frullati)."
+  ] },
+  "complements": { "title": "Integratori", "items": [
+   "Creatina monoidrato 3-5 g al giorno, tutti i giorni, in qualsiasi momento: l'integratore più studiato per forza e muscoli.",
+   "Whey: facoltative, pratiche.",
+   "Vitamina D in inverno: da valutare con il tuo medico (esame del sangue).",
+   "Il resto (BCAA, brucia grassi, booster) è inutile per il tuo obiettivo."
+  ] },
+  "seances": { "title": "Intorno agli allenamenti", "items": [
+   "Un pasto con proteine + carboidrati 1-3 h prima dell'allenamento.",
+   "Dopo l'allenamento: basta un pasto normale con 30-40 g di proteine nelle ore successive.",
+   "Bevi 30-40 ml d'acqua per kg al giorno (≈ 2,5 L), di più durante l'allenamento.",
+   "Dormi 7-9 h: è lì che il muscolo si costruisce."
+  ] }
+ },
+ "disclaimer": "Consigli generali per aumentare la massa, non un parere medico. In caso di problemi di salute, consulta un medico o un dietista.",
+ "sampleDay": [
+  { "moment": "Colazione", "example": "80 g di fiocchi d'avena, 1 banana, 300 ml di latte, 1 dose di whey" },
+  { "moment": "Pranzo", "example": "150 g di pollo, 100 g di riso (crudo), verdure, 1 cucchiaio di olio d'oliva" },
+  { "moment": "Spuntino", "example": "200 g di skyr, 30 g di mandorle, 1 frutto" },
+  { "moment": "Cena", "example": "150 g di salmone o manzo 5%, 300 g di patate, verdure" },
+  { "moment": "Prima di dormire (facoltativo)", "example": "200 g di formaggio fresco magro + miele" }
+ ]
+}

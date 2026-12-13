@@ -1,0 +1,9 @@
+{
+ "porridge-banane-cacahuete": { "name": "Porridge banana e arachidi", "instructions": "Scalda il latte con i fiocchi a fuoco medio per 4-5 min mescolando.\nFuori dal fuoco, aggiungi la banana a rondelle e il burro di arachidi." },
+ "shake-maison-masse": { "name": "Frullato fatto in casa per la massa", "instructions": "Frulla tutto per 30 secondi. Aggiungi un po' d'acqua o di latte se è troppo denso." },
+ "bowl-poulet-riz-brocoli": { "name": "Bowl pollo, riso e broccoli", "instructions": "Cuoci il riso.\nTaglia il pollo a cubetti e rosolalo 6-8 min nell'olio d'oliva.\nCuoci i broccoli al vapore per 6 min.\nDividi in 2 contenitori: un pasto ora, uno per domani." },
+ "omelette-jambon-fromage": { "name": "Frittata prosciutto e formaggio con pane integrale", "instructions": "Sbatti le uova, aggiungi il prosciutto a listarelle e il formaggio.\nCuoci 3-4 min in padella. Servi con il pane." },
+ "pates-bolognaise": { "name": "Pasta alla bolognese fatta in casa", "instructions": "Fai soffriggere la cipolla tritata nell'olio, poi la carne macinata.\nAggiungi la passata di pomodoro e lascia cuocere 15 min.\nCuoci la pasta, mescola, cospargi di parmigiano." },
+ "saumon-patate-douce": { "name": "Salmone, patata dolce e fagiolini", "instructions": "Cuoci la patata dolce a cubetti in forno a 200 °C per 25 min.\nAggiungi il salmone negli ultimi 12 minuti.\nCuoci i fagiolini al vapore per 8 min." },
+ "fromage-blanc-myrtilles": { "name": "Formaggio fresco, mirtilli e mandorle", "instructions": "Mescola il formaggio fresco e il miele, aggiungi i mirtilli e le mandorle tritate." }
+}

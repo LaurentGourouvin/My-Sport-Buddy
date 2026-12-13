@@ -1,14 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Exercise, Muscle } from '../domain/exercise';
+import { Locale } from '../domain/locale';
 import { Phase, ProgramTemplate } from '../domain/program';
-import { EXERCISES } from '../infrastructure/data/exercises.data';
-import { PHASES } from '../infrastructure/data/programs.data';
-import { PROGRAM_TEMPLATES } from '../infrastructure/data/program-templates.data';
+import { contentFor } from '../infrastructure/data/content';
 
 @Injectable()
 export class CatalogService {
-  listExercises(filter?: { muscle?: string; category?: string; discipline?: string }): Exercise[] {
-    return EXERCISES.filter(
+  listExercises(locale: Locale, filter?: { muscle?: string; category?: string; discipline?: string }): Exercise[] {
+    return contentFor(locale).exercises.filter(
       (e) =>
         (!filter?.muscle || [...e.primaryMuscles, ...e.secondaryMuscles].includes(filter.muscle as Muscle)) &&
         (!filter?.category || e.category === filter.category) &&
@@ -16,8 +15,8 @@ export class CatalogService {
     );
   }
 
-  getExercise(id: string): Exercise {
-    const exercise = EXERCISES.find((e) => e.id === id);
+  getExercise(locale: Locale, id: string): Exercise {
+    const exercise = contentFor(locale).exercises.find((e) => e.id === id);
     if (!exercise) throw new NotFoundException(`Exercice ${id} introuvable`);
     return exercise;
   }
@@ -26,11 +25,11 @@ export class CatalogService {
     return Object.values(Muscle);
   }
 
-  listTemplates(): ProgramTemplate[] {
-    return PROGRAM_TEMPLATES;
+  listTemplates(locale: Locale): ProgramTemplate[] {
+    return contentFor(locale).templates;
   }
 
-  listPhases(): Phase[] {
-    return PHASES;
+  listPhases(locale: Locale): Phase[] {
+    return contentFor(locale).phases;
   }
 }

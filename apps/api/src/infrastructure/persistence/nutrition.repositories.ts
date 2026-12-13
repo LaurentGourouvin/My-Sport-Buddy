@@ -12,6 +12,7 @@ const toIngredient = (e: IngredientEntity): Ingredient => ({
   ciqualCode: e.ciqualCode,
   userEmail: e.userEmail,
   per100g: { kcal: e.kcal, protein: e.protein, carbs: e.carbs, fat: e.fat, fiber: e.fiber },
+  english: e.nameEn ? { name: e.nameEn, category: e.categoryEn ?? e.category } : null,
 });
 
 @Injectable()

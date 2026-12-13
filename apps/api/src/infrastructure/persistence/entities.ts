@@ -62,6 +62,8 @@ export class EncouragementEntity {
   @PrimaryColumn({ type: 'int' }) id!: number;
   @Column() category!: string;
   @Column({ type: 'text' }) text!: string;
+  @Column({ type: 'text', nullable: true }) textEn!: string | null;
+  @Column({ type: 'text', nullable: true }) textIt!: string | null;
 }
 
 export const ENTITIES = [UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity, EncouragementEntity];

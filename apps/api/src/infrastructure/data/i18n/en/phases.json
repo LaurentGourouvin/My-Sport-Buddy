@@ -1,0 +1,41 @@
+{
+ "phase-0-reprise": {
+  "name": "Phase 0 — Comeback",
+  "summary": "Full body 3×/week (e.g. Monday/Wednesday/Friday). Learn the machines and the technique, prepare tendons and joints.",
+  "progression": "Keep 3 reps in reserve (RIR 3). When you hit the top of the range on every set, add the smallest possible load.",
+  "workouts": [{ "name": "Full body A" }, { "name": "Full body B" }]
+ },
+ "phase-1-hypertrophie-a": {
+  "name": "Phase 1 — Hypertrophy (Upper/Lower)",
+  "summary": "Upper/Lower 4×/week (Upper, Lower, rest, Upper, Lower). 10 to 14 sets per muscle per week.",
+  "progression": "Double progression in 8-12 reps, RIR 1-2. Add 1 set per main exercise every 3-4 weeks. Deload in week 7.",
+  "workouts": [
+   { "name": "Upper body 1" },
+   { "name": "Lower body 1" },
+   { "name": "Upper body 2", "exercises": [{}, {}, {}, { "note": "Close or neutral grip" }] },
+   { "name": "Lower body 2" }
+  ]
+ },
+ "phase-2-hypertrophie-b": {
+  "name": "Phase 2 — Hypertrophy (PPL + Upper)",
+  "summary": "Push / Pull / Legs / Upper. More volume (12-18 sets/muscle/week), more free weights.",
+  "progression": "6-10 reps on the big lifts, 10-15 on isolation. RIR 0-2. Deload every 6 weeks.",
+  "workouts": [{ "name": "Push (chest, shoulders, triceps)" }, { "name": "Pull (back, biceps)" }, { "name": "Legs" }, { "name": "Upper body" }]
+ },
+ "phase-3-hypertrophie-cardio": {
+  "name": "Phase 3 — Hypertrophy + cardio",
+  "summary": "Same split as phase 2, plus 2 zone 2 cardio sessions of 25-30 min (after lifting or on a day off).",
+  "progression": "Keep loads and volume. Cardio goes from 20 to 30 min.",
+  "workouts": [{ "name": "Zone 2 cardio", "exercises": [{ "note": "You should be able to talk" }] }]
+ },
+ "phase-4-endurance": {
+  "name": "Phase 4 — Endurance",
+  "summary": "3 full body strength sessions (keep the muscle) + 3 cardio sessions: 2 in zone 2, 1 intervals.",
+  "progression": "Strength: 2-3 sets per exercise, RIR 2. Cardio: +5 min/week in zone 2, intervals from 6 to 10 repeats.",
+  "workouts": [
+   { "name": "Full body maintenance" },
+   { "name": "Zone 2", "exercises": [{ "note": "Alternate rower and incline walk as you like" }] },
+   { "name": "Intervals" }
+  ]
+ }
+}
