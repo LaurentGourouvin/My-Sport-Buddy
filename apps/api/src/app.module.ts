@@ -2,7 +2,9 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { loadConfig } from './infrastructure/config';
 import { ENTITIES } from './infrastructure/persistence/entities';
+import { NUTRITION_ENTITIES } from './infrastructure/persistence/nutrition.entities';
 import { AuthModule } from './modules/auth.module';
+import { NutritionModule } from './modules/nutrition.module';
 import { SharedModule } from './modules/shared.module';
 import { TrainingModule } from './modules/training.module';
 import { HealthController } from './presentation/health.controller';
@@ -19,12 +21,13 @@ const { db } = loadConfig();
       username: db.user,
       password: db.password,
       database: db.name,
-      entities: ENTITIES,
+      entities: [...ENTITIES, ...NUTRITION_ENTITIES],
       // Pratique pour démarrer. Passer DB_SYNC=false et utiliser des migrations quand le schéma se stabilise.
       synchronize: db.sync,
     }),
     AuthModule,
     TrainingModule,
+    NutritionModule,
   ],
   controllers: [HealthController],
 })
