@@ -1,0 +1,10 @@
+# À utiliser quand le serveur a déjà un reverse proxy (nginx, Traefik, Caddy…) sur les ports 80/443
+# pour d'autres applis. Caddy de Reprise sert alors en HTTP sur 127.0.0.1:8088 et le proxy existant
+# s'occupe du HTTPS du sous-domaine. Nécessite docker compose ≥ 2.24 (balise !override).
+#   docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+services:
+  caddy:
+    ports: !override
+      - "127.0.0.1:${PROXY_PORT:-8088}:80"
+    environment:
+      DOMAIN: ":80"
