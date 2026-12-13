@@ -77,7 +77,7 @@ watch(sessionsPerWeek, (n) => {
 });
 function toggleDay(day: number) {
   daysTouched.value = true;
-  form.trainingDays = form.trainingDays.includes(day) ? form.trainingDays.filter((d) => d !== day) : [...form.trainingDays, day].sort();
+  form.trainingDays = form.trainingDays.includes(day) ? form.trainingDays.filter((d) => d !== day) : [...form.trainingDays, day].sort((a, b) => a - b);
 }
 
 const between = (v: number | null, min: number, max: number) => v !== null && v >= min && v <= max;

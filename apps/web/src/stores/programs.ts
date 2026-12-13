@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, toRaw } from 'vue';
 import { i18n } from '../i18n';
 import { api } from '../services/api';
 import type { CustomProgram, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
@@ -34,7 +34,7 @@ export const useProgramsStore = defineStore('programs', () => {
   /** Copie un modèle du catalogue dans « Mes programmes » et l'active. */
   async function adoptTemplate(tpl: ProgramTemplate): Promise<CustomProgram> {
     const saved = await save({
-      name: tpl.name, description: tpl.summary, workouts: JSON.parse(JSON.stringify(tpl.workouts)), durationWeeks: tpl.durationWeeks,
+      name: tpl.name, description: tpl.summary, workouts: structuredClone(toRaw(tpl).workouts), durationWeeks: tpl.durationWeeks,
     });
     await useTrainingStore().saveProfile({ activeCustomProgramId: saved.id! });
     return saved;

@@ -101,7 +101,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure));
 .backdrop { position: absolute; inset: 0; }
 .backdrop.dim { background: rgb(0 0 0 / 0.72); }
 .spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.72), 0 0 0 2px var(--accent);
-  transition: all 0.25s ease; pointer-events: none; }
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease; pointer-events: none; }
 .bubble { position: absolute; margin: 0; width: min(340px, calc(100vw - 2rem)); padding: 1.2rem; display: grid; gap: 0.5rem;
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 24px 50px -12px rgb(0 0 0 / 0.8); }
