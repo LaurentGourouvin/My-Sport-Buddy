@@ -458,7 +458,11 @@
     "weightKg": "Poids en kg",
     "add": "Ajouter",
     "weeklyAvg": "Moyenne par semaine",
-    "noData": "Pas encore de données."
+    "noData": "Pas encore de données.",
+    "month": "Mois",
+    "prevPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "pageOf": "Page {page} / {count}"
   },
   "rating": {
     "1": "Dur",

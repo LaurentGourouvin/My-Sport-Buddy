@@ -4,7 +4,7 @@ import {
 } from '../domain/encouragement';
 import {
   WEIGHT_REPOSITORY, WeightEntry, WeightRepository, weeklyAverages,
-  WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout,
+  WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout, HistoryPage, historyPage,
 } from '../domain/progress';
 import { Locale } from '../domain/locale';
 import { AuthUser, firstNameOf } from '../domain/user';
@@ -37,6 +37,11 @@ export class ProgressService {
 
   workoutHistory(email: string): Promise<WorkoutLog[]> {
     return this.workouts.findByUser(email);
+  }
+
+  /** Historique d'un mois, groupé par semaine et paginé (évite de renvoyer toute l'année). */
+  async historyPage(email: string, month?: string, page?: number): Promise<HistoryPage> {
+    return historyPage(await this.workouts.findByUser(email), { month, page });
   }
 
   /** Enregistre la séance et renvoie le récap (tonnage, équivalences, records, message) pour l'écran de célébration. */

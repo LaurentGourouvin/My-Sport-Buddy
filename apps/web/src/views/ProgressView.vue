@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CalendarCheck, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
-import { computed, onMounted, ref } from 'vue';
+import { CalendarCheck, ChevronLeft, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BarChart from '../components/BarChart.vue';
 import PageHeader from '../components/PageHeader.vue';
@@ -12,7 +12,7 @@ import { RATING_ICONS } from '../services/feedback';
 import { formatClock } from '../services/format';
 import { enumLabel } from '../services/labels';
 import { addDays, isoDate, startOfWeek } from '../services/schedule';
-import type { WorkoutLog } from '../services/types';
+import type { HistoryPage, WorkoutLog } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
@@ -20,14 +20,14 @@ const { t } = useI18n();
 const training = useTrainingStore();
 const programs = useProgramsStore();
 const tab = ref<'sessions' | 'weight'>('sessions');
-const recapId = ref<string | null>(null);
-onMounted(() => Promise.all([training.loadDashboard(), training.loadCatalog(), programs.load()]));
+const recapLog = ref<WorkoutLog | null>(null);
+onMounted(() => Promise.all([training.loadDashboard(), training.loadCatalog(), programs.load(), loadHistory(null)]));
 
 // ---------- Séances ----------
 const volumeOf = (l: WorkoutLog) => Math.round(l.sets.reduce((v, s) => v + s.weightKg * s.reps, 0));
 const logs = computed(() => programs.logs);
 const totalVolume = computed(() => logs.value.reduce((v, l) => v + volumeOf(l), 0));
-const totalMinutes = computed(() => Math.round(logs.value.reduce((v, l) => v + (l.durationSeconds ?? 0), 0) / 60));
+const totalSeconds = computed(() => logs.value.reduce((v, l) => v + (l.durationSeconds ?? 0), 0));
 const thisMonth = computed(() => {
   const prefix = isoDate(new Date()).slice(0, 7);
   return logs.value.filter((l) => l.date.startsWith(prefix)).length;
@@ -58,6 +58,27 @@ function fmtKg(n: number) {
   return n >= 10000 ? t('progress.tons', { n: formatNumber(n / 1000) }) : t('common.kg', { n: formatNumber(n, 0) });
 }
 const dateLabel = (d: string) => formatDate(d, { weekday: 'short', day: 'numeric', month: 'short' });
+function hoursLabel(seconds: number) {
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return t('common.min', { n: minutes });
+  return t('progress.hours', { h: Math.floor(minutes / 60), m: String(minutes % 60).padStart(2, '0') });
+}
+
+// ---------- Historique : un mois à la fois, par semaine, paginé par l'API ----------
+const history = ref<HistoryPage | null>(null);
+const month = ref<string | null>(null);
+async function loadHistory(m: string | null, page = 1) {
+  history.value = await programs.history(m, page);
+  month.value = history.value.month;
+}
+const monthLabel = (m: string) => formatDate(`${m}-01`, { month: 'long', year: 'numeric' });
+const historyEl = ref<HTMLElement | null>(null);
+async function goToPage(page: number) {
+  await loadHistory(month.value, page);
+  historyEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// Une nouvelle séance (ou un retour de séance) rafraîchit la page affichée.
+watch(() => programs.logs, () => history.value && loadHistory(month.value, history.value.page));
 
 // ---------- Poids ----------
 const date = ref(new Date().toISOString().slice(0, 10));
@@ -81,7 +102,7 @@ async function add() {
     <section class="tiles">
       <StatTile :icon="CalendarCheck" :label="t('progress.sessions')" :value="logs.length" :hint="t('progress.thisMonth', { n: thisMonth })" />
       <StatTile :icon="Weight" :label="t('progress.totalVolume')" :value="fmtKg(totalVolume)" />
-      <StatTile :icon="Clock" :label="t('progress.trainingTime')" :value="t('progress.hours', { h: Math.floor(totalMinutes / 60), m: String(totalMinutes % 60).padStart(2, '0') })" />
+      <StatTile :icon="Clock" :label="t('progress.trainingTime')" :value="hoursLabel(totalSeconds)" />
       <StatTile :icon="Dumbbell" :label="t('progress.sets')" :value="logs.reduce((n, l) => n + l.sets.length, 0)" />
     </section>
 
@@ -97,28 +118,56 @@ async function add() {
       </section>
     </div>
 
-    <section class="card history">
-      <div class="card-title"><History :size="18" /><h2>{{ t('progress.history') }}</h2></div>
-      <p v-if="!logs.length" class="muted">{{ t('progress.historyEmpty') }}</p>
-      <ul>
-        <li v-for="l in logs" :key="l.id" class="log">
-          <button class="log-head" :aria-label="t('progress.seeRecap', { name: programs.logName(l), date: dateLabel(l.date) })" @click="recapId = l.id ?? null">
-            <span class="face" :class="{ none: !l.rating }">
-              <component :is="RATING_ICONS[l.rating ?? 3]" :size="22" />
-            </span>
-            <div class="log-title">
-              <strong>{{ programs.logName(l) }}</strong>
-              <span class="muted small">
-                {{ dateLabel(l.date) }}<template v-if="l.durationSeconds"> · {{ formatClock(l.durationSeconds) }}</template>
-                · {{ t('common.setsCount', l.sets.length) }}<template v-if="volumeOf(l)"> · {{ fmtKg(volumeOf(l)) }}</template>
+    <section ref="historyEl" class="card history">
+      <div class="card-title history-title">
+        <History :size="18" /><h2>{{ t('progress.history') }}</h2>
+        <select
+          v-if="history?.months.length" :value="month" class="month" :aria-label="t('progress.month')"
+          @change="loadHistory(($event.target as HTMLSelectElement).value)"
+        >
+          <option v-for="m in history.months" :key="m.month" :value="m.month">
+            {{ monthLabel(m.month) }} · {{ t('common.sessionsCount', m.sessions) }}
+          </option>
+        </select>
+      </div>
+      <p v-if="history && !history.total" class="muted">{{ t('progress.historyEmpty') }}</p>
+      <section v-for="w in history?.weeks ?? []" :key="w.weekStart" class="week" :aria-label="t('progress.weekOf', { date: formatDate(w.weekStart) })">
+        <header class="week-head">
+          <strong>{{ t('progress.weekOf', { date: formatDate(w.weekStart, { day: 'numeric', month: 'long' }) }) }}</strong>
+          <span class="muted small">
+            {{ t('common.sessionsCount', w.sessions) }}<template v-if="w.volumeKg"> · {{ fmtKg(w.volumeKg) }}</template>
+            <template v-if="w.durationSeconds"> · {{ hoursLabel(w.durationSeconds) }}</template>
+          </span>
+        </header>
+        <ul>
+          <li v-for="l in w.logs" :key="l.id" class="log">
+            <button class="log-head" :aria-label="t('progress.seeRecap', { name: programs.logName(l), date: dateLabel(l.date) })" @click="recapLog = l">
+              <span class="face" :class="{ none: !l.rating }">
+                <component :is="RATING_ICONS[l.rating ?? 3]" :size="22" />
               </span>
-            </div>
-            <ChevronRight :size="18" class="go" />
-          </button>
-          <span v-if="l.nextTime" class="chip chip-accent next">{{ t('progress.nextTime', { v: enumLabel('nextTime', l.nextTime) }) }}</span>
-          <p v-if="l.comment" class="comment"><MessageSquareText :size="14" /> {{ l.comment }}</p>
-        </li>
-      </ul>
+              <div class="log-title">
+                <strong>{{ programs.logName(l) }}</strong>
+                <span class="muted small">
+                  {{ dateLabel(l.date) }}<template v-if="l.durationSeconds"> · {{ formatClock(l.durationSeconds) }}</template>
+                  · {{ t('common.setsCount', l.sets.length) }}<template v-if="volumeOf(l)"> · {{ fmtKg(volumeOf(l)) }}</template>
+                </span>
+              </div>
+              <ChevronRight :size="18" class="go" />
+            </button>
+            <span v-if="l.nextTime" class="chip chip-accent next">{{ t('progress.nextTime', { v: enumLabel('nextTime', l.nextTime) }) }}</span>
+            <p v-if="l.comment" class="comment"><MessageSquareText :size="14" /> {{ l.comment }}</p>
+          </li>
+        </ul>
+      </section>
+      <nav v-if="history && history.pageCount > 1" class="pager" :aria-label="t('progress.history')">
+        <button class="btn btn-ghost" :disabled="history.page <= 1" :aria-label="t('progress.prevPage')" @click="goToPage(history.page - 1)">
+          <ChevronLeft :size="18" />
+        </button>
+        <span class="muted small" aria-live="polite">{{ t('progress.pageOf', { page: history.page, count: history.pageCount }) }}</span>
+        <button class="btn btn-ghost" :disabled="history.page >= history.pageCount" :aria-label="t('progress.nextPage')" @click="goToPage(history.page + 1)">
+          <ChevronRight :size="18" />
+        </button>
+      </nav>
     </section>
   </template>
 
@@ -145,9 +194,9 @@ async function add() {
     </section>
   </template>
   <RecapModal
-    v-if="recapId" :log-id="recapId"
-    :program-name="programs.programNameOf(logs.find((l) => l.id === recapId)?.workoutId ?? '')"
-    @close="recapId = null"
+    v-if="recapLog?.id" :log-id="recapLog.id"
+    :program-name="programs.programNameOf(recapLog.workoutId)"
+    @close="recapLog = null"
   />
 </template>
 
@@ -160,7 +209,13 @@ async function add() {
 @media (min-width: 720px) { .tabs { width: 360px; } }
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 0.75rem; }
 @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.history-title { flex-wrap: wrap; }
+.month { margin-left: auto; width: auto; max-width: 100%; }
+.week + .week { margin-top: 1rem; }
+.week-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 0.75rem;
+  padding-bottom: 0.4rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--surface-2); }
 .history ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1rem; }
 .log { display: grid; gap: 0.45rem; padding: 0.75rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); justify-items: start; }
 .log-head { display: flex; gap: 0.7rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .log-head .go { margin-left: auto; color: var(--muted); flex: none; }

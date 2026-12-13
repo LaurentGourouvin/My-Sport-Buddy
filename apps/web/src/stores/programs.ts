@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { i18n } from '../i18n';
 import { api } from '../services/api';
-import type { CustomProgram, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
+import type { CustomProgram, HistoryPage, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
 
 export const BASE_PROGRAM_ID = 'base';
@@ -48,6 +48,9 @@ export const useProgramsStore = defineStore('programs', () => {
   }
 
   const recap = (id: string) => api<WorkoutRecap>(`/workouts/${id}/recap`);
+  /** Historique d'un mois (le plus récent par défaut), groupé par semaine et paginé côté API. */
+  const history = (month: string | null, page = 1) =>
+    api<HistoryPage>(`/workouts/history?${new URLSearchParams({ ...(month ? { month } : {}), page: String(page) })}`);
 
   /** Toutes les séances disponibles, programme intégré compris. */
   const allWorkouts = computed<ResolvedWorkout[]>(() => {
@@ -84,5 +87,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, remove, logWorkout, saveFeedback, recap, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, remove, logWorkout, saveFeedback, recap, history, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
 });

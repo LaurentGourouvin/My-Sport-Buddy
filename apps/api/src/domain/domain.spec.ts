@@ -210,3 +210,40 @@ test('messageText falls back to French', async () => {
   assert.equal(messageText(m, 'it'), 'Bravo');
   assert.equal(messageText(m, 'fr'), 'Bravo');
 });
+
+test('weekStartOf returns the Monday of the week', async () => {
+  const { weekStartOf } = await import('./progress');
+  assert.equal(weekStartOf('2026-12-13'), '2026-12-07'); // dimanche
+  assert.equal(weekStartOf('2026-12-07'), '2026-12-07'); // lundi
+  assert.equal(weekStartOf('2026-12-01T18:00:00Z'), '2026-11-30');
+});
+
+test('historyPage filters by month, groups by week and paginates', async () => {
+  const { historyPage } = await import('./progress');
+  const log = (date: string, kg = 10) => ({ userEmail: 'a', date, workoutId: 'w', sets: [{ exerciseId: 'x', setIndex: 0, reps: 10, weightKg: kg }], durationSeconds: 600 });
+  const logs = [log('2026-11-28'), log('2026-12-01'), log('2026-12-02'), log('2026-12-03'), log('2026-12-08', 20), log('2026-12-10')];
+
+  const latest = historyPage(logs, { pageSize: 3 });
+  assert.equal(latest.month, '2026-12');
+  assert.deepEqual(latest.months, [{ month: '2026-12', sessions: 5 }, { month: '2026-11', sessions: 1 }]);
+  assert.equal(latest.total, 5);
+  assert.equal(latest.pageCount, 2);
+  assert.deepEqual(latest.weeks.map((w) => [w.weekStart, w.logs.map((l) => l.date)]), [
+    ['2026-12-07', ['2026-12-10', '2026-12-08']],
+    ['2026-11-30', ['2026-12-03']],
+  ]);
+  // Les totaux couvrent toute la semaine du mois, même la partie sur la page suivante.
+  assert.deepEqual([latest.weeks[1].sessions, latest.weeks[1].volumeKg, latest.weeks[1].durationSeconds], [3, 300, 1800]);
+  assert.equal(latest.weeks[0].volumeKg, 300);
+
+  const second = historyPage(logs, { pageSize: 3, page: 2 });
+  assert.deepEqual(second.weeks.map((w) => w.logs.map((l) => l.date)), [['2026-12-02', '2026-12-01']]);
+  assert.equal(historyPage(logs, { pageSize: 3, page: 99 }).page, 2);
+
+  // Une semaine à cheval sur deux mois n'apparaît que pour les séances du mois choisi.
+  const november = historyPage(logs, { month: '2026-11' });
+  assert.deepEqual(november.weeks.map((w) => [w.weekStart, w.sessions]), [['2026-11-23', 1]]);
+
+  const empty = historyPage([], {});
+  assert.deepEqual([empty.month, empty.total, empty.pageCount, empty.weeks.length], [null, 0, 1, 0]);
+});
