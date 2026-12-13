@@ -18,6 +18,10 @@ export interface Phase {
 export interface UserProfile {
   email: string; heightCm: number | null; birthYear: number | null; sex: 'male' | 'female';
   programStartDate: string; targetWeightKg: number; activeCustomProgramId: string | null; trainingDays: number[];
+  /** Jour ("0" = lundi) → séance fixe `programId/workoutId`. */
+  weekPlan: Record<string, string>;
+  /** Date → séance `programId/workoutId`, ou "rest". */
+  dayPlan: Record<string, string>;
 }
 export interface WeightEntry { id?: string; date: string; weightKg: number }
 export interface WeightHistory { entries: WeightEntry[]; weekly: { weekStart: string; avgKg: number }[] }
@@ -33,7 +37,10 @@ export interface NutritionAdvice {
 }
 export interface SetLog { exerciseId: string; setIndex: number; reps: number; weightKg: number }
 
-export interface CustomProgram { id?: string; name: string; description: string; workouts: Workout[] }
+export interface CustomProgram {
+  id?: string; name: string; description: string; workouts: Workout[];
+  durationWeeks?: number | null; startedOn?: string | null;
+}
 export type NextTime = 'augmenter la charge' | 'plus de reps' | 'garder pareil' | 'alléger';
 export interface WorkoutLog {
   id?: string; date: string; workoutId: string; workoutName?: string | null; sets: SetLog[];

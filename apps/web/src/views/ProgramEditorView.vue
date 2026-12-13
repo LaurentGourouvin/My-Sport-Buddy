@@ -21,7 +21,8 @@ const programs = useProgramsStore();
 
 const isEdit = !!route.params.id;
 const step = ref<Step>('start');
-const program = ref<CustomProgram>({ name: '', description: '', workouts: [] });
+const program = ref<CustomProgram>({ name: '', description: '', workouts: [], durationWeeks: 8 });
+const DURATIONS = [4, 6, 8, 10, 12, 16];
 const sessionsPerWeek = ref(3);
 const current = ref(0);
 const pickerOpen = ref(false);
@@ -44,10 +45,11 @@ onMounted(async () => {
   const tpl = t.templates.find((x) => x.id === route.query.modele);
   const phase = t.phases.find((p) => p.id === route.query.depuis);
   if (tpl) {
-    program.value = { name: `${tpl.name} (perso)`, description: tpl.summary, workouts: withNewIds(tpl.workouts) };
+    program.value = { name: `${tpl.name} (perso)`, description: tpl.summary, workouts: withNewIds(tpl.workouts), durationWeeks: tpl.durationWeeks };
     step.value = 'build';
   } else if (phase) {
-    program.value = { name: `${phase.name.replace(/^Phase \d+ — /, '')} (perso)`, description: phase.summary, workouts: withNewIds(phase.workouts) };
+    program.value = { name: `${phase.name.replace(/^Phase \d+ — /, '')} (perso)`, description: phase.summary, workouts: withNewIds(phase.workouts),
+      durationWeeks: (phase.endMonth - phase.startMonth + 1) * 4 };
     step.value = 'build';
   }
 });
@@ -161,6 +163,14 @@ async function save() {
       </div>
       <p class="muted small hint">Ex. 3 = trois séances (Séance 1, 2, 3) que tu enchaînes dans la semaine. Tu pourras en ajouter ou en retirer.</p>
     </div>
+    <div>
+      <label for="pweeks">Pendant combien de semaines ?</label>
+      <select id="pweeks" v-model="program.durationWeeks">
+        <option v-for="w in DURATIONS" :key="w" :value="w">{{ w }} semaines</option>
+        <option :value="null">Sans date de fin</option>
+      </select>
+      <p class="muted small hint">À la fin, l'appli te le rappelle pour choisir la suite. Ton historique est gardé.</p>
+    </div>
     <p v-if="error" class="notice">{{ error }}</p>
     <div class="row between">
       <button class="btn btn-ghost" @click="step = 'start'">Retour</button>
@@ -171,9 +181,22 @@ async function save() {
   <!-- Étape 3 : séances -->
   <template v-else>
     <div class="namebar">
-      <label for="pname2">Nom du programme</label>
-      <input id="pname2" v-model="program.name" maxlength="60" />
+      <div>
+        <label for="pname2">Nom du programme</label>
+        <input id="pname2" v-model="program.name" maxlength="60" />
+      </div>
+      <div>
+        <label for="pweeks2">Durée</label>
+        <select id="pweeks2" v-model="program.durationWeeks">
+          <option v-for="w in DURATIONS" :key="w" :value="w">{{ w }} semaines</option>
+          <option :value="null">Sans fin</option>
+        </select>
+      </div>
     </div>
+    <p class="muted small rotation-hint">
+      Chaque onglet est une séance. Elles s'enchaînent dans l'ordre sur tes jours d'entraînement (1 → 2 → 3 → 1…) :
+      une séance par jour. Tu peux aussi fixer une séance à un jour dans le Calendrier.
+    </p>
 
     <div class="sessions" role="tablist" aria-label="Séances">
       <button
@@ -294,7 +317,8 @@ async function save() {
 .days button.on { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
 .hint { margin-top: 0.5rem; }
 
-.namebar { margin-bottom: 0.9rem; max-width: 560px; }
+.namebar { margin-bottom: 0.5rem; max-width: 640px; display: grid; grid-template-columns: 1fr 150px; gap: 0.6rem; }
+.rotation-hint { margin: 0 0 0.9rem; max-width: 640px; }
 .sessions { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 0.75rem; scrollbar-width: none; }
 .session {
   display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; min-height: 42px; padding: 0 0.9rem; border-radius: 12px; cursor: pointer;

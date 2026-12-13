@@ -21,7 +21,8 @@ export const useProgramsStore = defineStore('programs', () => {
   }
 
   async function save(program: CustomProgram): Promise<CustomProgram> {
-    const body = JSON.stringify({ name: program.name, description: program.description, workouts: program.workouts });
+    const { name, description, workouts, durationWeeks, startedOn } = program;
+    const body = JSON.stringify({ name, description, workouts, durationWeeks: durationWeeks ?? null, startedOn: startedOn ?? undefined });
     const saved = program.id
       ? await api<CustomProgram>(`/custom-programs/${program.id}`, { method: 'PUT', body })
       : await api<CustomProgram>('/custom-programs', { method: 'POST', body });

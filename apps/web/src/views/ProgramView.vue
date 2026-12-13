@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { CalendarRange, Check, Copy, LayoutGrid, Pencil, Plus, Star, Trash2 } from '@lucide/vue';
+import { ArrowRight, CalendarDays, CalendarRange, Check, Copy, LayoutGrid, Pencil, Plus, Repeat, Star, Trash2 } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import GoalIcon from '../components/GoalIcon.vue';
 import PageHeader from '../components/PageHeader.vue';
+import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
 import TemplateCard from '../components/TemplateCard.vue';
-import { estimateMinutes } from '../composables/useActiveProgram';
+import { estimateMinutes, usePlan } from '../composables/useActiveProgram';
+import { customMilestone } from '../services/milestone';
+import { sessionLetter, WEEKDAYS_LONG, weekday } from '../services/schedule';
 import { GOALS } from '../services/catalog';
-import type { ProgramTemplate } from '../services/types';
+import type { CustomProgram, ProgramTemplate } from '../services/types';
 import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
@@ -30,6 +33,24 @@ const activeId = computed(() => t.profile?.activeCustomProgramId ?? null);
 const myPrograms = computed(() =>
   [...programs.custom].sort((a, b) => Number(b.id === activeId.value) - Number(a.id === activeId.value)),
 );
+const trainingDays = computed(() => t.profile?.trainingDays ?? [0, 2, 4]);
+const daysLabel = computed(() => trainingDays.value.map((d) => WEEKDAYS_LONG[d].slice(0, 3)).join(', '));
+/** Prochaine séance prévue du programme actif (calendrier compris). */
+const upcoming = usePlan(() => new Date(), () => 14);
+const next = computed(() => upcoming.value.find((d) => d.planned) ?? null);
+const nextWhen = computed(() => {
+  const d = next.value;
+  if (!d) return '';
+  if (d.isToday) return "aujourd'hui";
+  const date = new Date(`${d.date}T12:00:00`);
+  const diff = Math.round((date.getTime() - new Date().setHours(12, 0, 0, 0)) / 86400000);
+  return diff === 1 ? 'demain' : WEEKDAYS_LONG[weekday(date)];
+});
+const progressOf = (p: CustomProgram) => customMilestone(p.startedOn, p.durationWeeks);
+const endLabel = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const rotation = (p: CustomProgram) => p.workouts.map((_, i) => sessionLetter(i)).join(' → ') + (p.workouts.length > 1 ? ` → ${sessionLetter(0)}…` : '');
+const doneCount = (p: CustomProgram) => programs.logs.filter((l) => l.workoutId.startsWith(`${p.id}/`)).length;
+
 const templates = computed(() => t.templates.filter((x) => !goal.value || x.goal === goal.value));
 
 function setTab(next: Tab) {
@@ -40,14 +61,16 @@ async function activate(id: string | null) {
   await t.saveProfile({ activeCustomProgramId: id });
 }
 async function remove(id: string, name: string) {
-  if (window.confirm(`Supprimer le programme « ${name} » ?`)) await programs.remove(id);
+  if (window.confirm(`Supprimer le programme « ${name} » ?\nTes séances déjà faites restent dans ton historique.`)) await programs.remove(id);
   await t.loadDashboard();
 }
 /** Copie le modèle dans « Mes programmes » et l'active : un seul clic. */
 async function choose(tpl: ProgramTemplate) {
   busy.value = true;
   try {
-    const saved = await programs.save({ name: tpl.name, description: tpl.summary, workouts: JSON.parse(JSON.stringify(tpl.workouts)) });
+    const saved = await programs.save({
+      name: tpl.name, description: tpl.summary, workouts: JSON.parse(JSON.stringify(tpl.workouts)), durationWeeks: tpl.durationWeeks,
+    });
     await activate(saved.id!);
     flash.value = `« ${tpl.name} » est maintenant ton programme actif.`;
     setTab('mine');
@@ -75,6 +98,7 @@ async function choose(tpl: ProgramTemplate) {
   </div>
 
   <p v-if="flash && tab === 'mine'" class="notice flash"><Check :size="16" /> {{ flash }}</p>
+  <ProgramMilestoneCard v-if="tab === 'mine'" />
 
   <!-- Catalogue -->
   <template v-if="tab === 'catalog'">
@@ -117,12 +141,36 @@ async function choose(tpl: ProgramTemplate) {
           <button class="icon-btn" aria-label="Supprimer" @click="remove(p.id!, p.name)"><Trash2 :size="16" /></button>
         </div>
       </header>
+      <div class="facts row wrap">
+        <span class="chip"><Repeat :size="14" /> {{ p.workouts.length }} séance{{ p.workouts.length > 1 ? 's' : '' }} en boucle</span>
+        <span v-if="progressOf(p)" class="chip">Semaine {{ progressOf(p)!.week }} / {{ progressOf(p)!.totalWeeks }} · fin le {{ endLabel(progressOf(p)!.endDate) }}</span>
+        <span v-else-if="p.durationWeeks" class="chip">{{ p.durationWeeks }} semaines</span>
+        <span v-if="doneCount(p)" class="chip"><Check :size="14" /> {{ doneCount(p) }} séance{{ doneCount(p) > 1 ? 's' : '' }} faite{{ doneCount(p) > 1 ? 's' : '' }}</span>
+      </div>
+      <div v-if="progressOf(p) && activeId === p.id" class="progress" :aria-label="`Semaine ${progressOf(p)!.week} sur ${progressOf(p)!.totalWeeks}`">
+        <span :style="{ width: `${Math.min(100, (progressOf(p)!.week / progressOf(p)!.totalWeeks) * 100)}%` }" />
+      </div>
+      <p class="how small">
+        <strong>Comment ça marche :</strong> ces {{ p.workouts.length }} blocs sont les séances du programme. Tu en fais
+        <strong>une par jour d'entraînement</strong>, dans l'ordre ({{ rotation(p) }}).
+        <template v-if="activeId === p.id">
+          Avec tes {{ trainingDays.length }} jours ({{ daysLabel }}),
+          <template v-if="trainingDays.length === p.workouts.length">chaque séance revient une fois par semaine.</template>
+          <template v-else-if="trainingDays.length > p.workouts.length">la boucle repart dans la même semaine.</template>
+          <template v-else>la boucle s'étale sur plus d'une semaine.</template>
+        </template>
+      </p>
       <div class="workouts">
-        <RouterLink v-for="w in p.workouts" :key="w.id" :to="`/seance/${p.id}/${w.id}`" class="w">
-          <strong>{{ w.name }}</strong>
-          <span class="muted small">{{ w.exercises.length }} exos · ~{{ estimateMinutes(w) }} min</span>
+        <RouterLink v-for="(w, i) in p.workouts" :key="w.id" :to="`/seance/${p.id}/${w.id}`" class="w" :class="{ next: activeId === p.id && next?.planned?.id === w.id }">
+          <span class="letter">{{ sessionLetter(i) }}</span>
+          <span class="w-body">
+            <span class="w-eyebrow">Séance {{ sessionLetter(i) }}<template v-if="activeId === p.id && next?.planned?.id === w.id"> · prochaine, {{ nextWhen }}</template></span>
+            <strong>{{ w.name }}</strong>
+            <span class="muted small">{{ w.exercises.length }} exos · ~{{ estimateMinutes(w) }} min</span>
+          </span>
         </RouterLink>
       </div>
+      <RouterLink v-if="activeId === p.id" to="/calendrier" class="link small"><CalendarDays :size="16" /> Choisir quel jour je fais quelle séance <ArrowRight :size="14" /></RouterLink>
     </article>
   </div>
 
@@ -176,6 +224,18 @@ async function choose(tpl: ProgramTemplate) {
 .prog h2 { margin-top: 0.3rem; }
 .workouts { display: grid; gap: 0.5rem; }
 @media (min-width: 720px) { .workouts { grid-template-columns: repeat(2, 1fr); } }
-.w { display: grid; gap: 0.1rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); color: var(--text); }
-.w:hover { border-color: var(--accent); }
+.w { display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); color: var(--text); }
+.w:hover, .w.next { border-color: var(--accent); }
+.w-body { display: grid; gap: 0.1rem; min-width: 0; }
+.w-eyebrow { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.w.next .w-eyebrow { color: var(--accent); }
+.letter {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+  background: var(--surface-2); font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.1rem;
+}
+.w.next .letter { background: var(--gradient); color: var(--on-accent); }
+.facts { gap: 0.4rem; }
+.how { margin: 0; padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--bg); color: var(--muted); line-height: 1.5; }
+.how strong { color: var(--text); }
+.link { display: inline-flex; align-items: center; gap: 0.35rem; }
 </style>

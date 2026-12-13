@@ -1,30 +1,48 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
 import { currentPhase, Phase } from '../domain/program';
-import { USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
+import { sanitizeDayPlan, sanitizeWeekPlan, USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
 import { PHASES } from '../infrastructure/data/programs.data';
+
+const today = () => new Date().toISOString().slice(0, 10);
 
 @Injectable()
 export class ProfileService {
-  constructor(@Inject(USER_PROFILE_REPOSITORY) private readonly profiles: UserProfileRepository) {}
+  constructor(
+    @Inject(USER_PROFILE_REPOSITORY) private readonly profiles: UserProfileRepository,
+    @Inject(CUSTOM_PROGRAM_REPOSITORY) private readonly programs: CustomProgramRepository,
+  ) {}
 
   async get(email: string): Promise<UserProfile> {
-    return (
-      (await this.profiles.findByEmail(email)) ?? {
-        email,
-        heightCm: null,
-        birthYear: null,
-        sex: 'male',
-        programStartDate: new Date().toISOString().slice(0, 10),
-        targetWeightKg: 80,
-        activeCustomProgramId: null,
-        trainingDays: [0, 2, 4],
-      }
-    );
+    const profile = await this.profiles.findByEmail(email);
+    return {
+      email,
+      heightCm: null,
+      birthYear: null,
+      sex: 'male',
+      programStartDate: today(),
+      targetWeightKg: 80,
+      activeCustomProgramId: null,
+      trainingDays: [0, 2, 4],
+      ...profile,
+      weekPlan: profile?.weekPlan ?? {},
+      dayPlan: profile?.dayPlan ?? {},
+    };
   }
 
   async update(email: string, patch: Partial<Omit<UserProfile, 'email'>>): Promise<UserProfile> {
     const current = await this.get(email);
-    return this.profiles.save({ ...current, ...patch, email });
+    // Le DTO peut porter des clés à undefined : elles ne doivent pas écraser les valeurs actuelles.
+    const defined = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
+    const next: UserProfile = { ...current, ...defined, email };
+    if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
+    if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
+    // Première activation d'un programme perso : on note la date de départ (pour le rappel de fin de programme).
+    if (next.activeCustomProgramId && next.activeCustomProgramId !== current.activeCustomProgramId) {
+      const program = await this.programs.findOne(email, next.activeCustomProgramId);
+      if (program && !program.startedOn) await this.programs.save({ ...program, startedOn: today() });
+    }
+    return this.profiles.save(next);
   }
 
   async currentPhase(email: string): Promise<Phase> {

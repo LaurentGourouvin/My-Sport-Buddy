@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested,
+  ArrayMaxSize, ArrayMinSize, IsArray, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested,
 } from 'class-validator';
 import { NextTime } from '../../domain/progress';
 
@@ -43,6 +43,9 @@ export class UpdateProfileDto {
   @IsOptional() @IsUUID() activeCustomProgramId?: string | null;
   @IsOptional() @IsArray() @ArrayMaxSize(7) @IsInt({ each: true }) @Min(0, { each: true }) @Max(6, { each: true })
   trainingDays?: number[];
+  /** Validé finement par sanitizeWeekPlan / sanitizeDayPlan. */
+  @IsOptional() @IsObject() weekPlan?: Record<string, string>;
+  @IsOptional() @IsObject() dayPlan?: Record<string, string>;
 }
 
 export class NutritionQueryDto {
@@ -75,4 +78,6 @@ export class CustomProgramDto {
   @IsOptional() @IsString() @MaxLength(500) description: string = '';
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(7) @ValidateNested({ each: true }) @Type(() => WorkoutDto)
   workouts!: WorkoutDto[];
+  @IsOptional() @IsInt() @Min(1) @Max(104) durationWeeks?: number | null;
+  @IsOptional() @IsDateString() startedOn?: string | null;
 }

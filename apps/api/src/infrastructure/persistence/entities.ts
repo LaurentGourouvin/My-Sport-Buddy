@@ -13,6 +13,8 @@ export class UserProfileEntity {
   @Column({ type: 'uuid', nullable: true }) activeCustomProgramId!: string | null;
   /** Jours d'entraînement : 0 = lundi … 6 = dimanche. */
   @Column({ type: 'jsonb', default: () => "'[0,2,4]'" }) trainingDays!: number[];
+  @Column({ type: 'jsonb', default: () => "'{}'" }) weekPlan!: Record<string, string>;
+  @Column({ type: 'jsonb', default: () => "'{}'" }) dayPlan!: Record<string, string>;
 }
 
 @Entity('weight_entry')
@@ -47,6 +49,8 @@ export class CustomProgramEntity {
   @Column() name!: string;
   @Column({ type: 'text', default: '' }) description!: string;
   @Column({ type: 'jsonb' }) workouts!: Workout[];
+  @Column({ type: 'int', nullable: true }) durationWeeks!: number | null;
+  @Column({ type: 'date', nullable: true }) startedOn!: string | null;
   @CreateDateColumn() createdAt!: Date;
   @UpdateDateColumn() updatedAt!: Date;
 }

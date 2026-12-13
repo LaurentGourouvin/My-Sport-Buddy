@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CatalogService } from '../application/catalog.service';
 import { CustomProgramService } from '../application/custom-program.service';
+import { DemoDataService } from '../application/demo-data.service';
+import { DevController } from '../presentation/dev.controller';
 import { CUSTOM_PROGRAM_REPOSITORY } from '../domain/custom-program';
 import { CustomProgramController } from '../presentation/custom-program.controller';
 import { NutritionService } from '../application/nutrition.service';
@@ -19,9 +21,9 @@ import { ProgressController } from '../presentation/progress.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([UserProfileEntity, WeightEntryEntity, WorkoutLogEntity, CustomProgramEntity])],
-  controllers: [CatalogController, NutritionController, ProgressController, CustomProgramController],
+  controllers: [CatalogController, NutritionController, ProgressController, CustomProgramController, DevController],
   providers: [
-    CatalogService, NutritionService, ProfileService, ProgressService, CustomProgramService,
+    CatalogService, NutritionService, ProfileService, ProgressService, CustomProgramService, DemoDataService,
     { provide: CUSTOM_PROGRAM_REPOSITORY, useClass: TypeOrmCustomProgramRepository },
     { provide: WEIGHT_REPOSITORY, useClass: TypeOrmWeightRepository },
     { provide: WORKOUT_LOG_REPOSITORY, useClass: TypeOrmWorkoutLogRepository },

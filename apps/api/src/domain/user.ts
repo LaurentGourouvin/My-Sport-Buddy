@@ -22,6 +22,32 @@ export interface UserProfile {
   activeCustomProgramId: string | null;
   /** Jours d'entraînement : 0 = lundi … 6 = dimanche. */
   trainingDays: number[];
+  /** Semaine type : jour ("0" = lundi) → séance fixe `programId/workoutId`. Absent = séances dans l'ordre. */
+  weekPlan: Record<string, string>;
+  /** Changements ponctuels : date YYYY-MM-DD → séance `programId/workoutId`, ou "rest" pour un repos. */
+  dayPlan: Record<string, string>;
+}
+
+const WORKOUT_KEY = /^[\w-]{1,60}\/[\w-]{1,40}$/;
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Garde uniquement les entrées valides du planning (clés et valeurs), pour ne jamais stocker n'importe quoi. */
+export function sanitizeWeekPlan(plan: Record<string, unknown>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(plan).filter(([k, v]) => /^[0-6]$/.test(k) && typeof v === 'string' && WORKOUT_KEY.test(v)),
+  ) as Record<string, string>;
+}
+
+/** Comme sanitizeWeekPlan, et oublie les changements de plus de 30 jours avant `today`. */
+export function sanitizeDayPlan(plan: Record<string, unknown>, today: string): Record<string, string> {
+  const since = new Date(`${today}T00:00:00Z`);
+  since.setUTCDate(since.getUTCDate() - 30);
+  const min = since.toISOString().slice(0, 10);
+  return Object.fromEntries(
+    Object.entries(plan)
+      .filter(([k, v]) => DATE_KEY.test(k) && k >= min && typeof v === 'string' && (v === 'rest' || WORKOUT_KEY.test(v)))
+      .slice(0, 366),
+  ) as Record<string, string>;
 }
 
 export interface UserProfileRepository {
