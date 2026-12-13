@@ -1055,8 +1055,10 @@
     "pick": "Choisir {name}",
     "resetDone": "Les séries déjà validées sur cet exercice seront effacées. Changer quand même ?",
     "filter": "Filtrer par matériel",
-    "searchPlaceholder": "Chercher un autre exercice…",
+    "searchPlaceholder": "Chercher un exercice…",
     "searchLabel": "Chercher un exercice de remplacement",
-    "sameMuscles": "Mêmes muscles"
+    "sameMuscles": "Mêmes muscles",
+    "allExercises": "Tous les exercices ({n})",
+    "showMore": "Voir plus ({n})"
   }
 }
