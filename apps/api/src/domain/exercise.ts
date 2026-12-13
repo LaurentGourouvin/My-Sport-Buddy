@@ -17,7 +17,11 @@ export enum Muscle {
   Cardio = 'système cardio-vasculaire',
 }
 
-export type ExerciseCategory = 'machine' | 'poulie' | 'poids libre' | 'poids du corps' | 'cardio';
+export type ExerciseCategory = 'machine' | 'poulie' | 'poids libre' | 'poids du corps' | 'élastique' | 'cardio';
+
+/** Matériel nécessaire, pour proposer des alternatives : rien, un élastique, ou du matériel (salle, barre, corde…). */
+export type Gear = 'none' | 'band' | 'equipment';
+export const GEARS: Gear[] = ['none', 'band', 'equipment'];
 
 /** Pratique sportive : sert à filtrer le catalogue et à construire les programmes. */
 export type Discipline = 'musculation' | 'crossfit' | 'course' | 'vélo' | 'cardio';
@@ -43,7 +47,13 @@ export interface Exercise {
   instructions: string[];
   commonMistakes: string[];
   video: ExerciseVideo;
+  gear: Gear;
+  /** Exercices équivalents (mêmes muscles), les plus proches d'abord : voir alternativesFor. */
+  alternatives: string[];
 }
+
+/** Exercice tel qu'écrit dans les données : le matériel et les alternatives sont déduits ensuite. */
+export type ExerciseSource = Omit<Exercise, 'gear' | 'alternatives'>;
 
 export function youtubeSearchUrl(channel: string, query: string): string {
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${channel} ${query}`)}`;

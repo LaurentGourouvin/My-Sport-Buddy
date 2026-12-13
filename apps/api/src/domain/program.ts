@@ -17,6 +17,27 @@ export interface Workout {
   exercises: ProgramExercise[];
 }
 
+/** Exercices remplacés le temps d'une séance : position dans la séance → id de l'exercice fait à la place. */
+export type ExerciseSwaps = Record<number, string>;
+
+/** "0:band-row,3:push-up" → { 0: 'band-row', 3: 'push-up' } (entrées mal formées ignorées). */
+export function parseSwaps(value: string | undefined): ExerciseSwaps {
+  const swaps: ExerciseSwaps = {};
+  for (const entry of value?.split(',') ?? []) {
+    const [position, exerciseId] = entry.split(':');
+    if (/^\d+$/.test(position) && exerciseId) swaps[Number(position)] = exerciseId;
+  }
+  return swaps;
+}
+
+/** La séance telle qu'elle est faite : chaque exercice remplacé par celui choisi, s'il existe. */
+export function applySwaps(workout: Workout, swaps: ExerciseSwaps, exists: (id: string) => boolean): Workout {
+  return {
+    ...workout,
+    exercises: workout.exercises.map((pe, i) => (swaps[i] && exists(swaps[i]) ? { ...pe, exerciseId: swaps[i] } : pe)),
+  };
+}
+
 export interface Phase {
   id: string;
   name: string;

@@ -843,5 +843,406 @@
    "Resistenza a zero",
    "Appoggiarsi alle maniglie"
   ]
+ },
+ "band-chest-press": {
+  "name": "Distensioni al petto con elastico",
+  "equipment": "Elastico con maniglie, ancorato dietro di te all'altezza del petto",
+  "instructions": [
+   "Ancora l'elastico dietro di te (porta, palo), maniglie all'altezza del petto.",
+   "Fai un passo avanti per avere tensione dall'inizio, piedi sfalsati.",
+   "Spingi le maniglie in avanti avvicinandole, senza bloccare i gomiti.",
+   "Torna lentamente (2-3 s) finché senti l'allungamento dei pettorali."
+  ],
+  "commonMistakes": [
+   "Elastico senza tensione all'inizio",
+   "Spalle che salgono verso le orecchie",
+   "Ritorno troppo veloce"
+  ]
+ },
+ "band-chest-fly": {
+  "name": "Croci al petto con elastico",
+  "equipment": "Elastico con maniglie, ancorato dietro di te",
+  "instructions": [
+   "Ancora l'elastico dietro di te all'altezza delle spalle.",
+   "Braccia aperte, gomiti leggermente piegati e fissi.",
+   "Avvicina le mani ad arco stringendo i pettorali.",
+   "Apri lentamente fino a un allungamento comodo."
+  ],
+  "commonMistakes": [
+   "Piegare i gomiti (diventa una spinta)",
+   "Aprire troppo dietro le spalle"
+  ]
+ },
+ "band-push-up": {
+  "name": "Piegamenti con elastico",
+  "equipment": "Elastico ad anello grande, passato dietro la schiena",
+  "instructions": [
+   "Passa l'elastico dietro la schiena, sotto le scapole, un capo per mano.",
+   "Posizione di piegamento, mani un po' più larghe delle spalle, corpo in tensione.",
+   "Scendi con il petto vicino a terra, gomiti a ~45°.",
+   "Spingi contro l'elastico fino a braccia tese."
+  ],
+  "commonMistakes": [
+   "Bacino che cede",
+   "Elastico che scivola sulla nuca",
+   "Mezze ripetizioni"
+  ]
+ },
+ "band-overhead-press": {
+  "name": "Lento avanti con elastico",
+  "equipment": "Elastico con maniglie o elastico ad anello grande, bloccato sotto i piedi",
+  "instructions": [
+   "In piedi sull'elastico, piedi larghi come le anche.",
+   "Maniglie all'altezza delle spalle, gomiti un po' davanti al corpo.",
+   "Spingi sopra la testa fino a braccia tese, addominali contratti.",
+   "Scendi lentamente all'altezza delle spalle."
+  ],
+  "commonMistakes": [
+   "Inarcare la zona lombare",
+   "Spingere in avanti invece che verso l'alto"
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Alzate laterali con elastico",
+  "equipment": "Elastico con maniglie, bloccato sotto i piedi",
+  "instructions": [
+   "In piedi al centro dell'elastico, una maniglia per mano.",
+   "Gomiti leggermente piegati, busto un po' inclinato in avanti.",
+   "Alza le braccia lateralmente fino all'altezza delle spalle.",
+   "Scendi in 2-3 s senza perdere tensione."
+  ],
+  "commonMistakes": [
+   "Alzare le spalle",
+   "Salire sopra le spalle",
+   "Dondolare il busto"
+  ]
+ },
+ "band-triceps-pushdown": {
+  "name": "Pushdown tricipiti con elastico",
+  "equipment": "Elastico con maniglie o elastico ad anello grande, ancorato in alto",
+  "instructions": [
+   "Ancora l'elastico in cima a una porta o a una sbarra.",
+   "Gomiti stretti al corpo, avambracci orizzontali.",
+   "Distendi le braccia verso il basso contraendo i tricipiti.",
+   "Risali lentamente senza staccare i gomiti."
+  ],
+  "commonMistakes": [
+   "Gomiti che avanzano",
+   "Piegarsi per spingere con il peso del corpo"
+  ]
+ },
+ "band-overhead-triceps-extension": {
+  "name": "Estensioni tricipiti sopra la testa con elastico",
+  "equipment": "Elastico con maniglie, bloccato sotto il piede dietro",
+  "instructions": [
+   "Piede dietro sull'elastico, mani dietro la testa, gomiti verso il soffitto.",
+   "Distendi le braccia sopra la testa.",
+   "Scendi lentamente dietro la testa, gomiti fermi."
+  ],
+  "commonMistakes": [
+   "Gomiti che si allargano",
+   "Inarcare la schiena"
+  ]
+ },
+ "band-row": {
+  "name": "Rematore con elastico",
+  "equipment": "Elastico con maniglie, ancorato davanti a te o attorno ai piedi (seduto)",
+  "instructions": [
+   "Seduto a gambe tese, elastico attorno ai piedi (o in piedi, ancorato davanti a te).",
+   "Schiena dritta, spalle basse.",
+   "Tira le maniglie verso il basso ventre stringendo le scapole.",
+   "Torna lentamente a braccia tese, senza curvare la schiena."
+  ],
+  "commonMistakes": [
+   "Tirare solo con le braccia",
+   "Curvare la schiena al ritorno",
+   "Spalle che salgono"
+  ]
+ },
+ "band-lat-pulldown": {
+  "name": "Lat machine con elastico",
+  "equipment": "Elastico con maniglie o elastico ad anello grande, ancorato in alto",
+  "instructions": [
+   "Ancora l'elastico in alto, in ginocchio o seduto sotto.",
+   "Braccia tese verso l'alto, busto leggermente inclinato indietro.",
+   "Tira i gomiti verso i fianchi, petto in fuori.",
+   "Risali lentamente fino a braccia tese."
+  ],
+  "commonMistakes": [
+   "Tirare dietro la nuca",
+   "Dondolare il busto",
+   "Escursione troppo corta"
+  ]
+ },
+ "band-pull-apart": {
+  "name": "Pull-apart con elastico",
+  "equipment": "Elastico ad anello grande",
+  "instructions": [
+   "In piedi, elastico tenuto con due mani davanti a te, braccia tese all'altezza delle spalle.",
+   "Apri le braccia finché l'elastico tocca il petto.",
+   "Stringi le scapole un secondo a fine movimento.",
+   "Torna lentamente."
+  ],
+  "commonMistakes": [
+   "Piegare i gomiti",
+   "Alzare le spalle",
+   "Inarcare la schiena"
+  ]
+ },
+ "band-face-pull": {
+  "name": "Face pull con elastico",
+  "equipment": "Elastico ad anello grande, ancorato all'altezza del viso",
+  "instructions": [
+   "Ancora l'elastico all'altezza del viso, una mano per lato.",
+   "Tira verso la fronte allargando le mani.",
+   "Finisci con i gomiti alti, mani accanto alle orecchie.",
+   "Torna lentamente."
+  ],
+  "commonMistakes": [
+   "Tirare verso il collo",
+   "Gomiti troppo bassi",
+   "Piegarsi all'indietro"
+  ]
+ },
+ "band-biceps-curl": {
+  "name": "Curl bicipiti con elastico",
+  "equipment": "Elastico con maniglie, bloccato sotto i piedi",
+  "instructions": [
+   "In piedi sull'elastico, palmi in avanti.",
+   "Gomiti stretti al corpo.",
+   "Porta le mani verso le spalle contraendo i bicipiti.",
+   "Scendi lentamente fino a braccia tese."
+  ],
+  "commonMistakes": [
+   "Gomiti che avanzano",
+   "Dondolare il busto",
+   "Scendere troppo veloce"
+  ]
+ },
+ "band-squat": {
+  "name": "Squat con elastico",
+  "equipment": "Elastico con maniglie o elastico ad anello grande, sotto i piedi e sulle spalle",
+  "instructions": [
+   "In piedi sull'elastico, piedi larghi come le spalle, maniglie (o anello) sulle spalle.",
+   "Anche indietro e in basso, petto alto.",
+   "Scendi almeno al parallelo, talloni a terra.",
+   "Risali spingendo il pavimento, anche distese in alto."
+  ],
+  "commonMistakes": [
+   "Ginocchia che rientrano",
+   "Talloni che si sollevano",
+   "Risalire curvando la schiena"
+  ]
+ },
+ "band-romanian-deadlift": {
+  "name": "Stacco rumeno con elastico",
+  "equipment": "Elastico con maniglie o elastico ad anello grande, bloccato sotto i piedi",
+  "instructions": [
+   "In piedi sull'elastico, ginocchia leggermente piegate.",
+   "Spingi i glutei indietro, schiena piatta, mani lungo le gambe.",
+   "Scendi finché senti l'allungamento dei femorali.",
+   "Risali stringendo i glutei, anche distese."
+  ],
+  "commonMistakes": [
+   "Schiena curva",
+   "Piegare le ginocchia come uno squat"
+  ]
+ },
+ "band-glute-bridge": {
+  "name": "Ponte glutei con mini band",
+  "equipment": "Mini band (piccolo elastico ad anello), sopra le ginocchia",
+  "instructions": [
+   "Sdraiato sulla schiena, mini band sopra le ginocchia, piedi a terra.",
+   "Allarga leggermente le ginocchia contro l'elastico.",
+   "Solleva il bacino stringendo i glutei, senza inarcare.",
+   "Tieni 1 s in alto, scendi lentamente."
+  ],
+  "commonMistakes": [
+   "Inarcare la zona lombare",
+   "Ginocchia che rientrano",
+   "Spingere con le punte dei piedi"
+  ]
+ },
+ "band-lateral-walk": {
+  "name": "Camminata laterale con mini band",
+  "equipment": "Mini band (piccolo elastico ad anello), sopra le ginocchia o alle caviglie",
+  "instructions": [
+   "Mini band sopra le ginocchia, mezzo squat, piedi larghi come le anche.",
+   "Fai un passo di lato mantenendo la tensione.",
+   "Avvicina l'altro piede senza che i piedi si tocchino.",
+   "Fai lo stesso numero di passi nell'altro senso."
+  ],
+  "commonMistakes": [
+   "Raddrizzarsi del tutto",
+   "Ginocchia che rientrano",
+   "Passi troppo piccoli (più tensione)"
+  ]
+ },
+ "band-leg-curl": {
+  "name": "Leg curl con elastico",
+  "equipment": "Elastico ad anello grande, ancorato in basso davanti a te",
+  "instructions": [
+   "Sdraiato a pancia in giù, elastico attorno alle caviglie, ancorato davanti ai piedi.",
+   "Piega le ginocchia portando i talloni verso i glutei.",
+   "Stringi i femorali un secondo in alto.",
+   "Scendi lentamente."
+  ],
+  "commonMistakes": [
+   "Staccare le anche da terra",
+   "Lasciare che l'elastico riporti giù le gambe di colpo"
+  ]
+ },
+ "band-calf-raise": {
+  "name": "Polpacci con elastico",
+  "equipment": "Elastico con maniglie, sotto l'avampiede",
+  "instructions": [
+   "Seduto a gambe tese, elastico sotto l'avampiede, maniglie tenute salde.",
+   "Spingi con l'avampiede come per premere un pedale.",
+   "Tieni 1 s in estensione completa.",
+   "Torna lentamente allungando il polpaccio."
+  ],
+  "commonMistakes": [
+   "Escursione troppo corta",
+   "Muovere le ginocchia"
+  ]
+ },
+ "band-pallof-press": {
+  "name": "Pallof press",
+  "equipment": "Elastico con maniglie, ancorato di lato all'altezza del petto",
+  "instructions": [
+   "In piedi di profilo rispetto all'ancoraggio, maniglia contro il petto.",
+   "Contrai il core, bacino rivolto in avanti.",
+   "Distendi le braccia davanti a te senza lasciare ruotare il busto.",
+   "Tieni 2 s, riporta, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Lasciare ruotare il busto",
+   "Tensione insufficiente perché lavori"
+  ]
+ },
+ "jumping-jack": {
+  "name": "Jumping jack",
+  "equipment": "Nessuno",
+  "instructions": [
+   "In piedi, piedi uniti, braccia lungo il corpo.",
+   "Salta aprendo i piedi e alzando le braccia sopra la testa.",
+   "Salta per tornare alla posizione di partenza.",
+   "Mantieni un ritmo regolare, atterraggio sull'avampiede."
+  ],
+  "commonMistakes": [
+   "Atterrare sui talloni",
+   "Braccia alzate solo a metà"
+  ]
+ },
+ "high-knees": {
+  "name": "Skip alto (ginocchia alte)",
+  "equipment": "Nessuno",
+  "instructions": [
+   "Corri sul posto portando le ginocchia all'altezza delle anche.",
+   "Busto dritto, braccia che accompagnano.",
+   "Resta sull'avampiede, ritmo veloce."
+  ],
+  "commonMistakes": [
+   "Piegarsi all'indietro",
+   "Ginocchia troppo basse"
+  ]
+ },
+ "shadow-jump-rope": {
+  "name": "Salto della corda immaginaria",
+  "equipment": "Nessuno (senza corda)",
+  "instructions": [
+   "Mima la corda: gomiti vicino al corpo, piccoli cerchi con i polsi.",
+   "Piccoli salti sull'avampiede, ginocchia morbide.",
+   "Mantieni lo stesso ritmo che con una corda vera."
+  ],
+  "commonMistakes": [
+   "Saltare troppo in alto",
+   "Atterrare sui talloni"
+  ]
+ },
+ "glute-bridge": {
+  "name": "Ponte glutei a terra",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sdraiato sulla schiena, ginocchia piegate, piedi a terra vicino ai glutei.",
+   "Spingi sui talloni e solleva il bacino.",
+   "Stringi i glutei in alto, senza inarcare.",
+   "Scendi lentamente. Più difficile: su una gamba."
+  ],
+  "commonMistakes": [
+   "Inarcare la zona lombare",
+   "Spingere con le punte dei piedi"
+  ]
+ },
+ "pike-push-up": {
+  "name": "Piegamenti a V (pike push-up)",
+  "equipment": "Nessuno",
+  "instructions": [
+   "Posizione di piegamento, poi solleva le anche formando una V rovesciata.",
+   "Mani larghe come le spalle, testa tra le braccia.",
+   "Piega i gomiti portando la sommità della testa verso terra.",
+   "Spingi per risalire. Più difficile: piedi su una sedia."
+  ],
+  "commonMistakes": [
+   "Anche troppo basse (diventa un piegamento)",
+   "Gomiti aperti a 90°"
+  ]
+ },
+ "chair-dip": {
+  "name": "Dip sulla sedia",
+  "equipment": "Una sedia stabile o una panca",
+  "instructions": [
+   "Mani sul bordo di una sedia stabile, dita in avanti, glutei nel vuoto.",
+   "Piega i gomiti all'indietro per scendere, schiena vicina alla sedia.",
+   "Scendi fino a circa 90° ai gomiti.",
+   "Spingi per risalire. Più difficile: gambe tese."
+  ],
+  "commonMistakes": [
+   "Sedia che scivola (appoggiala a un muro)",
+   "Scendere troppo (spalle)",
+   "Gomiti che si allargano"
+  ]
+ },
+ "prone-ytw": {
+  "name": "Y-T-W a terra",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sdraiato a pancia in giù, fronte a terra, braccia in avanti.",
+   "Solleva le braccia a Y (pollici in su), tieni 2 s.",
+   "Poi a T (braccia ai lati), poi a W (gomiti piegati, scapole strette).",
+   "Una lettera per tipo = una ripetizione."
+  ],
+  "commonMistakes": [
+   "Alzare la testa e inarcare",
+   "Andare troppo veloce"
+  ]
+ },
+ "superman": {
+  "name": "Superman",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sdraiato a pancia in giù, braccia tese in avanti.",
+   "Solleva insieme braccia, petto e gambe di qualche centimetro.",
+   "Tieni 2 s stringendo i glutei.",
+   "Scendi lentamente."
+  ],
+  "commonMistakes": [
+   "Salire troppo forzando sulla nuca",
+   "Movimento a scatti"
+  ]
+ },
+ "single-leg-calf-raise": {
+  "name": "Polpacci su una gamba",
+  "equipment": "Un gradino o un bordo (muro per l'equilibrio)",
+  "instructions": [
+   "Avampiede su un gradino, tallone nel vuoto, una mano al muro.",
+   "Sali il più in alto possibile sulla punta.",
+   "Tieni 1 s, scendi lentamente sotto il livello del gradino.",
+   "Fai tutte le ripetizioni da un lato, poi cambia."
+  ],
+  "commonMistakes": [
+   "Rimbalzare in basso",
+   "Escursione troppo corta"
+  ]
  }
 }

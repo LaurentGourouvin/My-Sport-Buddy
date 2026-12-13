@@ -1,5 +1,5 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { Workout } from '../domain/program';
+import { applySwaps, parseSwaps, Workout } from '../domain/program';
 import { WORKOUT_LOG_REPOSITORY, WorkoutLogRepository } from '../domain/progress';
 import { ExerciseTarget, loadFor, workoutTargets } from '../domain/progression';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
@@ -20,9 +20,13 @@ export class ProgressionService {
     private readonly customPrograms: CustomProgramService,
   ) {}
 
-  /** Objectifs série par série de la prochaine séance `programId/workoutId`, alignés sur ses exercices. */
-  async targets(email: string, key: string): Promise<(ExerciseTarget | null)[]> {
-    const [workout, logs, profile] = await Promise.all([this.findWorkout(email, key), this.workouts.findByUser(email), this.profiles.get(email)]);
+  /**
+   * Objectifs série par série de la prochaine séance `programId/workoutId`, alignés sur ses exercices.
+   * Un exercice remplacé pour la séance (`swaps`, voir parseSwaps) reçoit l'objectif de l'exercice fait à la place.
+   */
+  async targets(email: string, key: string, swaps?: string): Promise<(ExerciseTarget | null)[]> {
+    const [planned, logs, profile] = await Promise.all([this.findWorkout(email, key), this.workouts.findByUser(email), this.profiles.get(email)]);
+    const workout = applySwaps(planned, parseSwaps(swaps), (id) => this.categoryOf.has(id));
     return workoutTargets(workout, logs, (pe) => loadFor(this.categoryOf.get(pe.exerciseId), profile.loadIncrements[pe.exerciseId]));
   }
 

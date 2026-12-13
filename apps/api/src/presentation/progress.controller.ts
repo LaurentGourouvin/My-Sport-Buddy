@@ -55,7 +55,7 @@ export class ProgressController {
   /** Surcharge progressive : objectif série par série pour la prochaine séance. */
   @Get('workouts/targets')
   targets(@CurrentUser() user: AuthUser, @Query() q: WorkoutTargetsQueryDto) {
-    return this.progression.targets(user.email, q.workout);
+    return this.progression.targets(user.email, q.workout, q.swaps);
   }
 
   @Get('gamification')

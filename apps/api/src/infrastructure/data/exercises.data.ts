@@ -1,5 +1,7 @@
-import { Exercise, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
+import { withAlternatives } from '../../domain/alternatives';
+import { Exercise, ExerciseSource, Gear, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
 import { CROSSFIT_EXERCISES, ENDURANCE_EXERCISES } from './exercises-extra.data';
+import { BAND_EXERCISES, BODYWEIGHT_EXERCISES } from './exercises-home.data';
 
 /**
  * Catalogue d'exercices. Machines typiques d'un club Keepcool (plateau guidé + poulies + poids libres + cardio).
@@ -16,7 +18,7 @@ const video = (channel: string, query: string) => ({
   searchUrl: youtubeSearchUrl(channel, query),
 });
 
-const GYM_EXERCISES: Omit<Exercise, 'discipline'>[] = [
+const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
   // ---------- Pectoraux ----------
   {
     id: 'machine-chest-press',
@@ -433,8 +435,24 @@ const GYM_EXERCISES: Omit<Exercise, 'discipline'>[] = [
   },
 ];
 
-export const EXERCISES: Exercise[] = [
-  ...GYM_EXERCISES.map((e): Exercise => ({ ...e, discipline: e.category === 'cardio' ? 'cardio' : 'musculation' })),
+/** Exercices faisables sans aucun matériel (un tapis, une chaise ou une marche suffisent). */
+const NO_GEAR: ReadonlySet<string> = new Set([
+  'burpee', 'air-squat', 'push-up', 'mountain-climber', 'walking-lunge', 'sit-up', 'plank',
+  ...BODYWEIGHT_EXERCISES.map((e) => e.id),
+]);
+
+const gearOf = (e: ExerciseSource): Gear => {
+  if (e.category === 'élastique') return 'band';
+  return NO_GEAR.has(e.id) ? 'none' : 'equipment';
+};
+
+const SOURCES: ExerciseSource[] = [
+  ...GYM_EXERCISES.map((e): ExerciseSource => ({ ...e, discipline: e.category === 'cardio' ? 'cardio' : 'musculation' })),
   ...CROSSFIT_EXERCISES,
   ...ENDURANCE_EXERCISES,
+  ...BAND_EXERCISES,
+  ...BODYWEIGHT_EXERCISES,
 ];
+
+/** Catalogue complet : chaque exercice avec son matériel et ses alternatives. */
+export const EXERCISES: Exercise[] = withAlternatives(SOURCES.map((e) => ({ ...e, gear: gearOf(e) })));

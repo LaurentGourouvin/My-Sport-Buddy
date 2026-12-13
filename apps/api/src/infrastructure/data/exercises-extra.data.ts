@@ -1,4 +1,4 @@
-import { Discipline, Exercise, ExerciseCategory, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
+import { Discipline, ExerciseCategory, ExerciseSource, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
 
 /**
  * Exercices hors machines : CrossFit / poids libres / poids du corps, course à pied et vélo.
@@ -7,7 +7,7 @@ import { Discipline, Exercise, ExerciseCategory, Muscle as M, youtubeSearchUrl }
  */
 const video = (channel: string, query: string) => ({ channel, title: query, searchUrl: youtubeSearchUrl(channel, query) });
 
-const mk = (
+export const mk = (
   id: string,
   name: string,
   discipline: Discipline,
@@ -19,14 +19,14 @@ const mk = (
   commonMistakes: string[],
   channel: string,
   query: string,
-): Exercise => ({ id, name, discipline, category, equipment, primaryMuscles, secondaryMuscles, instructions, commonMistakes, video: video(channel, query) });
+): ExerciseSource => ({ id, name, discipline, category, equipment, primaryMuscles, secondaryMuscles, instructions, commonMistakes, video: video(channel, query) });
 
 const CF = 'CrossFit';
 const JN = 'Jeff Nippard';
 const TRC = 'The Running Channel';
 const GCN = 'GCN';
 
-export const CROSSFIT_EXERCISES: Exercise[] = [
+export const CROSSFIT_EXERCISES: ExerciseSource[] = [
   mk('burpee', 'Burpee', 'crossfit', 'poids du corps', 'Aucun',
     [M.Quads, M.Chest, M.Cardio], [M.Triceps, M.FrontDelts, M.Abs],
     ['Debout, pose les mains au sol devant les pieds.', 'Saute les pieds en arrière en planche, poitrine au sol.', 'Pousse, ramène les pieds sous toi d\'un saut.', 'Saute en tapant des mains au-dessus de la tête.'],
@@ -133,7 +133,7 @@ export const CROSSFIT_EXERCISES: Exercise[] = [
     ['Partir trop vite', 'Oublier les bras'], CF, 'assault bike'),
 ];
 
-export const ENDURANCE_EXERCISES: Exercise[] = [
+export const ENDURANCE_EXERCISES: ExerciseSource[] = [
   // ---------- Course à pied ----------
   mk('easy-run', 'Footing facile (zone 2)', 'course', 'cardio', 'Chaussures de running',
     [M.Cardio, M.Quads, M.Calves], [M.Hamstrings, M.Glutes],

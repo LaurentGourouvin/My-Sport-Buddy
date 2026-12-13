@@ -62,7 +62,11 @@ export const useProgramsStore = defineStore('programs', () => {
     api<HistoryPage>(`/workouts/history?${new URLSearchParams({ ...(month ? { month } : {}), page: String(page) })}`);
 
   /** Surcharge progressive : objectifs série par série de la prochaine séance, alignés sur ses exercices. */
-  const targets = (key: string) => api<(ExerciseTarget | null)[]>(`/workouts/targets?${new URLSearchParams({ workout: key })}`);
+  /** Objectifs de la séance ; `swaps` : exercices remplacés (position → id), pour viser l'exercice réellement fait. */
+  const targets = (key: string, swaps: Record<string, string> = {}) => {
+    const swapped = Object.entries(swaps).map(([position, id]) => `${position}:${id}`).join(',');
+    return api<(ExerciseTarget | null)[]>(`/workouts/targets?${new URLSearchParams({ workout: key, ...(swapped ? { swaps: swapped } : {}) })}`);
+  };
 
   /** Toutes les séances disponibles, programme intégré compris. */
   const allWorkouts = computed<ResolvedWorkout[]>(() => {

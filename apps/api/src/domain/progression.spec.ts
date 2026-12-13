@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lastLogWith, loadFor, nextTarget, parseRepRange, ProgressionInput, sanitizeIncrements, workoutTargets } from './progression';
 import { WorkoutLog } from './progress';
+import { applySwaps, parseSwaps } from './program';
 
 const sets = (...pairs: [number, number][]) => pairs.map(([weightKg, reps], setIndex) => ({ exerciseId: 'press', setIndex, weightKg, reps }));
 const input = (over: Partial<ProgressionInput> = {}): ProgressionInput => ({
@@ -93,4 +94,17 @@ test('bodyweight: no load to find, reps only, until a weight step is chosen', ()
   assert.equal(t.reason, 'firstTimeBodyweight');
   assert.equal(t.bodyweight, true);
   assert.deepEqual(t.sets[0], { weightKg: 0, reps: 8 });
+});
+
+test('resistance bands progress in reps like bodyweight exercises', () => {
+  assert.deepEqual(loadFor('élastique', undefined), { incrementKg: 0, bodyweight: true });
+});
+
+test('a swapped exercise gets the target of the exercise actually done', () => {
+  const workout = { id: 'a', name: 'A', exercises: [{ exerciseId: 'jump-rope', sets: 3, reps: '60 s', restSeconds: 30 }, { exerciseId: 'press', sets: 3, reps: '8-12', restSeconds: 90 }] };
+  const swaps = parseSwaps('0:shadow-jump-rope,1:band-chest-press,x:nope,4:');
+  assert.deepEqual(swaps, { 0: 'shadow-jump-rope', 1: 'band-chest-press' });
+  const done = applySwaps(workout, swaps, (id) => id !== 'shadow-jump-rope');
+  assert.deepEqual(done.exercises.map((e) => e.exerciseId), ['jump-rope', 'band-chest-press']);
+  assert.equal(workout.exercises[1].exerciseId, 'press');
 });

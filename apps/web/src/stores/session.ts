@@ -10,6 +10,8 @@ export interface ActiveSession {
   programName: string;
   startedAt: string;
   sets: Record<string, SetState[]>;
+  /** Exercices remplacés pour cette séance : position dans la séance → id de l'exercice fait à la place. */
+  swaps?: Record<string, string>;
 }
 
 export interface SessionResult extends WorkoutRecap { programName: string }
@@ -32,8 +34,8 @@ export const useSessionStore = defineStore('session', () => {
   watch(active, (v) => (v ? localStorage.setItem(ACTIVE_KEY, JSON.stringify(v)) : localStorage.removeItem(ACTIVE_KEY)), { deep: true });
   watch(result, (v) => (v ? sessionStorage.setItem(RESULT_KEY, JSON.stringify(v)) : sessionStorage.removeItem(RESULT_KEY)));
 
-  function start(key: string, workoutName: string, programName: string) {
-    active.value = { key, workoutName, programName, startedAt: new Date().toISOString(), sets: {} };
+  function start(key: string, workoutName: string, programName: string, swaps: Record<string, string> = {}) {
+    active.value = { key, workoutName, programName, startedAt: new Date().toISOString(), sets: {}, swaps };
   }
   function cancel() {
     active.value = null;

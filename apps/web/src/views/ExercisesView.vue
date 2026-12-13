@@ -4,6 +4,7 @@ import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DisciplineIcon from '../components/DisciplineIcon.vue';
 import ExerciseCard from '../components/ExerciseCard.vue';
+import GearFilter from '../components/GearFilter.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { useExerciseFilter } from '../composables/useExerciseFilter';
 import { DISCIPLINES } from '../services/catalog';
@@ -13,7 +14,7 @@ import { useTrainingStore } from '../stores/training';
 const training = useTrainingStore();
 const { t } = useI18n();
 onMounted(() => training.loadCatalog());
-const { search, muscle, discipline, muscles, filtered } = useExerciseFilter(computed(() => training.exercises), { includeSecondary: true });
+const { search, muscle, discipline, gear, muscles, filtered } = useExerciseFilter(computed(() => training.exercises), { includeSecondary: true });
 </script>
 
 <template>
@@ -35,6 +36,7 @@ const { search, muscle, discipline, muscles, filtered } = useExerciseFilter(comp
       <DisciplineIcon :discipline="d" :size="14" /> {{ enumLabel('discipline', d) }}
     </button>
   </div>
+  <GearFilter v-model="gear" class="gears" />
 
   <div v-if="filtered.length" class="grid grid-2">
     <ExerciseCard v-for="e in filtered" :key="e.id" :exercise="e" />
@@ -48,6 +50,7 @@ const { search, muscle, discipline, muscles, filtered } = useExerciseFilter(comp
 .search { position: relative; }
 .search svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .search input { padding-left: 2.6rem; }
-.cats { gap: 0.35rem; margin-bottom: 1rem; }
+.cats { gap: 0.35rem; margin-bottom: 0.5rem; }
+.gears { margin-bottom: 1rem; }
 .cats .chip { min-height: 36px; padding: 0 0.85rem; font-size: 0.85rem; }
 </style>
