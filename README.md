@@ -6,15 +6,20 @@ Coach de salle personnel : programme sur 12 mois (hypertrophie puis endurance), 
 - Règles pour les agents IA : [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [SKILLS.md](SKILLS.md)
 - Déploiement : [docs/deploiement-ovh.md](docs/deploiement-ovh.md)
 
-## Démarrer en local
+## Démarrer en local (sans compte Google ni domaine)
+Pré-requis : Node 22+, Docker Desktop.
 ```bash
 npm install
-docker compose -f docker-compose.dev.yml up -d     # PostgreSQL
-cp .env.example apps/api/.env                       # puis remplir GOOGLE_*, ALLOWED_EMAILS, JWT_SECRET
-# APP_URL=http://localhost:5173 en local
-npm run dev                                         # API :3000, front :5173
+docker compose -f docker-compose.dev.yml up -d     # PostgreSQL local
+cp apps/api/.env.example apps/api/.env             # valeurs locales prêtes à l'emploi
+npm run dev                                         # API :3000 + front :5173
 ```
-Variables lues par l'API : voir `.env.example`. En local, exporte-les (ou utilise l'extension EnvFile d'IntelliJ) avant `npm run dev -w apps/api`.
+Ouvre http://localhost:5173 et clique sur **Connexion de développement**.
+Ce bouton n'existe que si `DEV_LOGIN_EMAIL` est défini, et jamais quand `NODE_ENV=production` (c'est le cas dans l'image Docker).
+
+Pour tester le vrai bouton Google plus tard : crée un ID client OAuth (voir `docs/deploiement-ovh.md`) avec
+`http://localhost:5173` en origine et `http://localhost:5173/api/auth/google/callback` en redirection,
+puis remplis `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` et `ALLOWED_EMAILS` dans `apps/api/.env`.
 
 ## Structure
 ```

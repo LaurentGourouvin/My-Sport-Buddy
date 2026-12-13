@@ -2,6 +2,8 @@ export interface AppConfig {
   port: number;
   appUrl: string;
   allowedEmails: string[];
+  /** Connexion sans Google, uniquement hors production. */
+  devLoginEmail: string | null;
   jwtSecret: string;
   google: { clientId: string; clientSecret: string; callbackUrl: string };
   db: { host: string; port: number; user: string; password: string; name: string; sync: boolean };
@@ -13,6 +15,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     port: Number(env.PORT ?? 3000),
     appUrl,
     allowedEmails: (env.ALLOWED_EMAILS ?? '').split(',').map((e) => e.trim()).filter(Boolean),
+    devLoginEmail: env.NODE_ENV !== 'production' && env.DEV_LOGIN_EMAIL ? env.DEV_LOGIN_EMAIL.trim() : null,
     jwtSecret: env.JWT_SECRET ?? 'dev-only-secret-change-me',
     google: {
       clientId: env.GOOGLE_CLIENT_ID ?? '',
