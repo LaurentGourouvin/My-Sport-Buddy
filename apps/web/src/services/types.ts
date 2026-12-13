@@ -45,12 +45,16 @@ export type NextTime = 'augmenter la charge' | 'plus de reps' | 'garder pareil' 
 export interface WorkoutLog {
   id?: string; date: string; workoutId: string; workoutName?: string | null; sets: SetLog[];
   startedAt?: string | null; durationSeconds?: number | null; rating?: number | null; nextTime?: NextTime | null; comment?: string | null;
+  encouragementId?: number | null;
 }
 export interface WorkoutSummary {
   volumeKg: number; sets: number; reps: number;
   comparisons: { id: string; label: string; count: number }[];
   personalRecords: { exerciseId: string; weightKg: number; previousKg: number | null }[];
 }
+
+/** Récap d'une séance : résumé + message d'encouragement (déjà accordé). */
+export interface WorkoutRecap { log: WorkoutLog; summary: WorkoutSummary; encouragement: string | null }
 
 /** Séance résolue, quelle que soit sa source (programme intégré ou perso). */
 export interface ResolvedWorkout {

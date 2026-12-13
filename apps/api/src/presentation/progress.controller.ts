@@ -48,6 +48,11 @@ export class ProgressController {
     return this.progress.logWorkout(user.email, dto);
   }
 
+  @Get('workouts/:id/recap')
+  recap(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.progress.recap(user.email, id);
+  }
+
   @Patch('workouts/:id')
   updateFeedback(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateWorkoutFeedbackDto) {
     return this.progress.updateFeedback(user.email, id, dto);

@@ -4,7 +4,8 @@ import { Repository } from 'typeorm';
 import { WeightEntry, WeightRepository, WorkoutLog, WorkoutLogRepository } from '../../domain/progress';
 import { UserProfile, UserProfileRepository } from '../../domain/user';
 import { CustomProgram, CustomProgramRepository } from '../../domain/custom-program';
-import { CustomProgramEntity, UserProfileEntity, WeightEntryEntity, WorkoutLogEntity } from './entities';
+import { Encouragement, EncouragementRepository } from '../../domain/encouragement';
+import { CustomProgramEntity, EncouragementEntity, UserProfileEntity, WeightEntryEntity, WorkoutLogEntity } from './entities';
 
 @Injectable()
 export class TypeOrmWeightRepository implements WeightRepository {
@@ -65,5 +66,18 @@ export class TypeOrmCustomProgramRepository implements CustomProgramRepository {
   }
   async deleteByName(userEmail: string, name: string): Promise<void> {
     await this.repo.delete({ userEmail, name });
+  }
+}
+
+@Injectable()
+export class TypeOrmEncouragementRepository implements EncouragementRepository {
+  private cached: Pick<Encouragement, 'id' | 'category'>[] | null = null;
+  constructor(@InjectRepository(EncouragementEntity) private readonly repo: Repository<EncouragementEntity>) {}
+  async catalog(): Promise<Pick<Encouragement, 'id' | 'category'>[]> {
+    this.cached ??= await this.repo.find({ select: { id: true, category: true }, order: { id: 'ASC' } });
+    return this.cached;
+  }
+  findOne(id: number): Promise<Encouragement | null> {
+    return this.repo.findOne({ where: { id } });
   }
 }

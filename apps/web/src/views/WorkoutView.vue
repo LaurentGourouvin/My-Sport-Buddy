@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, CircleCheckBig, Clock, Flame, History, Info, Play, Timer, TrendingUp, X } from '@lucide/vue';
+import { Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Play, Timer, TrendingUp, X } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import BackButton from '../components/BackButton.vue';
@@ -33,6 +33,13 @@ const workout = computed(() => resolved.value?.workout);
 const started = computed(() => !!resolved.value && session.isActive(resolved.value.key));
 const otherActive = computed(() => session.active && resolved.value && session.active.key !== resolved.value.key ? session.active : null);
 const elapsed = computed(() => (session.active && started.value ? (now.value - Date.parse(session.active.startedAt)) / 1000 : 0));
+
+/** Chrono global : toujours compté, affiché ou masqué selon la préférence (gardée dans le navigateur). */
+const clockHidden = ref(localStorage.getItem('session.clockHidden') === '1');
+function toggleClock() {
+  clockHidden.value = !clockHidden.value;
+  localStorage.setItem('session.clockHidden', clockHidden.value ? '1' : '0');
+}
 
 const preview = ref<Record<string, SetState[]>>({});
 function sets(pe: ProgramExercise, ei: number): SetState[] {
@@ -157,8 +164,12 @@ function abandon() {
       <span class="dot" />
       <div class="live-info">
         <span class="eyebrow">Séance en cours</span>
-        <span class="live-clock">{{ formatClock(elapsed) }}</span>
+        <span v-if="!clockHidden" class="live-clock">{{ formatClock(elapsed) }}</span>
+        <span v-else class="live-hidden small muted">chrono masqué</span>
       </div>
+      <button class="icon-btn clock-toggle" :aria-label="clockHidden ? 'Afficher le chrono' : 'Masquer le chrono'" :aria-pressed="clockHidden" @click="toggleClock">
+        <Eye v-if="clockHidden" :size="16" /><EyeOff v-else :size="16" />
+      </button>
       <div class="live-progress">
         <span class="small muted">{{ doneSets }} / {{ totalSets }}</span>
         <div class="progress"><span :style="{ width: `${totalSets ? (doneSets / totalSets) * 100 : 0}%` }" /></div>
@@ -261,7 +272,9 @@ function abandon() {
 }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 1.4s infinite; flex: none; }
 @keyframes pulse { 50% { opacity: 0.3; } }
-.live-info { display: grid; }
+.live-info { display: grid; min-width: 74px; }
+.live-hidden { line-height: 1.6; }
+.clock-toggle { width: 34px; height: 34px; flex: none; }
 .live-clock { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .live-progress { flex: 1; display: grid; gap: 0.3rem; justify-items: end; }
 .live-progress .progress { width: 100%; }

@@ -130,3 +130,34 @@ test('demo history rotates workouts on training days and progresses loads', asyn
   assert.ok(bench[bench.length - 1] > bench[0]);
   assert.ok(weights.length > 20);
 });
+
+test('encouragements: at least 365 unique, well-formed messages', async () => {
+  const { ENCOURAGEMENTS } = await import('../infrastructure/data/encouragements.data');
+  assert.ok(ENCOURAGEMENTS.length >= 365, `${ENCOURAGEMENTS.length}`);
+  assert.equal(new Set(ENCOURAGEMENTS.map((e) => e.text)).size, ENCOURAGEMENTS.length);
+  assert.equal(new Set(ENCOURAGEMENTS.map((e) => e.id)).size, ENCOURAGEMENTS.length);
+  for (const e of ENCOURAGEMENTS) {
+    assert.ok(e.text.length <= 160, e.text);
+    assert.equal((e.text.match(/[{}]/g) ?? []).length % 2, 0, e.text);
+  }
+});
+
+test('genderize picks the right form', async () => {
+  const { genderize } = await import('./encouragement');
+  assert.equal(genderize('Tu peux être {fier|fière} de toi.', 'male'), 'Tu peux être fier de toi.');
+  assert.equal(genderize('Plus {fort|forte}, plus {endurant|endurante}.', 'female'), 'Plus forte, plus endurante.');
+});
+
+test('eligibleIds matches the kind of session', async () => {
+  const { eligibleIds } = await import('./encouragement');
+  const cat = [{ id: 1, category: 'effort' }, { id: 2, category: 'endurance' }, { id: 3, category: 'progression' }];
+  assert.deepEqual(eligibleIds(cat, 2400), [1, 3]);
+  assert.deepEqual(eligibleIds(cat, 0), [1, 2]);
+});
+
+test('pickEncouragementId avoids recent messages', async () => {
+  const { pickEncouragementId } = await import('./encouragement');
+  assert.equal(pickEncouragementId([1, 2, 3], [1, 2], () => 0), 3);
+  assert.equal(pickEncouragementId([1, 2], [1, 2], () => 0.99), 2);
+  assert.equal(pickEncouragementId([], []), null);
+});

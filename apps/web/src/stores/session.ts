@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref, watch } from 'vue';
-import type { WorkoutLog, WorkoutSummary } from '../services/types';
+import type { WorkoutRecap } from '../services/types';
 
 export interface SetState { weightKg: number | null; reps: number | null; done: boolean }
 
@@ -12,7 +12,7 @@ export interface ActiveSession {
   sets: Record<string, SetState[]>;
 }
 
-export interface SessionResult { log: WorkoutLog; summary: WorkoutSummary; programName: string }
+export interface SessionResult extends WorkoutRecap { programName: string }
 
 const ACTIVE_KEY = 'session.active';
 const RESULT_KEY = 'session.result';
