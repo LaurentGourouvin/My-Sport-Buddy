@@ -1054,6 +1054,9 @@
     "restore": "Torna all'esercizio previsto",
     "pick": "Scegli {name}",
     "resetDone": "Le serie già convalidate su questo esercizio verranno cancellate. Cambiare comunque?",
-    "filter": "Filtra per attrezzi"
+    "filter": "Filtra per attrezzi",
+    "searchPlaceholder": "Cerca un altro esercizio…",
+    "searchLabel": "Cerca un esercizio sostitutivo",
+    "sameMuscles": "Stessi muscoli"
   }
 }
