@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { CircleAlert, ListOrdered, PlayCircle, Target, Wrench } from '@lucide/vue';
+import { ArrowLeftRight, CircleAlert, ListOrdered, PlayCircle, Target, Wrench } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
+import AlternativeList from '../components/AlternativeList.vue';
 import BackButton from '../components/BackButton.vue';
 import DisciplineIcon from '../components/DisciplineIcon.vue';
 import MuscleMap from '../components/MuscleMap.vue';
@@ -10,6 +11,7 @@ import { enumLabel } from '../services/labels';
 import { useTrainingStore } from '../stores/training';
 
 const route = useRoute();
+const router = useRouter();
 const training = useTrainingStore();
 const { t } = useI18n();
 onMounted(() => training.loadCatalog());
@@ -60,6 +62,11 @@ const ex = computed(() => training.exerciseById(String(route.params.id)));
           <div class="card-title"><CircleAlert :size="18" /><h2>{{ t('exercises.mistakes') }}</h2></div>
           <ul class="mistakes"><li v-for="m in ex.commonMistakes" :key="m">{{ m }}</li></ul>
         </section>
+        <section v-if="ex.alternatives.length" class="card">
+          <div class="card-title"><ArrowLeftRight :size="18" /><h2>{{ t('alternatives.title') }}</h2></div>
+          <p class="muted small alt-intro">{{ t('alternatives.subtitle') }}</p>
+          <AlternativeList :key="ex.id" :exercise="ex" @pick="router.push(`/exercices/${$event}`)" />
+        </section>
       </div>
     </div>
   </article>
@@ -92,4 +99,5 @@ const ex = computed(() => training.exerciseById(String(route.params.id)));
 }
 .mistakes { padding-left: 1.1rem; margin: 0; display: grid; gap: 0.4rem; }
 .mistakes li::marker { color: #f87171; }
+.alt-intro { margin: -0.25rem 0 0.75rem; }
 </style>

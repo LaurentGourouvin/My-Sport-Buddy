@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Play, Timer, X } from '@lucide/vue';
+import { ArrowLeftRight, Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Play, Timer, X } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import BackButton from '../components/BackButton.vue';
+import ExerciseSwapSheet from '../components/ExerciseSwapSheet.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import ProgressionHint from '../components/ProgressionHint.vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
@@ -47,11 +48,36 @@ function toggleClock() {
 }
 
 const preview = ref<Record<string, SetState[]>>({});
+const setStore = () => (started.value ? session.active!.sets : preview.value);
+const emptySets = (pe: ProgramExercise): SetState[] => Array.from({ length: pe.sets }, () => ({ weightKg: null, reps: null, done: false }));
 function sets(pe: ProgramExercise, ei: number): SetState[] {
-  const store = started.value ? session.active!.sets : preview.value;
-  const key = `${ei}`;
-  if (!store[key]) store[key] = Array.from({ length: pe.sets }, () => ({ weightKg: null, reps: null, done: false }));
-  return store[key];
+  const store = setStore();
+  store[ei] ??= emptySets(pe);
+  return store[ei];
+}
+
+/**
+ * Exercices remplacés pour cette séance seulement (matériel absent, machine prise…).
+ * Avant le lancement, le choix est gardé ici puis repris par la séance.
+ */
+const previewSwaps = ref<Record<string, string>>({});
+const swaps = computed<Record<string, string>>(() => (started.value ? session.active!.swaps ?? {} : previewSwaps.value));
+/** La séance telle qu'elle est faite : c'est l'exercice choisi qui est affiché, suivi et enregistré. */
+const exercises = computed<ProgramExercise[]>(() =>
+  workout.value?.exercises.map((pe, ei) => (swaps.value[ei] ? { ...pe, exerciseId: swaps.value[ei] } : pe)) ?? [],
+);
+const swapping = ref<number | null>(null);
+const planned = (ei: number) => training.exerciseById(workout.value?.exercises[ei]?.exerciseId ?? '');
+
+function swap(ei: number, exerciseId: string | null) {
+  const pe = workout.value!.exercises[ei];
+  const store = setStore();
+  if (store[ei]?.some((s) => s.done) && !window.confirm(t('alternatives.resetDone'))) return;
+  const others = Object.entries(swaps.value).filter(([position]) => Number(position) !== ei);
+  const next = Object.fromEntries(exerciseId ? [...others, [String(ei), exerciseId]] : others);
+  if (started.value) session.active!.swaps = next;
+  else previewSwaps.value = next;
+  store[ei] = emptySets(pe); // séries d'un autre exercice : on repart de zéro
 }
 
 const totalSets = computed(() => workout.value?.exercises.reduce((n, e) => n + e.sets, 0) ?? 0);
@@ -71,12 +97,12 @@ function last(pe: ProgramExercise) {
 const targets = ref<(ExerciseTarget | null)[]>([]);
 async function loadTargets() {
   try {
-    targets.value = resolved.value ? await programs.targets(resolved.value.key) : [];
+    targets.value = resolved.value ? await programs.targets(resolved.value.key, swaps.value) : [];
   } catch {
     targets.value = []; // pas d'objectif : la séance reste utilisable
   }
 }
-watch(() => resolved.value?.key, loadTargets, { immediate: true });
+watch(() => [resolved.value?.key, JSON.stringify(swaps.value)], loadTargets, { immediate: true });
 /** Champ vide : null au départ, '' une fois effacé (v-model.number). */
 const isBlank = (v: number | string | null) => v === null || v === '';
 const target = (ei: number, si: number) => targets.value[ei]?.sets[si];
@@ -90,13 +116,14 @@ async function setIncrement(pe: ProgramExercise, kg: number) {
 
 function startSession() {
   if (!resolved.value || !workout.value) return;
-  session.start(resolved.value.key, workout.value.name, resolved.value.programName);
+  session.start(resolved.value.key, workout.value.name, resolved.value.programName, previewSwaps.value);
+  previewSwaps.value = {};
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function startRestAfter(pe: ProgramExercise, ei: number, si: number) {
   const lastOfExercise = si === pe.sets - 1;
-  const next = lastOfExercise ? workout.value?.exercises[ei + 1] : pe;
+  const next = lastOfExercise ? exercises.value[ei + 1] : pe;
   if (pe.restSeconds > 0 && next) {
     timer.start(pe.restSeconds, lastOfExercise ? t('workout.then', { name: exName(next) }) : t('workout.setOf', { i: si + 2, n: pe.sets }));
   }
@@ -135,7 +162,7 @@ function startWork(pe: ProgramExercise, ei: number, si: number) {
 async function finish() {
   if (!resolved.value || !workout.value || !session.active) return;
   const logged: SetLog[] = [];
-  workout.value.exercises.forEach((pe, ei) =>
+  exercises.value.forEach((pe, ei) =>
     sets(pe, ei).forEach((s, si) => {
       if (s.done || s.reps) logged.push({ exerciseId: pe.exerciseId, setIndex: si, reps: Number(s.reps ?? 0), weightKg: Number(s.weightKg ?? 0) });
     }),
@@ -206,11 +233,11 @@ function abandon() {
     </div>
 
     <p class="notice small warmup"><Info :size="16" />
-      {{ t(workout.exercises.every(isEndurance) ? 'workout.warmupEndurance' : 'workout.warmupStrength') }}
+      {{ t(exercises.every(isEndurance) ? 'workout.warmupEndurance' : 'workout.warmupStrength') }}
     </p>
 
     <div class="stack list" :class="{ locked: !started }">
-      <section v-for="(pe, ei) in workout.exercises" :key="ei" class="card ex" :class="{ complete: started && sets(pe, ei).every((s) => s.done) }">
+      <section v-for="(pe, ei) in exercises" :key="ei" class="card ex" :class="{ complete: started && sets(pe, ei).every((s) => s.done) }">
         <div class="ex-head">
           <MuscleMap
             :primary="training.exerciseById(pe.exerciseId)?.primaryMuscles ?? []"
@@ -221,6 +248,7 @@ function abandon() {
             <span class="num">{{ String(ei + 1).padStart(2, '0') }}</span>
             <RouterLink :to="`/exercices/${pe.exerciseId}`" class="name">{{ exName(pe) }}</RouterLink>
             <span class="muted small">{{ training.exerciseById(pe.exerciseId)?.equipment }}</span>
+            <span v-if="swaps[ei]" class="swapped small"><ArrowLeftRight :size="13" /> {{ t('alternatives.replaces', { name: planned(ei)?.name }) }}</span>
           </div>
         </div>
 
@@ -228,6 +256,12 @@ function abandon() {
           <span class="chip chip-accent">{{ pe.sets > 1 ? `${pe.sets} × ` : '' }}{{ pe.reps }}</span>
           <span v-if="pe.restSeconds" class="chip"><Timer :size="13" /> {{ t('workout.rest', { d: formatRest(pe.restSeconds) }) }}</span>
           <span v-if="pe.rir !== undefined && pe.rir !== null" class="chip" :title="t('workout.rirTitle')">RIR {{ pe.rir }}</span>
+          <button
+            v-if="planned(ei)?.alternatives.length" type="button" class="chip swap-btn" :class="{ on: swaps[ei] }"
+            :aria-label="t('alternatives.swapAria', { name: exName(pe) })" @click="swapping = ei"
+          >
+            <ArrowLeftRight :size="14" /> {{ t('alternatives.swap') }}
+          </button>
         </div>
         <p v-if="pe.note" class="muted small">{{ pe.note }}</p>
 
@@ -235,7 +269,7 @@ function abandon() {
           <History :size="14" /> {{ t('workout.lastTime') }}
           {{ last(pe)!.sets.map((s) => t('workout.setKg', { kg: formatNumber(s.weightKg, 2), reps: s.reps })).join(' · ') }}
         </p>
-        <ProgressionHint v-if="targets[ei]" :target="targets[ei]!" @increment="setIncrement(pe, $event)" />
+        <ProgressionHint v-if="targets[ei]" :target="targets[ei]!" :loadable="training.exerciseById(pe.exerciseId)?.category !== 'élastique'" @increment="setIncrement(pe, $event)" />
 
         <!-- Exercices chronométrés (gainage, cardio…) -->
         <div v-if="timed(pe)" class="sets">
@@ -280,6 +314,11 @@ function abandon() {
     </div>
   </template>
   <p v-else class="muted">{{ t('common.loading') }}</p>
+  <ExerciseSwapSheet
+    v-if="swapping !== null && planned(swapping)"
+    :planned="planned(swapping)!" :current="exercises[swapping].exerciseId"
+    @pick="swap(swapping!, $event)" @close="swapping = null"
+  />
 </template>
 
 <style scoped>
@@ -308,6 +347,9 @@ function abandon() {
 .ex-head { display: flex; gap: 0.8rem; align-items: center; }
 .thumb { width: 62px; flex: none; background: var(--bg); border-radius: 12px; padding: 0.3rem; }
 .ex-title { display: grid; min-width: 0; }
+.swapped { margin-top: 0.15rem; color: var(--accent-text); font-weight: 600; }
+.swapped svg { vertical-align: -2px; margin-right: 0.2rem; }
+.swap-btn { margin-left: auto; cursor: pointer; }
 .num { font-family: var(--font-display); color: var(--accent-text); font-weight: 700; font-size: 0.85rem; }
 .name { color: var(--text); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
 .name:hover { color: var(--accent-text); }

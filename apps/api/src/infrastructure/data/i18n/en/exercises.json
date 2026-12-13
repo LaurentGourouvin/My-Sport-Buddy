@@ -843,5 +843,406 @@
    "Resistance at zero",
    "Leaning on the handles"
   ]
+ },
+ "band-chest-press": {
+  "name": "Band chest press",
+  "equipment": "Handle resistance band, anchored behind you at chest height",
+  "instructions": [
+   "Anchor the band behind you (door, post), handles at chest height.",
+   "Step forward to have tension from the start, feet staggered.",
+   "Press the handles forward and bring them together, without locking your elbows.",
+   "Come back slowly (2-3 s) until you feel the stretch in your chest."
+  ],
+  "commonMistakes": [
+   "No band tension at the start",
+   "Shoulders rising to the ears",
+   "Coming back too fast"
+  ]
+ },
+ "band-chest-fly": {
+  "name": "Band chest fly",
+  "equipment": "Handle resistance band, anchored behind you",
+  "instructions": [
+   "Anchor the band behind you at shoulder height.",
+   "Arms open, elbows slightly bent and fixed.",
+   "Bring your hands together in an arc while squeezing your chest.",
+   "Open slowly to a comfortable stretch."
+  ],
+  "commonMistakes": [
+   "Bending the elbows (it turns into a press)",
+   "Opening too far behind the shoulders"
+  ]
+ },
+ "band-push-up": {
+  "name": "Banded push-up",
+  "equipment": "Large loop band, across your back",
+  "instructions": [
+   "Put the band across your back, under the shoulder blades, one end in each hand.",
+   "Push-up position, hands slightly wider than shoulders, body braced.",
+   "Lower your chest close to the floor, elbows at ~45°.",
+   "Push against the band until your arms are straight."
+  ],
+  "commonMistakes": [
+   "Sagging hips",
+   "Band sliding onto the neck",
+   "Half reps"
+  ]
+ },
+ "band-overhead-press": {
+  "name": "Band overhead press",
+  "equipment": "Handle resistance band or large loop band, held under your feet",
+  "instructions": [
+   "Stand on the band, feet hip-width apart.",
+   "Handles at shoulder height, elbows slightly in front of the body.",
+   "Press overhead until your arms are straight, abs tight.",
+   "Lower slowly back to shoulder height."
+  ],
+  "commonMistakes": [
+   "Arching the lower back",
+   "Pushing forward instead of up"
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Band lateral raise",
+  "equipment": "Handle resistance band, held under your feet",
+  "instructions": [
+   "Stand on the middle of the band, one handle in each hand.",
+   "Elbows slightly bent, torso leaning a little forward.",
+   "Raise your arms out to the sides up to shoulder height.",
+   "Lower in 2-3 s without losing tension."
+  ],
+  "commonMistakes": [
+   "Shrugging",
+   "Going above shoulder height",
+   "Swinging the torso"
+  ]
+ },
+ "band-triceps-pushdown": {
+  "name": "Band triceps pushdown",
+  "equipment": "Handle resistance band or large loop band, anchored high",
+  "instructions": [
+   "Anchor the band at the top of a door or a bar.",
+   "Elbows tucked in, forearms horizontal.",
+   "Straighten your arms down while squeezing your triceps.",
+   "Come back up slowly without moving your elbows."
+  ],
+  "commonMistakes": [
+   "Elbows drifting forward",
+   "Leaning in to push with body weight"
+  ]
+ },
+ "band-overhead-triceps-extension": {
+  "name": "Band overhead triceps extension",
+  "equipment": "Handle resistance band, held under your back foot",
+  "instructions": [
+   "Back foot on the band, hands behind your head, elbows to the ceiling.",
+   "Straighten your arms overhead.",
+   "Lower slowly behind your head, elbows fixed."
+  ],
+  "commonMistakes": [
+   "Elbows flaring out",
+   "Arching the back"
+  ]
+ },
+ "band-row": {
+  "name": "Band row",
+  "equipment": "Handle resistance band, anchored in front of you or around your feet (seated)",
+  "instructions": [
+   "Sit with legs straight, band around your feet (or stand, anchored in front of you).",
+   "Back straight, shoulders down.",
+   "Pull the handles to your lower belly while squeezing your shoulder blades.",
+   "Come back slowly to straight arms without rounding your back."
+  ],
+  "commonMistakes": [
+   "Pulling with the arms only",
+   "Rounding the back on the way back",
+   "Shoulders rising"
+  ]
+ },
+ "band-lat-pulldown": {
+  "name": "Band lat pulldown",
+  "equipment": "Handle resistance band or large loop band, anchored high",
+  "instructions": [
+   "Anchor the band high, kneeling or sitting under it.",
+   "Arms straight up, torso leaning slightly back.",
+   "Pull your elbows down to your hips, chest up.",
+   "Go back up slowly to straight arms."
+  ],
+  "commonMistakes": [
+   "Pulling behind the neck",
+   "Swinging the torso",
+   "Range of motion too short"
+  ]
+ },
+ "band-pull-apart": {
+  "name": "Band pull-apart",
+  "equipment": "Large loop band",
+  "instructions": [
+   "Stand holding the band with both hands in front of you, arms straight at shoulder height.",
+   "Spread your arms until the band touches your chest.",
+   "Squeeze your shoulder blades for a second at the end.",
+   "Come back slowly."
+  ],
+  "commonMistakes": [
+   "Bending the elbows",
+   "Shrugging",
+   "Arching the back"
+  ]
+ },
+ "band-face-pull": {
+  "name": "Band face pull",
+  "equipment": "Large loop band, anchored at face height",
+  "instructions": [
+   "Anchor the band at face height, one hand on each side.",
+   "Pull towards your forehead while spreading your hands.",
+   "Finish with elbows high, hands next to your ears.",
+   "Come back slowly."
+  ],
+  "commonMistakes": [
+   "Pulling to the neck",
+   "Elbows too low",
+   "Leaning back"
+  ]
+ },
+ "band-biceps-curl": {
+  "name": "Band biceps curl",
+  "equipment": "Handle resistance band, held under your feet",
+  "instructions": [
+   "Stand on the band, palms facing forward.",
+   "Elbows tucked to your sides.",
+   "Curl your hands to your shoulders while squeezing your biceps.",
+   "Lower slowly to straight arms."
+  ],
+  "commonMistakes": [
+   "Elbows moving forward",
+   "Swinging the torso",
+   "Lowering too fast"
+  ]
+ },
+ "band-squat": {
+  "name": "Band squat",
+  "equipment": "Handle resistance band or large loop band, under your feet and over your shoulders",
+  "instructions": [
+   "Stand on the band, feet shoulder-width, handles (or loop) on your shoulders.",
+   "Hips back and down, chest up.",
+   "Go down at least to parallel, heels on the floor.",
+   "Stand up by pushing the floor, hips fully extended at the top."
+  ],
+  "commonMistakes": [
+   "Knees caving in",
+   "Heels lifting",
+   "Rounding the back on the way up"
+  ]
+ },
+ "band-romanian-deadlift": {
+  "name": "Band Romanian deadlift",
+  "equipment": "Handle resistance band or large loop band, held under your feet",
+  "instructions": [
+   "Stand on the band, knees slightly bent.",
+   "Push your hips back, flat back, hands along your legs.",
+   "Go down until you feel the stretch in your hamstrings.",
+   "Come up while squeezing your glutes, hips extended."
+  ],
+  "commonMistakes": [
+   "Rounded back",
+   "Bending the knees like a squat"
+  ]
+ },
+ "band-glute-bridge": {
+  "name": "Mini band glute bridge",
+  "equipment": "Mini band (small loop band), above the knees",
+  "instructions": [
+   "Lie on your back, mini band above the knees, feet flat.",
+   "Push your knees slightly apart against the band.",
+   "Raise your hips while squeezing your glutes, without arching.",
+   "Hold 1 s at the top, lower slowly."
+  ],
+  "commonMistakes": [
+   "Arching the lower back",
+   "Knees caving in",
+   "Pushing through the toes"
+  ]
+ },
+ "band-lateral-walk": {
+  "name": "Mini band lateral walk",
+  "equipment": "Mini band (small loop band), above the knees or at the ankles",
+  "instructions": [
+   "Mini band above the knees, half squat, feet hip-width.",
+   "Step to the side while keeping the tension.",
+   "Bring the other foot in without letting your feet touch.",
+   "Take the same number of steps the other way."
+  ],
+  "commonMistakes": [
+   "Standing all the way up",
+   "Knees caving in",
+   "Steps too small (more tension)"
+  ]
+ },
+ "band-leg-curl": {
+  "name": "Band leg curl",
+  "equipment": "Large loop band, anchored low in front of you",
+  "instructions": [
+   "Lie face down, band around your ankles, anchored in front of your feet.",
+   "Bend your knees, bringing your heels to your glutes.",
+   "Squeeze your hamstrings for a second at the top.",
+   "Lower slowly."
+  ],
+  "commonMistakes": [
+   "Lifting the hips off the floor",
+   "Letting the band snap the legs back"
+  ]
+ },
+ "band-calf-raise": {
+  "name": "Band calf raise",
+  "equipment": "Handle resistance band, under the balls of your feet",
+  "instructions": [
+   "Sit with legs straight, band under the balls of your feet, handles held firmly.",
+   "Push with the balls of your feet as if pressing a pedal.",
+   "Hold 1 s at full extension.",
+   "Come back slowly, stretching the calf."
+  ],
+  "commonMistakes": [
+   "Range of motion too short",
+   "Moving the knees"
+  ]
+ },
+ "band-pallof-press": {
+  "name": "Pallof press",
+  "equipment": "Handle resistance band, anchored to the side at chest height",
+  "instructions": [
+   "Stand side-on to the anchor, handle against your chest.",
+   "Brace, hips facing forward.",
+   "Press your arms straight out without letting your torso rotate.",
+   "Hold 2 s, bring back, then switch sides."
+  ],
+  "commonMistakes": [
+   "Letting the torso rotate",
+   "Not enough tension for it to work"
+  ]
+ },
+ "jumping-jack": {
+  "name": "Jumping jacks",
+  "equipment": "None",
+  "instructions": [
+   "Stand with feet together, arms by your sides.",
+   "Jump your feet apart while raising your arms overhead.",
+   "Jump back to the starting position.",
+   "Keep a steady pace, landing on the balls of your feet."
+  ],
+  "commonMistakes": [
+   "Landing heels first",
+   "Arms only half raised"
+  ]
+ },
+ "high-knees": {
+  "name": "High knees",
+  "equipment": "None",
+  "instructions": [
+   "Run on the spot, bringing your knees up to hip height.",
+   "Torso upright, arms following.",
+   "Stay on the balls of your feet, fast pace."
+  ],
+  "commonMistakes": [
+   "Leaning back",
+   "Knees too low"
+  ]
+ },
+ "shadow-jump-rope": {
+  "name": "Shadow jump rope",
+  "equipment": "None (no rope)",
+  "instructions": [
+   "Mimic the rope: elbows close to the body, small circles with your wrists.",
+   "Small hops on the balls of your feet, soft knees.",
+   "Keep the same rhythm as with a real rope."
+  ],
+  "commonMistakes": [
+   "Jumping too high",
+   "Landing on the heels"
+  ]
+ },
+ "glute-bridge": {
+  "name": "Glute bridge",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "Lie on your back, knees bent, feet flat close to your glutes.",
+   "Push through your heels and raise your hips.",
+   "Squeeze your glutes at the top, without arching.",
+   "Lower slowly. Harder: on one leg."
+  ],
+  "commonMistakes": [
+   "Arching the lower back",
+   "Pushing through the toes"
+  ]
+ },
+ "pike-push-up": {
+  "name": "Pike push-up",
+  "equipment": "None",
+  "instructions": [
+   "Start in a push-up position, then raise your hips into an upside-down V.",
+   "Hands shoulder-width, head between your arms.",
+   "Bend your elbows to bring the top of your head towards the floor.",
+   "Push back up. Harder: feet on a chair."
+  ],
+  "commonMistakes": [
+   "Hips too low (it becomes a push-up)",
+   "Elbows flaring to 90°"
+  ]
+ },
+ "chair-dip": {
+  "name": "Chair dips",
+  "equipment": "A sturdy chair or a bench",
+  "instructions": [
+   "Hands on the edge of a sturdy chair, fingers forward, hips off the seat.",
+   "Bend your elbows backwards to lower, back close to the chair.",
+   "Go down to about 90° at the elbows.",
+   "Push back up. Harder: legs straight."
+  ],
+  "commonMistakes": [
+   "Chair sliding (put it against a wall)",
+   "Going too low (shoulders)",
+   "Elbows flaring out"
+  ]
+ },
+ "prone-ytw": {
+  "name": "Prone Y-T-W",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "Lie face down, forehead on the floor, arms in front.",
+   "Lift your arms in a Y (thumbs up), hold 2 s.",
+   "Then in a T (arms out to the sides), then in a W (elbows bent, shoulder blades squeezed).",
+   "One of each letter = one rep."
+  ],
+  "commonMistakes": [
+   "Lifting the head and arching",
+   "Going too fast"
+  ]
+ },
+ "superman": {
+  "name": "Superman",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "Lie face down, arms straight in front.",
+   "Lift your arms, chest and legs a few centimetres at the same time.",
+   "Hold 2 s while squeezing your glutes.",
+   "Lower slowly."
+  ],
+  "commonMistakes": [
+   "Going too high and straining the neck",
+   "Jerky movement"
+  ]
+ },
+ "single-leg-calf-raise": {
+  "name": "Single-leg calf raise",
+  "equipment": "A step or a ledge (wall for balance)",
+  "instructions": [
+   "Ball of the foot on a step, heel hanging off, one hand on the wall.",
+   "Rise as high as you can on your toes.",
+   "Hold 1 s, lower slowly below the step level.",
+   "Do all reps on one side, then switch."
+  ],
+  "commonMistakes": [
+   "Bouncing at the bottom",
+   "Range of motion too short"
+  ]
  }
 }

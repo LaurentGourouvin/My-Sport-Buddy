@@ -283,6 +283,7 @@
     },
     "category": {
       "cardio": "cardio",
+      "elastique": "élastique",
       "machine": "machine",
       "poids_du_corps": "poids du corps",
       "poids_libre": "poids libre",
@@ -319,12 +320,17 @@
       "motorbike": "moto | motos",
       "sumo": "sumo | sumos",
       "washing-machine": "machine à laver | machines à laver"
+    },
+    "gear": {
+      "none": "Sans matériel",
+      "band": "Élastique",
+      "equipment": "Matériel"
     }
   },
   "exercises": {
     "eyebrow": "Bibliothèque",
     "title": "Exercices",
-    "subtitle": "{n} exercices : musculation en salle, CrossFit, course à pied, vélo et cardio.",
+    "subtitle": "{n} exercices : musculation en salle, élastiques, sans matériel, CrossFit, course à pied, vélo et cardio.",
     "searchPlaceholder": "Presse, poulie, curl…",
     "searchLabel": "Rechercher un exercice",
     "muscleFilter": "Filtrer par muscle",
@@ -1033,5 +1039,21 @@
     "deleteMeasure": "Supprimer les mensurations du {date}",
     "showAll": "Tout afficher ({n})",
     "showLess": "Afficher moins"
+  },
+  "alternatives": {
+    "title": "Alternatives",
+    "subtitle": "Mêmes muscles, avec un autre matériel ou sans rien.",
+    "all": "Toutes",
+    "empty": "Pas d'alternative avec ce matériel.",
+    "swap": "Changer",
+    "swapAria": "Changer {name} pour un autre exercice",
+    "dialog": "Changer d'exercice",
+    "swapTitle": "Remplacer {name}",
+    "swapHint": "Pour cette séance seulement : c'est l'exercice choisi qui est enregistré, avec ses propres records et objectifs.",
+    "replaces": "À la place de {name}",
+    "restore": "Revenir à l'exercice prévu",
+    "pick": "Choisir {name}",
+    "resetDone": "Les séries déjà validées sur cet exercice seront effacées. Changer quand même ?",
+    "filter": "Filtrer par matériel"
   }
 }

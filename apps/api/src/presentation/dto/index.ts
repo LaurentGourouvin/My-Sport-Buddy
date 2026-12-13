@@ -39,6 +39,8 @@ export class WorkoutHistoryQueryDto {
 export class WorkoutTargetsQueryDto {
   /** `base/<séance>` ou `<uuid du programme perso>/<séance>`. */
   @Matches(/^(base|[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})\/[\w-]{1,40}$/i) workout!: string;
+  /** Exercices remplacés pour cette séance : `<position>:<id>` séparés par des virgules (ex. `0:band-row,3:push-up`). */
+  @IsOptional() @Matches(/^\d{1,2}:[a-z\d-]{1,60}(,\d{1,2}:[a-z\d-]{1,60}){0,29}$/) swaps?: string;
 }
 
 export class WrappedQueryDto {

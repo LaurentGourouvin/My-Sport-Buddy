@@ -2,10 +2,15 @@
 export interface AuthUser { email: string; name: string; picture?: string }
 
 export interface ExerciseVideo { channel: string; title: string; searchUrl: string; youtubeId?: string }
+/** Matériel nécessaire : rien, un élastique, ou du matériel (salle, barre, corde…). */
+export type Gear = 'none' | 'band' | 'equipment';
 export interface Exercise {
   id: string; name: string; category: string; discipline: string; equipment: string;
   primaryMuscles: string[]; secondaryMuscles: string[];
   instructions: string[]; commonMistakes: string[]; video: ExerciseVideo;
+  gear: Gear;
+  /** Exercices équivalents (mêmes muscles), les plus proches d'abord. */
+  alternatives: string[];
 }
 
 export interface ProgramExercise { exerciseId: string; sets: number; reps: string; restSeconds: number; rir?: number; note?: string }

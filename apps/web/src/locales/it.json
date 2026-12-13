@@ -283,6 +283,7 @@
     },
     "category": {
       "cardio": "cardio",
+      "elastique": "elastico",
       "machine": "macchina",
       "poids_du_corps": "corpo libero",
       "poids_libre": "pesi liberi",
@@ -319,12 +320,17 @@
       "motorbike": "moto | moto",
       "sumo": "lottatore di sumo | lottatori di sumo",
       "washing-machine": "lavatrice | lavatrici"
+    },
+    "gear": {
+      "none": "Senza attrezzi",
+      "band": "Elastico",
+      "equipment": "Attrezzi"
     }
   },
   "exercises": {
     "eyebrow": "Libreria",
     "title": "Esercizi",
-    "subtitle": "{n} esercizi: pesi in palestra, CrossFit, corsa, bici e cardio.",
+    "subtitle": "{n} esercizi: pesi in palestra, elastici, senza attrezzi, CrossFit, corsa, bici e cardio.",
     "searchPlaceholder": "Pressa, cavi, curl…",
     "searchLabel": "Cerca un esercizio",
     "muscleFilter": "Filtra per muscolo",
@@ -1033,5 +1039,21 @@
     "deleteMeasure": "Eliminare le misure del {date}",
     "showAll": "Mostra tutto ({n})",
     "showLess": "Mostra meno"
+  },
+  "alternatives": {
+    "title": "Alternative",
+    "subtitle": "Stessi muscoli, con altri attrezzi o senza niente.",
+    "all": "Tutte",
+    "empty": "Nessuna alternativa con questi attrezzi.",
+    "swap": "Cambia",
+    "swapAria": "Cambia {name} con un altro esercizio",
+    "dialog": "Cambia esercizio",
+    "swapTitle": "Sostituisci {name}",
+    "swapHint": "Solo per questa seduta: viene salvato l'esercizio scelto, con i suoi record e obiettivi.",
+    "replaces": "Al posto di {name}",
+    "restore": "Torna all'esercizio previsto",
+    "pick": "Scegli {name}",
+    "resetDone": "Le serie già convalidate su questo esercizio verranno cancellate. Cambiare comunque?",
+    "filter": "Filtra per attrezzi"
   }
 }

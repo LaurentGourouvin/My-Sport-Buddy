@@ -47,7 +47,7 @@ export interface ProgressionInput {
 
 /** Palier par défaut selon le matériel : 2,5 kg en poids libre et poulie, un cran (~5 kg) sur machine. */
 export const DEFAULT_INCREMENTS: Record<ExerciseCategory, number> = {
-  'poids libre': 2.5, poulie: 2.5, machine: 5, 'poids du corps': 0, cardio: 0,
+  'poids libre': 2.5, poulie: 2.5, machine: 5, 'poids du corps': 0, élastique: 0, cardio: 0,
 };
 
 /** Paliers proposés à l'utilisateur pour régler un exercice. */
@@ -149,13 +149,16 @@ export function workoutTargets(
   });
 }
 
+/** Exercices sans charge en kg : la progression se fait en reps (le lest reste possible au poids du corps). */
+const UNLOADED: ReadonlySet<ExerciseCategory | undefined> = new Set<ExerciseCategory>(['poids du corps', 'élastique']);
+
 /**
  * Palier d'un exercice : celui choisi par l'utilisateur, sinon celui du matériel.
- * Un exercice au poids du corps reste « sans charge » tant qu'aucun lest n'est choisi.
+ * Un exercice au poids du corps ou à l'élastique reste « sans charge » tant qu'aucun palier n'est choisi.
  */
 export function loadFor(category: ExerciseCategory | undefined, custom: number | undefined): { incrementKg: number; bodyweight: boolean } {
   const incrementKg = custom ?? (category ? DEFAULT_INCREMENTS[category] : 0);
-  return { incrementKg, bodyweight: category === 'poids du corps' && incrementKg === 0 };
+  return { incrementKg, bodyweight: UNLOADED.has(category) && incrementKg === 0 };
 }
 
 const EXERCISE_ID = /^[\w-]{1,60}$/;

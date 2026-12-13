@@ -4,7 +4,7 @@ import { i18n } from '../i18n';
 export const slug = (value: string) =>
   value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
-export type EnumKind = 'discipline' | 'goal' | 'goalAction' | 'location' | 'level' | 'category' | 'muscle' | 'nextTime';
+export type EnumKind = 'discipline' | 'goal' | 'goalAction' | 'location' | 'level' | 'category' | 'gear' | 'muscle' | 'nextTime';
 
 /** Libellé traduit d'une valeur d'énumération ; repli sur la valeur brute si la traduction manque. */
 export function enumLabel(kind: EnumKind, value: string): string {

@@ -283,6 +283,7 @@
     },
     "category": {
       "cardio": "cardio",
+      "elastique": "resistance band",
       "machine": "machine",
       "poids_du_corps": "bodyweight",
       "poids_libre": "free weights",
@@ -319,12 +320,17 @@
       "motorbike": "motorbike | motorbikes",
       "sumo": "sumo wrestler | sumo wrestlers",
       "washing-machine": "washing machine | washing machines"
+    },
+    "gear": {
+      "none": "No equipment",
+      "band": "Band",
+      "equipment": "Equipment"
     }
   },
   "exercises": {
     "eyebrow": "Library",
     "title": "Exercises",
-    "subtitle": "{n} exercises: gym strength training, CrossFit, running, cycling and cardio.",
+    "subtitle": "{n} exercises: gym strength training, resistance bands, no equipment, CrossFit, running, cycling and cardio.",
     "searchPlaceholder": "Press, cable, curl…",
     "searchLabel": "Search for an exercise",
     "muscleFilter": "Filter by muscle",
@@ -1033,5 +1039,21 @@
     "deleteMeasure": "Delete the measurements from {date}",
     "showAll": "Show all ({n})",
     "showLess": "Show less"
+  },
+  "alternatives": {
+    "title": "Alternatives",
+    "subtitle": "Same muscles, with other equipment or none at all.",
+    "all": "All",
+    "empty": "No alternative with this equipment.",
+    "swap": "Swap",
+    "swapAria": "Swap {name} for another exercise",
+    "dialog": "Swap exercise",
+    "swapTitle": "Replace {name}",
+    "swapHint": "For this session only: the exercise you pick is the one saved, with its own records and targets.",
+    "replaces": "Instead of {name}",
+    "restore": "Back to the planned exercise",
+    "pick": "Pick {name}",
+    "resetDone": "Sets already completed on this exercise will be cleared. Swap anyway?",
+    "filter": "Filter by equipment"
   }
 }

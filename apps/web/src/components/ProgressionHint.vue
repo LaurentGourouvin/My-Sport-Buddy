@@ -6,7 +6,8 @@ import { formatNumber } from '../i18n';
 import { type ExerciseTarget, INCREMENT_CHOICES, type ProgressionAction } from '../services/types';
 
 /** Surcharge progressive : objectif du jour pour un exercice, et palier de charge réglable. */
-const props = defineProps<{ target: ExerciseTarget }>();
+/** `loadable` : faux pour un élastique (pas de lest à proposer). */
+const props = withDefaults(defineProps<{ target: ExerciseTarget; loadable?: boolean }>(), { loadable: true });
 const emit = defineEmits<{ increment: [kg: number] }>();
 const { t, te } = useI18n();
 
@@ -46,10 +47,10 @@ const summary = computed(() => {
       <span v-if="target.action !== 'start'" class="goal">{{ summary }}</span>
     </p>
     <p class="small muted">{{ t(reasonKey, params) }}</p>
-    <button v-if="target.bodyweight" class="chip add-load" @click="emit('increment', WEIGHTED_STEP)">
+    <button v-if="target.bodyweight && loadable" class="chip add-load" @click="emit('increment', WEIGHTED_STEP)">
       <Plus :size="13" /> {{ t('progression.addLoad') }}
     </button>
-    <label v-else class="step small muted">
+    <label v-else-if="!target.bodyweight" class="step small muted">
       {{ t('progression.increment') }}
       <select :value="target.incrementKg" :aria-label="t('progression.incrementHelp')" @change="emit('increment', Number(($event.target as HTMLSelectElement).value))">
         <option v-for="c in INCREMENT_CHOICES" :key="c" :value="c">{{ c ? t('progression.incrementKg', { n: kg(c) }) : t('progression.noIncrement') }}</option>
