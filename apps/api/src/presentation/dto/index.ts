@@ -35,6 +35,10 @@ export class WorkoutHistoryQueryDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1000) page?: number;
 }
 
+export class WrappedQueryDto {
+  @IsOptional() @Matches(/^\d{4}-(0[1-9]|1[0-2])$/) month?: string;
+}
+
 export class UpdateWorkoutFeedbackDto {
   @IsOptional() @IsInt() @Min(1) @Max(5) rating?: number;
   @IsOptional() @IsIn(['augmenter la charge', 'plus de reps', 'garder pareil', 'alléger']) nextTime?: NextTime;

@@ -1,4 +1,78 @@
 {
+  "badge": {
+    "first-session": {
+      "title": "Primo passo",
+      "desc": "La tua prima seduta registrata."
+    },
+    "sessions-10": {
+      "title": "Abituale",
+      "desc": "10 sedute."
+    },
+    "sessions-25": {
+      "title": "Assiduo",
+      "desc": "25 sedute."
+    },
+    "sessions-50": {
+      "title": "Colonna della palestra",
+      "desc": "50 sedute."
+    },
+    "sessions-100": {
+      "title": "Centurione",
+      "desc": "100 sedute."
+    },
+    "tonnage-10t": {
+      "title": "10 tonnellate",
+      "desc": "10 tonnellate sollevate in totale."
+    },
+    "tonnage-50t": {
+      "title": "50 tonnellate",
+      "desc": "50 tonnellate sollevate in totale."
+    },
+    "tonnage-100t": {
+      "title": "100 tonnellate",
+      "desc": "100 tonnellate sollevate in totale."
+    },
+    "tonnage-500t": {
+      "title": "500 tonnellate",
+      "desc": "500 tonnellate sollevate in totale."
+    },
+    "elephant-session": {
+      "title": "Seduta elefante",
+      "desc": "6 tonnellate in una sola seduta, il peso di un elefante."
+    },
+    "first-record": {
+      "title": "Primo record",
+      "desc": "Un carico battuto su un esercizio."
+    },
+    "records-10": {
+      "title": "Battitore di record",
+      "desc": "10 record battuti."
+    },
+    "records-50": {
+      "title": "Macchina da record",
+      "desc": "50 record battuti."
+    },
+    "strength-trio": {
+      "title": "Trio di forza",
+      "desc": "Un record su chest press, leg press e lat machine."
+    },
+    "streak-4": {
+      "title": "Un mese senza mollare",
+      "desc": "4 settimane complete di fila."
+    },
+    "streak-12": {
+      "title": "Trimestre di fuoco",
+      "desc": "12 settimane complete di fila."
+    },
+    "weigh-ins-10": {
+      "title": "Monitoraggio costante",
+      "desc": "10 pesate registrate."
+    },
+    "target-weight": {
+      "title": "Obiettivo raggiunto",
+      "desc": "Hai raggiunto il peso obiettivo."
+    }
+  },
   "calendar": {
     "eyebrow": "Pianificazione",
     "title": "Calendario",
@@ -264,6 +338,30 @@
     "howTo": "Come si fa",
     "mistakes": "Errori frequenti"
   },
+  "game": {
+    "level": "Livello {n}",
+    "levelProgress": "Avanzamento del livello",
+    "xpToNext": "{xp} / {span} XP verso il livello {next}",
+    "weeksStreak": "settimana di fila | settimane di fila",
+    "thisWeek": "Questa settimana: {done} / {target} sedute previste. Falle tutte per far crescere la serie.",
+    "challenge": "Sfida di {month}",
+    "challengeSessions": "{done} / {target} sedute",
+    "challengeTonnage": "{done} / {target} tonnellate sollevate",
+    "seeBadges": "I miei badge ({n} / {total})",
+    "earnedOn": "Ottenuto il {date}",
+    "levelUp": "Livello {n} raggiunto!",
+    "part": {
+      "session": "Seduta",
+      "tonnage": "Tonnellaggio",
+      "records": "Record",
+      "fullWeek": "Settimana completa"
+    },
+    "newBadges": "Nuovo badge | Nuovi badge",
+    "bestStreak": "record: {n} sett.",
+    "badges": "Badge",
+    "how": "Ogni seduta vale 50 XP, più 5 XP per tonnellata sollevata (fino a 50), 25 XP per record battuto e 100 XP quando completi tutte le sedute previste della settimana. Una pesata a settimana vale 10 XP.",
+    "weekDone": "Settimana completata: {done} / {target} sedute. La serie continua!"
+  },
   "ingredient": {
     "add": "Aggiungi un ingrediente",
     "searchLabel": "Cerca un alimento",
@@ -492,7 +590,8 @@
     "subtitle": "I tuoi allenamenti, il tuo volume e il tuo peso, settimana dopo settimana.",
     "tab": {
       "sessions": "Allenamenti",
-      "weight": "Peso"
+      "weight": "Peso",
+      "trophies": "Trofei"
     },
     "sessions": "Allenamenti",
     "thisMonth": "{n} questo mese",
@@ -810,5 +909,17 @@
     "validateSet": "Convalida la serie e avvia il recupero",
     "abandon": "Abbandona l'allenamento",
     "finish": "Allenamento terminato"
+  },
+  "wrapped": {
+    "title": "Bilancio del mese",
+    "empty": "Nessuna seduta questo mese per ora.",
+    "sessions": "seduta | sedute",
+    "lifted": "sollevate",
+    "time": "di allenamento",
+    "vsPrevious": "{prev} seduta il mese prima. | {prev} sedute il mese prima.",
+    "favorite": "Esercizio preferito:",
+    "setsCount": "{n} serie | {n} serie",
+    "best": "Seduta più grande:",
+    "badges": "Badge ottenuto: | Badge ottenuti:"
   }
 }

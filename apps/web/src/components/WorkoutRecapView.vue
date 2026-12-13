@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { Clock, Dumbbell, ListChecks, Medal, MessageSquareText, Quote, Repeat, Trophy, Weight } from '@lucide/vue';
+import { Clock, Dumbbell, ListChecks, Medal, MessageSquareText, Quote, Repeat, Sparkles, Trophy, Weight } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatDate, formatNumber } from '../i18n';
 import { EQUIVALENCE_ICONS, RATING_ICONS } from '../services/feedback';
+import { BADGE_ICONS } from '../services/gamification';
 import { durationHeadline, formatDuration } from '../services/format';
 import { enumLabel } from '../services/labels';
 import type { SetLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 
 /** Récap complet d'une séance : utilisé en fin de séance et depuis le calendrier ou l'historique. */
-const props = defineProps<{ recap: WorkoutRecap; programName?: string; showFeedback?: boolean; animate?: boolean }>();
+const props = defineProps<{ recap: WorkoutRecap; programName?: string; showFeedback?: boolean; animate?: boolean; showReward?: boolean }>();
 const { t } = useI18n();
 const training = useTrainingStore();
 
@@ -22,6 +23,8 @@ const exerciseName = (id: string) => training.exerciseById(id)?.name ?? id;
 const equivalence = computed(() => summary.value.comparisons.find((c) => c.count >= 1) ?? summary.value.comparisons.at(-1));
 const title = computed(() => durationHeadline(log.value.durationSeconds, log.value.id ?? log.value.date) ?? t('recap.finished'));
 const dateLabel = computed(() => formatDate(log.value.date, { weekday: 'long', day: 'numeric', month: 'long' }));
+const reward = computed(() => (props.showReward ? props.recap.reward ?? null : null));
+const REWARD_PARTS = ['session', 'tonnage', 'records', 'fullWeek'] as const;
 const prIds = computed(() => new Set(summary.value.personalRecords.map((p) => p.exerciseId)));
 
 /** Exercices dans l'ordre de la séance, avec leurs séries triées. */
@@ -46,6 +49,26 @@ const setLabel = (set: SetLog) => (set.weightKg ? `${formatNumber(set.weightKg)}
       <Quote :size="22" aria-hidden="true" />
       <p>{{ recap.encouragement }}</p>
     </blockquote>
+
+    <section v-if="reward" class="card reward">
+      <div class="xp-line">
+        <span class="xp"><Sparkles :size="22" /> +{{ formatNumber(reward.xp) }} XP</span>
+        <span v-if="reward.levelUp" class="chip chip-accent">{{ t('game.levelUp', { n: reward.level }) }}</span>
+        <span v-else class="muted small">{{ t('game.level', { n: reward.level }) }}</span>
+      </div>
+      <ul class="xp-parts small muted">
+        <template v-for="part in REWARD_PARTS" :key="part">
+          <li v-if="reward.breakdown[part]">{{ t(`game.part.${part}`) }} <strong>+{{ reward.breakdown[part] }}</strong></li>
+        </template>
+      </ul>
+      <div v-if="reward.badges.length" class="new-badges">
+        <p class="eyebrow">{{ t('game.newBadges', reward.badges.length) }}</p>
+        <div v-for="id in reward.badges" :key="id" class="new-badge">
+          <span class="b-icon"><component :is="BADGE_ICONS[id]" :size="20" /></span>
+          <span><strong>{{ t(`badge.${id}.title`) }}</strong><span class="muted small"> · {{ t(`badge.${id}.desc`) }}</span></span>
+        </div>
+      </div>
+    </section>
 
     <section class="stats">
       <div class="stat"><Clock :size="18" /><strong>{{ log.durationSeconds ? formatDuration(log.durationSeconds) : '—' }}</strong><span>{{ t('recap.duration') }}</span></div>
@@ -103,6 +126,14 @@ const setLabel = (set: SetLog) => (set.weightKg ? `${formatNumber(set.weightKg)}
 
 <style scoped>
 .recap { display: grid; gap: 1rem; }
+.reward { display: grid; gap: 0.6rem; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.xp-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.xp { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); }
+.xp-parts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.new-badges { display: grid; gap: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
+.new-badges .eyebrow { margin: 0; }
+.new-badge { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: center; }
+.b-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--gradient); color: var(--on-accent); }
 .hero { display: grid; justify-items: center; text-align: center; gap: 0.35rem; padding: 0.5rem 0 0; }
 .hero .eyebrow { text-transform: none; letter-spacing: 0.02em; }
 .trophy { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--gradient); color: var(--on-accent); margin-bottom: 0.4rem;

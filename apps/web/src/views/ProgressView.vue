@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { CalendarCheck, ChevronLeft, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
+import { Award, CalendarCheck, ChevronLeft, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BarChart from '../components/BarChart.vue';
 import PageHeader from '../components/PageHeader.vue';
 import RecapModal from '../components/RecapModal.vue';
 import StatTile from '../components/StatTile.vue';
+import TrophiesPanel from '../components/TrophiesPanel.vue';
+import { useRoute } from 'vue-router';
 import WeightChart from '../components/WeightChart.vue';
 import { formatDate, formatNumber } from '../i18n';
 import { RATING_ICONS } from '../services/feedback';
@@ -19,7 +21,10 @@ import { useTrainingStore } from '../stores/training';
 const { t } = useI18n();
 const training = useTrainingStore();
 const programs = useProgramsStore();
-const tab = ref<'sessions' | 'weight'>('sessions');
+const route = useRoute();
+type Tab = 'sessions' | 'trophies' | 'weight';
+const tab = ref<Tab>(route.query.onglet === 'trophees' ? 'trophies' : 'sessions');
+const logMonths = computed(() => [...new Set(programs.logs.map((l) => l.date.slice(0, 7)))]);
 const recapLog = ref<WorkoutLog | null>(null);
 onMounted(() => Promise.all([training.loadDashboard(), training.loadCatalog(), programs.load(), loadHistory(null)]));
 
@@ -95,8 +100,11 @@ async function add() {
 
   <div class="tabs" role="tablist">
     <button role="tab" :aria-selected="tab === 'sessions'" :class="{ on: tab === 'sessions' }" @click="tab = 'sessions'"><Dumbbell :size="16" /> {{ t('progress.tab.sessions') }}</button>
+    <button role="tab" :aria-selected="tab === 'trophies'" :class="{ on: tab === 'trophies' }" @click="tab = 'trophies'"><Award :size="16" /> {{ t('progress.tab.trophies') }}</button>
     <button role="tab" :aria-selected="tab === 'weight'" :class="{ on: tab === 'weight' }" @click="tab = 'weight'"><Scale :size="16" /> {{ t('progress.tab.weight') }}</button>
   </div>
+
+  <TrophiesPanel v-if="tab === 'trophies'" :months="logMonths" />
 
   <template v-if="tab === 'sessions'">
     <section class="tiles">
@@ -171,7 +179,7 @@ async function add() {
     </section>
   </template>
 
-  <template v-else>
+  <template v-else-if="tab === 'weight'">
     <section class="card">
       <div class="card-title"><Scale :size="18" /><h2>{{ t('progress.newWeight') }}</h2></div>
       <p class="muted small" style="margin-bottom: 0.75rem">{{ t('progress.weightTip') }}</p>
@@ -202,11 +210,11 @@ async function add() {
 
 <style scoped>
 .card { margin-bottom: 0.75rem; }
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; padding: 0.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 1rem; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; padding: 0.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 1rem; }
 .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 42px; border: 0; border-radius: 10px;
   background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .tabs button.on { background: var(--surface-2); color: var(--text); }
-@media (min-width: 720px) { .tabs { width: 360px; } }
+@media (min-width: 720px) { .tabs { width: 480px; } }
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 0.75rem; }
 @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 .history-title { flex-wrap: wrap; }

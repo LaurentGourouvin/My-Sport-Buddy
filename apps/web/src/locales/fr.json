@@ -1,4 +1,78 @@
 {
+  "badge": {
+    "first-session": {
+      "title": "Premier pas",
+      "desc": "Ta première séance enregistrée."
+    },
+    "sessions-10": {
+      "title": "Habitué",
+      "desc": "10 séances."
+    },
+    "sessions-25": {
+      "title": "Assidu",
+      "desc": "25 séances."
+    },
+    "sessions-50": {
+      "title": "Pilier de salle",
+      "desc": "50 séances."
+    },
+    "sessions-100": {
+      "title": "Centurion",
+      "desc": "100 séances."
+    },
+    "tonnage-10t": {
+      "title": "10 tonnes",
+      "desc": "10 tonnes soulevées au total."
+    },
+    "tonnage-50t": {
+      "title": "50 tonnes",
+      "desc": "50 tonnes soulevées au total."
+    },
+    "tonnage-100t": {
+      "title": "100 tonnes",
+      "desc": "100 tonnes soulevées au total."
+    },
+    "tonnage-500t": {
+      "title": "500 tonnes",
+      "desc": "500 tonnes soulevées au total."
+    },
+    "elephant-session": {
+      "title": "Séance éléphant",
+      "desc": "6 tonnes en une seule séance, le poids d'un éléphant."
+    },
+    "first-record": {
+      "title": "Premier record",
+      "desc": "Une charge battue sur un exercice."
+    },
+    "records-10": {
+      "title": "Briseur de records",
+      "desc": "10 records battus."
+    },
+    "records-50": {
+      "title": "Machine à records",
+      "desc": "50 records battus."
+    },
+    "strength-trio": {
+      "title": "Trio de force",
+      "desc": "Un record sur la presse pectoraux, la presse à cuisses et le tirage vertical."
+    },
+    "streak-4": {
+      "title": "Un mois sans lâcher",
+      "desc": "4 semaines complètes de suite."
+    },
+    "streak-12": {
+      "title": "Trimestre de feu",
+      "desc": "12 semaines complètes de suite."
+    },
+    "weigh-ins-10": {
+      "title": "Suivi régulier",
+      "desc": "10 pesées enregistrées."
+    },
+    "target-weight": {
+      "title": "Objectif atteint",
+      "desc": "Ton poids visé est atteint."
+    }
+  },
   "calendar": {
     "eyebrow": "Planning",
     "title": "Calendrier",
@@ -264,6 +338,30 @@
     "howTo": "Comment faire",
     "mistakes": "Erreurs fréquentes"
   },
+  "game": {
+    "level": "Niveau {n}",
+    "levelProgress": "Progression du niveau",
+    "xpToNext": "{xp} / {span} XP vers le niveau {next}",
+    "weeksStreak": "semaine de suite | semaines de suite",
+    "thisWeek": "Cette semaine : {done} / {target} séances prévues. Fais-les toutes pour faire grandir la série.",
+    "challenge": "Défi de {month}",
+    "challengeSessions": "{done} / {target} séances",
+    "challengeTonnage": "{done} / {target} tonnes soulevées",
+    "seeBadges": "Mes badges ({n} / {total})",
+    "earnedOn": "Obtenu le {date}",
+    "levelUp": "Niveau {n} atteint !",
+    "part": {
+      "session": "Séance",
+      "tonnage": "Tonnage",
+      "records": "Records",
+      "fullWeek": "Semaine complète"
+    },
+    "newBadges": "Nouveau badge | Nouveaux badges",
+    "bestStreak": "record : {n} sem.",
+    "badges": "Badges",
+    "how": "Chaque séance rapporte 50 XP, plus 5 XP par tonne soulevée (jusqu'à 50), 25 XP par record battu et 100 XP quand tu boucles toutes les séances prévues de la semaine. Une pesée par semaine rapporte 10 XP.",
+    "weekDone": "Semaine bouclée : {done} / {target} séances. La série continue !"
+  },
   "ingredient": {
     "add": "Ajouter un ingrédient",
     "searchLabel": "Rechercher un aliment",
@@ -492,7 +590,8 @@
     "subtitle": "Tes séances, ton tonnage et ton poids, semaine après semaine.",
     "tab": {
       "sessions": "Séances",
-      "weight": "Poids"
+      "weight": "Poids",
+      "trophies": "Trophées"
     },
     "sessions": "Séances",
     "thisMonth": "{n} ce mois-ci",
@@ -810,5 +909,17 @@
     "validateSet": "Valider la série et lancer le repos",
     "abandon": "Abandonner la séance",
     "finish": "Séance terminée"
+  },
+  "wrapped": {
+    "title": "Bilan du mois",
+    "empty": "Aucune séance ce mois-ci pour l'instant.",
+    "sessions": "séance | séances",
+    "lifted": "soulevées",
+    "time": "d'entraînement",
+    "vsPrevious": "{prev} séance le mois d'avant. | {prev} séances le mois d'avant.",
+    "favorite": "Exercice préféré :",
+    "setsCount": "{n} série | {n} séries",
+    "best": "Plus grosse séance :",
+    "badges": "Badge obtenu : | Badges obtenus :"
   }
 }
