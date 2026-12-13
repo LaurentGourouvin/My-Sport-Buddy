@@ -35,6 +35,6 @@ const DURATION_LINES = [
 export function durationHeadline(seconds: number | null | undefined, seed: string): string | null {
   if (!seconds) return null;
   let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + (seed.codePointAt(i) ?? 0)) >>> 0;
   return DURATION_LINES[h % DURATION_LINES.length](formatDuration(seconds));
 }

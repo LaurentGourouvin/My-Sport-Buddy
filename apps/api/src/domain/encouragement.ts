@@ -18,7 +18,7 @@ export function genderize(text: string, sex: 'male' | 'female'): string {
 /** Hash simple et stable d'une chaîne (pour les séances enregistrées avant les messages). */
 export function stableHash(value: string): number {
   let h = 0;
-  for (let i = 0; i < value.length; i++) h = (h * 31 + value.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < value.length; i++) h = (h * 31 + (value.codePointAt(i) ?? 0)) >>> 0;
   return h;
 }
 
