@@ -17,7 +17,7 @@ const month = ref<string | undefined>(undefined);
 const earned = computed(() => game.value?.badges.filter((b) => b.earnedOn).length ?? 0);
 const monthLabel = (m: string) => formatDate(`${m}-01`, { month: 'long', year: 'numeric' });
 /** Mois proposés : ceux qui ont des séances, plus le mois en cours. */
-const options = computed(() => [...new Set([game.value?.challenge.month, ...props.months].filter((m): m is string => !!m))].sort().reverse());
+const options = computed(() => [...new Set([game.value?.challenge.month, ...props.months].filter((m): m is string => !!m))].sort((a, b) => b.localeCompare(a)));
 
 async function loadWrapped(m?: string) {
   wrapped.value = await fetchWrapped(m);

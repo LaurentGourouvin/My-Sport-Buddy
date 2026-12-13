@@ -6,7 +6,10 @@ import { api } from './api';
 import type { Gamification, MonthlyWrapped } from './types';
 
 export const fetchGamification = () => api<Gamification>('/gamification');
-export const fetchWrapped = (month?: string) => api<MonthlyWrapped>(`/gamification/wrapped${month ? `?month=${month}` : ''}`);
+export const fetchWrapped = (month?: string) => {
+  const query = month ? new URLSearchParams({ month }).toString() : '';
+  return api<MonthlyWrapped>(query ? `/gamification/wrapped?${query}` : '/gamification/wrapped');
+};
 
 /** Icône de chaque badge (ids définis par l'API, domain/gamification.ts). */
 export const BADGE_ICONS: Record<string, Component> = {

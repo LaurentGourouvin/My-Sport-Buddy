@@ -19,7 +19,7 @@ const earned = computed(() => props.data.badges.filter((b) => b.earnedOn).length
     <div class="top">
       <div class="lvl">
         <span class="lvl-badge"><Sparkles :size="16" /> {{ t('game.level', { n: data.level }) }}</span>
-        <div class="progress" role="progressbar" :aria-valuenow="data.levelXp" :aria-valuemax="data.levelSpan" :aria-label="t('game.levelProgress')">
+        <div class="progress" :title="t('game.levelProgress')">
           <span :style="{ width: `${percent(data.levelXp, data.levelSpan)}%` }" />
         </div>
         <span class="muted small">{{ t('game.xpToNext', { xp: formatNumber(data.levelXp), span: formatNumber(data.levelSpan), next: data.level + 1 }) }}</span>
