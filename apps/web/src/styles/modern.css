@@ -132,7 +132,7 @@
 }
 
 /* Réglages : les pastilles de couleur portent data-theme (couleurs sombres) ; leur fond reste celui du design clair. */
-:root[data-design='modern'] .themes .choice { --bg: var(--surface-2); --text: #0b0b0c; }
+:root[data-design='modern'] .themes .choice { --bg: #ebebe5; --surface-2: #ebebe5; --text: #0b0b0c; }
 
 /* Onglets : piste grise, onglet actif en noir. */
 :root[data-design='modern'] .tabs { border-color: transparent; border-radius: 999px; background: var(--surface-2); }
