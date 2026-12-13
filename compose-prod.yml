@@ -12,8 +12,10 @@ services:
     networks: [backend, proxy]
     labels:
       - "traefik.enable=true"
-      # Règle plus longue que celle du front : Traefik la fait passer en premier pour /api/*.
+      # /api/* passe avant le front (priorité explicite). Traefik ignore un conteneur « unhealthy » :
+      # si l'API ne démarre pas, /api/* tombe sur le front, qui répond alors 502 (voir nginx.conf).
       - "traefik.http.routers.reprise-api.rule=Host(`${DOMAIN}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.reprise-api.priority=100"
       - "traefik.http.routers.reprise-api.entrypoints=websecure"
       - "traefik.http.routers.reprise-api.tls=true"
       - "traefik.http.routers.reprise-api.tls.certresolver=letsencrypt"

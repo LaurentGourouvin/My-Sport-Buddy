@@ -82,6 +82,14 @@ Idéalement copié hors du VPS. Restaurer : `gunzip -c fichier.sql.gz | docker e
 Son e-mail dans `ALLOWED_EMAILS` (et en utilisateur test Google tant que l'écran de consentement est en mode Test), puis `docker compose -f compose-prod.yml up -d reprise-api`.
 
 ## En cas de souci
+- **« Se connecter avec Google » recharge la page** : `/api` n'arrive pas à l'API. Diagnostic :
+  ```bash
+  curl -si https://reprise.gourouvin.dev/api/health | head -5          # attendu : 200 + {"status":"ok"}
+  curl -si https://reprise.gourouvin.dev/api/auth/google | head -5     # attendu : 302 vers accounts.google.com
+  docker ps --filter name=reprise --format '{{.Names}}\t{{.Status}}'   # reprise-api doit être « healthy »
+  docker logs --tail 80 reprise-api
+  ```
+  Une réponse 502 « API unreachable » ou du HTML au lieu de JSON = l'API est arrêtée ou « unhealthy » (Traefik l'ignore alors) : voir ses logs (souvent identifiants de base, étape 3).
 - `404 page not found` (réponse de Traefik) : conteneurs pas sur le réseau `vps-proxy`, ou `DOMAIN` vide dans `.env` (les règles `Host()` en dépendent).
 - Certificat absent : le DNS ne pointe pas encore vers le VPS ; voir `docker logs traefik`.
 - L'API redémarre en boucle : `docker logs reprise-api` (souvent mot de passe ou nom de base faux, étape 3).
