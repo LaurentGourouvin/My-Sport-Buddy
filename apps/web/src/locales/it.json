@@ -591,7 +591,8 @@
     "tab": {
       "sessions": "Allenamenti",
       "weight": "Peso",
-      "trophies": "Trofei"
+      "trophies": "Trofei",
+      "body": "Corpo"
     },
     "sessions": "Allenamenti",
     "thisMonth": "{n} questo mese",
@@ -921,5 +922,65 @@
     "setsCount": "{n} serie | {n} serie",
     "best": "Seduta più grande:",
     "badges": "Badge ottenuto: | Badge ottenuti:"
+  },
+  "body": {
+    "compareTitle": "Prima / dopo",
+    "compareEmpty": "Aggiungi una foto o delle misure: ogni mese potrai confrontare i tuoi progressi.",
+    "before": "Prima",
+    "after": "Dopo",
+    "change": "Differenza",
+    "measureCol": "Misura",
+    "sameMonth": "Scegli due mesi diversi per vedere i progressi.",
+    "noPhoto": "Nessuna foto",
+    "noMeasureToCompare": "Ancora nessuna misura né pesata in questi mesi.",
+    "weightAvg": "Peso medio",
+    "photoAlt": "Foto {pose} del {date}",
+    "unit": {
+      "cm": "{n} cm",
+      "kg": "{n} kg"
+    },
+    "pose": {
+      "label": "Posa",
+      "front": "Fronte",
+      "side": "Profilo",
+      "back": "Schiena"
+    },
+    "photosTitle": "Foto dei progressi",
+    "privacy": "Le tue foto sono private: salvate sul tuo server, visibili solo quando hai effettuato l'accesso. Vengono ridimensionate e ripulite (posizione GPS, dispositivo) prima dell'invio.",
+    "addPhoto": "Aggiungi la foto {pose}",
+    "uploading": "Invio…",
+    "uploadError": "Invio non riuscito. Prova un'altra foto (JPEG o PNG, max 8 MB).",
+    "photoTip": "Per confrontare: stesso posto, stessa luce, al mattino, stesso abbigliamento, braccia lungo i fianchi. Una serie al mese basta.",
+    "gallery": "Galleria",
+    "confirmDeletePhoto": "Eliminare questa foto? Verrà cancellata dal server.",
+    "measureTitle": "Misure",
+    "measureTip": "Con il metro da sarta, al mattino, muscoli rilassati. Compila solo ciò che misuri; una volta al mese basta.",
+    "howTo": "Dove misurare?",
+    "measure": {
+      "neck": "Collo",
+      "shoulders": "Spalle",
+      "chest": "Petto",
+      "arm": "Braccio",
+      "forearm": "Avambraccio",
+      "waist": "Vita",
+      "hips": "Fianchi",
+      "thigh": "Coscia",
+      "calf": "Polpaccio"
+    },
+    "how": {
+      "neck": "Sotto il pomo d'Adamo, metro orizzontale.",
+      "shoulders": "Giro completo nel punto più largo dei deltoidi, braccia rilassate.",
+      "chest": "All'altezza dei capezzoli, dopo una normale espirazione.",
+      "arm": "Nel punto più largo del bicipite, braccio rilassato lungo il fianco (sempre lo stesso lato).",
+      "forearm": "Nel punto più largo, appena sotto il gomito, mano aperta.",
+      "waist": "All'altezza dell'ombelico, pancia rilassata, dopo un'espirazione.",
+      "hips": "Nel punto più largo dei glutei, piedi uniti.",
+      "thigh": "Nel punto più largo, appena sotto la piega del gluteo, in piedi con la gamba rilassata.",
+      "calf": "Nel punto più largo, in piedi, peso su entrambi i piedi."
+    },
+    "confirmDeleteMeasure": "Eliminare le misure del {date}?",
+    "deleteMeasure": "Eliminare le misure del {date}",
+    "showAll": "Mostra tutto ({n})",
+    "showLess": "Mostra meno"
   }
 }

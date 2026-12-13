@@ -113,3 +113,21 @@ export interface ProgramTemplate {
   id: string; name: string; goal: string; level: string; location: string;
   sessionsPerWeek: number; durationWeeks: number; summary: string; tips: string[]; workouts: Workout[];
 }
+
+/** Suivi du corps (mensurations en cm, photos privées servies par /api/body/photos/:id). */
+export const MEASUREMENT_KEYS = ['neck', 'shoulders', 'chest', 'arm', 'forearm', 'waist', 'hips', 'thigh', 'calf'] as const;
+export type MeasurementKey = (typeof MEASUREMENT_KEYS)[number];
+export type MeasurementValues = Partial<Record<MeasurementKey, number>>;
+export const PHOTO_POSES = ['front', 'side', 'back'] as const;
+export type PhotoPose = (typeof PHOTO_POSES)[number];
+export interface BodyMeasurement { id: string; date: string; values: MeasurementValues }
+export interface ProgressPhoto { id: string; date: string; pose: PhotoPose }
+export interface BodyOverview { measurements: BodyMeasurement[]; photos: ProgressPhoto[]; months: string[] }
+export interface Delta { before: number | null; after: number | null; delta: number | null }
+export interface BodyComparison {
+  from: string;
+  to: string;
+  weight: Delta;
+  measurements: (Delta & { key: MeasurementKey })[];
+  photos: { pose: PhotoPose; before: ProgressPhoto | null; after: ProgressPhoto | null }[];
+}

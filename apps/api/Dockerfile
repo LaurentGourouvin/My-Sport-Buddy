@@ -14,6 +14,9 @@ WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/apps/api/dist ./dist
 COPY --from=build /app/apps/api/package.json ./
+# Photos de progression : volume monté ici (le dossier appartient à « node », le volume en hérite à sa création).
+ENV PHOTOS_DIR=/data/photos
+RUN mkdir -p /data/photos && chown node:node /data/photos && chmod 700 /data/photos
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:3000/api/health || exit 1

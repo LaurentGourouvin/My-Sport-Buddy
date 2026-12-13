@@ -19,6 +19,8 @@ services:
     env_file: .env
     environment:
       DB_HOST: db
+    volumes:
+      - photos:/data/photos
     depends_on:
       db: { condition: service_healthy }
 
@@ -38,5 +40,6 @@ services:
     depends_on: [api, web]
 
 volumes:
+  photos:
   db-data:
   caddy-data:
