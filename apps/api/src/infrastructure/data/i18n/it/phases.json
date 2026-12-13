@@ -1,0 +1,41 @@
+{
+ "phase-0-reprise": {
+  "name": "Fase 0 — Ripresa",
+  "summary": "Full body 3 volte/settimana (es. lunedì/mercoledì/venerdì). Imparare le macchine e la tecnica, preparare tendini e articolazioni.",
+  "progression": "Tieni 3 ripetizioni in riserva (RIR 3). Quando raggiungi il massimo della forbice in tutte le serie, aggiungi il carico più piccolo possibile.",
+  "workouts": [{ "name": "Full body A" }, { "name": "Full body B" }]
+ },
+ "phase-1-hypertrophie-a": {
+  "name": "Fase 1 — Ipertrofia (Upper/Lower)",
+  "summary": "Upper/Lower 4 volte/settimana (Sopra, Sotto, riposo, Sopra, Sotto). Da 10 a 14 serie per muscolo a settimana.",
+  "progression": "Doppia progressione in 8-12 ripetizioni, RIR 1-2. Aggiungi 1 serie per esercizio principale ogni 3-4 settimane. Scarico alla settimana 7.",
+  "workouts": [
+   { "name": "Parte superiore 1" },
+   { "name": "Parte inferiore 1" },
+   { "name": "Parte superiore 2", "exercises": [{}, {}, {}, { "note": "Presa stretta o neutra" }] },
+   { "name": "Parte inferiore 2" }
+  ]
+ },
+ "phase-2-hypertrophie-b": {
+  "name": "Fase 2 — Ipertrofia (PPL + Upper)",
+  "summary": "Push / Pull / Gambe / Parte superiore. Più volume (12-18 serie/muscolo/sett.), più pesi liberi.",
+  "progression": "6-10 ripetizioni sui grandi esercizi, 10-15 sull'isolamento. RIR 0-2. Scarico ogni 6 settimane.",
+  "workouts": [{ "name": "Push (petto, spalle, tricipiti)" }, { "name": "Pull (schiena, bicipiti)" }, { "name": "Gambe" }, { "name": "Parte superiore" }]
+ },
+ "phase-3-hypertrophie-cardio": {
+  "name": "Fase 3 — Ipertrofia + cardio",
+  "summary": "Stessa divisione della fase 2, più 2 sedute di cardio in zona 2 da 25-30 min (dopo i pesi o in un giorno libero).",
+  "progression": "Mantieni carichi e volume. Il cardio sale da 20 a 30 min.",
+  "workouts": [{ "name": "Cardio zona 2", "exercises": [{ "note": "Devi riuscire a parlare" }] }]
+ },
+ "phase-4-endurance": {
+  "name": "Fase 4 — Resistenza",
+  "summary": "3 sedute di pesi full body (mantenere il muscolo) + 3 sedute di cardio: 2 in zona 2, 1 a intervalli.",
+  "progression": "Pesi: 2-3 serie per esercizio, RIR 2. Cardio: +5 min/settimana in zona 2, intervalli da 6 a 10 ripetute.",
+  "workouts": [
+   { "name": "Full body mantenimento" },
+   { "name": "Zona 2", "exercises": [{ "note": "Alterna vogatore e camminata in salita come preferisci" }] },
+   { "name": "Intervalli" }
+  ]
+ }
+}

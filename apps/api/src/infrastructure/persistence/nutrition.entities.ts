@@ -13,6 +13,9 @@ export class IngredientEntity {
   /** Nom normalisé (minuscules, sans accents) pour la recherche. */
   @Column() searchName!: string;
   @Column() category!: string;
+  /** Nom et famille en anglais (Ciqual) ; null pour un ingrédient perso. */
+  @Column({ type: 'varchar', nullable: true }) nameEn!: string | null;
+  @Column({ type: 'varchar', nullable: true }) categoryEn!: string | null;
   @Column({ type: 'real' }) kcal!: number;
   @Column({ type: 'real' }) protein!: number;
   @Column({ type: 'real' }) carbs!: number;

@@ -1,9 +1,11 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { CatalogService } from '../application/catalog.service';
 import { ProfileService } from '../application/profile.service';
+import { Locale } from '../domain/locale';
 import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
+import { Lang } from './locale.decorator';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -11,13 +13,18 @@ export class CatalogController {
   constructor(private readonly catalog: CatalogService, private readonly profiles: ProfileService) {}
 
   @Get('exercises')
-  list(@Query('muscle') muscle?: string, @Query('category') category?: string, @Query('discipline') discipline?: string) {
-    return this.catalog.listExercises({ muscle, category, discipline });
+  list(
+    @Lang() locale: Locale,
+    @Query('muscle') muscle?: string,
+    @Query('category') category?: string,
+    @Query('discipline') discipline?: string,
+  ) {
+    return this.catalog.listExercises(locale, { muscle, category, discipline });
   }
 
   @Get('exercises/:id')
-  get(@Param('id') id: string) {
-    return this.catalog.getExercise(id);
+  get(@Lang() locale: Locale, @Param('id') id: string) {
+    return this.catalog.getExercise(locale, id);
   }
 
   @Get('muscles')
@@ -26,17 +33,17 @@ export class CatalogController {
   }
 
   @Get('programs')
-  programs() {
-    return this.catalog.listPhases();
+  programs(@Lang() locale: Locale) {
+    return this.catalog.listPhases(locale);
   }
 
   @Get('program-templates')
-  templates() {
-    return this.catalog.listTemplates();
+  templates(@Lang() locale: Locale) {
+    return this.catalog.listTemplates(locale);
   }
 
   @Get('programs/current')
-  current(@CurrentUser() user: AuthUser) {
-    return this.profiles.currentPhase(user.email);
+  current(@CurrentUser() user: AuthUser, @Lang() locale: Locale) {
+    return this.profiles.currentPhase(user.email, locale);
   }
 }

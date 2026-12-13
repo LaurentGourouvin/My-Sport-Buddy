@@ -1,3 +1,5 @@
+import { Locale } from './locale';
+
 /** Valeurs nutritionnelles. Pour un ingrédient : pour 100 g. */
 export interface Macros {
   kcal: number;
@@ -19,6 +21,21 @@ export interface Ingredient {
   /** Propriétaire d'un ingrédient perso ; null pour la base partagée. */
   userEmail: string | null;
   per100g: Macros;
+  /** Nom et famille en anglais (table Ciqual anglaise) ; absent pour un ingrédient perso. */
+  english?: { name: string; category: string } | null;
+}
+
+/** Famille des ingrédients créés par l'utilisateur, dans chaque langue. */
+export const CUSTOM_CATEGORY: Record<Locale, string> = { fr: 'Mes ingrédients', en: 'My ingredients', it: 'I miei ingredienti' };
+
+/**
+ * Ingrédient tel qu'affiché dans une langue. L'italien reprend l'anglais : Ciqual n'existe qu'en français et en anglais.
+ * Un ingrédient perso garde le nom saisi par l'utilisateur.
+ */
+export function localizeIngredient({ english, ...ingredient }: Ingredient, locale: Locale): Ingredient {
+  if (ingredient.source === 'custom') return { ...ingredient, category: CUSTOM_CATEGORY[locale] };
+  if (locale === 'fr' || !english) return ingredient;
+  return { ...ingredient, name: english.name, category: english.category };
 }
 
 export const RECIPE_CATEGORIES = ['petit-dejeuner', 'repas', 'collation', 'shaker', 'dessert'] as const;

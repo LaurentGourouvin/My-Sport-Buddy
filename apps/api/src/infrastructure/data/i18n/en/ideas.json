@@ -1,0 +1,9 @@
+{
+ "porridge-banane-cacahuete": { "name": "Banana & peanut porridge", "instructions": "Heat the milk with the oats over medium heat for 4-5 min, stirring.\nOff the heat, add the sliced banana and the peanut butter." },
+ "shake-maison-masse": { "name": "Homemade mass-gain shake", "instructions": "Blend everything for 30 seconds. Add a little water or milk if it's too thick." },
+ "bowl-poulet-riz-brocoli": { "name": "Chicken, rice & broccoli bowl", "instructions": "Cook the rice.\nDice the chicken and sear it for 6-8 min in olive oil.\nSteam the broccoli for 6 min.\nSplit into 2 boxes: one meal now, one for tomorrow." },
+ "omelette-jambon-fromage": { "name": "Ham & cheese omelette with wholemeal bread", "instructions": "Beat the eggs, add the ham cut in strips and the cheese.\nCook for 3-4 min in a pan. Serve with the bread." },
+ "pates-bolognaise": { "name": "Homemade pasta bolognese", "instructions": "Fry the sliced onion in the oil, then the minced meat.\nAdd the tomato sauce and simmer for 15 min.\nCook the pasta, mix, sprinkle with parmesan." },
+ "saumon-patate-douce": { "name": "Salmon, sweet potato & green beans", "instructions": "Roast the diced sweet potato for 25 min at 200 °C.\nAdd the salmon for the last 12 minutes.\nSteam the green beans for 8 min." },
+ "fromage-blanc-myrtilles": { "name": "Quark, blueberries & almonds", "instructions": "Mix the quark and the honey, add the blueberries and the crushed almonds." }
+}

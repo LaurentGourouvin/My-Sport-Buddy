@@ -150,7 +150,7 @@ test('genderize picks the right form', async () => {
 
 test('personalize fills goal, first name and gender', async () => {
   const { personalize } = await import('./encouragement');
-  const ctx = { sex: 'female' as const, targetWeightKg: 82.5, firstName: 'Laurent' };
+  const ctx = { locale: 'fr' as const, sex: 'female' as const, targetWeightKg: 82.5, firstName: 'Laurent' };
   assert.equal(personalize('Bravo {prenom}, tu es {prêt|prête} pour tes {objectif} kg.', ctx), 'Bravo Laurent, tu es prête pour tes 82,5 kg.');
   assert.equal(personalize('Bravo {prenom}, continue.', { ...ctx, firstName: ' ' }), 'Bravo, continue.');
 });
@@ -173,4 +173,40 @@ test('pickEncouragementId avoids recent messages', async () => {
   assert.equal(pickEncouragementId([1, 2, 3], [1, 2], () => 0), 3);
   assert.equal(pickEncouragementId([1, 2], [1, 2], () => 0.99), 2);
   assert.equal(pickEncouragementId([], []), null);
+});
+
+test('parseLocale picks the best supported language', async () => {
+  const { parseLocale } = await import('./locale');
+  assert.equal(parseLocale('en-US,en;q=0.9,fr;q=0.8'), 'en');
+  assert.equal(parseLocale('de-DE,de;q=0.9,it;q=0.5'), 'it');
+  assert.equal(parseLocale('fr;q=0.3, it;q=0.8'), 'it');
+  assert.equal(parseLocale(undefined), 'fr');
+  assert.equal(parseLocale('es'), 'fr');
+});
+
+test('applyOverlay replaces texts and keeps everything else', async () => {
+  const { applyOverlay } = await import('./locale');
+  const base = { id: 'a', name: 'Jambes', sets: 3, tips: ['un', 'deux'], workouts: [{ name: 'A', note: 'x' }, { name: 'B' }] };
+  const out = applyOverlay(base, { id: 'hack', name: 'Legs', sets: 'x', tips: ['one'], workouts: [{}, { name: 'B2' }], extra: 1 });
+  assert.deepEqual(out, { id: 'hack', name: 'Legs', sets: 3, tips: ['un', 'deux'], workouts: [{ name: 'A', note: 'x' }, { name: 'B2' }] });
+  assert.equal(applyOverlay(base, undefined), base);
+});
+
+test('localizeIngredient uses English names for en and it, custom category per language', async () => {
+  const { localizeIngredient } = await import('./recipe');
+  const per100g = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
+  const ciqual = { id: '1', name: 'Poulet', category: 'Viandes', source: 'ciqual' as const, ciqualCode: 1, userEmail: null, per100g, english: { name: 'Chicken', category: 'Meat' } };
+  assert.equal(localizeIngredient(ciqual, 'fr').name, 'Poulet');
+  assert.equal(localizeIngredient(ciqual, 'it').name, 'Chicken');
+  assert.equal('english' in localizeIngredient(ciqual, 'en'), false);
+  const custom = { ...ciqual, source: 'custom' as const, name: 'Mon shake', english: null };
+  assert.deepEqual([localizeIngredient(custom, 'en').name, localizeIngredient(custom, 'en').category], ['Mon shake', 'My ingredients']);
+});
+
+test('messageText falls back to French', async () => {
+  const { messageText } = await import('./encouragement');
+  const m = { id: 1, category: 'effort', text: 'Bravo', translations: { en: 'Well done' } };
+  assert.equal(messageText(m, 'en'), 'Well done');
+  assert.equal(messageText(m, 'it'), 'Bravo');
+  assert.equal(messageText(m, 'fr'), 'Bravo');
 });

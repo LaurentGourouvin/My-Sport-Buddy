@@ -77,7 +77,8 @@ export class TypeOrmEncouragementRepository implements EncouragementRepository {
     this.cached ??= await this.repo.find({ select: { id: true, category: true }, order: { id: 'ASC' } });
     return this.cached;
   }
-  findOne(id: number): Promise<Encouragement | null> {
-    return this.repo.findOne({ where: { id } });
+  async findOne(id: number): Promise<Encouragement | null> {
+    const e = await this.repo.findOne({ where: { id } });
+    return e && { id: e.id, category: e.category, text: e.text, translations: { en: e.textEn ?? undefined, it: e.textIt ?? undefined } };
   }
 }

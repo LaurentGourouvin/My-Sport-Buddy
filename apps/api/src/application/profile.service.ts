@@ -1,8 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
+import { Locale } from '../domain/locale';
 import { currentPhase, Phase } from '../domain/program';
 import { sanitizeDayPlan, sanitizeWeekPlan, USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
-import { PHASES } from '../infrastructure/data/programs.data';
+import { contentFor } from '../infrastructure/data/content';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -45,8 +46,8 @@ export class ProfileService {
     return this.profiles.save(next);
   }
 
-  async currentPhase(email: string): Promise<Phase> {
+  async currentPhase(email: string, locale: Locale): Promise<Phase> {
     const profile = await this.get(email);
-    return currentPhase(PHASES, new Date(profile.programStartDate));
+    return currentPhase(contentFor(locale).phases, new Date(profile.programStartDate));
   }
 }
