@@ -3,6 +3,7 @@ import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/cu
 import { Locale } from '../domain/locale';
 import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
 import { currentPhase, Phase } from '../domain/program';
+import { sanitizeIncrements } from '../domain/progression';
 import { sanitizeDayPlan, sanitizeWeekPlan, USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
 import { contentFor } from '../infrastructure/data/content';
 
@@ -37,6 +38,7 @@ export class ProfileService {
       ...profile,
       weekPlan: profile?.weekPlan ?? {},
       dayPlan: profile?.dayPlan ?? {},
+      loadIncrements: profile?.loadIncrements ?? {},
     };
   }
 
@@ -48,6 +50,7 @@ export class ProfileService {
     if (patch.timeZone && !isValidTimeZone(patch.timeZone)) next.timeZone = current.timeZone;
     if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
     if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
+    if (patch.loadIncrements) next.loadIncrements = sanitizeIncrements(patch.loadIncrements);
     // Première activation d'un programme perso : on note la date de départ (pour le rappel de fin de programme).
     if (next.activeCustomProgramId && next.activeCustomProgramId !== current.activeCustomProgramId) {
       const program = await this.programs.findOne(email, next.activeCustomProgramId);

@@ -68,14 +68,6 @@ export function weeklyAverages(entries: WeightEntry[]): { weekStart: string; avg
   }));
 }
 
-/** Double progression : si toutes les séries atteignent le haut de la fourchette, augmenter la charge. */
-export function suggestNextWeight(lastSets: SetLog[], repRange: [number, number], incrementKg = 2.5): number | null {
-  if (lastSets.length === 0) return null;
-  const current = Math.max(...lastSets.map((s) => s.weightKg));
-  const allTop = lastSets.every((s) => s.reps >= repRange[1]);
-  return allTop ? current + incrementKg : current;
-}
-
 /** Objets de référence pour rendre le tonnage parlant (masses approximatives). */
 export const VOLUME_REFERENCES = [
   { id: 'elephant', label: 'éléphant', plural: 'éléphants', kg: 6000 },

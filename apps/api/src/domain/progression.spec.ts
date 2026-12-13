@@ -1,0 +1,86 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { lastLogWith, nextTarget, parseRepRange, ProgressionInput, sanitizeIncrements, workoutTargets } from './progression';
+import { WorkoutLog } from './progress';
+
+const sets = (...pairs: [number, number][]) => pairs.map(([weightKg, reps], setIndex) => ({ exerciseId: 'press', setIndex, weightKg, reps }));
+const input = (over: Partial<ProgressionInput> = {}): ProgressionInput => ({
+  exerciseId: 'press', repRange: [8, 12], setCount: 3, incrementKg: 2.5,
+  last: { date: '2026-12-10', sets: sets([40, 12], [40, 12], [40, 12]), rating: 4, nextTime: null }, ...over,
+});
+const withLast = (s: ReturnType<typeof sets>, extra: Partial<NonNullable<ProgressionInput['last']>> = {}) =>
+  input({ last: { date: '2026-12-10', sets: s, rating: 4, nextTime: null, ...extra } });
+
+test('rep range parsing', () => {
+  assert.deepEqual(parseRepRange('8-12'), [8, 12]);
+  assert.deepEqual(parseRepRange(' 10 '), [10, 10]);
+  assert.equal(parseRepRange('30 s'), null);
+  assert.equal(parseRepRange('12-8'), null);
+});
+
+test('first time: no load, bottom of the range', () => {
+  const t = nextTarget(input({ last: null }));
+  assert.equal(t.action, 'start');
+  assert.deepEqual(t.sets, [{ weightKg: null, reps: 8 }, { weightKg: null, reps: 8 }, { weightKg: null, reps: 8 }]);
+});
+
+test('all sets at the top: add one increment, back to the bottom of the range', () => {
+  const t = nextTarget(input());
+  assert.equal(t.action, 'increase');
+  assert.equal(t.reason, 'allTop');
+  assert.deepEqual(t.sets.map((s) => [s.weightKg, s.reps]), [[42.5, 8], [42.5, 8], [42.5, 8]]);
+});
+
+test('below the top: same load, one more rep per set (capped)', () => {
+  const t = nextTarget(withLast(sets([40, 12], [40, 10], [37.5, 7])));
+  assert.equal(t.action, 'reps');
+  assert.deepEqual(t.sets.map((s) => [s.weightKg, s.reps]), [[40, 12], [40, 11], [37.5, 8]]);
+});
+
+test('missing sets last time count as not done, extra sets copy the last one', () => {
+  const t = nextTarget(withLast(sets([40, 12], [40, 12])));
+  assert.equal(t.action, 'reps');
+  assert.equal(t.sets.length, 3);
+  assert.deepEqual(t.sets[2], { weightKg: 40, reps: 12 });
+});
+
+test('hard session: hold, even when all sets hit the top', () => {
+  const t = nextTarget(withLast(sets([40, 12], [40, 12], [40, 12]), { rating: 2 }));
+  assert.equal(t.action, 'hold');
+  assert.equal(t.reason, 'hard');
+  assert.deepEqual(t.sets.map((s) => s.weightKg), [40, 40, 40]);
+});
+
+test('explicit choice wins: lighter = -10 % rounded down to the increment', () => {
+  const t = nextTarget(withLast(sets([42.5, 9], [42.5, 8], [42.5, 7]), { nextTime: 'alléger' }));
+  assert.equal(t.action, 'deload');
+  assert.deepEqual(t.sets.map((s) => [s.weightKg, s.reps]), [[37.5, 8], [37.5, 8], [37.5, 8]]);
+  assert.equal(nextTarget(withLast(sets([40, 9], [40, 9], [40, 9]), { nextTime: 'augmenter la charge' })).action, 'increase');
+  assert.equal(nextTarget(withLast(sets([40, 12], [40, 12], [40, 12]), { nextTime: 'garder pareil' })).action, 'hold');
+});
+
+test('machine increment and bodyweight', () => {
+  assert.deepEqual(nextTarget(input({ incrementKg: 5 })).sets[0], { weightKg: 45, reps: 8 });
+  const bw = nextTarget({ ...withLast(sets([0, 12], [0, 12], [0, 12])), incrementKg: 0 });
+  assert.equal(bw.action, 'reps');
+  assert.equal(bw.reason, 'beyondRange');
+  assert.deepEqual(bw.sets[0], { weightKg: 0, reps: 13 });
+});
+
+test('workout targets use the latest log with the exercise, null for timed work', () => {
+  const logs: WorkoutLog[] = [
+    { userEmail: 'a', date: '2026-12-12', workoutId: 'base/b', sets: [{ exerciseId: 'row', setIndex: 0, reps: 10, weightKg: 50 }] },
+    { userEmail: 'a', date: '2026-12-10', workoutId: 'base/a', sets: sets([40, 12], [40, 12], [40, 12]) },
+  ];
+  assert.equal(lastLogWith(logs, 'press')?.date, '2026-12-10');
+  const targets = workoutTargets(
+    { id: 'a', name: 'A', exercises: [{ exerciseId: 'press', sets: 3, reps: '8-12', restSeconds: 90 }, { exerciseId: 'plank', sets: 2, reps: '30 s', restSeconds: 30 }] },
+    logs, () => 2.5,
+  );
+  assert.equal(targets[0]?.sets[0].weightKg, 42.5);
+  assert.equal(targets[1], null);
+});
+
+test('increments are sanitized', () => {
+  assert.deepEqual(sanitizeIncrements({ press: 5, row: 3, 'bad id!': 2.5, curl: '2' }), { press: 5 });
+});

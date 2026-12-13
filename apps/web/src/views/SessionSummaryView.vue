@@ -75,6 +75,7 @@ async function done() {
       <div class="row wrap next">
         <button v-for="n in NEXT_TIMES" :key="n" class="chip" :class="{ on: nextTime === n }" @click="nextTime = nextTime === n ? null : n">{{ enumLabel('nextTime', n) }}</button>
       </div>
+      <p class="small muted">{{ t('summary.nextTimeHint') }}</p>
       </fieldset>
       <label for="comment">{{ t('summary.comment') }}</label>
       <textarea id="comment" v-model="comment" maxlength="1000" :placeholder="t('summary.commentPlaceholder')" />

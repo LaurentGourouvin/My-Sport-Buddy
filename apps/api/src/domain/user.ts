@@ -45,6 +45,8 @@ export interface UserProfile {
   timeZone: string;
   /** Dernier jour (local) où le rappel a été traité : un seul rappel par jour. Géré par le serveur. */
   lastReminderOn: string | null;
+  /** Palier de charge choisi par exercice (kg), sinon celui du matériel (voir domain/progression). */
+  loadIncrements: Record<string, number>;
 }
 
 /** Prénom utilisé dans les messages : celui du profil, sinon le premier mot du nom Google. */

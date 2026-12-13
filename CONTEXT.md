@@ -50,7 +50,7 @@ Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
 - **Chrono d'effort** : les exercices dont les reps sont une durée (« 30 s », « 20 min ») ont un bouton qui lance un compte à rebours ; à la fin, la série est validée et le repos démarre.
 - **Chrono de repos** : se lance quand on valide une série, avec le temps de repos défini dans le programme (+/-15 s, pause, vibration et bip à la fin).
 - **Schéma du corps** : chaque exercice montre les muscles principaux (couleur pleine) et secondaires (atténués), face et dos.
-- **Suivi des charges** : on affiche la dernière performance et on suggère +2,5 kg quand toutes les séries atteignent le haut de la fourchette.
+- **Surcharge progressive guidée** (double progression, `domain/progression.ts`, `GET /api/workouts/targets?workout=`) : charge et reps se saisissent pendant la séance ; pour la suivante, chaque série reçoit un objectif (placeholder ; valider une série vide = objectif réalisé). Toutes les séries au haut de la fourchette → +1 palier et retour au bas ; sinon même charge, +1 rep par série ; ressenti 1-2 → on garde ; « la prochaine fois » (alléger −10 %, garder, plus lourd, plus de reps) passe avant la règle. Palier par défaut selon le matériel (2,5 kg poids libre/poulie, 5 kg machine, 0 au poids du corps), réglable par exercice (`loadIncrements` du profil).
 
 ## Nutrition (principes)
 - Surplus calorique modéré : **maintenance + 300 à 400 kcal**.
