@@ -1,0 +1,70 @@
+# AGENTS.md — Règles pour les agents IA (Claude Code, modèles locaux, Junie, Continue…)
+
+Ce fichier est la **source de vérité** pour tout agent qui travaille sur ce dépôt. `CLAUDE.md` l'importe.
+Lire aussi `CONTEXT.md` (métier) et `SKILLS.md` (recettes pas à pas).
+
+## Langue
+- Code, noms de variables, commits : **anglais**.
+- Textes affichés à l'utilisateur, docs, contenu des exercices : **français**.
+
+## Stack
+| Couche | Techno |
+|---|---|
+| Front | Vue 3 (Composition API, `<script setup lang="ts">`), Vite, Vue Router, Pinia |
+| Back | NestJS, TypeORM, PostgreSQL |
+| Auth | Google OAuth 2.0 (passport-google-oauth20) + JWT en cookie httpOnly, liste blanche d'e-mails |
+| Infra | Docker, docker compose, Caddy (HTTPS), serveur OVH |
+| Monorepo | npm workspaces : `apps/api`, `apps/web` |
+
+## Arborescence
+```
+apps/
+  api/src/
+    presentation/    # Controllers HTTP, DTOs, guards. AUCUNE logique métier.
+    application/     # Services / cas d'usage. Orchestration.
+    domain/          # Types, règles pures (calculs nutrition, progression). Zéro dépendance Nest/TypeORM.
+    infrastructure/  # TypeORM (entities, repositories), stratégie Google, config, données statiques.
+  web/src/
+    views/           # Pages (une par route)
+    components/      # Composants réutilisables, sans appel HTTP direct
+    stores/          # Pinia : état + appels via services/
+    services/        # Client HTTP (api.ts) et appels par domaine
+    styles/          # Thèmes (variables CSS) et base
+deploy/              # Caddyfile, scripts de déploiement
+docs/                # Documentation complémentaire
+```
+
+## Architecture en couches (règle de dépendance)
+`presentation → application → domain ← infrastructure`
+- Le **domaine** ne dépend de rien (pas d'import `@nestjs/*`, `typeorm`).
+- Les **controllers** appellent uniquement des services de la couche `application`.
+- Les services dépendent d'**interfaces** de repository définies dans `domain`, implémentées dans `infrastructure`.
+- Un module Nest par fonctionnalité (`exercises`, `programs`, `nutrition`, `progress`, `auth`) qui câble les couches.
+
+## Commandes
+```bash
+npm install                 # à la racine
+npm run dev                 # api (3000) + web (5173) en parallèle
+npm run build               # build des deux apps
+npm run lint                # lint
+npm test                    # tests unitaires (api : domaine en priorité)
+docker compose up -d --build
+```
+
+## Conventions
+- TypeScript strict partout. Pas de `any` sauf justification en commentaire.
+- DTOs validés avec `class-validator`. Toujours `whitelist: true`.
+- Front : mobile-first ; tester à 360 px de large. Pas de couleur en dur : utiliser les variables CSS (`var(--accent)`…).
+- Pas de nouvelle dépendance sans raison claire ; préférer la plateforme.
+- Contenu sportif/nutrition : prudent, sourcé, jamais de conseil médical. **Jamais d'ID de vidéo YouTube inventé.**
+
+## Sécurité
+- Ne jamais committer `.env`. Les secrets passent par variables d'environnement (`.env.example` documente la liste).
+- Toute route API est protégée par `JwtAuthGuard` sauf `/api/auth/*` et `/api/health`.
+- Les inscriptions restent **fermées** : ne pas ajouter de route de création de compte.
+
+## Avant de dire « terminé »
+1. `npm run build` passe.
+2. `npm test` passe.
+3. Si l'UI a changé : vérifier en 360 px et en desktop.
+4. Mettre à jour `CONTEXT.md` / `SKILLS.md` si une règle métier ou une recette change.

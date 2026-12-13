@@ -1,0 +1,34 @@
+// Miroir des types du domaine de l'API (apps/api/src/domain).
+export interface AuthUser { email: string; name: string; picture?: string }
+
+export interface ExerciseVideo { channel: string; title: string; searchUrl: string; youtubeId?: string }
+export interface Exercise {
+  id: string; name: string; category: string; equipment: string;
+  primaryMuscles: string[]; secondaryMuscles: string[];
+  instructions: string[]; commonMistakes: string[]; video: ExerciseVideo;
+}
+
+export interface ProgramExercise { exerciseId: string; sets: number; reps: string; restSeconds: number; rir?: number; note?: string }
+export interface Workout { id: string; name: string; exercises: ProgramExercise[] }
+export interface Phase {
+  id: string; name: string; goal: string; startMonth: number; endMonth: number;
+  sessionsPerWeek: number; summary: string; progression: string; workouts: Workout[];
+}
+
+export interface UserProfile {
+  email: string; heightCm: number | null; birthYear: number | null; sex: 'male' | 'female';
+  programStartDate: string; targetWeightKg: number;
+}
+export interface WeightEntry { id?: string; date: string; weightKg: number }
+export interface WeightHistory { entries: WeightEntry[]; weekly: { weekStart: string; avgKg: number }[] }
+
+export interface NutritionTargets {
+  bmr: number; maintenanceKcal: number; targetKcal: number;
+  proteinG: number; fatG: number; carbsG: number; weeklyGainKg: [number, number];
+}
+export interface NutritionAdvice {
+  disclaimer: string;
+  sections: { id: string; title: string; items: string[] }[];
+  sampleDay: { moment: string; example: string; proteinG: number }[];
+}
+export interface SetLog { exerciseId: string; setIndex: number; reps: number; weightKg: number }

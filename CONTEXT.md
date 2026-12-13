@@ -1,0 +1,55 @@
+# CONTEXT — Application de reprise du sport
+
+> Contexte métier du projet. À lire avant toute modification. Les décisions techniques sont dans `AGENTS.md`.
+
+## Pourquoi cette application
+Laurent reprend le sport pendant **1 an** (salle **Keepcool**, https://www.keepcool.fr/) pour une meilleure hygiène de vie et un meilleur physique.
+L'application est son **coach de poche** : quoi faire à la salle, sur quelle machine, comment, et quoi manger.
+
+## Utilisateur
+- Un seul utilisateur principal (Laurent), éventuellement quelques proches.
+- **Inscriptions fermées** : connexion Google uniquement, et seuls les e-mails de la liste blanche (`ALLOWED_EMAILS`) peuvent entrer.
+- Usage principal : **sur téléphone, à la salle**. L'interface doit être 100 % responsive, lisible d'une main, mobile-first.
+
+## Point de départ et objectif
+| | Valeur |
+|---|---|
+| Poids mesuré au départ (13/12/2026) | 73,5 kg (habillé / après repas) |
+| Poids « réel » estimé | ~71 kg |
+| Objectif à 12 mois | 80 à 85 kg |
+| Priorité phase 1 | **Hypertrophie** (prise de masse musculaire) |
+| Priorité phase 2 | **Endurance** (cardio, capacité de travail) |
+
+**Réalisme** : +9 à +14 kg en un an, c'est ambitieux. Un débutant peut gagner environ 0,5 à 1 kg de muscle par mois la 1re année ; le reste sera un peu de gras, ce qui est normal en prise de masse. L'application vise une prise de **+0,25 à +0,5 % du poids de corps par semaine** (≈ 0,7 à 1,5 kg/mois) et ajuste les calories selon la courbe réelle.
+
+## Périodisation sur 12 mois
+| Phase | Mois | Objectif | Séances/sem. |
+|---|---|---|---|
+| 0. Reprise | 1 | Apprendre les machines, technique, tendons | 3 × full body |
+| 1. Hypertrophie A | 2–4 | Volume progressif, 8–12 reps | 3–4 (Upper/Lower) |
+| 2. Hypertrophie B | 5–8 | Plus de volume, intro poids libres | 4 (Push/Pull/Legs/Upper) |
+| 3. Hypertrophie + cardio | 9–10 | Maintien muscle, 2 cardio courts | 4 + 2 cardio |
+| 4. Endurance | 11–12 | Capacité cardio, circuits, garder le muscle | 3 muscu + 3 cardio |
+
+Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
+
+## Nutrition (principes)
+- Surplus calorique modéré : **maintenance + 300 à 400 kcal**.
+- Protéines : **1,6 à 2,2 g/kg/jour** (≈ 120–160 g pour Laurent), réparties en 4 prises.
+- Lipides : ~0,8–1 g/kg. Glucides : le reste.
+- Whey : pratique, pas obligatoire. Créatine monohydrate 3–5 g/j : le complément le mieux étudié.
+- Ajustement : si la moyenne hebdo du poids ne bouge pas pendant 2 semaines → +150 kcal.
+- L'application **ne remplace pas un médecin ou un diététicien**. Afficher cet avertissement.
+
+## Contenu des exercices
+Chaque exercice contient : machine/matériel (typique d'une salle Keepcool), muscles principaux et secondaires, consignes pas à pas, erreurs fréquentes, et **une vidéo réelle (non générée par IA)** issue d'une chaîne reconnue.
+Règle : **ne jamais inventer d'identifiant de vidéo YouTube**. Si l'ID exact n'a pas été vérifié, on stocke une recherche YouTube ciblée sur la chaîne (`video.searchUrl`) et on laisse `video.youtubeId` vide.
+
+## Identité visuelle
+Fond sombre. 4 thèmes au choix : noir/cyan (défaut), noir/orange, noir/violet, bleu/violet.
+
+## Hébergement
+Serveur personnel **OVH**, déploiement par **images Docker** (`docker compose`), HTTPS automatique via Caddy.
+
+## Hors périmètre (pour l'instant)
+Inscription publique, paiement, réseau social, génération de programmes par IA.
