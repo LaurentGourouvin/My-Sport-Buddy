@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
+import { buildPlan } from '../services/schedule';
 import type { Workout } from '../services/types';
 
 /** Programme actif (perso si choisi, sinon phase en cours du programme 12 mois) et prochaine séance. */
@@ -49,3 +50,20 @@ export const estimateMinutes = (w: Workout) =>
       }, 0) / 60,
     ),
   );
+
+/** Planning à partir d'une date (par défaut : aujourd'hui) pour le programme actif. */
+export function usePlan(from: () => Date, days: () => number) {
+  const training = useTrainingStore();
+  const programs = useProgramsStore();
+  const { active } = useActiveProgram();
+  return computed(() =>
+    buildPlan({
+      from: from(),
+      days: days(),
+      trainingDays: training.profile?.trainingDays ?? [0, 2, 4],
+      programId: active.value?.programId ?? null,
+      workouts: active.value?.workouts ?? [],
+      logs: programs.logs,
+    }),
+  );
+}

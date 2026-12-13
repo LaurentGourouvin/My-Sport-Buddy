@@ -50,6 +50,7 @@
 
 :root {
   --radius: 18px;
+  --work: #f97316; /* chrono d'effort, distinct du repos */
   --radius-sm: 12px;
   --font-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

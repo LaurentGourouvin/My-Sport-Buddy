@@ -1,8 +1,10 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
+export type TimerMode = 'rest' | 'work';
+
 /**
- * Chrono de repos. Basé sur un horodatage de fin (et pas sur un compteur) pour rester juste
+ * Chrono de repos ou d'effort (gainage, cardio…). Basé sur un horodatage de fin (et pas sur un compteur) pour rester juste
  * même si l'écran du téléphone se met en veille.
  */
 export const useTimerStore = defineStore('timer', () => {
@@ -12,7 +14,10 @@ export const useTimerStore = defineStore('timer', () => {
   const label = ref('');
   const now = ref(Date.now());
   const finished = ref(false);
+  const mode = ref<TimerMode>('rest');
   let interval: number | undefined;
+  /** Appelé à la fin du chrono (ex. : valider la série puis lancer le repos). */
+  let onDone: (() => void) | null = null;
 
   const remaining = computed(() => {
     if (pausedRemaining.value !== null) return pausedRemaining.value;
@@ -30,6 +35,9 @@ export const useTimerStore = defineStore('timer', () => {
       finished.value = true;
       notify();
       stopTicking();
+      const cb = onDone;
+      onDone = null;
+      cb?.();
     }
   }
   function startTicking() {
@@ -41,7 +49,9 @@ export const useTimerStore = defineStore('timer', () => {
     interval = undefined;
   }
 
-  function start(seconds: number, text = 'Repos') {
+  function start(seconds: number, text = 'Repos', options: { mode?: TimerMode; onDone?: () => void } = {}) {
+    mode.value = options.mode ?? 'rest';
+    onDone = options.onDone ?? null;
     duration.value = seconds;
     label.value = text;
     finished.value = false;
@@ -70,6 +80,7 @@ export const useTimerStore = defineStore('timer', () => {
     }
   }
   function stop() {
+    onDone = null;
     endsAt.value = null;
     pausedRemaining.value = null;
     finished.value = false;
@@ -95,5 +106,5 @@ export const useTimerStore = defineStore('timer', () => {
     }
   }
 
-  return { duration, remaining, active, paused, finished, ratio, label, start, add, togglePause, stop };
+  return { duration, remaining, active, paused, finished, ratio, label, mode, start, add, togglePause, stop };
 });

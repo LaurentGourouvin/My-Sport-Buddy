@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Dumbbell, House, ListChecks, Settings, Salad, TrendingUp, Zap } from '@lucide/vue';
+import { CalendarDays, Dumbbell, House, ListChecks, Settings, Salad, TrendingUp, Zap } from '@lucide/vue';
 import { useAuthStore } from '../stores/auth';
 
 const auth = useAuthStore();
 const links = [
   { to: '/', label: 'Accueil', icon: House },
+  { to: '/calendrier', label: 'Calendrier', icon: CalendarDays },
   { to: '/programme', label: 'Programmes', icon: ListChecks },
   { to: '/exercices', label: 'Exercices', icon: Dumbbell },
   { to: '/nutrition', label: 'Nutrition', icon: Salad },
@@ -47,7 +48,7 @@ const links = [
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
 }
-.brand, .spacer, .settings { display: none; }
+.brand, .spacer, .link.settings { display: none; }
 .link {
   display: flex; flex-direction: column; align-items: center; gap: 0.2rem; flex: 1;
   color: var(--muted); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0;
@@ -66,7 +67,7 @@ const links = [
   }
   .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--gradient); color: var(--on-accent); }
   .spacer { display: block; flex: 1; }
-  .settings { display: flex; }
+  .link.settings { display: flex; }
   .link {
     flex: none; flex-direction: row; gap: 0.75rem; width: 100%; padding: 0.7rem 0.85rem; border-radius: 12px;
     font-size: 0.95rem; font-weight: 500;

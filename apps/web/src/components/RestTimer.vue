@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Pause, Play, Timer, X } from '@lucide/vue';
+import { Flame, Pause, Play, Timer, X } from '@lucide/vue';
 import { computed } from 'vue';
 import { formatClock } from '../services/format';
 import { useTimerStore } from '../stores/timer';
 
+defineProps<{ raised?: boolean }>();
 const timer = useTimerStore();
 const R = 26;
 const C = 2 * Math.PI * R;
@@ -12,14 +13,17 @@ const dash = computed(() => `${C * timer.ratio} ${C}`);
 
 <template>
   <Transition name="slide">
-    <aside v-if="timer.active || timer.finished" class="timer" :class="{ done: timer.finished }" role="timer" aria-live="polite">
+    <aside v-if="timer.active || timer.finished" class="timer" :class="{ raised, done: timer.finished, work: timer.mode === 'work' }" role="timer" aria-live="polite">
       <svg viewBox="0 0 64 64" class="ring" aria-hidden="true">
         <circle cx="32" cy="32" :r="R" class="track" />
         <circle cx="32" cy="32" :r="R" class="value" :stroke-dasharray="dash" />
       </svg>
       <div class="info">
-        <span class="label"><Timer :size="14" /> {{ timer.finished ? 'Repos terminé' : timer.label }}</span>
-        <span class="clock">{{ timer.finished ? 'GO !' : formatClock(timer.remaining) }}</span>
+        <span class="label">
+          <Flame v-if="timer.mode === 'work'" :size="14" /><Timer v-else :size="14" />
+          {{ timer.finished ? (timer.mode === 'work' ? 'Bravo, c\'est fini' : 'Repos terminé') : timer.label }}
+        </span>
+        <span class="clock">{{ timer.finished ? (timer.mode === 'work' ? 'OK !' : 'GO !') : formatClock(timer.remaining) }}</span>
       </div>
       <div class="controls">
         <template v-if="!timer.finished">
@@ -43,7 +47,10 @@ const dash = computed(() => `${C * timer.ratio} ${C}`);
   background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius);
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
 }
+.raised { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 5.2rem); }
 .done { background: var(--gradient); color: var(--on-accent); }
+.work:not(.done) { border-color: var(--work); }
+.work .value { stroke: var(--work); }
 .done .icon-btn { background: rgb(0 0 0 / 0.15); color: inherit; border-color: transparent; }
 .ring { width: 52px; height: 52px; transform: rotate(-90deg); flex: none; }
 .track { fill: none; stroke: var(--surface-2); stroke-width: 6; }
@@ -57,6 +64,7 @@ const dash = computed(() => `${C * timer.ratio} ${C}`);
 @media (max-width: 380px) { .ring { display: none; } }
 @media (min-width: 1024px) {
   .timer { left: auto; right: 2rem; bottom: 2rem; width: 400px; }
+  .timer.raised { bottom: 6.5rem; }
 }
 .slide-enter-active, .slide-leave-active { transition: transform 0.25s, opacity 0.25s; }
 .slide-enter-from, .slide-leave-to { transform: translateY(20px); opacity: 0; }

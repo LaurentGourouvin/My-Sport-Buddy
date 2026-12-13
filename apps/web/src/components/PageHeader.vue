@@ -1,8 +1,12 @@
 <script setup lang="ts">
-defineProps<{ eyebrow?: string; title: string; subtitle?: string }>();
+import BackButton from './BackButton.vue';
+
+/** `back` : chemin de repli du bouton Retour (affiché seulement si fourni). */
+defineProps<{ eyebrow?: string; title: string; subtitle?: string; back?: string; backLabel?: string }>();
 </script>
 
 <template>
+  <BackButton v-if="back" :fallback="back" :label="backLabel" />
   <header class="ph">
     <div>
       <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>

@@ -1,5 +1,6 @@
 import { Column, CreateDateColumn, Entity, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { Workout } from '../../domain/program';
+import { NextTime } from '../../domain/progress';
 
 @Entity('user_profile')
 export class UserProfileEntity {
@@ -10,6 +11,8 @@ export class UserProfileEntity {
   @Column({ type: 'date' }) programStartDate!: string;
   @Column({ type: 'real', default: 80 }) targetWeightKg!: number;
   @Column({ type: 'uuid', nullable: true }) activeCustomProgramId!: string | null;
+  /** Jours d'entraînement : 0 = lundi … 6 = dimanche. */
+  @Column({ type: 'jsonb', default: () => "'[0,2,4]'" }) trainingDays!: number[];
 }
 
 @Entity('weight_entry')
@@ -27,7 +30,13 @@ export class WorkoutLogEntity {
   @Column() userEmail!: string;
   @Column({ type: 'date' }) date!: string;
   @Column() workoutId!: string;
+  @Column({ type: 'varchar', nullable: true }) workoutName!: string | null;
   @Column({ type: 'jsonb' }) sets!: { exerciseId: string; setIndex: number; reps: number; weightKg: number }[];
+  @Column({ type: 'timestamptz', nullable: true }) startedAt!: string | null;
+  @Column({ type: 'int', nullable: true }) durationSeconds!: number | null;
+  @Column({ type: 'smallint', nullable: true }) rating!: number | null;
+  @Column({ type: 'varchar', nullable: true }) nextTime!: NextTime | null;
+  @Column({ type: 'text', nullable: true }) comment!: string | null;
   @CreateDateColumn() createdAt!: Date;
 }
 

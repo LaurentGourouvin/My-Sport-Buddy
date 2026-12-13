@@ -84,7 +84,7 @@ async function save() {
 </script>
 
 <template>
-  <PageHeader eyebrow="Recette" :title="editId ? 'Modifier la recette' : 'Nouvelle recette'" />
+  <PageHeader eyebrow="Recette" :title="editId ? 'Modifier la recette' : 'Nouvelle recette'" back="/nutrition/recettes" />
 
   <!-- 1. L'essentiel -->
   <section class="card stack">

@@ -17,6 +17,7 @@ export class ProfileService {
         programStartDate: new Date().toISOString().slice(0, 10),
         targetWeightKg: 80,
         activeCustomProgramId: null,
+        trainingDays: [0, 2, 4],
       }
     );
   }

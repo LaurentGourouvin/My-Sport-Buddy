@@ -2,6 +2,7 @@ import { Type } from 'class-transformer';
 import {
   ArrayMaxSize, ArrayMinSize, IsArray, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested,
 } from 'class-validator';
+import { NextTime } from '../../domain/progress';
 
 export class AddWeightDto {
   @IsDateString() date!: string;
@@ -17,8 +18,20 @@ export class SetLogDto {
 
 export class LogWorkoutDto {
   @IsDateString() date!: string;
-  @IsString() workoutId!: string;
+  @IsString() @MaxLength(100) workoutId!: string;
+  @IsOptional() @IsString() @MaxLength(80) workoutName?: string;
   @IsArray() @ArrayMaxSize(200) @ValidateNested({ each: true }) @Type(() => SetLogDto) sets!: SetLogDto[];
+  @IsOptional() @IsDateString() startedAt?: string;
+  @IsOptional() @IsInt() @Min(0) @Max(6 * 3600) durationSeconds?: number;
+  @IsOptional() @IsInt() @Min(1) @Max(5) rating?: number;
+  @IsOptional() @IsIn(['augmenter la charge', 'plus de reps', 'garder pareil', 'alléger']) nextTime?: NextTime;
+  @IsOptional() @IsString() @MaxLength(1000) comment?: string;
+}
+
+export class UpdateWorkoutFeedbackDto {
+  @IsOptional() @IsInt() @Min(1) @Max(5) rating?: number;
+  @IsOptional() @IsIn(['augmenter la charge', 'plus de reps', 'garder pareil', 'alléger']) nextTime?: NextTime;
+  @IsOptional() @IsString() @MaxLength(1000) comment?: string;
 }
 
 export class UpdateProfileDto {
@@ -28,6 +41,8 @@ export class UpdateProfileDto {
   @IsOptional() @IsDateString() programStartDate?: string;
   @IsOptional() @IsNumber() @Min(40) @Max(200) targetWeightKg?: number;
   @IsOptional() @IsUUID() activeCustomProgramId?: string | null;
+  @IsOptional() @IsArray() @ArrayMaxSize(7) @IsInt({ each: true }) @Min(0, { each: true }) @Max(6, { each: true })
+  trainingDays?: number[];
 }
 
 export class NutritionQueryDto {

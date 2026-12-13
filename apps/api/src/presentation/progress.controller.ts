@@ -1,11 +1,11 @@
-import { Body, Controller, Get, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards } from '@nestjs/common';
 import { CustomProgramService } from '../application/custom-program.service';
 import { ProfileService } from '../application/profile.service';
 import { ProgressService } from '../application/progress.service';
 import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
-import { AddWeightDto, LogWorkoutDto, UpdateProfileDto } from './dto';
+import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto } from './dto';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -46,5 +46,10 @@ export class ProgressController {
   @Post('workouts')
   logWorkout(@CurrentUser() user: AuthUser, @Body() dto: LogWorkoutDto) {
     return this.progress.logWorkout(user.email, dto);
+  }
+
+  @Patch('workouts/:id')
+  updateFeedback(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateWorkoutFeedbackDto) {
+    return this.progress.updateFeedback(user.email, id, dto);
   }
 }

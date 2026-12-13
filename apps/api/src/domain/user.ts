@@ -20,6 +20,8 @@ export interface UserProfile {
   targetWeightKg: number;
   /** Programme perso actif ; null = programme intégré sur 12 mois. */
   activeCustomProgramId: string | null;
+  /** Jours d'entraînement : 0 = lundi … 6 = dimanche. */
+  trainingDays: number[];
 }
 
 export interface UserProfileRepository {

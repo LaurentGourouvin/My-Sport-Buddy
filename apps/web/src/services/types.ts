@@ -17,7 +17,7 @@ export interface Phase {
 
 export interface UserProfile {
   email: string; heightCm: number | null; birthYear: number | null; sex: 'male' | 'female';
-  programStartDate: string; targetWeightKg: number; activeCustomProgramId: string | null;
+  programStartDate: string; targetWeightKg: number; activeCustomProgramId: string | null; trainingDays: number[];
 }
 export interface WeightEntry { id?: string; date: string; weightKg: number }
 export interface WeightHistory { entries: WeightEntry[]; weekly: { weekStart: string; avgKg: number }[] }
@@ -34,7 +34,16 @@ export interface NutritionAdvice {
 export interface SetLog { exerciseId: string; setIndex: number; reps: number; weightKg: number }
 
 export interface CustomProgram { id?: string; name: string; description: string; workouts: Workout[] }
-export interface WorkoutLog { id?: string; date: string; workoutId: string; sets: SetLog[] }
+export type NextTime = 'augmenter la charge' | 'plus de reps' | 'garder pareil' | 'alléger';
+export interface WorkoutLog {
+  id?: string; date: string; workoutId: string; workoutName?: string | null; sets: SetLog[];
+  startedAt?: string | null; durationSeconds?: number | null; rating?: number | null; nextTime?: NextTime | null; comment?: string | null;
+}
+export interface WorkoutSummary {
+  volumeKg: number; sets: number; reps: number;
+  comparisons: { id: string; label: string; count: number }[];
+  personalRecords: { exerciseId: string; weightKg: number; previousKg: number | null }[];
+}
 
 /** Séance résolue, quelle que soit sa source (programme intégré ou perso). */
 export interface ResolvedWorkout {
