@@ -298,15 +298,72 @@
     "errSave": "Enregistrement impossible. Vérifie les valeurs."
   },
   "login": {
-    "f1": "Exercices sur machines, muscles ciblés et consignes",
-    "f2": "Chrono de repos calé sur ton programme",
-    "f3": "Plan nutrition prise de masse",
-    "f4": "Suivi du poids et des charges",
-    "tagline": "12 mois pour transformer ton corps",
-    "lead": "Ton coach de salle : quoi faire, sur quelle machine, combien de temps de repos, et quoi manger.",
+    "tagline": "Ton coach de sport de poche",
+    "lead": "Programmes prêts à l'emploi ou faits maison, séances guidées avec chrono, calendrier, suivi des progrès et recettes : tout pour reprendre le sport et tenir dans la durée.",
     "google": "Se connecter avec Google",
     "dev": "Connexion de développement",
-    "forbidden": "Ce compte Google n'est pas autorisé. Les inscriptions sont fermées."
+    "forbidden": "Ce compte Google n'est pas autorisé. Les inscriptions sont fermées.",
+    "title1": "Entraîne-toi.",
+    "title2": "Progresse.",
+    "title3": "Célèbre.",
+    "language": "Langue",
+    "badgeMobile": "Pensé pour le téléphone, à la salle",
+    "plan12": "Plan 12 mois",
+    "featuresTitle": "Tout ce qu'il te faut",
+    "features": {
+      "programs": {
+        "title": "Programmes",
+        "text": "11 programmes par objectif (muscle, force, perte de poids, CrossFit, course, vélo), le plan 12 mois, ou le tien, créé en 3 étapes."
+      },
+      "exercises": {
+        "title": "Exercices",
+        "text": "Machines, muscles travaillés, consignes pas à pas et vraies vidéos."
+      },
+      "calendar": {
+        "title": "Calendrier",
+        "text": "Tes jours d'entraînement et la séance du jour, sans réfléchir."
+      },
+      "session": {
+        "title": "Séance guidée",
+        "text": "Chrono de repos calé sur ton programme, charges suggérées d'une séance à l'autre."
+      },
+      "celebration": {
+        "title": "Célébration",
+        "text": "Tonnage, records et un message rien que pour toi à chaque fin de séance."
+      },
+      "progress": {
+        "title": "Progrès",
+        "text": "Séances par semaine, tonnage, poids : la courbe qui motive."
+      },
+      "nutrition": {
+        "title": "Nutrition",
+        "text": "Tes besoins en calories et protéines, et des recettes calculées avec la table Ciqual de l'Anses."
+      }
+    },
+    "stepsTitle": "Comment ça marche",
+    "step1": {
+      "title": "Choisis un programme",
+      "text": "Dans le catalogue, ou crée le tien."
+    },
+    "step2": {
+      "title": "Lance ta séance",
+      "text": "Valide tes séries, le repos se lance tout seul."
+    },
+    "step3": {
+      "title": "Regarde-toi progresser",
+      "text": "Semaine après semaine, mois après mois."
+    },
+    "ctaTitle": "Prêt à reprendre ?",
+    "closed": "Accès sur invitation : les inscriptions sont fermées.",
+    "preview": {
+      "session": "Séance A · Push",
+      "exercise": "Développé couché",
+      "set": "Série {n}",
+      "rest": "Repos",
+      "done": "Séance terminée",
+      "record": "Nouveau record",
+      "quote": "« Une séance de plus au compteur. Le toi d'il y a un mois n'en reviendrait pas. »"
+    }
   },
   "macros": {
     "kcal": "kcal",

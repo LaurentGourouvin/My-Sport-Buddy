@@ -298,15 +298,72 @@
     "errSave": "Couldn't save. Check the values."
   },
   "login": {
-    "f1": "Machine exercises, target muscles and instructions",
-    "f2": "Rest timer matched to your program",
-    "f3": "Muscle-gain nutrition plan",
-    "f4": "Body weight and lifting log",
-    "tagline": "12 months to transform your body",
-    "lead": "Your gym coach: what to do, on which machine, how long to rest, and what to eat.",
+    "tagline": "Your pocket fitness coach",
+    "lead": "Ready-made or home-made programs, guided sessions with timers, a calendar, progress tracking and recipes: everything you need to get back into training and stick with it.",
     "google": "Sign in with Google",
     "dev": "Developer sign-in",
-    "forbidden": "This Google account isn't allowed. Sign-ups are closed."
+    "forbidden": "This Google account isn't allowed. Sign-ups are closed.",
+    "title1": "Train.",
+    "title2": "Progress.",
+    "title3": "Celebrate.",
+    "language": "Language",
+    "badgeMobile": "Built for your phone, at the gym",
+    "plan12": "12-month plan",
+    "featuresTitle": "Everything you need",
+    "features": {
+      "programs": {
+        "title": "Programs",
+        "text": "11 goal-based programs (muscle, strength, weight loss, CrossFit, running, cycling), the 12-month plan, or your own, built in 3 steps."
+      },
+      "exercises": {
+        "title": "Exercises",
+        "text": "Machines, muscles worked, step-by-step cues and real videos."
+      },
+      "calendar": {
+        "title": "Calendar",
+        "text": "Your training days and today's session, no thinking required."
+      },
+      "session": {
+        "title": "Guided sessions",
+        "text": "Rest timer matched to your program, suggested loads from one session to the next."
+      },
+      "celebration": {
+        "title": "Celebration",
+        "text": "Volume, records and a message just for you at the end of every session."
+      },
+      "progress": {
+        "title": "Progress",
+        "text": "Sessions per week, volume, body weight: the curve that keeps you going."
+      },
+      "nutrition": {
+        "title": "Nutrition",
+        "text": "Your calorie and protein needs, and recipes calculated with the ANSES Ciqual food table."
+      }
+    },
+    "stepsTitle": "How it works",
+    "step1": {
+      "title": "Pick a program",
+      "text": "From the catalog, or build your own."
+    },
+    "step2": {
+      "title": "Start your session",
+      "text": "Tick off your sets, the rest timer starts by itself."
+    },
+    "step3": {
+      "title": "Watch yourself progress",
+      "text": "Week after week, month after month."
+    },
+    "ctaTitle": "Ready to get back to it?",
+    "closed": "Invite only: sign-ups are closed.",
+    "preview": {
+      "session": "Session A · Push",
+      "exercise": "Bench press",
+      "set": "Set {n}",
+      "rest": "Rest",
+      "done": "Session done",
+      "record": "New record",
+      "quote": "“One more session on the board. You from a month ago wouldn't believe it.”"
+    }
   },
   "macros": {
     "kcal": "kcal",
