@@ -8,6 +8,7 @@ export interface WeightEntry {
 export interface WeightRepository {
   findByUser(userEmail: string): Promise<WeightEntry[]>;
   save(entry: WeightEntry): Promise<WeightEntry>;
+  deleteByUser(userEmail: string): Promise<void>;
 }
 export const WEIGHT_REPOSITORY = Symbol('WEIGHT_REPOSITORY');
 
@@ -40,6 +41,7 @@ export interface WorkoutLogRepository {
   findByUser(userEmail: string): Promise<WorkoutLog[]>;
   findOne(userEmail: string, id: string): Promise<WorkoutLog | null>;
   save(log: WorkoutLog): Promise<WorkoutLog>;
+  deleteByUser(userEmail: string): Promise<void>;
 }
 export const WORKOUT_LOG_REPOSITORY = Symbol('WORKOUT_LOG_REPOSITORY');
 

@@ -99,3 +99,34 @@ test('workout summary: volume, fun comparisons and personal records', async () =
   assert.equal(s.comparisons.some((c) => c.id === 'elephant'), false);
   assert.deepEqual(s.personalRecords, [{ exerciseId: 'leg-press', weightKg: 110, previousKg: 100 }]);
 });
+
+test('program end date counts whole weeks from the start day', async () => {
+  const { programEndDate } = await import('./custom-program');
+  assert.equal(programEndDate({ startedOn: '2026-12-07', durationWeeks: 2 }), '2026-12-20');
+  assert.equal(programEndDate({ startedOn: null, durationWeeks: 6 }), null);
+});
+
+test('schedule plans keep only valid entries', async () => {
+  const { sanitizeDayPlan, sanitizeWeekPlan } = await import('./user');
+  assert.deepEqual(sanitizeWeekPlan({ '0': 'abc/push', '7': 'abc/pull', '2': 'bad key', '3': 4 }), { '0': 'abc/push' });
+  assert.deepEqual(
+    sanitizeDayPlan({ '2026-12-14': 'rest', '2026-12-15': 'base/u1', '2026-10-01': 'rest', nope: 'rest' }, '2026-12-13'),
+    { '2026-12-14': 'rest', '2026-12-15': 'base/u1' },
+  );
+});
+
+test('demo history rotates workouts on training days and progresses loads', async () => {
+  const { buildDemoHistory } = await import('./demo-data');
+  const { PROGRAM_TEMPLATES } = await import('../infrastructure/data/program-templates.data');
+  const ppl = PROGRAM_TEMPLATES.find((t) => t.id === 'tpl-ppl')!;
+  const { logs, weights } = buildDemoHistory({
+    userEmail: 'dev@local', programId: 'p', workouts: ppl.workouts, startedOn: '2026-09-28', today: '2026-12-13',
+    trainingDays: [0, 2, 4], startWeightKg: 71.2,
+  });
+  assert.ok(logs.length >= 25 && logs.length <= 33, `logs: ${logs.length}`);
+  assert.equal(logs[0].workoutId, 'p/push');
+  assert.ok(logs.every((l) => l.date < '2026-12-13'));
+  const bench = logs.filter((l) => l.workoutId === 'p/push').map((l) => l.sets.find((s) => s.exerciseId === 'barbell-bench-press')!.weightKg);
+  assert.ok(bench[bench.length - 1] > bench[0]);
+  assert.ok(weights.length > 20);
+});

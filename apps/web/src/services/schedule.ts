@@ -9,6 +9,9 @@ export const weekday = (d: Date) => (d.getDay() + 6) % 7;
 export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 export const startOfWeek = (d: Date) => addDays(d, -weekday(d));
 
+/** D'où vient la séance prévue : rotation automatique, jour fixe de la semaine type, ou changement ponctuel. */
+export type PlanSource = 'auto' | 'week' | 'day';
+
 export interface PlannedDay {
   date: string;
   isToday: boolean;
@@ -18,11 +21,17 @@ export interface PlannedDay {
   done: WorkoutLog[];
   /** Séance prévue (jours à venir, ou aujourd'hui si pas encore faite). */
   planned: Workout | null;
+  source: PlanSource | null;
+  /** Repos forcé sur un jour d'entraînement. */
+  restOverride: boolean;
 }
 
 /**
- * Planning : les séances du programme actif tournent dans l'ordre sur les jours d'entraînement choisis,
- * en reprenant après la dernière séance faite.
+ * Planning du programme actif :
+ * 1. un changement ponctuel (dayPlan) l'emporte : une séance précise, ou « rest » ;
+ * 2. sinon, sur un jour d'entraînement, la séance fixée pour ce jour de la semaine (weekPlan) ;
+ * 3. sinon, les séances tournent dans l'ordre, en reprenant après la dernière faite.
+ * Rien n'est bloqué : n'importe quelle séance peut être faite n'importe quel jour.
  */
 export function buildPlan(params: {
   from: Date;
@@ -32,16 +41,19 @@ export function buildPlan(params: {
   programId: string | null;
   workouts: Workout[];
   logs: WorkoutLog[];
+  weekPlan?: Record<string, string>;
+  dayPlan?: Record<string, string>;
 }): PlannedDay[] {
   const today = isoDate(params.today ?? new Date());
   const { workouts, programId } = params;
-  const keys = workouts.map((w) => `${programId}/${w.id}`);
+  const keyOf = (w: Workout) => `${programId}/${w.id}`;
+  const byKey = new Map(workouts.map((w) => [keyOf(w), w]));
   const logsByDate = new Map<string, WorkoutLog[]>();
   for (const l of params.logs) logsByDate.set(l.date, [...(logsByDate.get(l.date) ?? []), l]);
 
   // Prochaine séance = celle qui suit la dernière faite dans ce programme (logs triés du plus récent au plus ancien).
-  const last = params.logs.find((l) => keys.includes(l.workoutId));
-  let next = last ? (keys.indexOf(last.workoutId) + 1) % Math.max(workouts.length, 1) : 0;
+  const last = params.logs.find((l) => byKey.has(l.workoutId));
+  let next = last ? workouts.findIndex((w) => keyOf(w) === last.workoutId) + 1 : 0;
 
   const result: PlannedDay[] = [];
   for (let i = 0; i < params.days; i++) {
@@ -50,12 +62,33 @@ export function buildPlan(params: {
     const done = logsByDate.get(date) ?? [];
     const trainingDay = params.trainingDays.includes(weekday(d));
     const isPast = date < today;
-    let planned: Workout | null = null;
-    if (!isPast && workouts.length && trainingDay && !done.some((l) => keys.includes(l.workoutId))) {
-      planned = workouts[next % workouts.length];
-      next++;
+    const day: PlannedDay = { date, isToday: date === today, isPast, trainingDay, done, planned: null, source: null, restOverride: false };
+    result.push(day);
+    if (isPast || !workouts.length || done.some((l) => byKey.has(l.workoutId))) continue;
+
+    const override = params.dayPlan?.[date];
+    if (override === 'rest') {
+      day.restOverride = trainingDay;
+      continue;
     }
-    result.push({ date, isToday: date === today, isPast, trainingDay, done, planned });
+    if (override && byKey.has(override)) {
+      day.planned = byKey.get(override)!;
+      day.source = 'day';
+      continue;
+    }
+    if (!trainingDay) continue;
+    const fixed = params.weekPlan?.[String(weekday(d))];
+    if (fixed && byKey.has(fixed)) {
+      day.planned = byKey.get(fixed)!;
+      day.source = 'week';
+      continue;
+    }
+    day.planned = workouts[next % workouts.length];
+    day.source = 'auto';
+    next++;
   }
   return result;
 }
+
+/** Lettre d'une séance dans son programme : A, B, C… */
+export const sessionLetter = (index: number) => String.fromCharCode(65 + index);

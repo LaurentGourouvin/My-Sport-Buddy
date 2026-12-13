@@ -16,6 +16,7 @@ npm run dev                                         # API :3000 + front :5173
 ```
 Ouvre http://localhost:5173 et clique sur **Connexion de développement**.
 Ce bouton n'existe que si `DEV_LOGIN_EMAIL` est défini, et jamais quand `NODE_ENV=production` (c'est le cas dans l'image Docker).
+Au premier démarrage, ce compte reçoit des données de démo (11 semaines de séances et de pesées). Pour les régénérer : Réglages → « Générer les données de démo ».
 
 Pour tester le vrai bouton Google plus tard : crée un ID client OAuth (voir `docs/deploiement-ovh.md`) avec
 `http://localhost:5173` en origine et `http://localhost:5173/api/auth/google/callback` en redirection,

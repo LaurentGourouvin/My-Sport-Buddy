@@ -2,6 +2,7 @@ import { computed } from 'vue';
 import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 import { durationSeconds } from '../services/duration';
+import { customMilestone, phaseMilestone, type ProgramMilestone } from '../services/milestone';
 import { buildPlan } from '../services/schedule';
 import type { Workout } from '../services/types';
 
@@ -13,10 +14,22 @@ export function useActiveProgram() {
   const active = computed(() => {
     const customId = training.profile?.activeCustomProgramId;
     const custom = customId ? programs.custom.find((p) => p.id === customId) : undefined;
-    if (custom) return { programId: custom.id!, name: custom.name, summary: custom.description, workouts: custom.workouts, custom: true };
+    if (custom) return { programId: custom.id!, name: custom.name, summary: custom.description, workouts: custom.workouts, custom: true, program: custom };
     const phase = training.currentPhase;
     if (!phase) return null;
-    return { programId: BASE_PROGRAM_ID, name: phase.name, summary: phase.summary, workouts: phase.workouts, custom: false };
+    return { programId: BASE_PROGRAM_ID, name: phase.name, summary: phase.summary, workouts: phase.workouts, custom: false, program: null };
+  });
+
+  /** Où en est le programme actif : semaine en cours, date de fin, jours restants. */
+  const milestone = computed<ProgramMilestone | null>(() => {
+    const p = active.value;
+    if (!p) return null;
+    if (p.program) return customMilestone(p.program.startedOn, p.program.durationWeeks);
+    const phase = training.currentPhase;
+    const profile = training.profile;
+    if (!phase || !profile) return null;
+    const idx = training.phases.findIndex((x) => x.id === phase.id);
+    return phaseMilestone(profile.programStartDate, phase, idx >= 0 ? training.phases[idx + 1] : undefined);
   });
 
   /** Séance qui suit la dernière réalisée dans ce programme. */
@@ -29,7 +42,7 @@ export function useActiveProgram() {
     return p.workouts[(keys.indexOf(last.workoutId) + 1) % p.workouts.length];
   });
 
-  return { active, nextWorkout };
+  return { active, nextWorkout, milestone };
 }
 
 
@@ -58,6 +71,8 @@ export function usePlan(from: () => Date, days: () => number) {
       programId: active.value?.programId ?? null,
       workouts: active.value?.workouts ?? [],
       logs: programs.logs,
+      weekPlan: training.profile?.weekPlan ?? {},
+      dayPlan: training.profile?.dayPlan ?? {},
     }),
   );
 }

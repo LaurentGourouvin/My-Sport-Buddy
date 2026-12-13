@@ -2,6 +2,7 @@
 import { CalendarCheck, CalendarDays, Check, ChevronRight, Clock, Drumstick, Flame, Moon, Play, Scale, Settings, Target } from '@lucide/vue';
 import { computed, onMounted } from 'vue';
 import MuscleMap from '../components/MuscleMap.vue';
+import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
 import StatTile from '../components/StatTile.vue';
 import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
 import { WEEKDAYS, WEEKDAYS_LONG, weekday } from '../services/schedule';
@@ -71,6 +72,8 @@ const nextMuscles = computed(() => {
     <RouterLink to="/reglages" class="icon-btn settings-btn" aria-label="Réglages"><Settings :size="18" /></RouterLink>
   </header>
 
+  <ProgramMilestoneCard />
+
   <section v-if="active && nextWorkout" class="hero">
     <div class="hero-text">
       <span class="chip chip-accent">{{ active.custom ? 'Mon programme' : `Mois ${month} / 12` }} · {{ active.name }}</span>
@@ -118,7 +121,7 @@ const nextMuscles = computed(() => {
     <StatTile :icon="Scale" label="Poids" :value="lastWeight ?? '—'" unit="kg" :hint="lastWeight ? undefined : 'Ajoute ta 1re pesée'" />
     <StatTile :icon="Target" label="Objectif" :value="target" unit="kg"
       :hint="lastWeight ? `encore ${Math.max(0, target - lastWeight).toFixed(1)} kg` : undefined" />
-    <StatTile :icon="CalendarCheck" label="Séances 7 j" :value="programs.sessionsThisWeek" :hint="`objectif ${t.currentPhase?.sessionsPerWeek ?? 3}`" />
+    <StatTile :icon="CalendarCheck" label="Séances 7 j" :value="programs.sessionsThisWeek" :hint="`objectif ${t.profile?.trainingDays.length ?? 3}`" />
     <StatTile :icon="Drumstick" label="Protéines / jour" :value="Math.round((lastWeight ?? 71) * 2)" unit="g" />
   </section>
 

@@ -15,6 +15,9 @@ export class TypeOrmWeightRepository implements WeightRepository {
   save(entry: WeightEntry): Promise<WeightEntry> {
     return this.repo.save(this.repo.create(entry));
   }
+  async deleteByUser(userEmail: string): Promise<void> {
+    await this.repo.delete({ userEmail });
+  }
 }
 
 @Injectable()
@@ -28,6 +31,9 @@ export class TypeOrmWorkoutLogRepository implements WorkoutLogRepository {
   }
   save(log: WorkoutLog): Promise<WorkoutLog> {
     return this.repo.save(this.repo.create(log));
+  }
+  async deleteByUser(userEmail: string): Promise<void> {
+    await this.repo.delete({ userEmail });
   }
 }
 
@@ -56,5 +62,8 @@ export class TypeOrmCustomProgramRepository implements CustomProgramRepository {
   }
   async delete(userEmail: string, id: string): Promise<void> {
     await this.repo.delete({ userEmail, id });
+  }
+  async deleteByName(userEmail: string, name: string): Promise<void> {
+    await this.repo.delete({ userEmail, name });
   }
 }

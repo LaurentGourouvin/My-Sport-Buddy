@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { LogOut, Palette, User } from '@lucide/vue';
-import { onMounted, reactive } from 'vue';
+import { Database, LogOut, Palette, User } from '@lucide/vue';
+import { onMounted, reactive, ref } from 'vue';
+import { api } from '../services/api';
+import { useProgramsStore } from '../stores/programs';
 import PageHeader from '../components/PageHeader.vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
@@ -13,7 +15,13 @@ const t = useTrainingStore();
 const router = useRouter();
 const form = reactive({ heightCm: 0, birthYear: 0, programStartDate: '', targetWeightKg: 80 });
 
+const programs = useProgramsStore();
+const devLogin = ref(false);
+const demoBusy = ref(false);
+const demoMsg = ref('');
+
 onMounted(async () => {
+  api<{ devLogin: boolean }>('/auth/options').then((o) => (devLogin.value = o.devLogin)).catch(() => undefined);
   await t.loadDashboard();
   if (t.profile) Object.assign(form, {
     heightCm: t.profile.heightCm ?? 0,
@@ -30,6 +38,21 @@ async function save() {
     programStartDate: form.programStartDate,
     targetWeightKg: form.targetWeightKg,
   });
+}
+/** Compte dev uniquement : remplace séances et pesées par un historique fictif de 11 semaines. */
+async function generateDemo() {
+  if (!window.confirm('Remplacer les séances et pesées de ce compte par des données de démo ?')) return;
+  demoBusy.value = true;
+  demoMsg.value = '';
+  try {
+    const r = await api<{ sessions: number; weights: number }>('/dev/demo-data', { method: 'POST' });
+    await Promise.all([t.loadDashboard(), programs.load(true)]);
+    demoMsg.value = `${r.sessions} séances et ${r.weights} pesées générées. Programme actif : « Démo · Push / Pull / Legs ».`;
+  } catch {
+    demoMsg.value = 'Génération impossible : réservé au compte de développement.';
+  } finally {
+    demoBusy.value = false;
+  }
 }
 async function logout() {
   await auth.logout();
@@ -56,6 +79,15 @@ async function logout() {
       <div><label for="tw">Poids visé (kg)</label><input id="tw" v-model.number="form.targetWeightKg" type="number" step="0.5" /></div>
       <button class="btn" type="submit">Enregistrer</button>
     </form>
+  </section>
+  <section v-if="devLogin" class="card">
+    <div class="card-title"><Database :size="18" /><h2>Données de démo</h2></div>
+    <p class="muted small">
+      Compte de développement uniquement. Crée 11 semaines d'historique (séances avec charges qui progressent, ressentis,
+      commentaires, pesées) sur un programme Push / Pull / Legs presque terminé, pour voir les stats, le calendrier et le rappel de fin de programme.
+    </p>
+    <button class="btn btn-ghost" style="margin-top: 0.75rem" :disabled="demoBusy" @click="generateDemo"><Database :size="18" /> Générer les données de démo</button>
+    <p v-if="demoMsg" class="notice small" style="margin-top: 0.75rem">{{ demoMsg }}</p>
   </section>
   <section class="card">
     <p class="muted">Connecté en tant que {{ auth.user?.email }}</p>
