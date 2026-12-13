@@ -51,11 +51,12 @@ const select = (which: 'from' | 'to', month: string) =>
       </div>
       <p v-if="c.from === c.to" class="small muted same">{{ t('body.sameMonth') }}</p>
 
-      <div class="poses" role="group" :aria-label="t('body.pose.label')">
+      <fieldset class="poses">
+        <legend class="sr-only">{{ t('body.pose.label') }}</legend>
         <button v-for="p in PHOTO_POSES" :key="p" type="button" class="chip" :class="{ on: pose === p }" :aria-pressed="pose === p" @click="pose = p">
           {{ t(`body.pose.${p}`) }}
         </button>
-      </div>
+      </fieldset>
       <div class="pair">
         <figure v-for="side in (['before', 'after'] as const)" :key="side">
           <img
@@ -89,7 +90,7 @@ const select = (which: 'from' | 'to', month: string) =>
 .months { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 0.5rem; }
 .arrow { color: var(--muted); margin-bottom: 14px; }
 .same { margin-top: 0.5rem; }
-.poses { display: flex; gap: 0.4rem; margin: 1rem 0 0.75rem; flex-wrap: wrap; }
+.poses { display: flex; gap: 0.4rem; margin: 1rem 0 0.75rem; flex-wrap: wrap; border: 0; padding: 0; min-width: 0; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 figure { margin: 0; display: grid; gap: 0.3rem; text-align: center; }
 figure img, .empty { width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); }

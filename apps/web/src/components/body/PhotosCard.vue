@@ -15,7 +15,6 @@ const date = ref(isoDate(new Date()));
 const pose = ref<PhotoPose>('front');
 const uploading = ref(false);
 const error = ref('');
-const input = ref<HTMLInputElement | null>(null);
 
 async function onFile(event: Event) {
   const target = event.target as HTMLInputElement;
@@ -66,19 +65,18 @@ async function remove() {
         <label for="photo-date">{{ t('progress.date') }}</label>
         <input id="photo-date" v-model="date" type="date" :max="isoDate(new Date())" />
       </div>
-      <div>
-        <span class="field-label">{{ t('body.pose.label') }}</span>
-        <div class="poses" role="group" :aria-label="t('body.pose.label')">
-          <button v-for="p in PHOTO_POSES" :key="p" type="button" class="chip" :class="{ on: pose === p }" :aria-pressed="pose === p" @click="pose = p">
-            {{ t(`body.pose.${p}`) }}
-          </button>
-        </div>
-      </div>
-      <button type="button" class="btn btn-block" :disabled="uploading" @click="input?.click()">
+      <fieldset class="poses">
+        <legend class="field-label">{{ t('body.pose.label') }}</legend>
+        <button v-for="p in PHOTO_POSES" :key="p" type="button" class="chip" :class="{ on: pose === p }" :aria-pressed="pose === p" @click="pose = p">
+          {{ t(`body.pose.${p}`) }}
+        </button>
+      </fieldset>
+      <!-- Le libellé sert de bouton : le champ fichier reste focusable au clavier (Entrée / Espace ouvrent le sélecteur). -->
+      <input id="photo-file" type="file" accept="image/*" class="sr-only" :disabled="uploading" @change="onFile" />
+      <label for="photo-file" class="btn btn-block pick" :class="{ busy: uploading }">
         <LoaderCircle v-if="uploading" :size="18" class="spin" /><Camera v-else :size="18" />
         {{ uploading ? t('body.uploading') : t('body.addPhoto', { pose: t(`body.pose.${pose}`).toLowerCase() }) }}
-      </button>
-      <input ref="input" type="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true" @change="onFile" />
+      </label>
       <p v-if="error" class="notice small" role="alert">{{ error }}</p>
       <p class="small muted">{{ t('body.photoTip') }}</p>
     </div>
@@ -99,7 +97,7 @@ async function remove() {
       </section>
     </template>
 
-    <dialog ref="viewer" class="viewer" :aria-label="t('body.photosTitle')" @close="open = null" @click.self="viewer?.close()">
+    <dialog ref="viewer" class="viewer" :aria-label="t('body.photosTitle')" @close="open = null" @click.self="viewer?.close()" @keydown.esc="viewer?.close()">
       <div v-if="open" class="sheet">
         <div class="bar">
           <span class="small">{{ t(`body.pose.${open.pose}`) }} · {{ formatDate(open.date) }}</span>
@@ -115,7 +113,11 @@ async function remove() {
 <style scoped>
 .notice { margin-bottom: 1rem; }
 .add { display: grid; gap: 0.75rem; }
-.poses { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.poses { display: flex; gap: 0.4rem; flex-wrap: wrap; border: 0; padding: 0; margin: 0; min-width: 0; }
+.poses legend { padding: 0; width: 100%; }
+.pick { margin: 0; color: var(--on-accent); font-size: 1rem; font-weight: 600; }
+.pick.busy { pointer-events: none; opacity: 0.7; }
+#photo-file:focus-visible + .pick { outline: 2px solid var(--accent); outline-offset: 2px; }
 .poses .chip { min-height: 36px; padding: 0 0.9rem; }
 .gallery-title { margin-top: 1.25rem; }
 .month + .month { margin-top: 0.75rem; }
