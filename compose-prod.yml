@@ -1,0 +1,41 @@
+# Production sur le VPS OVH (dépôt infra-ovh) : Traefik (réseau vps-proxy) gère le HTTPS,
+# PostgreSQL partagé (réseau vps-backend, hôte « postgres »). Pas de Caddy ni de base dédiée ici.
+#   docker compose -f compose-prod.yml up -d --build
+services:
+  reprise-api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    container_name: reprise-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+    networks: [backend, proxy]
+    labels:
+      - "traefik.enable=true"
+      # Règle plus longue que celle du front : Traefik la fait passer en premier pour /api/*.
+      - "traefik.http.routers.reprise-api.rule=Host(`${DOMAIN}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.reprise-api.entrypoints=websecure"
+      - "traefik.http.routers.reprise-api.tls=true"
+      - "traefik.http.routers.reprise-api.tls.certresolver=letsencrypt"
+      - "traefik.http.services.reprise-api.loadbalancer.server.port=3000"
+
+  reprise-web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    container_name: reprise-web
+    restart: unless-stopped
+    networks: [proxy]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.reprise-web.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.reprise-web.entrypoints=websecure"
+      - "traefik.http.routers.reprise-web.tls=true"
+      - "traefik.http.routers.reprise-web.tls.certresolver=letsencrypt"
+      - "traefik.http.services.reprise-web.loadbalancer.server.port=80"
+
+networks:
+  backend:
+    external: true
+    name: vps-backend
+  proxy:
+    external: true
+    name: vps-proxy
