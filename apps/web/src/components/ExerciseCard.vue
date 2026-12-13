@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ChevronRight } from '@lucide/vue';
 import type { Exercise } from '../services/types';
-import CategoryIcon from './CategoryIcon.vue';
+import DisciplineIcon from './DisciplineIcon.vue';
 import MuscleMap from './MuscleMap.vue';
 
 defineProps<{ exercise: Exercise }>();
@@ -11,7 +11,7 @@ defineProps<{ exercise: Exercise }>();
   <RouterLink :to="`/exercices/${exercise.id}`" class="card ex">
     <MuscleMap :primary="exercise.primaryMuscles" :secondary="exercise.secondaryMuscles" compact class="thumb" />
     <div class="body">
-      <span class="eyebrow cat"><CategoryIcon :category="exercise.category" :size="13" /> {{ exercise.category }}</span>
+      <span class="eyebrow cat"><DisciplineIcon :discipline="exercise.discipline" :size="13" /> {{ exercise.discipline }} · {{ exercise.category }}</span>
       <h3>{{ exercise.name }}</h3>
       <p class="muted small">{{ exercise.equipment }}</p>
       <div class="row wrap tags">

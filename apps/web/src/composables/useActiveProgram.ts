@@ -30,6 +30,22 @@ export function useActiveProgram() {
   return { active, nextWorkout };
 }
 
-/** Durée estimée : 40 s par série + temps de repos. */
+/** Minutes écrites dans les reps (« 25-30 min », « 1 h 30 - 3 h ») : on prend la première valeur. */
+const durationFromReps = (reps: string): number | null => {
+  const h = reps.match(/(\d+)\s*h\s*(\d+)?/);
+  if (h) return Number(h[1]) * 60 + Number(h[2] ?? 0);
+  const m = reps.match(/(\d+)(?:\s*-\s*\d+)?\s*min/);
+  return m ? Number(m[1]) : null;
+};
+
+/** Durée estimée : durée écrite pour le cardio, sinon 40 s par série + temps de repos. */
 export const estimateMinutes = (w: Workout) =>
-  Math.round(w.exercises.reduce((t, e) => t + e.sets * (40 + e.restSeconds), 0) / 60);
+  Math.max(
+    1,
+    Math.round(
+      w.exercises.reduce((t, e) => {
+        const d = durationFromReps(e.reps);
+        return t + (d !== null ? d * 60 * e.sets : e.sets * (40 + e.restSeconds));
+      }, 0) / 60,
+    ),
+  );

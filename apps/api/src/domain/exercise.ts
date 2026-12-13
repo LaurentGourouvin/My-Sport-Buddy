@@ -19,6 +19,10 @@ export enum Muscle {
 
 export type ExerciseCategory = 'machine' | 'poulie' | 'poids libre' | 'poids du corps' | 'cardio';
 
+/** Pratique sportive : sert à filtrer le catalogue et à construire les programmes. */
+export type Discipline = 'musculation' | 'crossfit' | 'course' | 'vélo' | 'cardio';
+export const DISCIPLINES: Discipline[] = ['musculation', 'crossfit', 'course', 'vélo', 'cardio'];
+
 export interface ExerciseVideo {
   channel: string;
   title: string;
@@ -32,6 +36,7 @@ export interface Exercise {
   id: string;
   name: string;
   category: ExerciseCategory;
+  discipline: Discipline;
   equipment: string;
   primaryMuscles: Muscle[];
   secondaryMuscles: Muscle[];
