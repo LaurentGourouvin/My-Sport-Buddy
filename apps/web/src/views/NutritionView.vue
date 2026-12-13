@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Apple, Beef, Calculator, Droplets, Flame, Info, Pill, Utensils, Wheat } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
+import NutritionTabs from '../components/NutritionTabs.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { api } from '../services/api';
 import type { NutritionAdvice, NutritionTargets } from '../services/types';
@@ -31,6 +32,7 @@ onMounted(async () => {
 
 <template>
   <PageHeader eyebrow="Prise de masse" title="Nutrition" subtitle="Ce que tu manges fait la moitié du travail." />
+  <NutritionTabs />
   <p v-if="advice" class="notice small disclaimer"><Info :size="16" /> {{ advice.disclaimer }}</p>
 
   <section class="card calc">
