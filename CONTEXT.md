@@ -47,6 +47,12 @@ Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
 - Ajustement : si la moyenne hebdo du poids ne bouge pas pendant 2 semaines → +150 kcal.
 - L'application **ne remplace pas un médecin ou un diététicien**. Afficher cet avertissement.
 
+## Recettes
+- L'utilisateur crée ses recettes à partir d'une **base d'ingrédients** en Postgres : la table **Ciqual 2025 de l'Anses** (~3 300 aliments, valeurs pour 100 g, Licence Ouverte), chargée au démarrage de l'API, plus ses **ingrédients perso** (whey, produits du commerce : on recopie l'étiquette).
+- Une recette = ingrédients en grammes + nombre de portions. Calories, protéines, glucides, lipides calculés au total et par portion. L'écran de détail ajuste les quantités au nombre de portions voulu.
+- Quelques **idées de recettes** prise de masse (statiques) peuvent être copiées puis adaptées.
+- Les valeurs sont des estimations : préciser l'état de l'aliment (cru, cuit, égoutté).
+
 ## Contenu des exercices
 Chaque exercice contient : machine/matériel (typique d'une salle Keepcool), muscles principaux et secondaires, consignes pas à pas, erreurs fréquentes, et **une vidéo réelle (non générée par IA)** issue d'une chaîne reconnue.
 Règle : **ne jamais inventer d'identifiant de vidéo YouTube**. Si l'ID exact n'a pas été vérifié, on stocke une recherche YouTube ciblée sur la chaîne (`video.searchUrl`) et on laisse `video.youtubeId` vide.

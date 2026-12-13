@@ -60,6 +60,7 @@ docker compose up -d --build
 - Classes utilitaires globales dans `styles/main.css` (`card`, `btn`, `chip`, `eyebrow`, `notice`, `stack`, `grid-2`…) : les réutiliser avant d'écrire du CSS.
 - Séances : identifiées par `programId/workoutId` (`base` = plan 12 mois, sinon id du programme perso). Le chrono de repos (`stores/timer.ts`) prend le `restSeconds` de l'exercice.
 - Pas de nouvelle dépendance sans raison claire ; préférer la plateforme.
+- Ingrédients : `ciqual.json` est **généré** par `node apps/api/scripts/import-ciqual.mjs <CIQUAL_FR.csv>` ; ne pas l'éditer à la main, ne jamais inventer de valeurs nutritionnelles. Les idées de recettes (`recipe-ideas.data.ts`) référencent des codes Ciqual (vérifiés par les tests).
 - Contenu sportif/nutrition : prudent, sourcé, jamais de conseil médical. **Jamais d'ID de vidéo YouTube inventé.**
 
 ## Sécurité

@@ -1,0 +1,225 @@
+<script setup lang="ts">
+import { ArrowLeft, Check, Info, PackagePlus, Plus, Search, Star, X } from '@lucide/vue';
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
+import { fmt, macrosFor, type Ingredient } from '../services/recipes';
+import { useRecipesStore } from '../stores/recipes';
+
+const emit = defineEmits<{ pick: [ingredient: Ingredient, grams: number]; close: [] }>();
+const store = useRecipesStore();
+
+type Step = 'browse' | 'quantity' | 'create';
+const step = ref<Step>('browse');
+const query = ref('');
+const results = ref<Ingredient[]>([]);
+const loading = ref(false);
+const chosen = ref<Ingredient | null>(null);
+const grams = ref(100);
+const gramsInput = ref<HTMLInputElement | null>(null);
+const searchInput = ref<HTMLInputElement | null>(null);
+const QUICK_GRAMS = [30, 50, 100, 150, 200, 250];
+
+const custom = reactive({ name: '', kcal: 0, protein: 0, carbs: 0, fat: 0, error: '' });
+
+onMounted(async () => {
+  await store.loadShortcuts();
+  searchInput.value?.focus();
+});
+
+let timer: ReturnType<typeof setTimeout> | undefined;
+let lastQuery = '';
+watch(query, (q) => {
+  clearTimeout(timer);
+  if (q.trim().length < 2) {
+    results.value = [];
+    return;
+  }
+  timer = setTimeout(async () => {
+    loading.value = true;
+    lastQuery = q;
+    const found = await store.search(q);
+    if (lastQuery === q) results.value = found;
+    loading.value = false;
+  }, 220);
+});
+
+const searching = computed(() => query.value.trim().length >= 2);
+const preview = computed(() => (chosen.value ? macrosFor(chosen.value.per100g, grams.value) : null));
+
+async function choose(i: Ingredient) {
+  chosen.value = i;
+  grams.value = 100;
+  step.value = 'quantity';
+  await nextTick();
+  gramsInput.value?.select();
+}
+
+function confirm() {
+  if (chosen.value && grams.value > 0) emit('pick', chosen.value, Math.round(grams.value));
+}
+
+function startCreate() {
+  Object.assign(custom, { name: query.value.trim(), kcal: 0, protein: 0, carbs: 0, fat: 0, error: '' });
+  step.value = 'create';
+}
+
+async function saveCustom() {
+  custom.error = '';
+  if (!custom.name.trim()) return (custom.error = 'Donne un nom à ton ingrédient.');
+  if (custom.protein + custom.carbs + custom.fat > 100) return (custom.error = 'Protéines + glucides + lipides ne peuvent pas dépasser 100 g.');
+  try {
+    const created = await store.createIngredient(custom.name.trim(), {
+      kcal: custom.kcal || 0, protein: custom.protein || 0, carbs: custom.carbs || 0, fat: custom.fat || 0, fiber: 0,
+    });
+    await choose(created);
+  } catch {
+    custom.error = 'Enregistrement impossible. Vérifie les valeurs.';
+  }
+}
+</script>
+
+<template>
+  <div class="overlay" @click.self="emit('close')">
+    <div class="sheet" role="dialog" aria-label="Ajouter un ingrédient">
+      <!-- 1. Chercher -->
+      <template v-if="step === 'browse'">
+        <header class="row between">
+          <h2>Ajouter un ingrédient</h2>
+          <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+        </header>
+        <div class="search">
+          <Search :size="18" />
+          <input ref="searchInput" v-model="query" type="search" placeholder="Poulet, riz, flocons d'avoine…" aria-label="Rechercher un aliment" />
+        </div>
+        <div class="list">
+          <template v-if="searching">
+            <p v-if="!loading && !results.length" class="muted small hint">Aucun aliment trouvé pour « {{ query }} ».</p>
+            <button v-for="i in results" :key="i.id" class="item" @click="choose(i)">
+              <span class="txt">
+                <strong>{{ i.name }}</strong>
+                <span class="muted small">{{ fmt(i.per100g.kcal) }} kcal · {{ fmt(i.per100g.protein) }} g prot. / 100 g</span>
+              </span>
+              <Star v-if="i.source === 'custom'" :size="16" class="mine" aria-label="Mon ingrédient" />
+              <Plus :size="20" class="plus" />
+            </button>
+          </template>
+          <template v-else-if="store.shortcuts">
+            <template v-if="store.shortcuts.mine.length">
+              <p class="eyebrow">Mes ingrédients</p>
+              <button v-for="i in store.shortcuts.mine" :key="i.id" class="item" @click="choose(i)">
+                <span class="txt"><strong>{{ i.name }}</strong><span class="muted small">{{ fmt(i.per100g.kcal) }} kcal · {{ fmt(i.per100g.protein) }} g prot. / 100 g</span></span>
+                <Plus :size="20" class="plus" />
+              </button>
+            </template>
+            <p class="eyebrow">Aliments courants</p>
+            <button v-for="i in store.shortcuts.common" :key="i.id" class="item" @click="choose(i)">
+              <span class="txt"><strong>{{ i.name }}</strong><span class="muted small">{{ fmt(i.per100g.kcal) }} kcal · {{ fmt(i.per100g.protein) }} g prot. / 100 g</span></span>
+              <Plus :size="20" class="plus" />
+            </button>
+          </template>
+        </div>
+        <footer class="foot">
+          <button class="btn btn-ghost btn-block" @click="startCreate"><PackagePlus :size="18" /> Créer un ingrédient</button>
+          <p class="muted small center">Introuvable ? Whey, produit du commerce : recopie son étiquette.</p>
+          <p v-if="store.shortcuts" class="muted source">Valeurs pour 100 g : {{ store.shortcuts.source.label }} ({{ store.shortcuts.source.licence }}).</p>
+        </footer>
+      </template>
+
+      <!-- 2. Quantité -->
+      <template v-else-if="step === 'quantity' && chosen">
+        <header class="row between">
+          <button class="icon-btn" aria-label="Retour" @click="step = 'browse'"><ArrowLeft :size="18" /></button>
+          <h2 class="grow">Quantité</h2>
+          <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+        </header>
+        <div class="qty stack">
+          <div>
+            <strong>{{ chosen.name }}</strong>
+            <p class="muted small">{{ chosen.category }}</p>
+          </div>
+          <div>
+            <label for="grams">Poids en grammes</label>
+            <div class="grams">
+              <input id="grams" ref="gramsInput" v-model.number="grams" type="number" inputmode="numeric" min="1" max="5000" @keyup.enter="confirm" />
+              <span>g</span>
+            </div>
+          </div>
+          <div class="quick">
+            <button v-for="g in QUICK_GRAMS" :key="g" class="chip" :class="{ on: grams === g }" @click="grams = g">{{ g }} g</button>
+          </div>
+          <div v-if="preview" class="preview">
+            <div><strong>{{ fmt(preview.kcal) }}</strong><span>kcal</span></div>
+            <div><strong>{{ fmt(preview.protein) }}</strong><span>prot. (g)</span></div>
+            <div><strong>{{ fmt(preview.carbs) }}</strong><span>gluc. (g)</span></div>
+            <div><strong>{{ fmt(preview.fat) }}</strong><span>lip. (g)</span></div>
+          </div>
+          <p class="notice small"><Info :size="16" /> Pèse l'aliment dans l'état indiqué (cru, cuit, égoutté) : les valeurs changent beaucoup à la cuisson.</p>
+        </div>
+        <button class="btn btn-block" :disabled="!grams || grams <= 0" @click="confirm"><Check :size="18" /> Ajouter à la recette</button>
+      </template>
+
+      <!-- 3. Ingrédient perso -->
+      <template v-else-if="step === 'create'">
+        <header class="row between">
+          <button class="icon-btn" aria-label="Retour" @click="step = 'browse'"><ArrowLeft :size="18" /></button>
+          <h2 class="grow">Nouvel ingrédient</h2>
+          <button class="icon-btn" aria-label="Fermer" @click="emit('close')"><X :size="18" /></button>
+        </header>
+        <form class="stack create" @submit.prevent="saveCustom">
+          <p class="muted small">Recopie le tableau nutritionnel de l'emballage, colonne « pour 100 g ».</p>
+          <div><label for="cname">Nom</label><input id="cname" v-model="custom.name" maxlength="120" placeholder="Ex. Whey isolate vanille" /></div>
+          <div class="grid4">
+            <div><label for="ck">Énergie (kcal)</label><input id="ck" v-model.number="custom.kcal" type="number" inputmode="decimal" step="0.1" min="0" max="900" /></div>
+            <div><label for="cp">Protéines (g)</label><input id="cp" v-model.number="custom.protein" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+            <div><label for="cc">Glucides (g)</label><input id="cc" v-model.number="custom.carbs" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+            <div><label for="cf">Lipides (g)</label><input id="cf" v-model.number="custom.fat" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+          </div>
+          <p v-if="custom.error" class="notice small">{{ custom.error }}</p>
+          <button class="btn btn-block" type="submit"><Check :size="18" /> Enregistrer et choisir la quantité</button>
+        </form>
+      </template>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.6); display: grid; align-items: end; }
+.sheet {
+  background: var(--surface); border-top-left-radius: 22px; border-top-right-radius: 22px; border: 1px solid var(--border);
+  max-height: 90vh; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 720px) {
+  .overlay { place-items: center; }
+  .sheet { width: 600px; border-radius: 22px; max-height: 82vh; }
+}
+.grow { flex: 1; }
+.search { position: relative; }
+.search svg { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search input { padding-left: 2.5rem; }
+.list { overflow-y: auto; display: grid; gap: 0.4rem; align-content: start; min-height: 0; flex: 1; }
+.list .eyebrow { margin: 0.4rem 0 0.1rem; }
+.hint { padding: 1rem 0; text-align: center; }
+.item {
+  width: 100%; display: flex; align-items: center; gap: 0.6rem; text-align: left; font: inherit; color: inherit;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 0.65rem 0.8rem; cursor: pointer; min-height: 56px;
+}
+.item:hover { border-color: var(--accent); }
+.txt { flex: 1; display: grid; min-width: 0; }
+.txt strong { font-weight: 600; font-size: 0.95rem; }
+.plus, .mine { color: var(--accent); flex: none; }
+.foot { display: grid; gap: 0.4rem; }
+.source { font-size: 0.7rem; text-align: center; }
+.center { text-align: center; }
+.qty { overflow-y: auto; }
+.grams { position: relative; }
+.grams input { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; min-height: 60px; padding-right: 2.5rem; }
+.grams span { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 600; }
+.quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
+.quick .chip { min-height: 38px; padding: 0; justify-content: center; }
+.preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.preview div { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.55rem 0.3rem; text-align: center; display: grid; }
+.preview strong { font-family: var(--font-display); font-size: 1.3rem; }
+.preview div:first-child strong { color: var(--accent); }
+.preview span { font-size: 0.7rem; color: var(--muted); }
+.create { overflow-y: auto; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+</style>
