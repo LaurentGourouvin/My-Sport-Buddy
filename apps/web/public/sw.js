@@ -20,7 +20,7 @@ self.addEventListener('activate', (event) => {
 async function networkFirstPage(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) (await caches.open(CACHE)).put('/', response.clone());
+    if (response.ok) await (await caches.open(CACHE)).put('/', response.clone());
     return response;
   } catch {
     return (await caches.match('/')) ?? Response.error();
@@ -31,7 +31,7 @@ async function cacheFirst(request) {
   const cached = await caches.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  if (response.ok) (await caches.open(CACHE)).put(request, response.clone());
+  if (response.ok) await (await caches.open(CACHE)).put(request, response.clone());
   return response;
 }
 
