@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CustomProgramService } from '../application/custom-program.service';
 import { ProfileService } from '../application/profile.service';
 import { ProgressService } from '../application/progress.service';
@@ -7,7 +7,7 @@ import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
 import { Lang } from './locale.decorator';
-import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto } from './dto';
+import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, WorkoutHistoryQueryDto } from './dto';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -43,6 +43,11 @@ export class ProgressController {
   @Get('workouts')
   workouts(@CurrentUser() user: AuthUser) {
     return this.progress.workoutHistory(user.email);
+  }
+
+  @Get('workouts/history')
+  history(@CurrentUser() user: AuthUser, @Query() q: WorkoutHistoryQueryDto) {
+    return this.progress.historyPage(user.email, q.month, q.page);
   }
 
   @Post('workouts')

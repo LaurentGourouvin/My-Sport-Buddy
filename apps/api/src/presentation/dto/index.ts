@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested,
+  ArrayMaxSize, ArrayMinSize, IsArray, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
 } from 'class-validator';
 import { NextTime } from '../../domain/progress';
 
@@ -27,6 +27,11 @@ export class LogWorkoutDto {
   @IsOptional() @IsInt() @Min(1) @Max(5) rating?: number;
   @IsOptional() @IsIn(['augmenter la charge', 'plus de reps', 'garder pareil', 'alléger']) nextTime?: NextTime;
   @IsOptional() @IsString() @MaxLength(1000) comment?: string;
+}
+
+export class WorkoutHistoryQueryDto {
+  @IsOptional() @Matches(/^\d{4}-(0[1-9]|1[0-2])$/) month?: string;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1000) page?: number;
 }
 
 export class UpdateWorkoutFeedbackDto {

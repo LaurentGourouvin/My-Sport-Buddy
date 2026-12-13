@@ -54,6 +54,13 @@ export interface WorkoutSummary {
 }
 
 /** Récap d'une séance : résumé + message d'encouragement (déjà accordé). */
+/** Une semaine de l'historique : totaux sur le mois choisi, séances de la page. */
+export interface HistoryWeek { weekStart: string; sessions: number; volumeKg: number; durationSeconds: number; logs: WorkoutLog[] }
+export interface HistoryPage {
+  month: string | null; months: { month: string; sessions: number }[];
+  total: number; page: number; pageCount: number; weeks: HistoryWeek[];
+}
+
 export interface WorkoutRecap { log: WorkoutLog; summary: WorkoutSummary; encouragement: string | null }
 
 /** Séance résolue, quelle que soit sa source (programme intégré ou perso). */

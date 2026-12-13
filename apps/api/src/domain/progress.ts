@@ -47,15 +47,19 @@ export interface WorkoutLogRepository {
 }
 export const WORKOUT_LOG_REPOSITORY = Symbol('WORKOUT_LOG_REPOSITORY');
 
+/** Lundi (YYYY-MM-DD) de la semaine d'une date, en UTC. */
+export function weekStartOf(date: string): string {
+  const d = new Date(`${date.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // lundi = 0
+  return d.toISOString().slice(0, 10);
+}
+
 /** Moyenne mobile sur 7 jours (lisse les variations d'eau/repas). */
 export function weeklyAverages(entries: WeightEntry[]): { weekStart: string; avgKg: number }[] {
   const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
   const buckets = new Map<string, number[]>();
   for (const e of sorted) {
-    const d = new Date(`${e.date}T00:00:00Z`);
-    const day = (d.getUTCDay() + 6) % 7; // lundi = 0
-    d.setUTCDate(d.getUTCDate() - day);
-    const key = d.toISOString().slice(0, 10);
+    const key = weekStartOf(e.date);
     buckets.set(key, [...(buckets.get(key) ?? []), e.weightKg]);
   }
   return [...buckets.entries()].map(([weekStart, ws]) => ({
@@ -123,4 +127,69 @@ export function summarizeWorkout(current: SetLog[], history: WorkoutLog[]): Work
     comparisons: volumeComparisons(volumeKg),
     personalRecords: personalRecords(current, history),
   };
+}
+
+// ---------- Historique paginé ----------
+
+export const HISTORY_PAGE_SIZE = 10;
+
+export interface HistoryWeek {
+  /** Lundi de la semaine. */
+  weekStart: string;
+  /** Totaux de la semaine sur tout le mois choisi, pas seulement la page. */
+  sessions: number;
+  volumeKg: number;
+  durationSeconds: number;
+  logs: WorkoutLog[];
+}
+
+export interface HistoryPage {
+  /** Mois affiché (YYYY-MM), null s'il n'y a aucune séance. */
+  month: string | null;
+  /** Mois qui ont au moins une séance, du plus récent au plus ancien. */
+  months: { month: string; sessions: number }[];
+  total: number;
+  page: number;
+  pageCount: number;
+  weeks: HistoryWeek[];
+}
+
+const monthOf = (log: WorkoutLog) => log.date.slice(0, 7);
+/** Tri stable : à date égale, on garde l'ordre du dépôt (le plus récent enregistré d'abord). */
+const byNewest = (a: WorkoutLog, b: WorkoutLog) => b.date.localeCompare(a.date);
+
+function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
+  return groups;
+}
+
+/**
+ * Historique d'un mois, regroupé par semaine (lundi), paginé par séance.
+ * Sans mois demandé, on prend le plus récent qui a des séances.
+ */
+export function historyPage(logs: WorkoutLog[], query: { month?: string; page?: number; pageSize?: number } = {}): HistoryPage {
+  const sorted = [...logs].sort(byNewest);
+  const byMonth = groupBy(sorted, monthOf);
+  const months = [...byMonth.entries()].map(([month, list]) => ({ month, sessions: list.length }));
+  const month = query.month ?? months[0]?.month ?? null;
+  const inMonth = month ? byMonth.get(month) ?? [] : [];
+
+  const pageSize = query.pageSize ?? HISTORY_PAGE_SIZE;
+  const pageCount = Math.max(1, Math.ceil(inMonth.length / pageSize));
+  const page = Math.min(Math.max(1, query.page ?? 1), pageCount);
+  const pageLogs = inMonth.slice((page - 1) * pageSize, page * pageSize);
+
+  const monthWeeks = groupBy(inMonth, (l) => weekStartOf(l.date));
+  const weeks = [...groupBy(pageLogs, (l) => weekStartOf(l.date)).entries()].map(([weekStart, list]) => {
+    const all = monthWeeks.get(weekStart) ?? list;
+    return {
+      weekStart,
+      sessions: all.length,
+      volumeKg: all.reduce((v, l) => v + totalVolume(l.sets), 0),
+      durationSeconds: all.reduce((v, l) => v + (l.durationSeconds ?? 0), 0),
+      logs: list,
+    };
+  });
+  return { month, months, total: inMonth.length, page, pageCount, weeks };
 }

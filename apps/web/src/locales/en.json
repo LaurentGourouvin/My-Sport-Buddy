@@ -458,7 +458,11 @@
     "weightKg": "Weight in kg",
     "add": "Add",
     "weeklyAvg": "Weekly average",
-    "noData": "No data yet."
+    "noData": "No data yet.",
+    "month": "Month",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "pageOf": "Page {page} of {count}"
   },
   "rating": {
     "1": "Tough",
