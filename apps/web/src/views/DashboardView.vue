@@ -153,7 +153,7 @@ const nextMuscles = computed(() => {
 <style scoped>
 .hello { margin-bottom: 1.25rem; align-items: flex-start; }
 @media (min-width: 1024px) { .settings-btn { display: none; } }
-.accent { color: var(--accent); }
+.accent { color: var(--accent-text); }
 .weekstrip { display: grid; gap: 0.75rem; margin-bottom: 1rem; color: var(--text); }
 .weekstrip:hover { border-color: var(--accent); }
 .ws-head .row { gap: 0.5rem; }
@@ -163,7 +163,7 @@ const nextMuscles = computed(() => {
 .ws-dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); font-weight: 700; font-size: 0.85rem; }
 .ws-day.planned .ws-dot { border: 2px solid var(--accent); }
 .ws-day.done .ws-dot { background: var(--gradient); color: var(--on-accent); }
-.ws-day.today .ws-name { color: var(--accent); }
+.ws-day.today .ws-name { color: var(--accent-text); }
 .ws-lbl { font-size: 0.62rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hello .eyebrow { text-transform: capitalize; }
 .hero {

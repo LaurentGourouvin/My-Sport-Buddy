@@ -282,9 +282,9 @@ legend.card-title { display: flex; padding: 0; }
   background: var(--bg); border: 2px solid var(--surface-2); font-weight: 500; cursor: pointer; }
 .option.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
 .option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.goal svg { color: var(--accent); flex: none; }
+.goal svg { color: var(--accent-text); flex: none; }
 .program { display: grid; gap: 0.2rem; align-content: center; }
-.gap-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-weight: 600; }
+.gap-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text); font-weight: 600; }
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; }
 .day { min-width: 0; padding: 0; min-height: 48px; border-radius: 12px; border: 2px solid var(--surface-2); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; font-size: 0.8rem; cursor: pointer; text-transform: capitalize; overflow: hidden; }
 .day.on { background: var(--gradient); border-color: transparent; color: var(--on-accent); }

@@ -97,7 +97,7 @@ const cm = (n: number) => t('body.unit.cm', { n: formatNumber(n) });
 
 <style scoped>
 .how { margin: 0.5rem 0 0.9rem; }
-.how summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.how summary { cursor: pointer; color: var(--accent-text); font-weight: 600; }
 .how dl { margin: 0.6rem 0 0; display: grid; gap: 0.15rem 0.75rem; font-size: 0.85rem; }
 .how dt { font-weight: 600; }
 .how dd { margin: 0 0 0.4rem; }

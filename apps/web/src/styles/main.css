@@ -68,6 +68,8 @@
   --font-quote: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+  /* Accent utilisé comme couleur de texte (le design Moderne, clair, le fonce pour rester lisible). */
+  --accent-text: var(--accent);
   --nav-h: 68px;
   --sidebar-w: 240px;
 }
@@ -85,7 +87,7 @@ body {
   /* Appli installée (plein écran) : rien sous l'encoche ni sur les bords arrondis. */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent-text); text-decoration: none; }
 h1, h2, h3, .display {
   font-family: var(--font-display);
   text-transform: uppercase;
@@ -121,10 +123,10 @@ p { margin: 0; }
   padding: 1.1rem;
 }
 .card-title { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-.card-title svg { color: var(--accent); }
+.card-title svg { color: var(--accent-text); }
 
 .eyebrow {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text);
 }
 .muted { color: var(--muted); }
 .small { font-size: 0.85rem; }
@@ -152,7 +154,7 @@ p { margin: 0; }
   display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.65rem; border-radius: 999px;
   font-size: 0.78rem; font-weight: 500; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
 }
-.chip-accent { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); border-color: transparent; }
+.chip-accent { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text); border-color: transparent; }
 button.chip { cursor: pointer; font-family: inherit; }
 button.chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
@@ -179,10 +181,10 @@ fieldset.bare > legend { padding: 0; }
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.9rem;
 }
-.notice svg { color: var(--accent); flex: none; margin-top: 2px; }
+.notice svg { color: var(--accent-text); flex: none; margin-top: 2px; }
 
 .progress { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .progress > span { display: block; height: 100%; background: var(--gradient); border-radius: inherit; }
 
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); display: grid; gap: 0.75rem; justify-items: center; }
-.empty svg { color: var(--accent); opacity: 0.7; }
+.empty svg { color: var(--accent-text); opacity: 0.7; }

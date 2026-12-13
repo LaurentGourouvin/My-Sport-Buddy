@@ -216,7 +216,7 @@ async function saveCustom() {
 .item:hover { border-color: var(--accent); }
 .txt { flex: 1; display: grid; min-width: 0; }
 .txt strong { font-weight: 600; font-size: 0.95rem; }
-.plus, .mine { color: var(--accent); flex: none; }
+.plus, .mine { color: var(--accent-text); flex: none; }
 .foot { display: grid; gap: 0.4rem; }
 .source { font-size: 0.7rem; text-align: center; }
 .center { text-align: center; }
@@ -229,7 +229,7 @@ async function saveCustom() {
 .preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
 .preview div { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.55rem 0.3rem; text-align: center; display: grid; }
 .preview strong { font-family: var(--font-display); font-size: 1.3rem; }
-.preview div:first-child strong { color: var(--accent); }
+.preview div:first-child strong { color: var(--accent-text); }
 .preview span { font-size: 0.7rem; color: var(--muted); }
 .create { overflow-y: auto; }
 .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }

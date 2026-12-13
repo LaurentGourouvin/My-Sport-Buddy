@@ -343,7 +343,7 @@ async function save() {
 .session.on { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color: var(--accent); color: var(--text); }
 .session .n { font-size: 0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.45rem; }
 .session.empty .n { color: #f87171; }
-.session.add { border-style: dashed; color: var(--accent); }
+.session.add { border-style: dashed; color: var(--accent-text); }
 
 .builder { display: grid; gap: 0.9rem; }
 @media (min-width: 1024px) { .builder { grid-template-columns: 1fr 280px; align-items: start; } .summary { position: sticky; top: 1.5rem; } }
@@ -352,7 +352,7 @@ async function save() {
 .wname-row { gap: 0.5rem; }
 .help { display: grid; gap: 0.4rem; padding: 0.8rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, var(--bg)); font-size: 0.88rem; }
 .empty-session { display: grid; justify-items: center; text-align: center; gap: 0.75rem; padding: 2rem 1rem; border: 2px dashed var(--border); border-radius: var(--radius); }
-.empty-session svg { color: var(--accent); }
+.empty-session svg { color: var(--accent-text); }
 .exercises { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
 .ex { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 0.75rem; display: grid; gap: 0.7rem; }
 .ex-head { display: flex; align-items: center; gap: 0.6rem; }
@@ -364,7 +364,7 @@ async function save() {
 .params { display: grid; grid-template-columns: 0.9fr 1fr 1.2fr; gap: 0.45rem; }
 .param label, .param .field-label { display: flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; }
 .stepper { display: flex; align-items: center; justify-content: space-between; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.stepper button { width: 30px; height: 100%; border: 0; background: transparent; color: var(--accent); cursor: pointer; display: grid; place-items: center; }
+.stepper button { width: 30px; height: 100%; border: 0; background: transparent; color: var(--accent-text); cursor: pointer; display: grid; place-items: center; }
 .stepper span { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
 .reps { min-height: 42px; text-align: center; font-weight: 700; padding: 0 0.3rem; }
 .summary { display: grid; gap: 0.8rem; }

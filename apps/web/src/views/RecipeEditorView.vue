@@ -169,7 +169,7 @@ async function save() {
 .grid-2x { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 label, .field-label { display: flex; align-items: center; gap: 0.25rem; }
 .stepper { display: flex; align-items: center; justify-content: space-between; height: 46px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
-.stepper button { width: 44px; height: 100%; border: 0; background: transparent; color: var(--accent); cursor: pointer; display: grid; place-items: center; }
+.stepper button { width: 44px; height: 100%; border: 0; background: transparent; color: var(--accent-text); cursor: pointer; display: grid; place-items: center; }
 .stepper span { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
 .card-title { margin-bottom: 0; }
 .count { margin-left: auto; }

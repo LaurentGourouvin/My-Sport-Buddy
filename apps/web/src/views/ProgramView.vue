@@ -216,7 +216,7 @@ async function choose(tpl: ProgramTemplate) {
   display: flex; align-items: center; gap: 0.55rem; min-height: 50px; padding: 0 0.8rem; border-radius: 14px; cursor: pointer;
   background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; font-weight: 600; font-size: 0.88rem; text-align: left;
 }
-.goal svg { color: var(--accent); flex: none; }
+.goal svg { color: var(--accent-text); flex: none; }
 .goal.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
 .prog { display: grid; gap: 0.75rem; }
 .prog.active { border-color: var(--accent); }
@@ -227,7 +227,7 @@ async function choose(tpl: ProgramTemplate) {
 .w:hover, .w.next { border-color: var(--accent); }
 .w-body { display: grid; gap: 0.1rem; min-width: 0; }
 .w-eyebrow { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.w.next .w-eyebrow { color: var(--accent); }
+.w.next .w-eyebrow { color: var(--accent-text); }
 .letter {
   flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
   background: var(--surface-2); font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.1rem;

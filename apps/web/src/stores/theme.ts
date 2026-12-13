@@ -23,6 +23,8 @@ export const useThemeStore = defineStore('theme', () => {
     root.dataset.design = design.value;
     localStorage.setItem('theme', theme.value);
     localStorage.setItem('design', design.value);
+    // Barre d'état du téléphone (appli installée) : même couleur que le fond, clair ou sombre.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
   });
   return { theme, design };
 });

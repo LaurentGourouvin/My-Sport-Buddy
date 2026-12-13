@@ -60,7 +60,7 @@ const open = ref(false);
 .top { display: flex; gap: 0.8rem; align-items: center; }
 .goal { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--gradient); color: var(--on-accent); flex: none; }
 .facts { gap: 0.35rem; }
-.details-toggle { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
+.details-toggle { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; padding: 0; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
 .rot { transform: rotate(180deg); }
 .details { display: grid; gap: 0.75rem; padding: 0.75rem; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); font-size: 0.9rem; }
 .details ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }

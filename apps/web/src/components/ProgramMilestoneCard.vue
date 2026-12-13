@@ -91,6 +91,6 @@ async function restart() {
 .milestone { display: grid; gap: 0.6rem; border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); margin-bottom: 1rem; }
 .milestone.ended { border-color: var(--accent); }
 .head { gap: 0.5rem; }
-.head svg { color: var(--accent); }
+.head svg { color: var(--accent-text); }
 .actions { gap: 0.45rem; }
 </style>

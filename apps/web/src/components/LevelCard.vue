@@ -53,9 +53,9 @@ const earned = computed(() => props.data.badges.filter((b) => b.earnedOn).length
 .level-card { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
 .lvl { display: grid; gap: 0.4rem; }
-.lvl-badge { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; color: var(--accent); }
+.lvl-badge { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; color: var(--accent-text); }
 .streak { display: grid; justify-items: center; min-width: 4.5rem; padding: 0.5rem; border-radius: 14px; background: var(--bg); color: var(--muted); text-align: center; }
-.streak.on { color: var(--accent); }
+.streak.on { color: var(--accent-text); }
 .streak strong { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; color: var(--text); }
 .week { margin: -0.25rem 0 0; }
 .challenge { display: grid; gap: 0.55rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }

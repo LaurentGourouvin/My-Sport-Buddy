@@ -221,14 +221,14 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 .day.sel { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
 .day.done { background: color-mix(in srgb, var(--accent) 28%, var(--bg)); }
 .n { font-weight: 700; font-size: 0.85rem; }
-.mark { color: var(--accent); }
+.mark { color: var(--accent-text); }
 .badge {
   display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 6px;
-  font-size: 0.68rem; font-weight: 800; color: var(--accent); border: 1px solid var(--accent); background: transparent;
+  font-size: 0.68rem; font-weight: 800; color: var(--accent-text); border: 1px solid var(--accent); background: transparent;
 }
 .badge.fixed { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
 .rest { color: var(--muted); }
-.flag { position: absolute; top: 4px; right: 4px; color: var(--accent); }
+.flag { position: absolute; top: 4px; right: 4px; color: var(--accent-text); }
 .day.end { box-shadow: inset 0 0 0 1px var(--accent); }
 .lbl { display: none; font-size: 0.62rem; color: var(--muted); line-height: 1.1; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 720px) { .day { min-height: 74px; } .lbl { display: block; } }
@@ -241,12 +241,12 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 @media (min-width: 720px) { .week-rows { grid-template-columns: 1fr 1fr; } }
 .week-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 0.5rem; }
 .week-row label { text-transform: capitalize; font-weight: 600; margin: 0; }
-.w-eyebrow { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.w-eyebrow { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); }
 .change { display: grid; gap: 0.3rem; width: 100%; max-width: 420px; padding-top: 0.4rem; border-top: 1px solid var(--border); }
 .detail { display: grid; gap: 0.6rem; justify-items: start; }
 .done-log { display: grid; gap: 0.3rem; justify-items: start; }
 .done-log h2 { display: flex; align-items: center; gap: 0.4rem; }
-.done-log h2 svg { color: var(--accent); }
+.done-log h2 svg { color: var(--accent-text); }
 .comment { display: flex; gap: 0.4rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--bg); font-size: 0.9rem; }
-.comment svg { color: var(--accent); flex: none; margin-top: 3px; }
+.comment svg { color: var(--accent-text); flex: none; margin-top: 3px; }
 </style>

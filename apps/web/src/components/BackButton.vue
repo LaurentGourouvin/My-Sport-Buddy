@@ -24,5 +24,5 @@ function goBack() {
   border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
   font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
 }
-.back:hover { border-color: var(--accent); color: var(--accent); }
+.back:hover { border-color: var(--accent); color: var(--accent-text); }
 </style>

@@ -171,7 +171,7 @@ const STEPS = ['step1', 'step2', 'step3'];
 /* En-tête */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
-.brand .dot { color: var(--accent); margin-left: -0.5rem; }
+.brand .dot { color: var(--accent-text); margin-left: -0.5rem; }
 .logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--gradient); color: var(--on-accent); }
 .langs { display: flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.4rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
 .langs label { margin: 0; padding: 0.3rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer; }
@@ -188,7 +188,7 @@ h1 { display: grid; font-size: clamp(2.8rem, 11vw, 4.6rem); line-height: 0.98; t
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.85rem; color: var(--muted); }
 .badges li { display: inline-flex; align-items: center; gap: 0.4rem; }
-.badges svg { color: var(--accent); }
+.badges svg { color: var(--accent-text); }
 
 /* Aperçu téléphone */
 .showcase { position: relative; display: grid; justify-items: center; padding: 1rem 0 3.5rem; }
@@ -216,16 +216,16 @@ h1 { display: grid; font-size: clamp(2.8rem, 11vw, 4.6rem); line-height: 0.98; t
 .wide { align-items: center; }
 @media (min-width: 720px) { .wide { grid-template-columns: 1fr 1fr; } }
 .feature-text { display: grid; gap: 0.4rem; }
-.ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent-text); }
 h3 { font-size: 1.2rem; }
 .visual { display: grid; place-items: center; min-height: 120px; padding: 0.9rem; border-radius: 14px; background: var(--bg); }
 .visual :deep(figure), .visual > ol { width: 100%; }
 .visual .mm { max-width: 200px; }
-.quote { margin: 0; display: grid; justify-items: center; gap: 0.6rem; text-align: center; color: var(--accent); }
+.quote { margin: 0; display: grid; justify-items: center; gap: 0.6rem; text-align: center; color: var(--accent-text); }
 .quote p { font-family: var(--font-quote); font-style: italic; font-size: 1.15rem; color: var(--text); max-width: 22rem; }
 .disciplines { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 .disciplines li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.75rem; border-radius: 999px; background: var(--surface-2); font-weight: 600; font-size: 0.9rem; }
-.disciplines svg { color: var(--accent); }
+.disciplines svg { color: var(--accent-text); }
 .disciplines .plan { background: var(--gradient); color: var(--on-accent); }
 .disciplines .plan svg { color: inherit; }
 .macros { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem; }

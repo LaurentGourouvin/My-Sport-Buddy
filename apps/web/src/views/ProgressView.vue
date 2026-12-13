@@ -234,13 +234,13 @@ async function add() {
 .log { display: grid; gap: 0.45rem; padding: 0.75rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); justify-items: start; }
 .log-head { display: flex; gap: 0.7rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .log-head .go { margin-left: auto; color: var(--muted); flex: none; }
-.log-head:hover .go { color: var(--accent); }
-.face { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); flex: none; }
+.log-head:hover .go { color: var(--accent-text); }
+.face { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent-text); flex: none; }
 .face.none { background: var(--surface-2); color: var(--muted); opacity: 0.6; }
 .log-title { display: grid; min-width: 0; }
 .next { font-size: 0.75rem; }
 .comment { display: flex; gap: 0.4rem; font-size: 0.9rem; }
-.comment svg { color: var(--accent); flex: none; margin-top: 3px; }
+.comment svg { color: var(--accent-text); flex: none; margin-top: 3px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .row .btn { grid-column: 1 / -1; }
 @media (min-width: 768px) { .row { grid-template-columns: 1fr 1fr auto; } .row .btn { grid-column: auto; } }

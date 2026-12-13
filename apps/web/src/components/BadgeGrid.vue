@@ -31,6 +31,6 @@ const { t } = useI18n();
 .badge:not(.earned) .icon { background: var(--surface-2); color: var(--muted); }
 .icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--gradient); color: var(--on-accent); }
 .badge strong { font-size: 0.9rem; line-height: 1.2; }
-.when { color: var(--accent); }
+.when { color: var(--accent-text); }
 .progress { height: 6px; }
 </style>

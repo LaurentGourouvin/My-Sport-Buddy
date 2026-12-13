@@ -55,7 +55,7 @@ const links = NAV_LINKS.filter((l) => l.id !== 'settings').map((l) => ({ ...l, i
   display: flex; flex-direction: column; align-items: center; gap: 0.2rem; flex: 1;
   color: var(--muted); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0;
 }
-.link.active { color: var(--accent); }
+.link.active { color: var(--accent-text); }
 
 /* Desktop : barre latérale. */
 @media (min-width: 1024px) {
@@ -75,7 +75,7 @@ const links = NAV_LINKS.filter((l) => l.id !== 'settings').map((l) => ({ ...l, i
     font-size: 0.95rem; font-weight: 500;
   }
   .link:hover { background: var(--surface-2); color: var(--text); }
-  .link.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .link.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
 }
 .avatar { width: 22px; height: 22px; border-radius: 50%; }
 </style>

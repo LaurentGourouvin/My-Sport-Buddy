@@ -29,7 +29,7 @@ li { display: grid; justify-items: center; gap: 0.35rem; }
 .day { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
 .pill { display: grid; place-items: center; width: 100%; max-width: 38px; aspect-ratio: 1; border-radius: 10px;
   background: var(--surface-2); font-family: var(--font-display); font-weight: 600; }
-.done .pill { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+.done .pill { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-text); }
 .today .pill { background: var(--gradient); color: var(--on-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .rest .pill { color: var(--muted); }
 </style>

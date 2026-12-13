@@ -95,7 +95,7 @@ onMounted(async () => {
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 1rem 0 0.5rem; }
 @media (min-width: 768px) { .stats { grid-template-columns: repeat(4, 1fr); } }
 .stats div { background: var(--surface-2); border-radius: 12px; padding: 0.75rem; text-align: center; }
-.stats strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--accent); }
+.stats strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--accent-text); }
 .stats span { font-size: 0.8rem; color: var(--muted); }
 .meal { display: grid; gap: 0.2rem; padding: 0.6rem 0; border-bottom: 1px solid var(--surface-2); }
 .meal:last-child { border-bottom: 0; }

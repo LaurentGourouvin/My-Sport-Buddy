@@ -21,5 +21,5 @@ const { t } = useI18n();
   color: var(--muted); font-weight: 600; font-size: 0.9rem;
 }
 .tab.on { background: var(--surface-2); color: var(--text); }
-.tab.on svg { color: var(--accent); }
+.tab.on svg { color: var(--accent-text); }
 </style>
