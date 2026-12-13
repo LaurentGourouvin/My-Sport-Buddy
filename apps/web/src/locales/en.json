@@ -1054,6 +1054,9 @@
     "restore": "Back to the planned exercise",
     "pick": "Pick {name}",
     "resetDone": "Sets already completed on this exercise will be cleared. Swap anyway?",
-    "filter": "Filter by equipment"
+    "filter": "Filter by equipment",
+    "searchPlaceholder": "Search another exercise…",
+    "searchLabel": "Search a replacement exercise",
+    "sameMuscles": "Same muscles"
   }
 }
