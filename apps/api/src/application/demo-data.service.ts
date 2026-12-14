@@ -68,7 +68,7 @@ export class DemoDataService implements OnApplicationBootstrap {
 
     const profile = await this.profiles.get(email);
     await this.profiles.update(email, {
-      activeCustomProgramId: program.id!,
+      programIds: [program.id!],
       trainingDays,
       weekPlan: {},
       dayPlan: {},

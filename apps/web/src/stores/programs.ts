@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import { computed, ref, toRaw } from 'vue';
 import { i18n } from '../i18n';
 import { api } from '../services/api';
+import { MAX_FOLLOWED } from '../services/schedule';
 import type { CustomProgram, ExerciseTarget, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
 
@@ -31,13 +32,35 @@ export const useProgramsStore = defineStore('programs', () => {
     return saved;
   }
 
-  /** Copie un modèle du catalogue dans « Mes programmes » et l'active. */
-  async function adoptTemplate(tpl: ProgramTemplate): Promise<CustomProgram> {
+  /**
+   * Suit un programme en plus des autres (3 au plus). `main` : il devient le programme principal.
+   * Tant qu'on ne suit que le plan 12 mois (choix par défaut), un programme perso le remplace, comme avant le suivi en parallèle.
+   * Renvoie false s'il n'y a plus de place.
+   */
+  async function follow(id: string, main = false): Promise<boolean> {
+    const training = useTrainingStore();
+    const current = training.profile?.programIds ?? [];
+    if (current.includes(id) && !main) return true;
+    const others = current.filter((x) => x !== id);
+    const replacesDefault = id !== BASE_PROGRAM_ID && others.length === 1 && others[0] === BASE_PROGRAM_ID;
+    if (replacesDefault) others.length = 0;
+    if (!main && others.length >= MAX_FOLLOWED) return false;
+    const programIds = main ? [id, ...others].slice(0, MAX_FOLLOWED) : [...others, id];
+    await training.saveProfile({ programIds });
+    return true;
+  }
+
+  async function unfollow(id: string) {
+    const training = useTrainingStore();
+    await training.saveProfile({ programIds: (training.profile?.programIds ?? []).filter((x) => x !== id) });
+  }
+
+  /** Copie un modèle du catalogue dans « Mes programmes » et le suit. Renvoie false s'il est copié sans être suivi (déjà 3). */
+  async function adoptTemplate(tpl: ProgramTemplate, main = false): Promise<boolean> {
     const saved = await save({
       name: tpl.name, description: tpl.summary, workouts: structuredClone(toRaw(tpl).workouts), durationWeeks: tpl.durationWeeks,
     });
-    await useTrainingStore().saveProfile({ activeCustomProgramId: saved.id! });
-    return saved;
+    return follow(saved.id!, main);
   }
 
   async function remove(id: string) {
@@ -103,5 +126,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, adoptTemplate, remove, logWorkout, saveFeedback, recap, history, targets, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, follow, unfollow, adoptTemplate, remove, logWorkout, saveFeedback, recap, history, targets, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
 });

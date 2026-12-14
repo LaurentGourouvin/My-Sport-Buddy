@@ -4,7 +4,8 @@ import { Locale } from '../domain/locale';
 import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
 import { currentPhase, Phase } from '../domain/program';
 import { sanitizeIncrements } from '../domain/progression';
-import { sanitizeDayPlan, sanitizeWeekPlan, USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
+import { alignSchedule, BASE_PROGRAM_ID, sanitizeDayPlan, sanitizeProgramIds, sanitizeWeekPlan } from '../domain/schedule';
+import { USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
 import { contentFor } from '../infrastructure/data/content';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -25,7 +26,7 @@ export class ProfileService {
       sex: 'male',
       programStartDate: today(),
       targetWeightKg: 80,
-      activeCustomProgramId: null,
+      programIds: [BASE_PROGRAM_ID],
       trainingDays: [0, 2, 4],
       firstName: null,
       activityLevel: 'moderate',
@@ -46,14 +47,16 @@ export class ProfileService {
     const current = await this.get(email);
     // Le DTO peut porter des clés à undefined : elles ne doivent pas écraser les valeurs actuelles.
     const defined = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
-    const next: UserProfile = { ...current, ...defined, email };
+    let next: UserProfile = { ...current, ...defined, email };
     if (patch.timeZone && !isValidTimeZone(patch.timeZone)) next.timeZone = current.timeZone;
     if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
     if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
     if (patch.loadIncrements) next.loadIncrements = sanitizeIncrements(patch.loadIncrements);
-    // Première activation d'un programme perso : on note la date de départ (pour le rappel de fin de programme).
-    if (next.activeCustomProgramId && next.activeCustomProgramId !== current.activeCustomProgramId) {
-      const program = await this.programs.findOne(email, next.activeCustomProgramId);
+    if (patch.programIds) next.programIds = sanitizeProgramIds(patch.programIds);
+    next = alignSchedule(next);
+    // Premier suivi d'un programme perso : on note la date de départ (pour le rappel de fin de programme).
+    for (const id of next.programIds.filter((x) => x !== BASE_PROGRAM_ID && !current.programIds.includes(x))) {
+      const program = await this.programs.findOne(email, id);
       if (program && !program.startedOn) await this.programs.save({ ...program, startedOn: today() });
     }
     return this.profiles.save(next);

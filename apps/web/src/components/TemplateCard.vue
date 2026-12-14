@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n';
 import { CalendarDays, ChevronDown, Clock, MapPin, Signal } from '@lucide/vue';
 import { ref } from 'vue';
-import { estimateMinutes } from '../composables/useActiveProgram';
+import { estimateMinutes } from '../composables/useFollowedPrograms';
 import { supersetSlots } from '../services/superset';
 import { enumLabel } from '../services/labels';
 import type { ProgramTemplate, Workout } from '../services/types';

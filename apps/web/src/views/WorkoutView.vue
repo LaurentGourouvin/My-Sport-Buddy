@@ -7,7 +7,7 @@ import BackButton from '../components/BackButton.vue';
 import ExerciseSwapSheet from '../components/ExerciseSwapSheet.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import ProgressionHint from '../components/ProgressionHint.vue';
-import { estimateMinutes } from '../composables/useActiveProgram';
+import { estimateMinutes } from '../composables/useFollowedPrograms';
 import { isEnduranceDiscipline, isStretchDiscipline } from '../services/catalog';
 import { durationSeconds } from '../services/duration';
 import { formatNumber } from '../i18n';

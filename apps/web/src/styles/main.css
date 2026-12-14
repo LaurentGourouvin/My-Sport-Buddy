@@ -191,3 +191,14 @@ fieldset.bare > legend { padding: 0; }
 
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); display: grid; gap: 0.75rem; justify-items: center; }
 .empty svg { color: var(--accent-text); opacity: 0.7; }
+
+/* Repère d'un programme suivi (1er, 2e, 3e) : lettre de séance ou numéro. Plein = séance choisie par l'utilisateur. */
+.prog-badge {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 6px;
+  font-size: 0.68rem; font-weight: 800; line-height: 1; color: var(--accent-text); border: 1px solid var(--accent); background: transparent;
+}
+.prog-badge.fixed { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
+.prog-badge.p1 { color: var(--text); border-color: var(--text); }
+.prog-badge.p1.fixed { background: var(--text); color: var(--bg); }
+.prog-badge.p2 { color: var(--muted); border: 1px dashed var(--muted); }
+.prog-badge.p2.fixed { background: var(--muted); color: var(--bg); border-style: solid; }

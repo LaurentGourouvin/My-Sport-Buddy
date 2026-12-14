@@ -11,7 +11,7 @@ import { enumLabel } from '../services/labels';
 import { nutritionGoalFor, suggestDays } from '../services/onboarding';
 import { WEEK, weekdayName } from '../services/schedule';
 import { ACTIVITY_LEVELS, type ProgramTemplate } from '../services/types';
-import { useProgramsStore } from '../stores/programs';
+import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
 /**
@@ -20,7 +20,7 @@ import { useTrainingStore } from '../stores/training';
  */
 const STEPS = ['you', 'body', 'program', 'rhythm'] as const;
 type Step = (typeof STEPS)[number];
-const BASE = 'base';
+const BASE = BASE_PROGRAM_ID;
 const KEEP = 'keep';
 const BASE_SESSIONS = 3;
 
@@ -52,7 +52,7 @@ const hadProgram = ref(false);
 onMounted(async () => {
   await Promise.all([training.loadDashboard(), training.loadCatalog(), programs.load()]);
   const p = training.profile!;
-  hadProgram.value = !!p.activeCustomProgramId;
+  hadProgram.value = p.programIds.some((id) => id !== BASE);
   Object.assign(form, {
     firstName: training.firstName,
     sex: p.sex, birthYear: p.birthYear, heightCm: p.heightCm, targetWeightKg: p.targetWeightKg,
@@ -100,12 +100,12 @@ async function finish() {
   try {
     const latest = training.weights.entries.at(-1)?.weightKg;
     if (form.weightKg && form.weightKg !== latest) await training.addWeight(today(), form.weightKg);
-    if (chosenTemplate.value) await programs.adoptTemplate(chosenTemplate.value);
+    if (chosenTemplate.value) await programs.adoptTemplate(chosenTemplate.value, true);
+    else if (form.program === BASE) await programs.follow(BASE, true);
     await training.saveProfile({
       firstName: form.firstName.trim(), sex: form.sex, birthYear: form.birthYear, heightCm: form.heightCm,
       targetWeightKg: form.targetWeightKg, trainingDays: form.trainingDays, activityLevel: form.activityLevel,
       nutritionGoal: nutritionGoalFor(form.goal), programStartDate: form.programStartDate,
-      ...(form.program === BASE ? { activeCustomProgramId: null } : {}),
       onboardedAt: new Date().toISOString(), tourDoneAt: null,
     });
     await router.push('/');

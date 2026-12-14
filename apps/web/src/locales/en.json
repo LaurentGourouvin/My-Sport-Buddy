@@ -114,11 +114,15 @@
     "programOrder": "in program order",
     "nothing": "Nothing recorded that day.",
     "rest": "Rest. Recovery is part of the program too.",
-    "otherSession": "Do another session that day",
-    "addSession": "Add a session that day",
     "backToNormal": "Back to normal planning",
-    "normal": "Normal planning",
-    "restDay": "Rest that day"
+    "restDay": "Rest that day",
+    "helpPrograms": {
+      "strong": "Following several programs?",
+      "rest": "For each day, choose which ones you do (up to 3): each keeps its own session order."
+    },
+    "programsHint": "For each day, choose which programs you do: in order, or a specific session.",
+    "notThisDay": "Not that day",
+    "changeDay": "Change that day"
   },
   "charts": {
     "weightLabel": "Average weekly weight",
@@ -184,7 +188,8 @@
     "addWeight": "Add a weigh-in",
     "year": "Your year",
     "yearPlan": "Month 1 comeback · 2 to 10 hypertrophy · 11 and 12 endurance",
-    "seePrograms": "See programs"
+    "seePrograms": "See programs",
+    "alsoPlanned": "Also planned"
   },
   "editor": {
     "eyebrow": "My program",
@@ -602,21 +607,18 @@
       "base": "12-month plan"
     },
     "question": "What is your goal?",
-    "activated": "\"{name}\" is now your active program.",
     "confirmDelete": "Delete the program \"{name}\"?\nSessions you already did stay in your history.",
     "empty": "You don't have a program yet. The easiest way: pick one from the catalog.",
     "seeCatalog": "See the catalog",
     "fromScratch": "Start from scratch",
-    "active": "Active program",
-    "activate": "Activate",
-    "backToPlan": "Back to the 12-month plan",
+    "active": "Followed",
     "loop": "{n} session in rotation | {n} sessions in rotation",
     "weekOf": "Week {week} / {total} · ends {end}",
     "weekAria": "Week {week} of {total}",
     "doneCount": "{n} session done | {n} sessions done",
     "howTitle": "How it works:",
     "how": "these {n} blocks are the program's sessions. You do one per training day, in order ({rotation}).",
-    "howDays": "With your {n} days ({days}),",
+    "howDays": "With your single day ({days}), | With your {n} days ({days}),",
     "howEqual": "each session comes back once a week.",
     "howMore": "the rotation restarts within the same week.",
     "howLess": "the rotation spans more than one week.",
@@ -626,7 +628,16 @@
     "months": "Month {start} | Months {start} to {end}",
     "perWeek": "{n} sessions / wk",
     "current": "Current",
-    "adapt": "Adapt it"
+    "adapt": "Adapt it",
+    "main": "Main",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "followed": "\"{name}\" is now one of the programs you follow.",
+    "copiedFull": "\"{name}\" was copied to My programs. You already follow {n} programs: unfollow one to follow it.",
+    "followHint": "You follow {n} program out of {max}. | You follow {n} programs out of {max}.",
+    "fullHint": "{n} programs followed at most: unfollow one first.",
+    "pickDaysShort": "Split the days",
+    "noDays": "No day assigned yet: pick its days in the calendar."
   },
   "progress": {
     "eyebrow": "Tracking",
@@ -789,7 +800,7 @@
     "demoText": "Developer account only. Creates 11 weeks of history (sessions with increasing loads, ratings, comments, weigh-ins) on an almost finished Push / Pull / Legs program, to see stats, the calendar and the end-of-program reminder.",
     "demoButton": "Generate demo data",
     "demoConfirm": "Replace this account's sessions and weigh-ins with demo data?",
-    "demoDone": "{sessions} sessions and {weights} weigh-ins generated. Active program: “Démo · Push / Pull / Legs”.",
+    "demoDone": "{sessions} sessions and {weights} weigh-ins generated. Followed program: “Démo · Push / Pull / Legs”.",
     "demoError": "Couldn't generate: developer account only.",
     "signedInAs": "Signed in as {email}",
     "logout": "Sign out",
@@ -867,7 +878,7 @@
     },
     "programs": {
       "title": "Programs",
-      "text": "The goal-based catalog, the 12-month plan and your own programs. One click to activate one."
+      "text": "The goal-based catalog, the 12-month plan and your own programs. Follow up to 3 at the same time."
     },
     "exercises": {
       "title": "Exercises",

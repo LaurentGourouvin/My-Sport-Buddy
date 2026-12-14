@@ -4,9 +4,9 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import LevelCard from '../components/LevelCard.vue';
 import MuscleMap from '../components/MuscleMap.vue';
-import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
+import ProgramMilestones from '../components/ProgramMilestones.vue';
 import StatTile from '../components/StatTile.vue';
-import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
+import { estimateMinutes, useFollowedPrograms, usePlan } from '../composables/useFollowedPrograms';
 import { formatDate, formatNumber } from '../i18n';
 import { fetchGamification } from '../services/gamification';
 import { relativeDay, weekday, weekdayName } from '../services/schedule';
@@ -18,17 +18,27 @@ import { useTrainingStore } from '../stores/training';
 const { t } = useI18n();
 const training = useTrainingStore();
 const programs = useProgramsStore();
-const { active } = useActiveProgram();
+const { main, byId } = useFollowedPrograms();
 const session = useSessionStore();
 
 // Planning : 7 prochains jours (bandeau) et 14 prochains jours (séance du jour / prochaine séance).
 const week = usePlan(() => new Date(), () => 7);
 const upcoming = usePlan(() => new Date(), () => 14);
 const todayPlan = computed(() => upcoming.value[0]);
-const nextPlanned = computed(() => upcoming.value.find((d) => d.planned) ?? null);
-const nextWorkout = computed(() => nextPlanned.value?.planned ?? active.value?.workouts[0] ?? null);
+const nextPlanned = computed(() => upcoming.value.find((d) => d.planned.length) ?? null);
+/** Séance mise en avant : la première prévue, sinon la première du programme principal. */
+const heroSession = computed(() => {
+  const planned = nextPlanned.value?.planned[0];
+  if (planned) return { programId: planned.programId, workout: planned.workout };
+  return main.value?.workouts.length ? { programId: main.value.programId, workout: main.value.workouts[0] } : null;
+});
+const active = computed(() => (heroSession.value ? byId(heroSession.value.programId) ?? null : null));
+const nextWorkout = computed(() => heroSession.value?.workout ?? null);
+/** Les autres séances prévues le même jour (autres programmes suivis). */
+const sameDay = computed(() => nextPlanned.value?.planned.slice(1) ?? []);
+const plannedToday = computed(() => !!todayPlan.value?.planned.length);
 const heroTitle = computed(() => {
-  if (todayPlan.value?.planned) return t('dashboard.heroToday');
+  if (plannedToday.value) return t('dashboard.heroToday');
   if (todayPlan.value?.done.length) return t('dashboard.heroDone');
   return t('dashboard.heroRest');
 });
@@ -75,14 +85,14 @@ const nextMuscles = computed(() => {
     <RouterLink to="/reglages" data-tour="settings" class="icon-btn settings-btn" :aria-label="t('dashboard.settings')"><Settings :size="18" /></RouterLink>
   </header>
 
-  <ProgramMilestoneCard />
+  <ProgramMilestones />
 
   <section v-if="active && nextWorkout" class="hero">
     <div class="hero-text">
       <span class="chip chip-accent">{{ active.custom ? t('dashboard.myProgram') : t('dashboard.monthOf', { m: month }) }} · {{ active.name }}</span>
       <p class="eyebrow next row">
-        <Check v-if="todayPlan?.done.length && !todayPlan?.planned" :size="14" />
-        <Moon v-else-if="!todayPlan?.planned" :size="14" />
+        <Check v-if="todayPlan?.done.length && !plannedToday" :size="14" />
+        <Moon v-else-if="!plannedToday" :size="14" />
         {{ heroTitle }}<template v-if="nextDayLabel"> · {{ t('dashboard.nextSession', { day: nextDayLabel }) }}</template>
       </p>
       <h2 class="display">{{ nextWorkout.name }}</h2>
@@ -92,7 +102,7 @@ const nextMuscles = computed(() => {
       </div>
       <RouterLink v-if="session.active" :to="`/seance/${session.active.key}`" class="btn go"><Play :size="18" /> {{ t('dashboard.resume') }}</RouterLink>
       <RouterLink v-else :to="`/seance/${active.programId}/${nextWorkout.id}`" class="btn go">
-        <Play :size="18" /> {{ t(todayPlan?.planned ? 'common.startSession' : 'common.viewSession') }}
+        <Play :size="18" /> {{ t(plannedToday ? 'common.startSession' : 'common.viewSession') }}
       </RouterLink>
       <div class="row wrap others">
         <RouterLink
@@ -104,6 +114,16 @@ const nextMuscles = computed(() => {
       </div>
     </div>
     <MuscleMap :primary="nextMuscles.primary" :secondary="nextMuscles.secondary" class="hero-map" />
+    <div v-if="sameDay.length" class="same-day">
+      <p class="eyebrow">{{ t('dashboard.alsoPlanned') }}</p>
+      <RouterLink v-for="s in sameDay" :key="s.programId" :to="`/seance/${s.programId}/${s.workout.id}`" class="same-day-item">
+        <span class="grow">
+          <strong>{{ s.workout.name }}</strong>
+          <span class="small">{{ byId(s.programId)?.name }} · {{ t('common.approxMin', { n: estimateMinutes(s.workout) }) }}</span>
+        </span>
+        <Play :size="16" />
+      </RouterLink>
+    </div>
   </section>
 
   <RouterLink to="/calendrier" class="card weekstrip" :aria-label="t('dashboard.openCalendar')">
@@ -112,10 +132,10 @@ const nextMuscles = computed(() => {
       <span class="small link">{{ t('dashboard.calendar') }} <ChevronRight :size="16" /></span>
     </div>
     <div class="ws-days">
-      <div v-for="d in week" :key="d.date" class="ws-day" :class="{ today: d.isToday, done: d.done.length, planned: d.planned }">
+      <div v-for="d in week" :key="d.date" class="ws-day" :class="{ today: d.isToday, done: d.done.length && !d.planned.length, planned: d.planned.length }">
         <span class="ws-name">{{ d.isToday ? t('common.todayShort') : shortDay(d.date) }}</span>
         <span class="ws-dot"><Check v-if="d.done.length" :size="14" :stroke-width="3" /><template v-else>{{ Number(d.date.slice(8)) }}</template></span>
-        <span class="ws-lbl">{{ d.done.length ? t('dashboard.done') : d.planned ? d.planned.name : '' }}</span>
+        <span class="ws-lbl">{{ d.planned.length ? d.planned.map((s) => s.workout.name).join(' + ') : d.done.length ? t('dashboard.done') : '' }}</span>
       </div>
     </div>
   </RouterLink>
@@ -181,6 +201,17 @@ const nextMuscles = computed(() => {
 .meta { gap: 1rem; color: var(--muted); font-size: 0.9rem; }
 .go { margin-top: 0.5rem; }
 .others { gap: 0.35rem; margin-top: 0.25rem; }
+.same-day { grid-column: 1 / -1; display: grid; gap: 0.35rem; margin-top: 0.25rem; }
+@media (min-width: 720px) { .same-day { grid-template-columns: repeat(2, minmax(0, 1fr)); } .same-day .eyebrow { grid-column: 1 / -1; } }
+.same-day .eyebrow { margin: 0; }
+.same-day-item {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.75rem; border-radius: var(--radius, 12px);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent); color: inherit; text-decoration: none;
+}
+.same-day-item .grow { display: grid; min-width: 0; flex: 1; }
+.same-day-item strong { line-height: 1.25; }
+.same-day-item .small { opacity: 0.75; }
+.same-day-item svg { flex: none; }
 .others .chip { color: var(--muted); }
 .hero-map { width: 100%; }
 @media (min-width: 720px) {

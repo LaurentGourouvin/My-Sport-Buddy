@@ -26,11 +26,13 @@ export interface Phase {
 
 export interface UserProfile {
   email: string; heightCm: number | null; birthYear: number | null; sex: 'male' | 'female';
-  programStartDate: string; targetWeightKg: number; activeCustomProgramId: string | null; trainingDays: number[];
-  /** Jour ("0" = lundi) → séance fixe `programId/workoutId`. */
-  weekPlan: Record<string, string>;
-  /** Date → séance `programId/workoutId`, ou "rest". */
-  dayPlan: Record<string, string>;
+  programStartDate: string; targetWeightKg: number; trainingDays: number[];
+  /** Programmes suivis (3 au plus) : `base` (plan 12 mois) ou id d'un programme perso ; le principal en premier. */
+  programIds: string[];
+  /** Jour ("0" = lundi) → programmes (rotation) ou séances fixes `programId/workoutId` ; absent = le programme principal. */
+  weekPlan: Record<string, string[]>;
+  /** Date → programmes ou séances, ou ["rest"]. */
+  dayPlan: Record<string, string[]>;
   /** Prénom choisi à l'accueil ; null = celui du compte Google. */
   firstName: string | null;
   activityLevel: ActivityLevel;

@@ -101,13 +101,37 @@ test('program end date counts whole weeks from the start day', async () => {
   assert.equal(programEndDate({ startedOn: null, durationWeeks: 6 }), null);
 });
 
-test('schedule plans keep only valid entries', async () => {
-  const { sanitizeDayPlan, sanitizeWeekPlan } = await import('./user');
-  assert.deepEqual(sanitizeWeekPlan({ '0': 'abc/push', '7': 'abc/pull', '2': 'bad key', '3': 4 }), { '0': 'abc/push' });
+test('schedule plans keep only valid entries and read the old single-entry format', async () => {
+  const { sanitizeDayPlan, sanitizeWeekPlan } = await import('./schedule');
+  assert.deepEqual(sanitizeWeekPlan({ '0': 'abc/push', '7': 'abc/pull', '2': 'bad key', '3': 4 }), { '0': ['abc/push'] });
   assert.deepEqual(
-    sanitizeDayPlan({ '2026-12-14': 'rest', '2026-12-15': 'base/u1', '2026-10-01': 'rest', nope: 'rest' }, '2026-12-13'),
-    { '2026-12-14': 'rest', '2026-12-15': 'base/u1' },
+    sanitizeWeekPlan({ '0': ['abc', 'base/u1', 'abc/push', 'x', 'y'], '1': [] }),
+    { '0': ['abc', 'base/u1', 'x'] },
+    'one entry per program, 3 at most, empty days dropped',
   );
+  assert.deepEqual(
+    sanitizeDayPlan({ '2026-12-14': 'rest', '2026-12-15': 'base/u1', '2026-12-16': ['abc', 'rest'], '2026-10-01': 'rest', nope: 'rest' }, '2026-12-13'),
+    { '2026-12-14': ['rest'], '2026-12-15': ['base/u1'], '2026-12-16': ['rest'] },
+  );
+});
+
+test('followed programs: sanitized, migrated from the old active program', async () => {
+  const { migratedProgramIds, sanitizeProgramIds } = await import('./schedule');
+  assert.deepEqual(sanitizeProgramIds(['base', 'abc', 'base', 'a b', 'd', 'e']), ['base', 'abc', 'd']);
+  assert.deepEqual(migratedProgramIds('abc'), ['abc']);
+  assert.deepEqual(migratedProgramIds(null), ['base']);
+});
+
+test('alignSchedule drops unfollowed programs and non-training weekdays', async () => {
+  const { alignSchedule } = await import('./schedule');
+  const aligned = alignSchedule({
+    programIds: ['abc'],
+    trainingDays: [0, 2],
+    weekPlan: { '0': ['abc/push', 'base'], '1': ['abc'], '2': ['base/u1'] },
+    dayPlan: { '2026-12-14': ['rest'], '2026-12-15': ['base/u1', 'abc'], '2026-12-16': ['base'] },
+  });
+  assert.deepEqual(aligned.weekPlan, { '0': ['abc/push'] });
+  assert.deepEqual(aligned.dayPlan, { '2026-12-14': ['rest'], '2026-12-15': ['abc'] });
 });
 
 test('demo history rotates workouts on training days and progresses loads', async () => {

@@ -25,8 +25,8 @@ test('isTrainingDay: day override wins, then the chosen weekdays', () => {
   const clock = localClock(MONDAY_17H_PARIS, 'Europe/Paris');
   assert.equal(isTrainingDay({ trainingDays: [0, 2, 4], dayPlan: {} }, clock), true);
   assert.equal(isTrainingDay({ trainingDays: [1, 3], dayPlan: {} }, clock), false);
-  assert.equal(isTrainingDay({ trainingDays: [0], dayPlan: { '2026-12-14': 'rest' } }, clock), false);
-  assert.equal(isTrainingDay({ trainingDays: [], dayPlan: { '2026-12-14': 'base/a' } }, clock), true);
+  assert.equal(isTrainingDay({ trainingDays: [0], dayPlan: { '2026-12-14': ['rest'] } }, clock), false);
+  assert.equal(isTrainingDay({ trainingDays: [], dayPlan: { '2026-12-14': ['base/a'] } }, clock), true);
 });
 
 test('reminderMessage is translated and uses the first name when known', () => {

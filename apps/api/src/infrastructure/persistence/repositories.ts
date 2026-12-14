@@ -5,6 +5,7 @@ import { WeightEntry, WeightRepository, WorkoutLog, WorkoutLogRepository } from 
 import { UserProfile, UserProfileRepository } from '../../domain/user';
 import { CustomProgram, CustomProgramRepository } from '../../domain/custom-program';
 import { Encouragement, EncouragementRepository } from '../../domain/encouragement';
+import { toProfile } from './profile.mapper';
 import { CustomProgramEntity, EncouragementEntity, UserProfileEntity, WeightEntryEntity, WorkoutLogEntity } from './entities';
 
 @Injectable()
@@ -41,11 +42,12 @@ export class TypeOrmWorkoutLogRepository implements WorkoutLogRepository {
 @Injectable()
 export class TypeOrmUserProfileRepository implements UserProfileRepository {
   constructor(@InjectRepository(UserProfileEntity) private readonly repo: Repository<UserProfileEntity>) {}
-  findByEmail(email: string): Promise<UserProfile | null> {
-    return this.repo.findOne({ where: { email } });
+  async findByEmail(email: string): Promise<UserProfile | null> {
+    const entity = await this.repo.findOne({ where: { email } });
+    return entity && toProfile(entity);
   }
-  save(profile: UserProfile): Promise<UserProfile> {
-    return this.repo.save(this.repo.create(profile));
+  async save(profile: UserProfile): Promise<UserProfile> {
+    return toProfile(await this.repo.save(this.repo.create(profile)));
   }
 }
 
