@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Clock, Dumbbell, ListChecks, Medal, MessageSquareText, Quote, Repeat, Sparkles, Trophy, Weight } from '@lucide/vue';
+import { Clock, Dumbbell, Link2, ListChecks, Medal, MessageSquareText, Quote, Repeat, Sparkles, Trophy, Weight } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatDate, formatNumber } from '../i18n';
@@ -8,6 +8,7 @@ import { BADGE_ICONS } from '../services/gamification';
 import { durationHeadline, formatDuration } from '../services/format';
 import { enumLabel } from '../services/labels';
 import { formatRange, summarizeSets } from '../services/sets';
+import { supersetLabel } from '../services/superset';
 import type { SetLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 import MuscleMap from './MuscleMap.vue';
@@ -33,7 +34,11 @@ const prIds = computed(() => new Set(summary.value.personalRecords.map((p) => p.
 const exercises = computed(() => {
   const groups = new Map<string, SetLog[]>();
   for (const set of log.value.sets) groups.set(set.exerciseId, [...(groups.get(set.exerciseId) ?? []), set]);
+  const positions = new Map<number, number>(); // superset → exercices déjà vus
   return [...groups].map(([exerciseId, sets]) => {
+    const superset = sets[0].superset;
+    const position = superset ? (positions.get(superset) ?? 0) + 1 : 0;
+    if (superset) positions.set(superset, position);
     const sorted = sets.toSorted((a, b) => a.setIndex - b.setIndex);
     const { count, reps, load } = summarizeSets(sorted);
     return {
@@ -42,6 +47,7 @@ const exercises = computed(() => {
       volume: t('recap.setsReps', { n: count, reps: formatRange(reps) }),
       load: load && t('common.kg', { n: formatRange(load) }),
       detail: sorted.map(setLabel).join(' · '),
+      superset: superset ? supersetLabel(superset, position) : null,
     };
   });
 });
@@ -119,6 +125,7 @@ function setLabel(set: SetLog) {
             <span class="exo-body">
               <span class="exo-head">
                 <span class="name">{{ exerciseName(e.exerciseId) }}</span>
+                <span v-if="e.superset" class="ss-tag" :title="t('superset.recap', { label: e.superset })"><Link2 :size="12" /> {{ e.superset }}</span>
                 <Medal v-if="prIds.has(e.exerciseId)" :size="15" class="pr-mark" :aria-label="t('recap.record')" />
               </span>
               <span class="exo-sets" :title="e.detail">
@@ -189,6 +196,8 @@ function setLabel(set: SetLog) {
 .exo-body { display: grid; gap: 0.2rem; min-width: 0; }
 .exo-head { font-weight: 600; line-height: 1.25; }
 .pr-mark { color: var(--accent-text); margin-left: 0.35rem; vertical-align: -2px; }
+.ss-tag { display: inline-flex; align-items: center; gap: 0.15rem; margin-left: 0.35rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; vertical-align: 1px;
+  color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .exo-sets { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-variant-numeric: tabular-nums; }
 .exo-sets strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent-text); }
 .load { color: var(--muted); font-weight: 600; }

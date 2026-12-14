@@ -1060,5 +1060,20 @@
     "sameMuscles": "Stessi muscoli",
     "allExercises": "Tutti gli esercizi ({n})",
     "showMore": "Mostra altri ({n})"
+  },
+  "superset": {
+    "double": "Doppia serie",
+    "triple": "Tripla serie",
+    "howTo": "Fai una serie di ogni esercizio senza pausa, poi recupera alla fine del giro.",
+    "noRest": "Senza recupero, prosegui",
+    "restAfterRound": "recupero {d} dopo il giro",
+    "restAfterRoundShort": "Recupero dopo il giro",
+    "roundOf": "Giro {i} / {n}",
+    "link": "Collega al successivo (superserie)",
+    "unlink": "Scollega",
+    "max": "Una superserie ha al massimo 3 esercizi.",
+    "help": "Superserie",
+    "helpText": "« Collega al successivo » concatena 2 esercizi (doppia serie) o 3 (tripla serie) senza recupero. Il recupero dell'ultimo esercizio si fa alla fine di ogni giro.",
+    "recap": "Superserie {label}"
   }
 }

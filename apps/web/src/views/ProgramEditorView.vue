@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  ArrowDown, ArrowUp, CircleHelp, Clock, Dumbbell, LayoutGrid, Minus, PencilRuler, Plus, Save, Timer, Trash2,
+  ArrowDown, ArrowUp, CircleHelp, Clock, Dumbbell, LayoutGrid, Link2, Minus, PencilRuler, Plus, Save, Timer, Trash2, Unlink2,
 } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -12,7 +12,8 @@ import { estimateMinutes } from '../composables/useActiveProgram';
 import { isEnduranceDiscipline } from '../services/catalog';
 import { formatRest, uid } from '../services/format';
 import { muscleList } from '../services/labels';
-import type { CustomProgram, Exercise, Workout } from '../services/types';
+import { canLink, detach, supersetSlots, toggleLink } from '../services/superset';
+import type { CustomProgram, Exercise, ProgramExercise, Workout } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
@@ -96,10 +97,19 @@ function addExercise(e: Exercise) {
     rir: endurance ? undefined : 2,
   });
 }
-function move<T>(list: T[], i: number, delta: number) {
+/** Doublesets / trisets de la séance affichée. */
+const slots = computed(() => supersetSlots(workout.value?.exercises ?? []));
+/** Déplacer ou retirer un exercice le sort de son superset (et celui qu'il croise). */
+function move(list: ProgramExercise[], i: number, delta: number) {
   const j = i + delta;
   if (j < 0 || j >= list.length) return;
+  detach(list, i);
+  detach(list, j);
   [list[i], list[j]] = [list[j], list[i]];
+}
+function remove(list: ProgramExercise[], i: number) {
+  detach(list, i);
+  list.splice(i, 1);
 }
 function stepRest(currentRest: number, dir: 1 | -1) {
   const idx = REST_STEPS.findIndex((s) => s >= currentRest);
@@ -234,6 +244,7 @@ async function save() {
           <p><strong>{{ t('editor.help.sets') }}</strong> : {{ t('editor.help.setsText') }}</p>
           <p><strong>{{ t('editor.help.reps') }}</strong> : {{ t('editor.help.repsText') }}</p>
           <p><strong>{{ t('editor.help.rest') }}</strong> : {{ t('editor.help.restText') }}</p>
+          <p><strong>{{ t('superset.help') }}</strong> : {{ t('superset.helpText') }}</p>
         </div>
 
         <div v-if="!workout.exercises.length" class="empty-session">
@@ -243,9 +254,12 @@ async function save() {
         </div>
 
         <ol v-else class="exercises">
-          <li v-for="(pe, ei) in workout.exercises" :key="`${pe.exerciseId}-${ei}`" class="ex">
+          <li
+            v-for="(pe, ei) in workout.exercises" :key="`${pe.exerciseId}-${ei}`"
+            class="ex" :class="{ ss: slots[ei], 'ss-last': slots[ei]?.last }"
+          >
             <div class="ex-head">
-              <span class="num">{{ ei + 1 }}</span>
+              <span class="num" :class="{ wide: slots[ei] }">{{ slots[ei]?.label ?? ei + 1 }}</span>
               <div class="ex-name">
                 <strong>{{ exerciseOf(pe.exerciseId)?.name ?? pe.exerciseId }}</strong>
                 <span class="muted small">{{ muscleList(exerciseOf(pe.exerciseId)?.primaryMuscles ?? []) }}</span>
@@ -253,7 +267,7 @@ async function save() {
               <div class="row ex-actions">
                 <button class="icon-btn" :aria-label="t('editor.moveUp')" :disabled="ei === 0" @click="move(workout.exercises, ei, -1)"><ArrowUp :size="15" /></button>
                 <button class="icon-btn" :aria-label="t('editor.moveDown')" :disabled="ei === workout.exercises.length - 1" @click="move(workout.exercises, ei, 1)"><ArrowDown :size="15" /></button>
-                <button class="icon-btn" :aria-label="t('editor.remove')" @click="workout.exercises.splice(ei, 1)"><Trash2 :size="15" /></button>
+                <button class="icon-btn" :aria-label="t('editor.remove')" @click="remove(workout.exercises, ei)"><Trash2 :size="15" /></button>
               </div>
             </div>
             <div class="params">
@@ -272,8 +286,9 @@ async function save() {
                 <input :id="`reps-${ei}`" v-model="pe.reps" maxlength="20" class="reps" />
               </div>
               <div class="param">
-                <fieldset class="bare">
-                  <legend class="field-label"><Timer :size="12" /> {{ t('editor.help.rest') }}</legend>
+                <p v-if="slots[ei] && !slots[ei]!.last" class="chained small"><Link2 :size="14" /> {{ t('superset.noRest') }}</p>
+                <fieldset v-else class="bare">
+                  <legend class="field-label"><Timer :size="12" /> {{ t(slots[ei] ? 'superset.restAfterRoundShort' : 'editor.help.rest') }}</legend>
                   <div class="stepper">
                     <button :aria-label="t('editor.lessRest')" @click="pe.restSeconds = stepRest(pe.restSeconds, -1)"><Minus :size="14" /></button>
                     <span>{{ pe.restSeconds ? formatRest(pe.restSeconds) : t('editor.noRest') }}</span>
@@ -282,6 +297,14 @@ async function save() {
                 </fieldset>
               </div>
             </div>
+            <button
+              v-if="ei < workout.exercises.length - 1" type="button" class="link-btn" :class="{ on: pe.supersetNext }"
+              :disabled="!canLink(workout.exercises, ei)" :aria-pressed="!!pe.supersetNext"
+              :title="canLink(workout.exercises, ei) ? undefined : t('superset.max')" @click="toggleLink(workout.exercises, ei)"
+            >
+              <template v-if="pe.supersetNext"><Unlink2 :size="15" /> {{ t('superset.unlink') }}</template>
+              <template v-else><Link2 :size="15" /> {{ t('superset.link') }}</template>
+            </button>
           </li>
         </ol>
         <button v-if="workout.exercises.length" class="btn btn-ghost btn-block" @click="pickerOpen = true"><Plus :size="18" /> {{ t('editor.addExercises') }}</button>
@@ -358,6 +381,15 @@ async function save() {
 .ex-head { display: flex; align-items: center; gap: 0.6rem; }
 .num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--gradient); color: var(--on-accent); font-family: var(--font-display); font-weight: 700; flex: none; }
 .ex-name { flex: 1; display: grid; min-width: 0; }
+.num.wide { width: auto; min-width: 28px; padding: 0 0.35rem; }
+.chained { display: flex; align-items: center; gap: 0.3rem; min-height: 42px; margin: auto 0 0; color: var(--accent-text); font-weight: 600; }
+.link-btn {
+  justify-self: center; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 34px; padding: 0 0.8rem; border-radius: 999px; cursor: pointer;
+  border: 1px dashed var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: 0.82rem; font-weight: 600;
+}
+.link-btn.on { border-style: solid; border-color: var(--accent); color: var(--accent-text); }
+.link-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ex.ss { border-left: 4px solid var(--accent); }
 .ex-actions { gap: 0.3rem; }
 .ex-actions .icon-btn { width: 32px; height: 32px; }
 .ex-actions .icon-btn:disabled { opacity: 0.35; cursor: default; }

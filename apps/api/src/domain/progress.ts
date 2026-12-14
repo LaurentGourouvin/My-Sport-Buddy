@@ -17,6 +17,8 @@ export interface SetLog {
   setIndex: number;
   reps: number;
   weightKg: number;
+  /** Numéro (1, 2…) du superset dont la série faisait partie, absent sinon. */
+  superset?: number;
 }
 
 export type NextTime = 'augmenter la charge' | 'plus de reps' | 'garder pareil' | 'alléger';

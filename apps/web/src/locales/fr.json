@@ -1060,5 +1060,20 @@
     "sameMuscles": "Mêmes muscles",
     "allExercises": "Tous les exercices ({n})",
     "showMore": "Voir plus ({n})"
+  },
+  "superset": {
+    "double": "Doubleset",
+    "triple": "Triset",
+    "howTo": "Enchaîne une série de chaque exercice sans repos, puis repose-toi à la fin du tour.",
+    "noRest": "Enchaîne sans repos",
+    "restAfterRound": "repos {d} après le tour",
+    "restAfterRoundShort": "Repos après le tour",
+    "roundOf": "Tour {i} / {n}",
+    "link": "Lier au suivant (superset)",
+    "unlink": "Délier",
+    "max": "Un superset compte 3 exercices au plus.",
+    "help": "Superset",
+    "helpText": "« Lier au suivant » enchaîne 2 exercices (doubleset) ou 3 (triset) sans repos. Le repos du dernier exercice se prend à la fin de chaque tour.",
+    "recap": "Superset {label}"
   }
 }
