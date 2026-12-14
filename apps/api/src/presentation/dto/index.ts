@@ -104,6 +104,12 @@ export class UpdateProfileDto {
   @IsOptional() @IsObject() plannedReps?: Record<string, Record<string, (number | null)[]>>;
 }
 
+/** Commencer une phase d'un plan intégré aujourd'hui. */
+export class StartPlanPhaseDto {
+  @IsIn(BUILT_IN_PLAN_IDS) planId!: string;
+  @IsString() @MaxLength(60) phaseId!: string;
+}
+
 export class PushSubscribeDto {
   @IsString() @MaxLength(1000) @Matches(/^https:\/\//) endpoint!: string;
   @IsString() @MaxLength(200) p256dh!: string;

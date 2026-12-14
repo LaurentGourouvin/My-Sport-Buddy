@@ -653,7 +653,13 @@
     "followHint": "You follow {n} program out of {max}. | You follow {n} programs out of {max}.",
     "fullHint": "{n} programs followed at most: unfollow one first.",
     "pickDaysShort": "Split the days",
-    "noDays": "No day assigned yet: pick its days in the calendar."
+    "noDays": "No day assigned yet: pick its days in the calendar.",
+    "phaseNext": "Move to the next phase",
+    "phaseStart": "Start now",
+    "phaseBack": "Go back to this phase",
+    "confirmPhaseNext": "Start “{name}” today? The following phases will shift by the same amount. Your completed sessions stay in your history, and you can go back here.",
+    "confirmPhaseBack": "Go back to “{name}” from today? The following phases will shift by the same amount. Your completed sessions stay in your history.",
+    "phaseStarted": "“{name}” starts today. Let's go!"
   },
   "progress": {
     "eyebrow": "Tracking",

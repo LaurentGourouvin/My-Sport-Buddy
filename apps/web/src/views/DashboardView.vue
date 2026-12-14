@@ -9,10 +9,11 @@ import StatTile from '../components/StatTile.vue';
 import { estimateMinutes, useFollowedPrograms, usePlan } from '../composables/useFollowedPrograms';
 import { formatDate, formatNumber } from '../i18n';
 import { fetchGamification } from '../services/gamification';
+import { planStartOf } from '../services/milestone';
 import { relativeDay, weekday, weekdayName } from '../services/schedule';
 import type { Gamification } from '../services/types';
 import { useSessionStore } from '../stores/session';
-import { useProgramsStore } from '../stores/programs';
+import { BASE_PROGRAM_ID, isBuiltInPlan, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
 const { t } = useI18n();
@@ -62,9 +63,11 @@ const weightProgress = computed(() => {
   if (!lastWeight.value || !startWeight.value || target.value <= startWeight.value) return 0;
   return Math.min(100, Math.max(0, ((lastWeight.value - startWeight.value) / (target.value - startWeight.value)) * 100));
 });
+/** Mois du plan 12 mois affiché (celui de la séance du jour, sinon le plan en salle), décalé si on a changé de phase. */
 const month = computed(() => {
   if (!training.profile) return 1;
-  const s = new Date(training.profile.programStartDate);
+  const planId = active.value && isBuiltInPlan(active.value.programId) ? active.value.programId : BASE_PROGRAM_ID;
+  const s = new Date(planStartOf(training.profile, planId));
   const n = new Date();
   return Math.min(12, Math.max(1, (n.getFullYear() - s.getFullYear()) * 12 + n.getMonth() - s.getMonth() + 1));
 });

@@ -653,7 +653,13 @@
     "followHint": "Tu suis {n} programme sur {max}. | Tu suis {n} programmes sur {max}.",
     "fullHint": "{n} programmes suivis au plus : arrête d'en suivre un d'abord.",
     "pickDaysShort": "Répartir les jours",
-    "noDays": "Aucun jour ne lui est encore attribué : choisis ses jours dans le calendrier."
+    "noDays": "Aucun jour ne lui est encore attribué : choisis ses jours dans le calendrier.",
+    "phaseNext": "Passer à la phase suivante",
+    "phaseStart": "Commencer maintenant",
+    "phaseBack": "Revenir à cette phase",
+    "confirmPhaseNext": "Commencer « {name} » dès aujourd'hui ? Les phases suivantes seront décalées d'autant. Tes séances faites restent dans l'historique, et tu pourras revenir en arrière ici.",
+    "confirmPhaseBack": "Revenir à « {name} » à partir d'aujourd'hui ? Les phases suivantes seront décalées d'autant. Tes séances faites restent dans l'historique.",
+    "phaseStarted": "C'est parti pour « {name} » : elle commence aujourd'hui."
   },
   "progress": {
     "eyebrow": "Suivi",

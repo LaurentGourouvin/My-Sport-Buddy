@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { CustomProgramService } from '../application/custom-program.service';
 import { ProfileService } from '../application/profile.service';
 import { ProgressionService } from '../application/progression.service';
@@ -9,7 +9,7 @@ import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
 import { Lang } from './locale.decorator';
-import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, UpdateWorkoutSetsDto, WorkoutHistoryQueryDto, WorkoutTargetsQueryDto, WrappedQueryDto } from './dto';
+import { AddWeightDto, LogWorkoutDto, StartPlanPhaseDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, UpdateWorkoutSetsDto, WorkoutHistoryQueryDto, WorkoutTargetsQueryDto, WrappedQueryDto } from './dto';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -31,6 +31,12 @@ export class ProgressController {
     // Vérifie que les programmes suivis appartiennent bien à l'utilisateur.
     for (const id of dto.programIds ?? []) if (!isBuiltInPlan(id)) await this.customPrograms.get(user.email, id);
     return this.profiles.update(user.email, dto);
+  }
+
+  /** Passer à une phase du plan 12 mois (avant la date, ou retour en arrière). */
+  @Put('profile/phase')
+  startPhase(@CurrentUser() user: AuthUser, @Body() dto: StartPlanPhaseDto, @Lang() locale: Locale) {
+    return this.profiles.startPhase(user.email, dto.planId, dto.phaseId, locale);
   }
 
   @Get('weights')

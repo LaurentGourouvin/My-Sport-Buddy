@@ -81,7 +81,7 @@ async function restart() {
         <button class="btn btn-sm" :disabled="busy" @click="extend(4)"><TimerReset :size="16" /> {{ t('milestone.extend') }}</button>
         <button class="btn btn-ghost btn-sm" :disabled="busy" @click="restart"><RotateCcw :size="16" /> {{ t('milestone.restart') }}</button>
       </template>
-      <RouterLink v-else to="/programme?onglet=base" class="btn btn-sm">{{ t('milestone.nextPhase') }}</RouterLink>
+      <RouterLink v-else :to="`/programme?onglet=base&plan=${active.programId}`" class="btn btn-sm">{{ t('milestone.nextPhase') }}</RouterLink>
       <RouterLink to="/programme?onglet=catalog" class="btn btn-ghost btn-sm"><LayoutGrid :size="16" /> {{ t('milestone.change') }}</RouterLink>
       <RouterLink to="/reglages" class="btn btn-ghost btn-sm"><Target :size="16" /> {{ t('milestone.goals') }}</RouterLink>
     </div>

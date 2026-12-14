@@ -26,6 +26,10 @@ export function customMilestone(startedOn: string | null | undefined, durationWe
   };
 }
 
+/** Date de départ effective d'un plan 12 mois : décalée si on a changé de phase, sinon la date de début du profil. */
+export const planStartOf = (profile: { programStartDate: string; planStartDates?: Record<string, string> }, planId: string) =>
+  profile.planStartDates?.[planId] ?? profile.programStartDate;
+
 /** Plan 12 mois : fin de la phase en cours (mois startMonth..endMonth à partir de programStartDate). */
 export function phaseMilestone(
   programStartDate: string,

@@ -3,7 +3,7 @@ import { isBuiltInPlan, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 import { durationSeconds } from '../services/duration';
 import { restRounds } from '../services/superset';
-import { customMilestone, phaseMilestone, type ProgramMilestone } from '../services/milestone';
+import { customMilestone, phaseMilestone, planStartOf, type ProgramMilestone } from '../services/milestone';
 import { buildPlan, type ScheduleParams } from '../services/schedule';
 import type { CustomProgram, Workout } from '../services/types';
 
@@ -37,7 +37,7 @@ export function useFollowedPrograms() {
     if (!phase || !profile) return null;
     const phases = training.phasesOf(id);
     const idx = phases.findIndex((x) => x.id === phase.id);
-    const milestone = phaseMilestone(profile.programStartDate, phase, idx >= 0 ? phases[idx + 1] : undefined);
+    const milestone = phaseMilestone(planStartOf(profile, id), phase, idx >= 0 ? phases[idx + 1] : undefined);
     return { programId: id, name: phase.name, summary: phase.summary, workouts: phase.workouts, custom: false, program: null, milestone };
   }
 
