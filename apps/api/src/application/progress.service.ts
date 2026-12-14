@@ -57,6 +57,7 @@ export class ProgressService {
     const summary = summarizeWorkout(log.sets, history);
     const encouragementId = pickEncouragementId(eligibleIds(await this.encouragements.catalog(), summary.volumeKg), recent);
     const saved = await this.workouts.save({ ...log, userEmail: email, encouragementId });
+    await this.profiles.clearPlannedLoads(email, log.workoutId);
     return {
       log: saved, summary,
       encouragement: await this.encouragementText(user, locale, saved, summary.volumeKg),

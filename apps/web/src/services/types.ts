@@ -47,6 +47,8 @@ export interface UserProfile {
   timeZone: string;
   /** Palier de charge choisi par exercice (kg) ; absent = celui du matériel. */
   loadIncrements: Record<string, number>;
+  /** Charges notées à l'avance : séance (`programId/workoutId`) → exercice → kg par série. */
+  plannedLoads: Record<string, Record<string, (number | null)[]>>;
 }
 export const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'high'] as const;
 export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];

@@ -32,7 +32,7 @@ const session = useSessionStore();
 const now = ref(Date.now());
 let clock: number | undefined;
 onMounted(async () => {
-  await Promise.all([training.loadCatalog(), programs.load()]);
+  await Promise.all([training.loadCatalog(), programs.load(), training.loadProfile()]);
   clock = window.setInterval(() => (now.value = Date.now()), 1000);
   if (started.value) keepScreenOn(); // séance reprise : pas de toucher ici, donc pas de plein écran
 });
@@ -56,7 +56,11 @@ function toggleClock() {
 
 const preview = ref<Record<string, SetState[]>>({});
 const setStore = () => (started.value ? session.active!.sets : preview.value);
-const emptySets = (pe: ProgramExercise): SetState[] => Array.from({ length: pe.sets }, () => ({ weightKg: null, reps: null, done: false }));
+/** Charges notées à l'avance pour cette séance (gardées dans le profil), par exercice. */
+const plannedLoads = computed(() => (resolved.value && training.profile?.plannedLoads?.[resolved.value.key]) || {});
+/** Séries vierges, avec les charges déjà notées pour cet exercice. */
+const emptySets = (pe: ProgramExercise): SetState[] =>
+  Array.from({ length: pe.sets }, (_, si) => ({ weightKg: plannedLoads.value[pe.exerciseId]?.[si] ?? null, reps: null, done: false }));
 function sets(pe: ProgramExercise, ei: number): SetState[] {
   const store = setStore();
   store[ei] ??= emptySets(pe);
@@ -86,7 +90,7 @@ function swap(ei: number, exerciseId: string | null) {
   const next = Object.fromEntries(exerciseId ? [...others, [String(ei), exerciseId]] : others);
   if (started.value) session.active!.swaps = next;
   else previewSwaps.value = next;
-  store[ei] = emptySets(pe); // séries d'un autre exercice : on repart de zéro
+  store[ei] = emptySets({ ...pe, exerciseId: exerciseId ?? pe.exerciseId }); // séries d'un autre exercice : on repart de zéro
 }
 
 const totalSets = computed(() => workout.value?.exercises.reduce((n, e) => n + e.sets, 0) ?? 0);
@@ -140,6 +144,36 @@ function carryBand(pe: ProgramExercise, ei: number, si: number) {
   const kg = all[si].weightKg;
   if (isBlank(kg)) return;
   for (const s of all.slice(si + 1)) if (!s.done && isBlank(s.weightKg)) s.weightKg = kg;
+}
+
+/**
+ * Avant le lancement (ex. depuis le calendrier, pour mercredi), les charges notées sont gardées
+ * dans le profil : on les retrouve en revenant, et au lancement de la séance.
+ */
+const plannedSaved = ref(false);
+async function savePlanned() {
+  if (started.value || !resolved.value) return;
+  const loads = Object.fromEntries(
+    exercises.value.map((pe, ei) => [pe.exerciseId, sets(pe, ei).map((s) => (isBlank(s.weightKg) ? null : Number(s.weightKg)))]),
+  );
+  const profile = await training.loadProfile();
+  await training.saveProfile({ plannedLoads: { ...profile.plannedLoads, [resolved.value.key]: loads } });
+  plannedSaved.value = true;
+}
+
+/** Profil chargé après le premier affichage : les charges prévues complètent les séries encore vides. */
+watch(plannedLoads, (loads) => {
+  if (started.value) return;
+  exercises.value.forEach((pe, ei) =>
+    preview.value[ei]?.forEach((s, si) => {
+      if (isBlank(s.weightKg)) s.weightKg = loads[pe.exerciseId]?.[si] ?? null;
+    }),
+  );
+});
+
+function onLoadChange(pe: ProgramExercise, ei: number, si: number) {
+  carryBand(pe, ei, si);
+  void savePlanned();
 }
 
 /** Palier de charge propre à l'exercice (gardé dans le profil), puis objectifs recalculés. */
@@ -228,6 +262,7 @@ async function finish() {
       durationSeconds: Math.round(elapsed.value),
     });
     session.result = { ...result, programName: resolved.value.programName };
+    void training.loadProfile(true); // charges prévues pour cette séance effacées par l'API
     session.cancel();
     timer.stop();
     exitFocus();
@@ -288,6 +323,7 @@ function leave() {
         <Info :size="16" /> {{ t('workout.otherActive', { name: otherActive.workoutName }) }}
       </p>
       <p class="muted">{{ t('workout.startHint') }}</p>
+      <p class="small muted">{{ t(plannedSaved ? 'workout.plannedSaved' : 'workout.plannedHint') }}</p>
       <button class="btn btn-block go" @click="startSession"><Play :size="20" /> {{ t('common.startSession') }}</button>
     </div>
 
@@ -371,7 +407,7 @@ function leave() {
             <!-- La charge peut se noter avant le lancement (ex. l'élastique choisi). -->
             <input
               v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" class="load" type="number" inputmode="decimal" step="0.5" min="0"
-              :placeholder="loadPlaceholder(ei, si)" :aria-label="t(isBand(pe) ? 'workout.bandKg' : 'workout.loadKg')" @change="carryBand(pe, ei, si)"
+              :placeholder="loadPlaceholder(ei, si)" :aria-label="t(isBand(pe) ? 'workout.bandKg' : 'workout.loadKg')" @change="onLoadChange(pe, ei, si)"
             />
             <input v-model.number="s.reps" :disabled="!started" type="number" inputmode="numeric" :placeholder="target(ei, si)?.reps.toString() ?? pe.reps" :aria-label="t('workout.repsAria')" />
             <button class="check" :disabled="!started" :aria-label="t(s.done ? 'workout.undoSet' : 'workout.validateSet')" @click="toggleSet(pe, ei, si)">
