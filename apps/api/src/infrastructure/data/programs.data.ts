@@ -218,193 +218,84 @@ const BAND_PROGRESSION = 'Pour progresser : élastique plus dur, un pas de plus 
  */
 const BAND_PHASES: Phase[] = [
   {
-    id: 'elastiques-phase-0-reprise',
-    planId: BANDS_PLAN_ID,
-    name: 'Phase 0 — Reprise (élastiques)',
-    goal: 'reprise',
-    startMonth: 1,
-    endMonth: 1,
-    sessionsPerWeek: 3,
+    id: 'elastiques-phase-0-reprise', planId: BANDS_PLAN_ID, name: 'Phase 0 — Reprise (élastiques)', goal: 'reprise',
+    startMonth: 1, endMonth: 1, sessionsPerWeek: 3,
     summary: 'Full body 3×/semaine (ex. lundi/mercredi/vendredi), aux élastiques et aux pompes. Trouver la bonne tension, apprendre la technique, préparer tendons et articulations.',
     progression: `Garde 3 reps en réserve (RIR 3). Quand tu fais le haut de la fourchette sur toutes les séries, augmente la tension. ${BAND_PROGRESSION}`,
     workouts: [
-      {
-        id: 'el-fb-a', name: 'Full body A', exercises: [
-          ex('band-squat', 3, '12-15', 90, 3),
-          ex('push-up', 3, '8-12', 90, 3, 'Genoux au sol si besoin'),
-          ex('band-lat-pulldown', 3, '12-15', 90, 3),
-          ex('band-leg-curl', 2, '12-15', 60, 3),
-          ex('band-lateral-raise', 2, '15-20', 60, 3),
-          ex('band-pallof-press', 2, '10', 60, undefined, PER_SIDE),
-        ],
-      },
-      {
-        id: 'el-fb-b', name: 'Full body B', exercises: [
-          ex('band-split-squat', 3, '10-12', 90, 3, PER_LEG),
-          ex('band-overhead-press', 3, '10-12', 90, 3),
-          ex('band-row', 3, '12-15', 90, 3),
-          ex('band-leg-extension', 2, '15-20', 60, 3, PER_LEG),
-          ex('band-biceps-curl', 2, '12-15', 60, 3),
-          ex('band-triceps-pushdown', 2, '12-15', 60, 3),
-        ],
-      },
+      { id: 'el-fb-a', name: 'Full body A', exercises: [
+        ex('band-squat', 3, '12-15', 90, 3), ex('push-up', 3, '8-12', 90, 3, 'Genoux au sol si besoin'), ex('band-lat-pulldown', 3, '12-15', 90, 3),
+        ex('band-leg-curl', 2, '12-15', 60, 3), ss(ex('band-lateral-raise', 2, '15-20', 0, 3)), ex('band-pallof-press', 2, '10', 60, undefined, PER_SIDE) ] },
+      { id: 'el-fb-b', name: 'Full body B', exercises: [
+        ex('band-split-squat', 3, '10-12', 90, 3, PER_LEG), ex('band-overhead-press', 3, '10-12', 90, 3), ex('band-row', 3, '12-15', 90, 3),
+        ex('band-leg-extension', 2, '15-20', 60, 3, PER_LEG), ss(ex('band-biceps-curl', 2, '12-15', 0, 3)), ex('band-triceps-pushdown', 2, '12-15', 60, 3) ] },
     ],
   },
   {
-    id: 'elastiques-phase-1-hypertrophie-a',
-    planId: BANDS_PLAN_ID,
-    name: 'Phase 1 — Hypertrophie (Haut/Bas, élastiques)',
-    goal: 'hypertrophie',
-    startMonth: 2,
-    endMonth: 4,
-    sessionsPerWeek: 4,
-    summary: 'Upper/Lower 4×/semaine (Haut, Bas, repos, Haut, Bas). 10 à 14 séries par muscle et par semaine.',
+    id: 'elastiques-phase-1-hypertrophie-a', planId: BANDS_PLAN_ID, name: 'Phase 1 — Hypertrophie (Haut/Bas, élastiques)', goal: 'hypertrophie',
+    startMonth: 2, endMonth: 4, sessionsPerWeek: 4,
+    summary: 'Upper/Lower 4×/semaine (Haut, Bas, repos, Haut, Bas). 10 à 14 séries par muscle et par semaine. Supersets sur les muscles opposés pour gagner du temps.',
     progression: `Double progression en 10-15 reps, RIR 1-2. Ajoute 1 série par exercice principal toutes les 3-4 semaines. Décharge en semaine 7. ${BAND_PROGRESSION}`,
     workouts: [
-      {
-        id: 'el-upper-1', name: 'Haut du corps 1', exercises: [
-          ex('push-up', 3, '8-15', 120, 2),
-          ex('band-lat-pulldown', 3, '10-15', 120, 2),
-          ex('band-overhead-press', 3, '10-15', 90, 2),
-          ex('band-row', 3, '12-15', 90, 2),
-          ex('band-lateral-raise', 3, '15-20', 60, 1),
-          ex('band-biceps-curl', 2, '12-15', 60, 1),
-          ex('band-triceps-pushdown', 2, '12-15', 60, 1),
-        ],
-      },
-      {
-        id: 'el-lower-1', name: 'Bas du corps 1', exercises: [
-          ex('band-squat', 3, '12-15', 120, 2),
-          ex('band-romanian-deadlift', 3, '12-15', 120, 2),
-          ex('band-leg-extension', 3, '15-20', 60, 1, PER_LEG),
-          ex('band-leg-curl', 3, '12-15', 60, 1),
-          ex('band-calf-raise', 3, '15-20', 60, 1),
-          ex('band-kneeling-crunch', 3, '12-15', 60, 1),
-        ],
-      },
-      {
-        id: 'el-upper-2', name: 'Haut du corps 2', exercises: [
-          ex('band-incline-chest-press', 3, '10-15', 120, 2),
-          ex('band-row', 3, '10-15', 120, 2),
-          ex('band-chest-fly', 3, '12-15', 60, 1),
-          ex('band-lat-pulldown', 3, '12-15', 90, 2, 'Prise serrée ou neutre'),
-          ex('band-pull-apart', 3, '15-20', 60, 1),
-          ex('band-biceps-curl', 2, '12-15', 60, 1, 'Paumes face à face (prise marteau)'),
-          ex('band-overhead-triceps-extension', 2, '12-15', 60, 1),
-        ],
-      },
-      {
-        id: 'el-lower-2', name: 'Bas du corps 2', exercises: [
-          ex('band-split-squat', 3, '10-12', 90, 2, PER_LEG),
-          ex('band-glute-bridge', 3, '15-20', 90, 2),
-          ex('band-leg-curl', 3, '12-15', 60, 1),
-          ex('band-leg-extension', 2, '15-20', 60, 1, PER_LEG),
-          ex('band-calf-raise', 3, '15-20', 60, 1),
-          ex('band-good-morning', 2, '12-15', 60, 2),
-        ],
-      },
+      { id: 'el-upper-1', name: 'Haut du corps 1', exercises: [
+        ex('push-up', 3, '8-15', 120, 2), ex('band-lat-pulldown', 3, '10-15', 120, 2), ex('band-overhead-press', 3, '10-15', 90, 2), ex('band-row', 3, '12-15', 90, 2),
+        ex('band-lateral-raise', 3, '15-20', 60, 1), ss(ex('band-biceps-curl', 2, '12-15', 0, 1)), ex('band-triceps-pushdown', 2, '12-15', 60, 1) ] },
+      { id: 'el-lower-1', name: 'Bas du corps 1', exercises: [
+        ex('band-squat', 3, '12-15', 120, 2), ex('band-romanian-deadlift', 3, '12-15', 120, 2),
+        ss(ex('band-leg-extension', 3, '15-20', 0, 1, PER_LEG)), ex('band-leg-curl', 3, '12-15', 60, 1),
+        ss(ex('band-calf-raise', 3, '15-20', 0, 1)), ex('band-kneeling-crunch', 3, '12-15', 60, 1) ] },
+      { id: 'el-upper-2', name: 'Haut du corps 2', exercises: [
+        ex('band-incline-chest-press', 3, '10-15', 120, 2), ex('band-row', 3, '10-15', 120, 2), ex('band-lat-pulldown', 3, '12-15', 90, 2, 'Prise serrée ou neutre'),
+        ss(ex('band-chest-fly', 3, '12-15', 0, 1)), ex('band-pull-apart', 3, '15-20', 60, 1),
+        ss(ex('band-biceps-curl', 2, '12-15', 0, 1, 'Paumes face à face (prise marteau)')), ex('band-overhead-triceps-extension', 2, '12-15', 60, 1) ] },
+      { id: 'el-lower-2', name: 'Bas du corps 2', exercises: [
+        ex('band-split-squat', 3, '10-12', 90, 2, PER_LEG), ex('band-glute-bridge', 3, '15-20', 90, 2),
+        ss(ex('band-leg-curl', 3, '12-15', 0, 1)), ex('band-leg-extension', 2, '15-20', 60, 1, PER_LEG),
+        ss(ex('band-calf-raise', 3, '15-20', 0, 1)), ex('band-good-morning', 2, '12-15', 60, 2) ] },
     ],
   },
   {
-    id: 'elastiques-phase-2-hypertrophie-b',
-    planId: BANDS_PLAN_ID,
-    name: 'Phase 2 — Hypertrophie (PPL + Haut, élastiques)',
-    goal: 'hypertrophie',
-    startMonth: 5,
-    endMonth: 8,
-    sessionsPerWeek: 4,
+    id: 'elastiques-phase-2-hypertrophie-b', planId: BANDS_PLAN_ID, name: 'Phase 2 — Hypertrophie (PPL + Haut, élastiques)', goal: 'hypertrophie',
+    startMonth: 5, endMonth: 8, sessionsPerWeek: 4,
     summary: 'Push / Pull / Jambes / Haut. Plus de volume (12-18 séries/muscle/sem.), élastiques plus durs ou doublés.',
     progression: `Fourchettes 8-15 sur les gros mouvements, 15-20 sur l'isolation. RIR 0-2. Décharge toutes les 6 semaines. ${BAND_PROGRESSION}`,
     workouts: [
-      {
-        id: 'el-push', name: 'Push (pecs, épaules, triceps)', exercises: [
-          ex('band-push-up', 4, '8-15', 150, 1, 'Pompes classiques si l\'élastique est trop dur'),
-          ex('band-incline-chest-press', 3, '10-15', 120, 1),
-          ex('band-overhead-press', 3, '10-12', 120, 1),
-          ex('band-chest-fly', 3, '15-20', 60, 0),
-          ex('band-lateral-raise', 4, '15-20', 60, 0),
-          ex('band-overhead-triceps-extension', 3, '12-15', 60, 1),
-        ],
-      },
-      {
-        id: 'el-pull', name: 'Pull (dos, biceps)', exercises: [
-          ex('band-lat-pulldown', 4, '10-15', 150, 1),
-          ex('band-row', 4, '10-15', 120, 1),
-          ex('band-face-pull', 3, '15-20', 60, 0),
-          ex('band-pull-apart', 3, '15-20', 60, 0),
-          ex('band-biceps-curl', 4, '12-15', 60, 1),
-        ],
-      },
-      {
-        id: 'el-legs', name: 'Jambes', exercises: [
-          ex('band-squat', 4, '12-20', 180, 1),
-          ex('band-romanian-deadlift', 3, '12-15', 150, 1),
-          ex('band-split-squat', 3, '10-15', 120, 1, PER_LEG),
-          ex('band-leg-curl', 3, '12-15', 90, 0),
-          ex('band-leg-extension', 3, '15-20', 60, 0, PER_LEG),
-          ex('band-calf-raise', 4, '15-20', 60, 0),
-        ],
-      },
-      {
-        id: 'el-upper-mix', name: 'Haut du corps', exercises: [
-          ex('band-chest-press', 3, '10-15', 120, 1),
-          ex('band-lat-pulldown', 3, '10-15', 120, 1),
-          ex('band-chest-fly', 3, '15-20', 60, 0),
-          ex('band-row', 3, '12-15', 90, 1),
-          ex('band-lateral-raise', 3, '15-20', 60, 0),
-          ex('band-triceps-pushdown', 3, '12-15', 60, 0),
-          ex('band-kneeling-crunch', 3, '12-15', 60, 1),
-        ],
-      },
+      { id: 'el-push', name: 'Push (pecs, épaules, triceps)', exercises: [
+        ex('band-push-up', 4, '8-15', 150, 1, 'Pompes classiques si l\'élastique est trop dur'), ex('band-incline-chest-press', 3, '10-15', 120, 1),
+        ex('band-overhead-press', 3, '10-12', 120, 1), ss(ex('band-chest-fly', 3, '15-20', 0, 0)), ex('band-overhead-triceps-extension', 3, '12-15', 60, 1),
+        ex('band-lateral-raise', 4, '15-20', 60, 0) ] },
+      { id: 'el-pull', name: 'Pull (dos, biceps)', exercises: [
+        ex('band-lat-pulldown', 4, '10-15', 150, 1), ex('band-row', 4, '10-15', 120, 1), ex('band-pull-apart', 3, '15-20', 60, 0),
+        ss(ex('band-face-pull', 3, '15-20', 0, 0)), ex('band-biceps-curl', 4, '12-15', 60, 1) ] },
+      { id: 'el-legs', name: 'Jambes', exercises: [
+        ex('band-squat', 4, '12-20', 180, 1), ex('band-romanian-deadlift', 3, '12-15', 150, 1), ex('band-split-squat', 3, '10-15', 120, 1, PER_LEG),
+        ss(ex('band-leg-curl', 3, '12-15', 0, 0)), ex('band-leg-extension', 3, '15-20', 60, 0, PER_LEG), ex('band-calf-raise', 4, '15-20', 60, 0) ] },
+      { id: 'el-upper-mix', name: 'Haut du corps', exercises: [
+        ex('band-chest-press', 3, '10-15', 120, 1), ex('band-lat-pulldown', 3, '10-15', 120, 1), ex('band-row', 3, '12-15', 90, 1),
+        ex('band-chest-fly', 3, '15-20', 60, 0), ss(ex('band-lateral-raise', 3, '15-20', 0, 0)), ex('band-triceps-pushdown', 3, '12-15', 60, 0),
+        ex('band-kneeling-crunch', 3, '12-15', 60, 1) ] },
     ],
   },
   {
-    id: 'elastiques-phase-3-hypertrophie-cardio',
-    planId: BANDS_PLAN_ID,
-    name: 'Phase 3 — Hypertrophie + cardio (élastiques)',
-    goal: 'hypertrophie',
-    startMonth: 9,
-    endMonth: 10,
-    sessionsPerWeek: 4,
+    id: 'elastiques-phase-3-hypertrophie-cardio', planId: BANDS_PLAN_ID, name: 'Phase 3 — Hypertrophie + cardio (élastiques)', goal: 'hypertrophie',
+    startMonth: 9, endMonth: 10, sessionsPerWeek: 4,
     summary: 'Même split que la phase 2, plus 2 circuits cardio aux élastiques de 25-30 min (après la muscu ou un jour off).',
     progression: 'Maintien des élastiques et du volume. Le circuit passe de 4 à 5 tours.',
-    workouts: [
-      {
-        id: 'el-cardio-circuit', name: 'Circuit cardio élastiques', exercises: bandCircuit(4, '40 s', 30),
-      },
-    ],
+    workouts: [{ id: 'el-cardio-circuit', name: 'Circuit cardio élastiques', exercises: bandCircuit(4, '40 s', 30) }],
   },
   {
-    id: 'elastiques-phase-4-endurance',
-    planId: BANDS_PLAN_ID,
-    name: 'Phase 4 — Endurance (élastiques)',
-    goal: 'endurance',
-    startMonth: 11,
-    endMonth: 12,
-    sessionsPerWeek: 6,
+    id: 'elastiques-phase-4-endurance', planId: BANDS_PLAN_ID, name: 'Phase 4 — Endurance (élastiques)', goal: 'endurance',
+    startMonth: 11, endMonth: 12, sessionsPerWeek: 6,
     summary: '3 séances full body aux élastiques (garder le muscle) + 3 circuits cardio : 2 longs à allure régulière, 1 en intervalles.',
     progression: 'Muscu : 2-3 séries par exercice, RIR 2. Circuit long : +1 tour toutes les 2 semaines. Intervalles : de 6 à 10 tours.',
     workouts: [
-      {
-        id: 'el-endurance-strength', name: 'Full body maintien', exercises: [
-          ex('band-squat', 3, '12-15', 120, 2),
-          ex('push-up', 3, '10-15', 90, 2),
-          ex('band-lat-pulldown', 3, '12-15', 90, 2),
-          ex('band-romanian-deadlift', 2, '12-15', 120, 2),
-          ex('band-lateral-raise', 2, '15-20', 60, 1),
-          ex('band-pallof-press', 3, '10', 45, undefined, PER_SIDE),
-        ],
-      },
-      {
-        id: 'el-endurance-long', name: 'Circuit long', exercises: bandCircuit(5, '45 s', 30),
-      },
-      {
-        id: 'el-endurance-hiit', name: 'Intervalles', exercises: [
-          ss(ex('band-squat', 6, '30 s', 0)),
-          ss(ex('band-row', 6, '30 s', 0)),
-          ex('push-up', 6, '30 s', 60, undefined, 'À fond pendant 30 s, puis 1 min de récupération après le tour'),
-        ],
-      },
+      { id: 'el-endurance-strength', name: 'Full body maintien', exercises: [
+        ex('band-squat', 3, '12-15', 120, 2), ex('push-up', 3, '10-15', 90, 2), ex('band-lat-pulldown', 3, '12-15', 90, 2),
+        ex('band-romanian-deadlift', 2, '12-15', 120, 2), ss(ex('band-lateral-raise', 2, '15-20', 0, 1)), ex('band-pallof-press', 3, '10', 45, undefined, PER_SIDE) ] },
+      { id: 'el-endurance-long', name: 'Circuit long', exercises: bandCircuit(5, '45 s', 30) },
+      { id: 'el-endurance-hiit', name: 'Intervalles', exercises: [
+        ss(ex('band-squat', 6, '30 s', 0)), ss(ex('band-row', 6, '30 s', 0)),
+        ex('push-up', 6, '30 s', 60, undefined, 'À fond pendant 30 s, puis 1 min de récupération après le tour') ] },
     ],
   },
 ];

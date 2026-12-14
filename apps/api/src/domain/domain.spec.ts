@@ -4,6 +4,7 @@ import { basalMetabolicRate, calorieAdjustment, computeTargets } from './nutriti
 import { weeklyAverages } from './progress';
 import { isEmailAllowed } from './user';
 import { currentPhase, planPhases } from './program';
+import { normalizeSupersets } from './superset';
 import { BANDS_PLAN_ID, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS } from './schedule';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
 import { PHASES } from '../infrastructure/data/programs.data';
@@ -57,6 +58,8 @@ test('the band plan follows the gym plan phase by phase, with bands and push-ups
   for (const phase of planPhases(PHASES, BANDS_PLAN_ID)) for (const w of phase.workouts) for (const pe of w.exercises) {
     assert.ok(category.get(pe.exerciseId) === 'élastique' || pe.exerciseId === 'push-up', `${w.id}: ${pe.exerciseId}`);
   }
+  // Supersets valides : 3 exercices liés au plus, jamais sur le dernier exercice.
+  for (const w of planPhases(PHASES, BANDS_PLAN_ID).flatMap((p) => p.workouts)) assert.deepEqual(normalizeSupersets(w), w, w.id);
   assert.equal(new Set(PHASES.map((p) => p.id)).size, PHASES.length);
 });
 
