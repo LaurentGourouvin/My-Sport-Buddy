@@ -5,6 +5,12 @@ const ex = (exerciseId: string, sets: number, reps: string, restSeconds = 90, ri
 });
 /** Enchaîné sans repos avec l'exercice suivant (superset). */
 const ss = (exercise: ProgramExercise): ProgramExercise => ({ ...exercise, supersetNext: true });
+/** Étirement tenu, avec 15 s pour changer de position. */
+const hold = (exerciseId: string, sets: number, reps = '30 s'): ProgramExercise => ex(exerciseId, sets, reps, 15);
+/** Exercice d'un seul côté : une série par côté en alternant, donc deux fois plus de séries. */
+const eachSide = (exerciseId: string, setsPerSide = 1, reps = '30 s'): ProgramExercise => ex(exerciseId, setsPerSide * 2, reps, 10);
+/** Conseil commun aux programmes d'étirements, qui expliquent les séries par deux. */
+const EACH_SIDE_TIP = 'Étirements d\'un seul côté : une série par côté, en alternant (les séries vont par deux).';
 
 /** Catalogue de programmes par objectif. Chaque programme est copiable puis modifiable. */
 export const PROGRAM_TEMPLATES: ProgramTemplate[] = [
@@ -174,6 +180,62 @@ export const PROGRAM_TEMPLATES: ProgramTemplate[] = [
       { id: 'fb', name: 'Muscu full body B', exercises: [
         ex('barbell-deadlift', 3, '5', 180, 2), ex('push-press', 3, '6-8', 120, 2), ex('machine-row', 3, '8-10', 90, 2), ex('walking-lunge', 3, '10 / jambe', 60) ] },
       { id: 'rb', name: 'Fractionné', exercises: [ ex('run-intervals', 1, '10-15 × 30/30', 0) ] },
+    ],
+  },
+  {
+    id: 'tpl-etirements-recup', name: 'Étirements — récupération après la séance', goal: 'souplesse', level: 'débutant', location: 'salle',
+    sessionsPerWeek: 3, durationWeeks: 8,
+    summary: 'Moins de dix minutes d\'étirements à faire juste après ta séance de musculation : une routine pour le haut du corps, une pour le bas.',
+    tips: [
+      'Étire-toi après la séance, pas avant : avant, un échauffement qui bouge (cardio léger, séries légères) prépare mieux.',
+      'Tiens chaque position 20 à 30 s, sans à-coups : tension nette mais jamais de douleur.',
+      'Respire lentement, l\'amplitude vient toute seule à l\'expiration.',
+      EACH_SIDE_TIP,
+    ],
+    workouts: [
+      { id: 'up', name: 'Après le haut du corps', exercises: [
+        eachSide('stretch-chest-wall'), eachSide('stretch-cross-body-shoulder'), eachSide('stretch-overhead-triceps'),
+        hold('stretch-child-pose', 2), eachSide('stretch-wrist-flexors') ] },
+      { id: 'low', name: 'Après le bas du corps', exercises: [
+        eachSide('stretch-standing-quad'), eachSide('stretch-hip-flexor'), eachSide('stretch-seated-hamstring'),
+        eachSide('stretch-figure-four'), eachSide('stretch-calf-wall') ] },
+    ],
+  },
+  {
+    id: 'tpl-souplesse', name: 'Souplesse — corps entier', goal: 'souplesse', level: 'débutant', location: 'maison',
+    sessionsPerWeek: 3, durationWeeks: 8,
+    summary: 'Deux séances d\'environ 15 min en alternance, hanches et jambes puis dos et épaules, pour gagner de l\'amplitude pas à pas.',
+    tips: [
+      'La régularité compte plus que l\'intensité : 3 courtes séances par semaine valent mieux qu\'une longue.',
+      'Commence par 5 min de marche ou de mobilité pour être chaud.',
+      'Quand une position devient facile, tiens 45 s au lieu de 30 s.',
+      EACH_SIDE_TIP,
+    ],
+    workouts: [
+      { id: 'hips', name: 'Hanches & jambes', exercises: [
+        hold('deep-squat-hold', 2), hold('stretch-butterfly', 2), eachSide('stretch-hip-flexor', 2),
+        eachSide('stretch-seated-hamstring', 2), eachSide('stretch-figure-four'), hold('downward-dog', 2) ] },
+      { id: 'back', name: 'Dos & épaules', exercises: [
+        ex('cat-cow', 2, '10', 15), eachSide('thread-the-needle', 2, '6'), hold('stretch-child-pose', 2),
+        hold('stretch-cobra', 2), eachSide('stretch-side-bend'), eachSide('stretch-chest-wall', 2), eachSide('stretch-cross-body-shoulder'),
+        eachSide('stretch-supine-twist') ] },
+    ],
+  },
+  {
+    id: 'tpl-mobilite-dos', name: 'Mobilité — dos et hanches au quotidien', goal: 'souplesse', level: 'débutant', location: 'maison',
+    sessionsPerWeek: 5, durationWeeks: 4,
+    summary: 'Une routine de 10 min pour les journées assises : dos, hanches et poitrine qui se raidissent devant l\'écran.',
+    tips: [
+      'Le matin ou en fin de journée, tous les jours si tu veux : c\'est doux.',
+      'Bouge lentement et respire : on cherche du mouvement, pas une performance.',
+      'Une douleur qui irradie ou qui dure demande l\'avis d\'un professionnel de santé.',
+      EACH_SIDE_TIP,
+    ],
+    workouts: [
+      { id: 'daily', name: 'Routine 10 min', exercises: [
+        ex('cat-cow', 1, '10', 10), eachSide('thread-the-needle', 1, '6'), eachSide('stretch-hip-flexor'),
+        eachSide('stretch-figure-four'), eachSide('stretch-supine-twist'), hold('stretch-child-pose', 1),
+        hold('stretch-cobra', 1), eachSide('stretch-chest-wall') ] },
     ],
   },
 ];

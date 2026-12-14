@@ -12,7 +12,7 @@ const BASE_PROGRAM_ID = 'base';
 
 @Injectable()
 export class ProgressionService {
-  private readonly categoryOf = new Map(EXERCISES.map((e) => [e.id, e.category]));
+  private readonly exerciseById = new Map(EXERCISES.map((e) => [e.id, e]));
 
   constructor(
     @Inject(WORKOUT_LOG_REPOSITORY) private readonly workouts: WorkoutLogRepository,
@@ -26,8 +26,13 @@ export class ProgressionService {
    */
   async targets(email: string, key: string, swaps?: string): Promise<(ExerciseTarget | null)[]> {
     const [planned, logs, profile] = await Promise.all([this.findWorkout(email, key), this.workouts.findByUser(email), this.profiles.get(email)]);
-    const workout = applySwaps(planned, parseSwaps(swaps), (id) => this.categoryOf.has(id));
-    return workoutTargets(workout, logs, (pe) => loadFor(this.categoryOf.get(pe.exerciseId), profile.loadIncrements[pe.exerciseId]));
+    const workout = applySwaps(planned, parseSwaps(swaps), (id) => this.exerciseById.has(id));
+    return workoutTargets(
+      workout,
+      logs,
+      (pe) => loadFor(this.exerciseById.get(pe.exerciseId)?.category, profile.loadIncrements[pe.exerciseId]),
+      (pe) => this.exerciseById.get(pe.exerciseId)?.discipline !== 'étirement',
+    );
   }
 
   private async findWorkout(email: string, key: string): Promise<Workout> {

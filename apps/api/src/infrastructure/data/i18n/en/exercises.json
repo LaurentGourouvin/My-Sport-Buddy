@@ -1244,5 +1244,309 @@
    "Bouncing at the bottom",
    "Range of motion too short"
   ]
+ },
+ "stretch-chest-wall": {
+  "name": "Chest stretch against a wall",
+  "equipment": "A wall or a door frame",
+  "instructions": [
+   "Forearm against the wall, elbow at shoulder height.",
+   "Step forward with the same-side foot and gently turn your torso away.",
+   "Stop at a clear but comfortable stretch in the chest.",
+   "Hold 20 to 30 s breathing slowly, then switch sides."
+  ],
+  "commonMistakes": [
+   "Elbow higher than the shoulder (the shoulder gets pinched)",
+   "Pulling until it hurts",
+   "Arching the lower back"
+  ]
+ },
+ "stretch-cross-body-shoulder": {
+  "name": "Cross-body shoulder stretch",
+  "equipment": "None",
+  "instructions": [
+   "Standing or seated, bring one straight arm across your chest.",
+   "With the other hand, pull it towards you above the elbow.",
+   "Keep the shoulder low, away from the ear.",
+   "Hold 20 to 30 s, then switch arms."
+  ],
+  "commonMistakes": [
+   "Pressing on the elbow joint itself",
+   "Shrugging the shoulder",
+   "Turning the torso with the arm"
+  ]
+ },
+ "stretch-overhead-triceps": {
+  "name": "Overhead triceps stretch",
+  "equipment": "None",
+  "instructions": [
+   "Raise one arm, bend the elbow and place your hand between your shoulder blades.",
+   "With the other hand, gently push the elbow back.",
+   "Keep your head straight and your ribs down.",
+   "Hold 20 to 30 s, then switch arms."
+  ],
+  "commonMistakes": [
+   "Tilting the head forward",
+   "Arching the back to gain range"
+  ]
+ },
+ "stretch-child-pose": {
+  "name": "Child's pose with arms extended (lats)",
+  "equipment": "A mat",
+  "instructions": [
+   "Kneeling, sit back on your heels, knees slightly apart.",
+   "Reach your arms far in front of you, forehead towards the floor.",
+   "Push your hips towards your heels and your hands forward.",
+   "Breathe into your back and hold 30 s; walk your hands to one side to stretch the opposite flank."
+  ],
+  "commonMistakes": [
+   "Forcing through sore knees (use a cushion)",
+   "Holding your breath"
+  ]
+ },
+ "stretch-wrist-flexors": {
+  "name": "Forearm stretch",
+  "equipment": "None",
+  "instructions": [
+   "Hold one arm out in front of you, palm up.",
+   "With the other hand, gently pull your fingers down and towards you.",
+   "Keep the elbow straight without locking it.",
+   "Hold 20 to 30 s, then palm down for the other side, and switch arms."
+  ],
+  "commonMistakes": [
+   "Yanking on the fingers",
+   "Bending the elbow"
+  ]
+ },
+ "cat-cow": {
+  "name": "Cat-cow (spine mobility)",
+  "equipment": "A mat",
+  "instructions": [
+   "On all fours, hands under shoulders, knees under hips.",
+   "Breathing in, hollow your back and look ahead (cow).",
+   "Breathing out, round your whole back and tuck your chin (cat).",
+   "Move slowly, one vertebra at a time, without forcing the end positions."
+  ],
+  "commonMistakes": [
+   "Going too fast",
+   "Only moving the neck",
+   "Bending the elbows"
+  ]
+ },
+ "thread-the-needle": {
+  "name": "Thread the needle (upper back rotation)",
+  "equipment": "A mat",
+  "instructions": [
+   "On all fours, slide one arm under your body, palm up.",
+   "Let the shoulder and temple lower towards the floor.",
+   "Then open the same arm towards the ceiling, following your hand with your eyes.",
+   "Do the reps on one side, then the other."
+  ],
+  "commonMistakes": [
+   "Turning the hips instead of the upper back",
+   "Moving fast and jerkily"
+  ]
+ },
+ "stretch-cobra": {
+  "name": "Cobra (abs)",
+  "equipment": "A mat",
+  "instructions": [
+   "Lying on your stomach, hands under your shoulders.",
+   "Gently push to lift your chest, hips on the floor.",
+   "Keep your shoulders low and elbows slightly bent.",
+   "Hold 20 to 30 s breathing; stop before any discomfort in the lower back."
+  ],
+  "commonMistakes": [
+   "Locking the arms and crushing the lower back",
+   "Shrugging the shoulders",
+   "Lifting the hips"
+  ]
+ },
+ "stretch-standing-quad": {
+  "name": "Standing quad stretch",
+  "equipment": "A wall for balance",
+  "instructions": [
+   "Standing, one hand on the wall, grab your ankle behind you.",
+   "Knees side by side, tuck your pelvis slightly (glutes squeezed).",
+   "Bring the heel towards your glute without pulling hard.",
+   "Hold 20 to 30 s, then switch legs."
+  ],
+  "commonMistakes": [
+   "Knee drifting out or forward",
+   "Arching the back",
+   "Pulling on a sore knee"
+  ]
+ },
+ "stretch-hip-flexor": {
+  "name": "Low lunge (hip flexors)",
+  "equipment": "A mat or a cushion under the knee",
+  "instructions": [
+   "One knee on the floor, the other foot in front, knee above the ankle.",
+   "Squeeze the glute of the back leg and tuck your pelvis.",
+   "Gently move your hips forward until you feel the front of the hip stretch.",
+   "Hold 20 to 30 s, torso upright; raise the arm on the stretched side to deepen it, then switch."
+  ],
+  "commonMistakes": [
+   "Arching the back instead of tilting the pelvis",
+   "Front knee far past the foot"
+  ]
+ },
+ "stretch-seated-hamstring": {
+  "name": "Seated hamstring stretch",
+  "equipment": "A mat",
+  "instructions": [
+   "Seated, one leg straight in front of you, the other foot against the thigh.",
+   "Long back, lean forward from the hips.",
+   "Reach towards the foot until you feel a clear stretch at the back of the thigh.",
+   "Hold 20 to 30 s, then switch legs."
+  ],
+  "commonMistakes": [
+   "Rounding the back to touch the foot",
+   "Bouncing to go further",
+   "Locking the knee"
+  ]
+ },
+ "stretch-figure-four": {
+  "name": "Lying glute stretch (figure four)",
+  "equipment": "A mat",
+  "instructions": [
+   "Lying on your back, put your right ankle on your left knee.",
+   "Grab the back of your left thigh and pull it towards you.",
+   "Keep your head and lower back on the floor, right foot flexed.",
+   "Hold 20 to 30 s, then switch sides."
+  ],
+  "commonMistakes": [
+   "Lifting the head and pulling with the neck",
+   "Letting the foot hang (strains the knee)"
+  ]
+ },
+ "stretch-calf-wall": {
+  "name": "Calf stretch against a wall",
+  "equipment": "A wall",
+  "instructions": [
+   "Hands on the wall, one leg back, heel down, foot pointing straight.",
+   "Back leg straight, move your hips towards the wall.",
+   "Hold 20 to 30 s, then bend the back knee slightly to stretch the lower calf.",
+   "Switch legs."
+  ],
+  "commonMistakes": [
+   "Heel lifting off",
+   "Back foot turned out"
+  ]
+ },
+ "stretch-butterfly": {
+  "name": "Butterfly (adductors)",
+  "equipment": "A mat",
+  "instructions": [
+   "Seated, soles of the feet together, knees apart.",
+   "Hold your ankles, back straight.",
+   "Lean slightly forward from the hips, letting the knees drop on their own.",
+   "Hold 20 to 30 s without pressing on the knees."
+  ],
+  "commonMistakes": [
+   "Pressing hard on the knees",
+   "Rounding the back",
+   "Bouncing the knees"
+  ]
+ },
+ "deep-squat-hold": {
+  "name": "Deep squat hold (hip mobility)",
+  "equipment": "None (hold a post if needed)",
+  "instructions": [
+   "Feet slightly wider than shoulders, toes turned out.",
+   "Sink as low as you can, heels down.",
+   "Elbows inside the knees, gently push them apart, chest up.",
+   "Breathe and hold 30 s; put something under your heels if they lift."
+  ],
+  "commonMistakes": [
+   "Heels lifting off",
+   "Knees caving in",
+   "Forcing through a sore knee"
+  ]
+ },
+ "stretch-supine-twist": {
+  "name": "Lying spinal twist (lower back)",
+  "equipment": "A mat",
+  "instructions": [
+   "Lying on your back, arms out to the sides.",
+   "Bring one knee to your chest, then let it fall to the other side.",
+   "Keep both shoulders on the floor, look away from the knee.",
+   "Hold 20 to 30 s breathing, then switch sides."
+  ],
+  "commonMistakes": [
+   "Shoulder lifting off",
+   "Forcing the knee down"
+  ]
+ },
+ "stretch-chest-clasp": {
+  "name": "Chest opener with hands behind your back",
+  "equipment": "None (a towel if your hands don't meet)",
+  "instructions": [
+   "Standing, interlace your fingers behind your back, arms straight.",
+   "Squeeze your shoulder blades and lift your chest.",
+   "Gently move your hands away from your back, chin tucked.",
+   "Hold 20 to 30 s while breathing."
+  ],
+  "commonMistakes": [
+   "Leaning the torso forward",
+   "Arching the lower back",
+   "Shrugging the shoulders"
+  ]
+ },
+ "stretch-side-bend": {
+  "name": "Standing side bend (flanks)",
+  "equipment": "None",
+  "instructions": [
+   "Standing, feet hip-width apart, raise one arm overhead.",
+   "Lengthen upwards, then lean to the other side.",
+   "Stay in the plane: neither forward nor backward, hips still.",
+   "Hold 20 to 30 s, then switch sides."
+  ],
+  "commonMistakes": [
+   "Tipping the torso forward",
+   "Pushing the hip far out to the side"
+  ]
+ },
+ "stretch-wrists-kneeling": {
+  "name": "Kneeling wrist stretch",
+  "equipment": "A mat",
+  "instructions": [
+   "On all fours, place your hands with fingers pointing towards your knees.",
+   "Gently move your hips back towards your heels, palms on the floor.",
+   "Stop at a gentle stretch in the forearm.",
+   "Hold 20 to 30 s, then turn your hands over (backs on the floor) for the other side."
+  ],
+  "commonMistakes": [
+   "Putting all your weight on the wrists",
+   "Forcing through a sore wrist"
+  ]
+ },
+ "stretch-supine-hamstring": {
+  "name": "Lying hamstring stretch",
+  "equipment": "A towel or a strap",
+  "instructions": [
+   "Lying on your back, loop a towel under one foot.",
+   "Raise that leg straight towards the ceiling, the other on the floor.",
+   "Gently pull the towel until you feel a clear stretch at the back of the thigh.",
+   "Hold 20 to 30 s, lower back on the floor, then switch legs."
+  ],
+  "commonMistakes": [
+   "Lifting the hips",
+   "Strongly bending the knee of the leg on the floor",
+   "Pulling jerkily"
+  ]
+ },
+ "downward-dog": {
+  "name": "Downward dog (calves and hamstrings)",
+  "equipment": "A mat",
+  "instructions": [
+   "On all fours, toes tucked, lift your hips towards the ceiling.",
+   "Push the floor away with your hands, long back, head between your arms.",
+   "Lower your heels towards the floor, knees slightly bent if needed.",
+   "Hold 30 s while breathing; gently pedal from one heel to the other for variety."
+  ],
+  "commonMistakes": [
+   "Rounding the back to straighten the legs",
+   "Shoulders creeping up to the ears"
+  ]
  }
 }

@@ -5,12 +5,16 @@ import { Exercise, Muscle } from './exercise';
  * (sans matériel, élastique, salle). Règle pure, sans dépendance.
  */
 
-type Comparable = Pick<Exercise, 'id' | 'primaryMuscles' | 'secondaryMuscles' | 'gear'>;
+type Comparable = Pick<Exercise, 'id' | 'primaryMuscles' | 'secondaryMuscles' | 'gear'> & Partial<Pick<Exercise, 'discipline'>>;
 
 /** Nombre d'alternatives gardées par type de matériel. */
 export const ALTERNATIVES_PER_GEAR = 4;
 
-const isCardio = (e: Comparable) => e.primaryMuscles.includes(Muscle.Cardio);
+/** Famille d'effort : on ne remplace un exercice que par un exercice de la même famille. */
+const family = (e: Comparable) => {
+  if (e.primaryMuscles.includes(Muscle.Cardio)) return 'cardio';
+  return e.discipline === 'étirement' ? 'stretch' : 'strength';
+};
 const shared = (a: Muscle[], b: Muscle[]) => a.filter((m) => b.includes(m)).length;
 
 /** Score minimal pour être proposé : en dessous, l'exercice travaille surtout autre chose. */
@@ -18,12 +22,12 @@ export const MIN_SIMILARITY = 3;
 
 /**
  * Proximité de `candidate` pour remplacer `target` (0 = pas un équivalent) :
- * il faut au moins un muscle principal en commun, et le cardio se remplace par du cardio.
+ * il faut au moins un muscle principal en commun, et le cardio (comme un étirement) se remplace par un exercice de même famille.
  * Les muscles principaux comptent triple, et le muscle cible (le premier listé) donne un bonus ;
  * un muscle principal que `target` ne travaille pas du tout coûte un point.
  */
 export function similarity(target: Comparable, candidate: Comparable): number {
-  if (target.id === candidate.id || isCardio(target) !== isCardio(candidate)) return 0;
+  if (target.id === candidate.id || family(target) !== family(candidate)) return 0;
   const primary = shared(target.primaryMuscles, candidate.primaryMuscles);
   if (!primary) return 0;
   const worked = [...target.primaryMuscles, ...target.secondaryMuscles];

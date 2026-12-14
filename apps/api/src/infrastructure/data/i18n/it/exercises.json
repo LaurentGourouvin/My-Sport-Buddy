@@ -1244,5 +1244,309 @@
    "Rimbalzare in basso",
    "Escursione troppo corta"
   ]
+ },
+ "stretch-chest-wall": {
+  "name": "Allungamento dei pettorali al muro",
+  "equipment": "Un muro o lo stipite di una porta",
+  "instructions": [
+   "Avambraccio contro il muro, gomito all'altezza della spalla.",
+   "Porta avanti il piede dello stesso lato e ruota dolcemente il busto dalla parte opposta.",
+   "Fermati a una tensione netta ma comoda nel pettorale.",
+   "Tieni 20-30 s respirando lentamente, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Gomito più alto della spalla (la spalla si blocca)",
+   "Tirare fino al dolore",
+   "Inarcare la zona lombare"
+  ]
+ },
+ "stretch-cross-body-shoulder": {
+  "name": "Allungamento della spalla a braccio incrociato",
+  "equipment": "Nessuno",
+  "instructions": [
+   "In piedi o seduto, porta un braccio teso davanti al petto.",
+   "Con l'altra mano, tiralo verso di te sopra il gomito.",
+   "Tieni la spalla bassa, lontana dall'orecchio.",
+   "Tieni 20-30 s, poi cambia braccio."
+  ],
+  "commonMistakes": [
+   "Premere sul gomito stesso",
+   "Alzare la spalla",
+   "Ruotare il busto con il braccio"
+  ]
+ },
+ "stretch-overhead-triceps": {
+  "name": "Allungamento dei tricipiti dietro la testa",
+  "equipment": "Nessuno",
+  "instructions": [
+   "Alza un braccio, piega il gomito e appoggia la mano tra le scapole.",
+   "Con l'altra mano, spingi dolcemente il gomito indietro.",
+   "Tieni la testa dritta e le costole basse.",
+   "Tieni 20-30 s, poi cambia braccio."
+  ],
+  "commonMistakes": [
+   "Piegare la testa in avanti",
+   "Inarcare la schiena per guadagnare ampiezza"
+  ]
+ },
+ "stretch-child-pose": {
+  "name": "Posizione del bambino a braccia tese (gran dorsale)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "In ginocchio, siediti sui talloni, ginocchia un po' divaricate.",
+   "Allunga le braccia lontano davanti a te, fronte verso il pavimento.",
+   "Spingi i glutei verso i talloni e le mani in avanti.",
+   "Respira nella schiena e tieni 30 s; sposta le mani da un lato per allungare il fianco opposto."
+  ],
+  "commonMistakes": [
+   "Forzare su ginocchia doloranti (metti un cuscino)",
+   "Trattenere il respiro"
+  ]
+ },
+ "stretch-wrist-flexors": {
+  "name": "Allungamento degli avambracci",
+  "equipment": "Nessuno",
+  "instructions": [
+   "Tendi un braccio davanti a te, palmo verso l'alto.",
+   "Con l'altra mano, tira dolcemente le dita verso il basso e verso di te.",
+   "Tieni il gomito teso senza bloccarlo.",
+   "Tieni 20-30 s, poi palmo verso il basso per l'altro lato, e cambia braccio."
+  ],
+  "commonMistakes": [
+   "Tirare bruscamente le dita",
+   "Piegare il gomito"
+  ]
+ },
+ "cat-cow": {
+  "name": "Gatto-mucca (mobilità della schiena)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "A quattro zampe, mani sotto le spalle, ginocchia sotto le anche.",
+   "Inspirando, inarca la schiena e guarda avanti (mucca).",
+   "Espirando, arrotonda tutta la schiena e porta il mento al petto (gatto).",
+   "Alterna lentamente, vertebra per vertebra, senza forzare agli estremi."
+  ],
+  "commonMistakes": [
+   "Andare troppo veloce",
+   "Muovere solo il collo",
+   "Piegare i gomiti"
+  ]
+ },
+ "thread-the-needle": {
+  "name": "Rotazione della parte alta della schiena a quattro zampe",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "A quattro zampe, passa un braccio sotto il corpo, palmo verso l'alto.",
+   "Lascia scendere la spalla e la tempia verso il pavimento.",
+   "Poi apri lo stesso braccio verso il soffitto seguendo la mano con lo sguardo.",
+   "Fai le ripetizioni da un lato, poi dall'altro."
+  ],
+  "commonMistakes": [
+   "Ruotare il bacino invece della parte alta della schiena",
+   "Movimenti veloci e a scatti"
+  ]
+ },
+ "stretch-cobra": {
+  "name": "Cobra (addominali)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "Sdraiato a pancia in giù, mani sotto le spalle.",
+   "Spingi dolcemente per sollevare il petto, bacino a terra.",
+   "Tieni le spalle basse e i gomiti leggermente piegati.",
+   "Tieni 20-30 s respirando; fermati prima di ogni fastidio nella zona lombare."
+  ],
+  "commonMistakes": [
+   "Tendere del tutto le braccia schiacciando la zona lombare",
+   "Alzare le spalle",
+   "Staccare il bacino"
+  ]
+ },
+ "stretch-standing-quad": {
+  "name": "Allungamento dei quadricipiti in piedi",
+  "equipment": "Un muro per l'equilibrio",
+  "instructions": [
+   "In piedi, una mano al muro, afferra la caviglia dietro di te.",
+   "Ginocchia affiancate, ruota leggermente il bacino in dentro (glutei contratti).",
+   "Porta il tallone verso il gluteo senza tirare forte.",
+   "Tieni 20-30 s, poi cambia gamba."
+  ],
+  "commonMistakes": [
+   "Ginocchio che va di lato o in avanti",
+   "Inarcare la schiena",
+   "Tirare su un ginocchio dolorante"
+  ]
+ },
+ "stretch-hip-flexor": {
+  "name": "Affondo basso (flessori dell'anca)",
+  "equipment": "Un tappetino o un cuscino sotto il ginocchio",
+  "instructions": [
+   "Un ginocchio a terra, l'altro piede davanti, ginocchio sopra la caviglia.",
+   "Contrai il gluteo della gamba dietro e ruota il bacino in dentro.",
+   "Porta dolcemente il bacino in avanti finché senti allungare la parte anteriore dell'anca.",
+   "Tieni 20-30 s, busto dritto; alza il braccio dal lato allungato per accentuare, poi cambia."
+  ],
+  "commonMistakes": [
+   "Inarcare la schiena invece di basculare il bacino",
+   "Ginocchio davanti molto oltre il piede"
+  ]
+ },
+ "stretch-seated-hamstring": {
+  "name": "Allungamento dei femorali da seduto",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "Seduto, una gamba tesa davanti a te, l'altro piede contro la coscia.",
+   "Schiena lunga, piegati in avanti dalle anche.",
+   "Vai verso il piede fino a una tensione netta dietro la coscia.",
+   "Tieni 20-30 s, poi cambia gamba."
+  ],
+  "commonMistakes": [
+   "Arrotondare la schiena per toccare il piede",
+   "Molleggiare per andare più lontano",
+   "Bloccare il ginocchio"
+  ]
+ },
+ "stretch-figure-four": {
+  "name": "Allungamento dei glutei da sdraiato (figura 4)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "Sdraiato sulla schiena, appoggia la caviglia destra sul ginocchio sinistro.",
+   "Afferra il retro della coscia sinistra e tirala verso di te.",
+   "Tieni la testa e la zona lombare a terra, piede destro a martello.",
+   "Tieni 20-30 s, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Sollevare la testa e tirare con il collo",
+   "Lasciare il piede cadere (il ginocchio soffre)"
+  ]
+ },
+ "stretch-calf-wall": {
+  "name": "Allungamento dei polpacci al muro",
+  "equipment": "Un muro",
+  "instructions": [
+   "Mani al muro, una gamba indietro, tallone a terra, piede dritto.",
+   "Gamba dietro tesa, porta il bacino verso il muro.",
+   "Tieni 20-30 s, poi piega un po' il ginocchio dietro per allungare la parte bassa del polpaccio.",
+   "Cambia gamba."
+  ],
+  "commonMistakes": [
+   "Tallone che si stacca",
+   "Piede dietro ruotato verso l'esterno"
+  ]
+ },
+ "stretch-butterfly": {
+  "name": "Farfalla (adduttori)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "Seduto, piante dei piedi unite, ginocchia divaricate.",
+   "Tieni le caviglie, schiena dritta.",
+   "Piegati leggermente in avanti dalle anche, le ginocchia scendono da sole.",
+   "Tieni 20-30 s senza premere sulle ginocchia."
+  ],
+  "commonMistakes": [
+   "Premere forte sulle ginocchia",
+   "Arrotondare la schiena",
+   "Molleggiare con le ginocchia"
+  ]
+ },
+ "deep-squat-hold": {
+  "name": "Accosciata profonda (mobilità delle anche)",
+  "equipment": "Nessuno (tieniti a un palo se serve)",
+  "instructions": [
+   "Piedi un po' più larghi delle spalle, punte aperte.",
+   "Scendi il più in basso possibile, talloni a terra.",
+   "Gomiti all'interno delle ginocchia, spingi dolcemente per aprirle, petto alto.",
+   "Respira e tieni 30 s; metti un rialzo sotto i talloni se si staccano."
+  ],
+  "commonMistakes": [
+   "Talloni che si staccano",
+   "Ginocchia che rientrano",
+   "Forzare su un ginocchio dolorante"
+  ]
+ },
+ "stretch-supine-twist": {
+  "name": "Torsione da sdraiato (zona lombare)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "Sdraiato sulla schiena, braccia aperte a croce.",
+   "Porta un ginocchio al petto, poi lascialo cadere dall'altro lato.",
+   "Tieni entrambe le spalle a terra, guarda dal lato opposto al ginocchio.",
+   "Tieni 20-30 s respirando, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Spalla che si stacca",
+   "Spingere forte il ginocchio verso terra"
+  ]
+ },
+ "stretch-chest-clasp": {
+  "name": "Apertura del petto con le mani dietro la schiena",
+  "equipment": "Nessuno (un asciugamano se le mani non si uniscono)",
+  "instructions": [
+   "In piedi, intreccia le dita dietro la schiena, braccia tese.",
+   "Stringi le scapole e apri il petto.",
+   "Allontana dolcemente le mani dalla schiena, mento indietro.",
+   "Tieni 20-30 s respirando."
+  ],
+  "commonMistakes": [
+   "Piegare il busto in avanti",
+   "Inarcare la zona lombare",
+   "Alzare le spalle"
+  ]
+ },
+ "stretch-side-bend": {
+  "name": "Inclinazione laterale in piedi (fianchi)",
+  "equipment": "Nessuno",
+  "instructions": [
+   "In piedi, piedi alla larghezza delle anche, alza un braccio sopra la testa.",
+   "Allungati verso l'alto, poi piegati dall'altro lato.",
+   "Resta sul piano: né avanti né indietro, bacino fermo.",
+   "Tieni 20-30 s, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Inclinare il busto in avanti",
+   "Spingere l'anca molto di lato"
+  ]
+ },
+ "stretch-wrists-kneeling": {
+  "name": "Allungamento dei polsi a quattro zampe",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "A quattro zampe, appoggia le mani con le dita rivolte verso le ginocchia.",
+   "Porta dolcemente il bacino verso i talloni, palmi a terra.",
+   "Fermati a una tensione leggera nell'avambraccio.",
+   "Tieni 20-30 s, poi gira le mani (dorso a terra) per l'altro lato."
+  ],
+  "commonMistakes": [
+   "Mettere tutto il peso sui polsi",
+   "Forzare su un polso dolorante"
+  ]
+ },
+ "stretch-supine-hamstring": {
+  "name": "Allungamento dei femorali da sdraiato",
+  "equipment": "Un asciugamano o una cinghia",
+  "instructions": [
+   "Sdraiato sulla schiena, passa un asciugamano sotto il piede di una gamba.",
+   "Alza quella gamba tesa verso il soffitto, l'altra a terra.",
+   "Tira dolcemente l'asciugamano fino a una tensione netta dietro la coscia.",
+   "Tieni 20-30 s, zona lombare a terra, poi cambia gamba."
+  ],
+  "commonMistakes": [
+   "Staccare il bacino",
+   "Piegare molto il ginocchio della gamba a terra",
+   "Tirare a scatti"
+  ]
+ },
+ "downward-dog": {
+  "name": "Cane a testa in giù (polpacci e femorali)",
+  "equipment": "Un tappetino",
+  "instructions": [
+   "A quattro zampe, dita dei piedi puntate, alza i glutei verso il soffitto.",
+   "Spingi il pavimento con le mani, schiena lunga, testa tra le braccia.",
+   "Porta i talloni verso il pavimento, ginocchia un po' piegate se serve.",
+   "Tieni 30 s respirando; pedala dolcemente da un tallone all'altro per variare."
+  ],
+  "commonMistakes": [
+   "Arrotondare la schiena per tendere le gambe",
+   "Spalle che salgono verso le orecchie"
+  ]
  }
 }

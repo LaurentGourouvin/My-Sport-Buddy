@@ -252,7 +252,8 @@
       "crossfit": "CrossFit",
       "course": "Running",
       "velo": "Cycling",
-      "cardio": "Gym cardio"
+      "cardio": "Gym cardio",
+      "etirement": "Stretching"
     },
     "goal": {
       "prise_de_muscle": "muscle gain",
@@ -261,7 +262,8 @@
       "remise_en_forme": "getting fit",
       "crossfit": "crossfit",
       "course": "running",
-      "velo": "cycling"
+      "velo": "cycling",
+      "souplesse": "flexibility"
     },
     "goalAction": {
       "prise_de_muscle": "Build muscle",
@@ -270,7 +272,8 @@
       "remise_en_forme": "Get back in shape",
       "crossfit": "CrossFit",
       "course": "Run",
-      "velo": "Ride a bike"
+      "velo": "Ride a bike",
+      "souplesse": "Get more flexible"
     },
     "location": {
       "salle": "At the gym",
@@ -305,7 +308,8 @@
       "mollets": "calves",
       "abdominaux": "abs",
       "lombaires": "lower back",
-      "systeme_cardio_vasculaire": "cardiovascular system"
+      "systeme_cardio_vasculaire": "cardiovascular system",
+      "adducteurs": "adductors"
     },
     "nextTime": {
       "augmenter_la_charge": "add weight",
@@ -330,7 +334,7 @@
   "exercises": {
     "eyebrow": "Library",
     "title": "Exercises",
-    "subtitle": "{n} exercises: gym strength training, resistance bands, no equipment, CrossFit, running, cycling and cardio.",
+    "subtitle": "{n} exercises: gym strength training, resistance bands, no equipment, CrossFit, running, cycling, cardio and stretching.",
     "searchPlaceholder": "Press, cable, curl…",
     "searchLabel": "Search for an exercise",
     "muscleFilter": "Filter by muscle",
@@ -417,7 +421,7 @@
     "features": {
       "programs": {
         "title": "Programs",
-        "text": "11 goal-based programs (muscle, strength, weight loss, CrossFit, running, cycling), the 12-month plan, or your own, built in 3 steps."
+        "text": "14 goal-based programs (muscle, strength, weight loss, CrossFit, running, cycling, flexibility), the 12-month plan, or your own, built in 3 steps."
       },
       "exercises": {
         "title": "Exercises",
@@ -950,6 +954,7 @@
     "startHint": "Look over the program, then start the session: the timer starts and you tick off your sets one by one.",
     "warmupEndurance": "Warm-up: 5 to 10 min very easy (brisk walk or slow jog) before speeding up.",
     "warmupStrength": "Warm-up: 5 min of light cardio, then 1 to 2 light sets on the first exercise.",
+    "warmupStretch": "Stretching: do it calmly, after your session or after 5 min of walking. Moderate tension, never pain.",
     "rest": "rest {d}",
     "rirTitle": "Reps in reserve",
     "lastTime": "Last time:",
@@ -958,6 +963,7 @@
     "launch": "Start {d}",
     "markDone": "Mark as done",
     "block": "Block {i} · ",
+    "stretchSet": "Set {i} · {reps} reps",
     "set": "Set",
     "kg": "Kg",
     "reps": "Reps",

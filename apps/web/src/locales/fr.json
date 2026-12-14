@@ -252,7 +252,8 @@
       "crossfit": "CrossFit",
       "course": "Course",
       "velo": "Vélo",
-      "cardio": "Cardio salle"
+      "cardio": "Cardio salle",
+      "etirement": "Étirements"
     },
     "goal": {
       "prise_de_muscle": "prise de muscle",
@@ -261,7 +262,8 @@
       "remise_en_forme": "remise en forme",
       "crossfit": "crossfit",
       "course": "course",
-      "velo": "vélo"
+      "velo": "vélo",
+      "souplesse": "souplesse"
     },
     "goalAction": {
       "prise_de_muscle": "Prendre du muscle",
@@ -270,7 +272,8 @@
       "remise_en_forme": "Me remettre en forme",
       "crossfit": "CrossFit",
       "course": "Courir",
-      "velo": "Faire du vélo"
+      "velo": "Faire du vélo",
+      "souplesse": "Gagner en souplesse"
     },
     "location": {
       "salle": "En salle",
@@ -305,7 +308,8 @@
       "mollets": "mollets",
       "abdominaux": "abdominaux",
       "lombaires": "lombaires",
-      "systeme_cardio_vasculaire": "système cardio-vasculaire"
+      "systeme_cardio_vasculaire": "système cardio-vasculaire",
+      "adducteurs": "adducteurs"
     },
     "nextTime": {
       "augmenter_la_charge": "augmenter la charge",
@@ -330,7 +334,7 @@
   "exercises": {
     "eyebrow": "Bibliothèque",
     "title": "Exercices",
-    "subtitle": "{n} exercices : musculation en salle, élastiques, sans matériel, CrossFit, course à pied, vélo et cardio.",
+    "subtitle": "{n} exercices : musculation en salle, élastiques, sans matériel, CrossFit, course à pied, vélo, cardio et étirements.",
     "searchPlaceholder": "Presse, poulie, curl…",
     "searchLabel": "Rechercher un exercice",
     "muscleFilter": "Filtrer par muscle",
@@ -417,7 +421,7 @@
     "features": {
       "programs": {
         "title": "Programmes",
-        "text": "11 programmes par objectif (muscle, force, perte de poids, CrossFit, course, vélo), le plan 12 mois, ou le tien, créé en 3 étapes."
+        "text": "14 programmes par objectif (muscle, force, perte de poids, CrossFit, course, vélo, souplesse), le plan 12 mois, ou le tien, créé en 3 étapes."
       },
       "exercises": {
         "title": "Exercices",
@@ -950,6 +954,7 @@
     "startHint": "Regarde le programme, puis lance la séance : le chrono démarre et tu valides tes séries une par une.",
     "warmupEndurance": "Échauffement : 5 à 10 min très facile (marche rapide ou footing lent) avant d'accélérer.",
     "warmupStrength": "Échauffement : 5 min de cardio léger, puis 1 à 2 séries légères sur le premier exercice.",
+    "warmupStretch": "Étirements : à faire au calme, après la séance ou après 5 min de marche. Tension modérée, jamais de douleur.",
     "rest": "repos {d}",
     "rirTitle": "Répétitions gardées en réserve",
     "lastTime": "Dernière fois :",
@@ -958,6 +963,7 @@
     "launch": "Lancer {d}",
     "markDone": "Marquer comme fait",
     "block": "Bloc {i} · ",
+    "stretchSet": "Série {i} · {reps} reps",
     "set": "Série",
     "kg": "Kg",
     "reps": "Reps",

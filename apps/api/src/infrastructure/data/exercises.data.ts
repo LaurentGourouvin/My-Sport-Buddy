@@ -2,6 +2,7 @@ import { withAlternatives } from '../../domain/alternatives';
 import { Exercise, ExerciseSource, Gear, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
 import { CROSSFIT_EXERCISES, ENDURANCE_EXERCISES } from './exercises-extra.data';
 import { BAND_EXERCISES, BODYWEIGHT_EXERCISES } from './exercises-home.data';
+import { STRETCH_EXERCISES } from './exercises-stretch.data';
 
 /**
  * Catalogue d'exercices. Machines typiques d'un club Keepcool (plateau guidé + poulies + poids libres + cardio).
@@ -439,6 +440,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
 const NO_GEAR: ReadonlySet<string> = new Set([
   'burpee', 'air-squat', 'push-up', 'mountain-climber', 'walking-lunge', 'sit-up', 'plank',
   ...BODYWEIGHT_EXERCISES.map((e) => e.id),
+  ...STRETCH_EXERCISES.map((e) => e.id),
 ]);
 
 const gearOf = (e: ExerciseSource): Gear => {
@@ -452,6 +454,7 @@ const SOURCES: ExerciseSource[] = [
   ...ENDURANCE_EXERCISES,
   ...BAND_EXERCISES,
   ...BODYWEIGHT_EXERCISES,
+  ...STRETCH_EXERCISES,
 ];
 
 /** Catalogue complet : chaque exercice avec son matériel et ses alternatives. */

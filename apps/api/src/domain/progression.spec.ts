@@ -82,6 +82,15 @@ test('workout targets use the latest log with the exercise, null for timed work'
   assert.equal(targets[1], null);
 });
 
+test('exercises without progression (stretching) get no target', () => {
+  const targets = workoutTargets(
+    { id: 'a', name: 'A', exercises: [{ exerciseId: 'press', sets: 3, reps: '8-12', restSeconds: 90 }, { exerciseId: 'cat-cow', sets: 2, reps: '10', restSeconds: 15 }] },
+    [], () => ({ incrementKg: 0, bodyweight: true }), (pe) => pe.exerciseId !== 'cat-cow',
+  );
+  assert.ok(targets[0]);
+  assert.equal(targets[1], null);
+});
+
 test('increments are sanitized', () => {
   assert.deepEqual(sanitizeIncrements({ press: 5, row: 3, 'bad id!': 2.5, curl: '2' }), { press: 5 });
 });

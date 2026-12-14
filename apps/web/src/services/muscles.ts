@@ -18,6 +18,7 @@ export const MUSCLE_TO_BODY_PARTS: Record<string, string[]> = {
   mollets: ['calves', 'left-soleus', 'right-soleus'],
   abdominaux: ['abs', 'obliques'],
   lombaires: ['lower-back'],
+  adducteurs: ['adductor'],
   'système cardio-vasculaire': [],
 };
 

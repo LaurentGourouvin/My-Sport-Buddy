@@ -14,6 +14,7 @@ export enum Muscle {
   Calves = 'mollets',
   Abs = 'abdominaux',
   LowerBack = 'lombaires',
+  Adductors = 'adducteurs',
   Cardio = 'système cardio-vasculaire',
 }
 
@@ -24,8 +25,8 @@ export type Gear = 'none' | 'band' | 'equipment';
 export const GEARS: Gear[] = ['none', 'band', 'equipment'];
 
 /** Pratique sportive : sert à filtrer le catalogue et à construire les programmes. */
-export type Discipline = 'musculation' | 'crossfit' | 'course' | 'vélo' | 'cardio';
-export const DISCIPLINES: Discipline[] = ['musculation', 'crossfit', 'course', 'vélo', 'cardio'];
+export type Discipline = 'musculation' | 'crossfit' | 'course' | 'vélo' | 'cardio' | 'étirement';
+export const DISCIPLINES: Discipline[] = ['musculation', 'crossfit', 'course', 'vélo', 'cardio', 'étirement'];
 
 export interface ExerciseVideo {
   channel: string;

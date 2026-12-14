@@ -8,7 +8,7 @@ import ExerciseSwapSheet from '../components/ExerciseSwapSheet.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import ProgressionHint from '../components/ProgressionHint.vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
-import { isEnduranceDiscipline } from '../services/catalog';
+import { isEnduranceDiscipline, isStretchDiscipline } from '../services/catalog';
 import { durationSeconds } from '../services/duration';
 import { formatNumber } from '../i18n';
 import { formatClock, formatRest, today } from '../services/format';
@@ -89,7 +89,14 @@ const saving = ref(false);
 /** Affiché si on tente de terminer sans aucune série validée. */
 const noSets = ref(false);
 
-const isEndurance = (pe: ProgramExercise) => isEnduranceDiscipline(training.exerciseById(pe.exerciseId)?.discipline);
+const disciplineOf = (pe: ProgramExercise) => training.exerciseById(pe.exerciseId)?.discipline;
+const isEndurance = (pe: ProgramExercise) => isEnduranceDiscipline(disciplineOf(pe));
+/** Étirement : ni charge ni progression, on coche simplement les séries. */
+const isStretch = (pe: ProgramExercise) => isStretchDiscipline(disciplineOf(pe));
+const warmupKey = computed(() => {
+  if (exercises.value.every(isStretch)) return 'workout.warmupStretch';
+  return exercises.value.every(isEndurance) ? 'workout.warmupEndurance' : 'workout.warmupStrength';
+});
 const timed = (pe: ProgramExercise) => durationSeconds(pe.reps);
 const exName = (pe?: ProgramExercise) => (pe ? training.exerciseById(pe.exerciseId)?.name ?? pe.exerciseId : '');
 
@@ -241,7 +248,7 @@ function abandon() {
     </div>
 
     <p class="notice small warmup"><Info :size="16" />
-      {{ t(exercises.every(isEndurance) ? 'workout.warmupEndurance' : 'workout.warmupStrength') }}
+      {{ t(warmupKey) }}
     </p>
 
     <div class="stack list" :class="{ locked: !started }">
@@ -284,7 +291,7 @@ function abandon() {
         </div>
         <p v-if="pe.note" class="muted small">{{ pe.note }}</p>
 
-        <p v-if="last(pe) && !timed(pe)" class="history small">
+        <p v-if="last(pe) && !timed(pe) && !isStretch(pe)" class="history small">
           <History :size="14" /> {{ t('workout.lastTime') }}
           {{ last(pe)!.sets.map((s) => t('workout.setKg', { kg: formatNumber(s.weightKg, 2), reps: s.reps })).join(' · ') }}
         </p>
@@ -303,9 +310,10 @@ function abandon() {
           </div>
         </div>
 
-        <div v-else-if="isEndurance(pe)" class="sets">
+        <div v-else-if="isEndurance(pe) || isStretch(pe)" class="sets">
           <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set endurance" :class="{ done: s.done }">
-            <span class="muted">{{ pe.sets > 1 ? t('workout.block', { i: si + 1 }) : '' }}{{ pe.reps }}</span>
+            <span v-if="isStretch(pe)" class="muted">{{ t('workout.stretchSet', { i: si + 1, reps: pe.reps }) }}</span>
+            <span v-else class="muted">{{ pe.sets > 1 ? t('workout.block', { i: si + 1 }) : '' }}{{ pe.reps }}</span>
             <button class="check" :disabled="!started" :aria-label="t(s.done ? 'common.cancel' : 'workout.markDone')" @click="toggleSet(pe, ei, si)">
               <Check :size="20" :stroke-width="3" />
             </button>

@@ -135,16 +135,17 @@ export function lastLogWith(logs: WorkoutLog[], exerciseId: string): Progression
 
 /**
  * Objectifs d'une séance, alignés sur ses exercices.
- * null pour un exercice sans fourchette de reps (durée, distance…).
+ * null pour un exercice sans fourchette de reps (durée, distance…) ou qui ne se travaille pas en progression (étirement).
  */
 export function workoutTargets(
   workout: Workout,
   logs: WorkoutLog[],
   loadOf: (pe: ProgramExercise) => { incrementKg: number; bodyweight: boolean },
+  progresses: (pe: ProgramExercise) => boolean = () => true,
 ): (ExerciseTarget | null)[] {
   return workout.exercises.map((pe) => {
     const repRange = parseRepRange(pe.reps);
-    if (!repRange) return null;
+    if (!repRange || !progresses(pe)) return null;
     return nextTarget({ exerciseId: pe.exerciseId, repRange, setCount: pe.sets, ...loadOf(pe), last: lastLogWith(logs, pe.exerciseId) });
   });
 }
