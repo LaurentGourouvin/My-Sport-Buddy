@@ -989,6 +989,8 @@
     "undoSet": "Annulla la serie",
     "validateSet": "Convalida la serie e avvia il recupero",
     "abandon": "Abbandona l'allenamento",
+    "leaveShort": "Esci",
+    "leave": "Esci dalla schermata dell'allenamento (resta in corso)",
     "finish": "Allenamento terminato"
   },
   "wrapped": {

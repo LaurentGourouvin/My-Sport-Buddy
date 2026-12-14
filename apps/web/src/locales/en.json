@@ -989,6 +989,8 @@
     "undoSet": "Undo set",
     "validateSet": "Complete the set and start rest",
     "abandon": "Abandon session",
+    "leaveShort": "Leave",
+    "leave": "Leave the session screen (it stays in progress)",
     "finish": "Session finished"
   },
   "wrapped": {
