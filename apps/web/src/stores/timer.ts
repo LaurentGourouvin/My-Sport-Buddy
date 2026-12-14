@@ -1,7 +1,13 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import { countdownBeep, finalBeep } from '../services/sound';
 
 export type TimerMode = 'rest' | 'work';
+
+/** Bips du décompte : une par seconde sur les dernières secondes. */
+const COUNTDOWN_SECONDS = 3;
+/** Le chrono terminé (« GO ! ») se ferme seul après ce délai : on enchaîne sans toucher l'appli. */
+const AUTO_CLOSE_MS = 2500;
 
 /**
  * Chrono de repos ou d'effort (gainage, cardio…). Basé sur un horodatage de fin (et pas sur un compteur) pour rester juste
@@ -18,6 +24,9 @@ export const useTimerStore = defineStore('timer', () => {
   let interval: number | undefined;
   /** Appelé à la fin du chrono (ex. : valider la série puis lancer le repos). */
   let onDone: (() => void) | null = null;
+  /** Dernière seconde du décompte déjà bipée (évite deux bips pour la même seconde). */
+  let lastBeep = COUNTDOWN_SECONDS + 1;
+  let closeTimeout: number | undefined;
 
   const remaining = computed(() => {
     if (pausedRemaining.value !== null) return pausedRemaining.value;
@@ -30,7 +39,8 @@ export const useTimerStore = defineStore('timer', () => {
 
   function tick() {
     now.value = Date.now();
-    if (endsAt.value !== null && now.value >= endsAt.value) {
+    if (endsAt.value === null) return;
+    if (now.value >= endsAt.value) {
       endsAt.value = null;
       finished.value = true;
       notify();
@@ -38,7 +48,18 @@ export const useTimerStore = defineStore('timer', () => {
       const cb = onDone;
       onDone = null;
       cb?.();
+      if (finished.value) closeTimeout = window.setTimeout(close, AUTO_CLOSE_MS);
+      return;
     }
+    const second = Math.ceil(remaining.value);
+    if (second <= COUNTDOWN_SECONDS && second < lastBeep) {
+      lastBeep = second;
+      countdownBeep();
+    }
+  }
+  /** Ferme le « GO ! » s'il est toujours affiché (un autre chrono a pu démarrer entre-temps). */
+  function close() {
+    if (finished.value) finished.value = false;
   }
   function startTicking() {
     stopTicking();
@@ -55,6 +76,8 @@ export const useTimerStore = defineStore('timer', () => {
     duration.value = seconds;
     label.value = text;
     finished.value = false;
+    window.clearTimeout(closeTimeout);
+    lastBeep = COUNTDOWN_SECONDS + 1;
     pausedRemaining.value = null;
     endsAt.value = Date.now() + seconds * 1000;
     now.value = Date.now();
@@ -67,6 +90,7 @@ export const useTimerStore = defineStore('timer', () => {
       endsAt.value = Math.max(Date.now(), endsAt.value + seconds * 1000);
     }
     duration.value = Math.max(duration.value + seconds, 1);
+    lastBeep = COUNTDOWN_SECONDS + 1; // le décompte rebipe si on a rajouté du temps
   }
   function togglePause() {
     if (pausedRemaining.value !== null) {
@@ -81,6 +105,7 @@ export const useTimerStore = defineStore('timer', () => {
   }
   function stop() {
     onDone = null;
+    window.clearTimeout(closeTimeout);
     endsAt.value = null;
     pausedRemaining.value = null;
     finished.value = false;
@@ -89,21 +114,7 @@ export const useTimerStore = defineStore('timer', () => {
 
   function notify() {
     navigator.vibrate?.([300, 150, 300]);
-    try {
-      const ctx = new AudioContext();
-      [0, 0.25, 0.5].forEach((t) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0.25, ctx.currentTime + t);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.2);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(ctx.currentTime + t);
-        osc.stop(ctx.currentTime + t + 0.2);
-      });
-    } catch {
-      /* son indisponible : la vibration suffit */
-    }
+    finalBeep();
   }
 
   return { duration, remaining, active, paused, finished, ratio, label, mode, start, add, togglePause, stop };
