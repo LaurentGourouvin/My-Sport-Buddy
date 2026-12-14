@@ -1098,5 +1098,31 @@
     "help": "Superset",
     "helpText": "\"Link to next\" chains 2 exercises (double set) or 3 (triple set) with no rest. The last exercise's rest is taken at the end of each round.",
     "recap": "Superset {label}"
+  },
+  "music": {
+    "title": "Music",
+    "intro": "Add your Spotify playlists: a \"Music\" button opens them from the workout, in the Spotify app. The first one is your favorite.",
+    "link": "Spotify link",
+    "name": "Name (optional)",
+    "namePlaceholder": "E.g. Push day",
+    "add": "Add",
+    "invalid": "Link not recognized (or already added). Paste an open.spotify.com link to a playlist, album, artist or podcast.",
+    "howTo": "In Spotify: tap \"…\" on the playlist, then Share > Copy link.",
+    "favorite": "Favorite",
+    "makeFavorite": "Move {name} to the top",
+    "remove": "Remove {name}",
+    "openAria": "Open {name} in Spotify",
+    "untitled": "{kind} {n}",
+    "button": "Music",
+    "setup": "Add a playlist",
+    "manage": "Manage my playlists",
+    "kind": {
+      "playlist": "Playlist",
+      "album": "Album",
+      "artist": "Artist",
+      "show": "Podcast",
+      "track": "Track",
+      "episode": "Episode"
+    }
   }
 }

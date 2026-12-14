@@ -1,4 +1,5 @@
 import { ActivityLevel, NutritionGoal } from './nutrition';
+import { Playlist } from './music';
 import { DayPlan, WeekPlan } from './schedule';
 
 export interface AuthUser {
@@ -51,6 +52,8 @@ export interface UserProfile {
   lastReminderOn: string | null;
   /** Palier de charge choisi par exercice (kg), sinon celui du matériel (voir domain/progression). */
   loadIncrements: Record<string, number>;
+  /** Playlists Spotify à lancer pendant la séance (la première est la favorite). */
+  playlists: Playlist[];
 }
 
 /** Prénom utilisé dans les messages : celui du profil, sinon le premier mot du nom Google. */

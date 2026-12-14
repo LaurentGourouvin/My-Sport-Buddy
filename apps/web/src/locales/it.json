@@ -1098,5 +1098,31 @@
     "help": "Superserie",
     "helpText": "« Collega al successivo » concatena 2 esercizi (doppia serie) o 3 (tripla serie) senza recupero. Il recupero dell'ultimo esercizio si fa alla fine di ogni giro.",
     "recap": "Superserie {label}"
+  },
+  "music": {
+    "title": "Musica",
+    "intro": "Aggiungi le tue playlist Spotify: un pulsante « Musica » le apre dall'allenamento, nell'app Spotify. La prima è la tua preferita.",
+    "link": "Link Spotify",
+    "name": "Nome (facoltativo)",
+    "namePlaceholder": "Es. Push day",
+    "add": "Aggiungi",
+    "invalid": "Link non riconosciuto (o già aggiunto). Incolla un link open.spotify.com di playlist, album, artista o podcast.",
+    "howTo": "In Spotify: « … » sulla playlist, poi Condividi > Copia link.",
+    "favorite": "Preferita",
+    "makeFavorite": "Metti {name} in cima",
+    "remove": "Rimuovi {name}",
+    "openAria": "Apri {name} in Spotify",
+    "untitled": "{kind} {n}",
+    "button": "Musica",
+    "setup": "Aggiungi una playlist",
+    "manage": "Gestisci le mie playlist",
+    "kind": {
+      "playlist": "Playlist",
+      "album": "Album",
+      "artist": "Artista",
+      "show": "Podcast",
+      "track": "Brano",
+      "episode": "Episodio"
+    }
   }
 }

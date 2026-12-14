@@ -47,7 +47,11 @@ export interface UserProfile {
   timeZone: string;
   /** Palier de charge choisi par exercice (kg) ; absent = celui du matériel. */
   loadIncrements: Record<string, number>;
+  /** Playlists Spotify (lien normalisé par l'API) ; la première est la favorite. */
+  playlists: Playlist[];
 }
+/** Lien Spotify enregistré : https://open.spotify.com/<type>/<id> ; nom vide = nom par défaut. */
+export interface Playlist { name: string; url: string }
 export const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'high'] as const;
 export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];
 export const NUTRITION_GOALS = ['bulk', 'maintain', 'cut'] as const;

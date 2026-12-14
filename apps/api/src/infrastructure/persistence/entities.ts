@@ -1,4 +1,5 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Playlist } from '../../domain/music';
 import { Workout } from '../../domain/program';
 import { NextTime, SetLog } from '../../domain/progress';
 
@@ -28,6 +29,7 @@ export class UserProfileEntity {
   @Column({ type: 'varchar', length: 64, default: 'Europe/Paris' }) timeZone!: string;
   @Column({ type: 'date', nullable: true }) lastReminderOn!: string | null;
   @Column({ type: 'jsonb', default: () => "'{}'" }) loadIncrements!: Record<string, number>;
+  @Column({ type: 'jsonb', default: () => "'[]'" }) playlists!: Playlist[];
 }
 
 @Entity('weight_entry')

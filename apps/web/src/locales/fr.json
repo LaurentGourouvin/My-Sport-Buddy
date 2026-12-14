@@ -1098,5 +1098,31 @@
     "help": "Superset",
     "helpText": "« Lier au suivant » enchaîne 2 exercices (doubleset) ou 3 (triset) sans repos. Le repos du dernier exercice se prend à la fin de chaque tour.",
     "recap": "Superset {label}"
+  },
+  "music": {
+    "title": "Musique",
+    "intro": "Ajoute tes playlists Spotify : un bouton « Musique » les lance depuis la séance, dans l'appli Spotify. La première est ta favorite.",
+    "link": "Lien Spotify",
+    "name": "Nom (facultatif)",
+    "namePlaceholder": "Ex. Push day",
+    "add": "Ajouter",
+    "invalid": "Lien non reconnu (ou déjà ajouté). Colle un lien open.spotify.com de playlist, d'album, d'artiste ou de podcast.",
+    "howTo": "Dans Spotify : « … » sur la playlist, puis Partager > Copier le lien.",
+    "favorite": "Favorite",
+    "makeFavorite": "Mettre {name} en premier",
+    "remove": "Retirer {name}",
+    "openAria": "Ouvrir {name} dans Spotify",
+    "untitled": "{kind} {n}",
+    "button": "Musique",
+    "setup": "Ajouter une playlist",
+    "manage": "Gérer mes playlists",
+    "kind": {
+      "playlist": "Playlist",
+      "album": "Album",
+      "artist": "Artiste",
+      "show": "Podcast",
+      "track": "Titre",
+      "episode": "Épisode"
+    }
   }
 }

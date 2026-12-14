@@ -2,8 +2,9 @@
 import { Compass, Database, Smartphone, Languages, LayoutTemplate, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import PageHeader from '../components/PageHeader.vue';
+import MusicSettings from '../components/MusicSettings.vue';
 import ReminderSettings from '../components/ReminderSettings.vue';
 import { LOCALES, setLocale, type Locale } from '../i18n';
 import { api } from '../services/api';
@@ -20,6 +21,7 @@ const auth = useAuthStore();
 const training = useTrainingStore();
 const programs = useProgramsStore();
 const router = useRouter();
+const route = useRoute();
 const PROFILE_FIELDS = ['firstName', 'heightCm', 'birthYear', 'sex', 'programStartDate', 'targetWeightKg', 'activityLevel', 'nutritionGoal'] as const;
 const form = reactive<Pick<UserProfile, (typeof PROFILE_FIELDS)[number]>>({
   firstName: null, heightCm: null, birthYear: null, sex: 'male', programStartDate: '', targetWeightKg: 80, activityLevel: 'moderate', nutritionGoal: 'bulk',
@@ -36,6 +38,8 @@ onMounted(async () => {
   await training.loadDashboard();
   const p = training.profile;
   if (p) Object.assign(form, Object.fromEntries(PROFILE_FIELDS.map((k) => [k, p[k]])));
+  // Lien direct vers une carte (ex. /reglages#musique depuis la séance).
+  if (route.hash) document.querySelector(route.hash)?.scrollIntoView({ block: 'start' });
 });
 
 /** Change la langue puis recharge les contenus servis par l'API dans cette langue. */
@@ -151,6 +155,7 @@ async function logout() {
     </div>
   </section>
   <ReminderSettings />
+  <MusicSettings />
   <section class="card">
     <div class="card-title"><Smartphone :size="18" /><h2>{{ t('settings.install.title') }}</h2></div>
     <p v-if="installed" class="muted">{{ t('settings.install.done') }}</p>

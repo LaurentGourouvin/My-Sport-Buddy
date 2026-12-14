@@ -6,6 +6,7 @@ import { useRoute, useRouter } from 'vue-router';
 import BackButton from '../components/BackButton.vue';
 import ExerciseSwapSheet from '../components/ExerciseSwapSheet.vue';
 import MuscleMap from '../components/MuscleMap.vue';
+import MusicButton from '../components/MusicButton.vue';
 import ProgressionHint from '../components/ProgressionHint.vue';
 import { estimateMinutes } from '../composables/useFollowedPrograms';
 import { isEnduranceDiscipline, isStretchDiscipline } from '../services/catalog';
@@ -30,7 +31,7 @@ const session = useSessionStore();
 const now = ref(Date.now());
 let clock: number | undefined;
 onMounted(async () => {
-  await Promise.all([training.loadCatalog(), programs.load()]);
+  await Promise.all([training.loadCatalog(), programs.load(), training.loadProfile()]);
   clock = window.setInterval(() => (now.value = Date.now()), 1000);
 });
 onBeforeUnmount(() => window.clearInterval(clock));
@@ -221,6 +222,7 @@ function abandon() {
         <span class="row"><Clock :size="15" /> {{ t('common.approxMin', { n: estimateMinutes(workout) }) }}</span>
         <span>{{ t('common.exercisesCount', workout.exercises.length) }} · {{ t('common.setsCount', totalSets) }}</span>
       </div>
+      <MusicButton class="music" />
     </header>
 
     <!-- Bandeau séance en cours -->

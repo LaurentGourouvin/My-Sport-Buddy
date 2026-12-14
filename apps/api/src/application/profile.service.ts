@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
 import { Locale } from '../domain/locale';
+import { sanitizePlaylists } from '../domain/music';
 import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
 import { currentPhase, Phase, planPhases } from '../domain/program';
 import { sanitizeIncrements } from '../domain/progression';
@@ -40,6 +41,7 @@ export class ProfileService {
       weekPlan: profile?.weekPlan ?? {},
       dayPlan: profile?.dayPlan ?? {},
       loadIncrements: profile?.loadIncrements ?? {},
+      playlists: profile?.playlists ?? [],
     };
   }
 
@@ -52,6 +54,7 @@ export class ProfileService {
     if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
     if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
     if (patch.loadIncrements) next.loadIncrements = sanitizeIncrements(patch.loadIncrements);
+    if (patch.playlists) next.playlists = sanitizePlaylists(patch.playlists);
     if (patch.programIds) next.programIds = sanitizeProgramIds(patch.programIds);
     next = alignSchedule(next);
     // Premier suivi d'un programme perso : on note la date de départ (pour le rappel de fin de programme).

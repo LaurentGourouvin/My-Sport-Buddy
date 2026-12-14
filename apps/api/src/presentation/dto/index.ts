@@ -3,6 +3,7 @@ import {
   ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsObject, IsNotEmpty, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
 } from 'class-validator';
 import { ActivityLevel, NutritionGoal } from '../../domain/nutrition';
+import { MAX_PLAYLIST_NAME, MAX_PLAYLISTS } from '../../domain/music';
 import { NextTime } from '../../domain/progress';
 import { BUILT_IN_PLAN_IDS, MAX_FOLLOWED_PROGRAMS } from '../../domain/schedule';
 
@@ -61,6 +62,11 @@ export class UpdateWorkoutFeedbackDto {
   @IsOptional() @IsString() @MaxLength(1000) comment?: string;
 }
 
+export class PlaylistDto {
+  @IsString() @MaxLength(MAX_PLAYLIST_NAME) name!: string;
+  @IsString() @MaxLength(300) url!: string;
+}
+
 export class UpdateProfileDto {
   @IsOptional() @IsInt() @Min(120) @Max(230) heightCm?: number;
   @IsOptional() @IsInt() @Min(1920) @Max(2015) birthYear?: number;
@@ -86,6 +92,8 @@ export class UpdateProfileDto {
   @IsOptional() @IsString() @MaxLength(64) timeZone?: string;
   /** Validé finement par sanitizeIncrements. */
   @IsOptional() @IsObject() loadIncrements?: Record<string, number>;
+  /** Liens vérifiés et normalisés par sanitizePlaylists. */
+  @IsOptional() @IsArray() @ArrayMaxSize(MAX_PLAYLISTS) @ValidateNested({ each: true }) @Type(() => PlaylistDto) playlists?: PlaylistDto[];
 }
 
 export class PushSubscribeDto {
