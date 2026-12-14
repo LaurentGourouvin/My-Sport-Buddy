@@ -3,8 +3,9 @@ import { useI18n } from 'vue-i18n';
 import { CalendarDays, ChevronDown, Clock, MapPin, Signal } from '@lucide/vue';
 import { ref } from 'vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
+import { supersetSlots } from '../services/superset';
 import { enumLabel } from '../services/labels';
-import type { ProgramTemplate } from '../services/types';
+import type { ProgramTemplate, Workout } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 import GoalIcon from './GoalIcon.vue';
 
@@ -13,6 +14,7 @@ const emit = defineEmits<{ choose: []; customize: [] }>();
 const training = useTrainingStore();
 const { t } = useI18n();
 const open = ref(false);
+const slotsOf = (w: Workout) => supersetSlots(w.exercises);
 </script>
 
 <template>
@@ -40,6 +42,7 @@ const open = ref(false);
         <strong>{{ w.name }}</strong> <span class="muted small">· {{ t('common.approxMin', { n: estimateMinutes(w) }) }}</span>
         <ul>
           <li v-for="(pe, i) in w.exercises" :key="i">
+            <span v-if="slotsOf(w)[i]" class="ss-tag">{{ slotsOf(w)[i]!.label }}</span>
             {{ training.exerciseById(pe.exerciseId)?.name ?? pe.exerciseId }}
             <span class="muted">— {{ pe.sets > 1 ? `${pe.sets} × ` : '' }}{{ pe.reps }}</span>
           </li>

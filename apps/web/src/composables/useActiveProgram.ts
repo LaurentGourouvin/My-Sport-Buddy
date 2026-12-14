@@ -47,12 +47,11 @@ export function useActiveProgram() {
 }
 
 
-/** Durée estimée : durée écrite pour le cardio, sinon 40 s par série + temps de repos (une fois par tour dans un superset). */
+/** Durée estimée : durée écrite (cardio, gainage) ou 40 s par série, + temps de repos (une fois par tour dans un superset). */
 export const estimateMinutes = (w: Workout) => {
   const rest = restRounds(w.exercises);
   const seconds = w.exercises.reduce((total, e, i) => {
-    const d = durationSeconds(e.reps);
-    return total + (d === null ? e.sets * 40 + rest[i] : d * e.sets);
+    return total + (durationSeconds(e.reps) ?? 40) * e.sets + rest[i];
   }, 0);
   return Math.max(1, Math.round(seconds / 60));
 };

@@ -196,8 +196,7 @@ function setLabel(set: SetLog) {
 .exo-body { display: grid; gap: 0.2rem; min-width: 0; }
 .exo-head { font-weight: 600; line-height: 1.25; }
 .pr-mark { color: var(--accent-text); margin-left: 0.35rem; vertical-align: -2px; }
-.ss-tag { display: inline-flex; align-items: center; gap: 0.15rem; margin-left: 0.35rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; vertical-align: 1px;
-  color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.exo-head .ss-tag { margin-left: 0.35rem; }
 .exo-sets { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-variant-numeric: tabular-nums; }
 .exo-sets strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent-text); }
 .load { color: var(--muted); font-weight: 600; }
