@@ -4,8 +4,13 @@
  * soit une séance précise (`programId/workoutId`). Un jour précis peut aussi être un repos (`rest`).
  */
 
-/** Plan intégré sur 12 mois (phase en cours). */
+/** Plan intégré sur 12 mois (phase en cours), en salle. */
 export const BASE_PROGRAM_ID = 'base';
+/** Même plan sur 12 mois, aux élastiques (et pompes). */
+export const BANDS_PLAN_ID = 'base-elastiques';
+/** Plans intégrés : leurs séances viennent des phases, pas d'un programme perso. */
+export const BUILT_IN_PLAN_IDS: readonly string[] = [BASE_PROGRAM_ID, BANDS_PLAN_ID];
+export const isBuiltInPlan = (id: string) => BUILT_IN_PLAN_IDS.includes(id);
 /** Nombre de programmes suivis en même temps, et donc d'entrées au plus par jour. */
 export const MAX_FOLLOWED_PROGRAMS = 3;
 export const REST = 'rest';

@@ -4,10 +4,13 @@ import {
 } from 'class-validator';
 import { ActivityLevel, NutritionGoal } from '../../domain/nutrition';
 import { NextTime } from '../../domain/progress';
-import { MAX_FOLLOWED_PROGRAMS } from '../../domain/schedule';
+import { BUILT_IN_PLAN_IDS, MAX_FOLLOWED_PROGRAMS } from '../../domain/schedule';
 
-/** `base` (plan 12 mois) ou UUID d'un programme perso. */
-const FOLLOWED_PROGRAM_ID = /^(base|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+/** Plan 12 mois intégré (`base`, `base-elastiques`) ou UUID d'un programme perso. */
+const PROGRAM_ID = `(${BUILT_IN_PLAN_IDS.join('|')}|[\\da-f]{8}-[\\da-f]{4}-[\\da-f]{4}-[\\da-f]{4}-[\\da-f]{12})`;
+const FOLLOWED_PROGRAM_ID = new RegExp(`^${PROGRAM_ID}$`, 'i');
+/** Séance d'un programme : `programId/workoutId`. */
+const WORKOUT_KEY = new RegExp(`^${PROGRAM_ID}\\/[\\w-]{1,40}$`, 'i');
 import { PHOTO_POSES, PhotoPose } from '../../domain/body';
 
 export class AddWeightDto {
@@ -42,8 +45,8 @@ export class WorkoutHistoryQueryDto {
 }
 
 export class WorkoutTargetsQueryDto {
-  /** `base/<séance>` ou `<uuid du programme perso>/<séance>`. */
-  @Matches(/^(base|[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})\/[\w-]{1,40}$/i) workout!: string;
+  /** `base/<séance>`, `base-elastiques/<séance>` ou `<uuid du programme perso>/<séance>`. */
+  @Matches(WORKOUT_KEY) workout!: string;
   /** Exercices remplacés pour cette séance : `<position>:<id>` séparés par des virgules (ex. `0:band-row,3:push-up`). */
   @IsOptional() @Matches(/^\d{1,2}:[a-z\d-]{1,60}(,\d{1,2}:[a-z\d-]{1,60}){0,29}$/) swaps?: string;
 }

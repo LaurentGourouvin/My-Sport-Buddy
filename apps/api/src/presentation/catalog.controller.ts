@@ -42,8 +42,9 @@ export class CatalogController {
     return this.catalog.listTemplates(locale);
   }
 
+  /** Phase en cours de chaque plan intégré (salle, élastiques). */
   @Get('programs/current')
   current(@CurrentUser() user: AuthUser, @Lang() locale: Locale) {
-    return this.profiles.currentPhase(user.email, locale);
+    return this.profiles.currentPhases(user.email, locale);
   }
 }

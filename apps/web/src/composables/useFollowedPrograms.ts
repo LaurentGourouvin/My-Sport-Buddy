@@ -1,5 +1,5 @@
 import { computed } from 'vue';
-import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
+import { isBuiltInPlan, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 import { durationSeconds } from '../services/duration';
 import { restRounds } from '../services/superset';
@@ -7,14 +7,14 @@ import { customMilestone, phaseMilestone, type ProgramMilestone } from '../servi
 import { buildPlan, type ScheduleParams } from '../services/schedule';
 import type { CustomProgram, Workout } from '../services/types';
 
-/** Programme suivi, résolu : perso, ou phase en cours du plan 12 mois. */
+/** Programme suivi, résolu : perso, ou phase en cours d'un plan 12 mois (salle ou élastiques). */
 export interface FollowedProgram {
   programId: string;
   name: string;
   summary: string;
   workouts: Workout[];
   custom: boolean;
-  /** Programme perso (null pour le plan 12 mois). */
+  /** Programme perso (null pour un plan 12 mois). */
   program: CustomProgram | null;
   /** Où il en est : semaine en cours, date de fin, jours restants. */
   milestone: ProgramMilestone | null;
@@ -26,17 +26,18 @@ export function useFollowedPrograms() {
   const programs = useProgramsStore();
 
   function resolve(id: string): FollowedProgram | null {
-    if (id !== BASE_PROGRAM_ID) {
+    if (!isBuiltInPlan(id)) {
       const custom = programs.custom.find((p) => p.id === id);
       if (!custom) return null;
       const milestone = customMilestone(custom.startedOn, custom.durationWeeks);
       return { programId: id, name: custom.name, summary: custom.description, workouts: custom.workouts, custom: true, program: custom, milestone };
     }
-    const phase = training.currentPhase;
+    const phase = training.currentPhaseOf(id);
     const profile = training.profile;
     if (!phase || !profile) return null;
-    const idx = training.phases.findIndex((x) => x.id === phase.id);
-    const milestone = phaseMilestone(profile.programStartDate, phase, idx >= 0 ? training.phases[idx + 1] : undefined);
+    const phases = training.phasesOf(id);
+    const idx = phases.findIndex((x) => x.id === phase.id);
+    const milestone = phaseMilestone(profile.programStartDate, phase, idx >= 0 ? phases[idx + 1] : undefined);
     return { programId: id, name: phase.name, summary: phase.summary, workouts: phase.workouts, custom: false, program: null, milestone };
   }
 

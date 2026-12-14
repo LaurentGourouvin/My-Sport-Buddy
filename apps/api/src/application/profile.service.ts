@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
 import { Locale } from '../domain/locale';
 import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
-import { currentPhase, Phase } from '../domain/program';
+import { currentPhase, Phase, planPhases } from '../domain/program';
 import { sanitizeIncrements } from '../domain/progression';
-import { alignSchedule, BASE_PROGRAM_ID, sanitizeDayPlan, sanitizeProgramIds, sanitizeWeekPlan } from '../domain/schedule';
+import { alignSchedule, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS, isBuiltInPlan, sanitizeDayPlan, sanitizeProgramIds, sanitizeWeekPlan } from '../domain/schedule';
 import { USER_PROFILE_REPOSITORY, UserProfile, UserProfileRepository } from '../domain/user';
 import { contentFor } from '../infrastructure/data/content';
 
@@ -55,15 +55,17 @@ export class ProfileService {
     if (patch.programIds) next.programIds = sanitizeProgramIds(patch.programIds);
     next = alignSchedule(next);
     // Premier suivi d'un programme perso : on note la date de départ (pour le rappel de fin de programme).
-    for (const id of next.programIds.filter((x) => x !== BASE_PROGRAM_ID && !current.programIds.includes(x))) {
+    for (const id of next.programIds.filter((x) => !isBuiltInPlan(x) && !current.programIds.includes(x))) {
       const program = await this.programs.findOne(email, id);
       if (program && !program.startedOn) await this.programs.save({ ...program, startedOn: today() });
     }
     return this.profiles.save(next);
   }
 
-  async currentPhase(email: string, locale: Locale): Promise<Phase> {
+  /** Phase en cours de chaque plan intégré (salle, élastiques), dans l'ordre des plans. */
+  async currentPhases(email: string, locale: Locale): Promise<Phase[]> {
     const profile = await this.get(email);
-    return currentPhase(contentFor(locale).phases, new Date(profile.programStartDate));
+    const { phases } = contentFor(locale);
+    return BUILT_IN_PLAN_IDS.map((planId) => currentPhase(planPhases(phases, planId), new Date(profile.programStartDate)));
   }
 }

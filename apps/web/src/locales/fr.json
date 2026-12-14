@@ -601,6 +601,12 @@
     "eyebrow": "Entraînement",
     "title": "Programmes",
     "subtitle": "Choisis un programme tout prêt selon ton objectif, ou construis le tien.",
+    "plan": {
+      "gym": "En salle",
+      "bands": "Aux élastiques",
+      "gymFull": "Plan 12 mois en salle",
+      "bandsFull": "Plan 12 mois aux élastiques"
+    },
     "tab": {
       "catalog": "Catalogue",
       "mine": "Mes programmes",
