@@ -91,6 +91,8 @@ export interface ExerciseTarget {
   incrementKg: number;
   /** Poids du corps sans lest : progression en reps seulement. */
   bodyweight: boolean;
+  /** Élastique : on note sa résistance (kg indiqués dessus) et on change d'élastique pour progresser. */
+  band: boolean;
   basedOn: string | null;
   /** weightKg null : charge à trouver (première fois). */
   sets: { weightKg: number | null; reps: number }[];

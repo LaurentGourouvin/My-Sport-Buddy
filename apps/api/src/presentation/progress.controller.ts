@@ -9,7 +9,7 @@ import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
 import { Lang } from './locale.decorator';
-import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, WorkoutHistoryQueryDto, WorkoutTargetsQueryDto, WrappedQueryDto } from './dto';
+import { AddWeightDto, LogWorkoutDto, UpdateProfileDto, UpdateWorkoutFeedbackDto, UpdateWorkoutSetsDto, WorkoutHistoryQueryDto, WorkoutTargetsQueryDto, WrappedQueryDto } from './dto';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -77,6 +77,12 @@ export class ProgressController {
   @Get('workouts/:id/recap')
   recap(@CurrentUser() user: AuthUser, @Lang() locale: Locale, @Param('id', ParseUUIDPipe) id: string) {
     return this.progress.recap(user, locale, id);
+  }
+
+  /** Corriger après coup les charges (ou la résistance d'un élastique) et les reps d'une séance faite. */
+  @Patch('workouts/:id/sets')
+  updateSets(@CurrentUser() user: AuthUser, @Lang() locale: Locale, @Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateWorkoutSetsDto) {
+    return this.progress.updateSets(user, locale, id, dto.sets);
   }
 
   @Patch('workouts/:id')

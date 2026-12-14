@@ -6,8 +6,7 @@ import { formatNumber } from '../i18n';
 import { type ExerciseTarget, INCREMENT_CHOICES, type ProgressionAction } from '../services/types';
 
 /** Surcharge progressive : objectif du jour pour un exercice, et palier de charge réglable. */
-/** `loadable` : faux pour un élastique (pas de lest à proposer). */
-const props = withDefaults(defineProps<{ target: ExerciseTarget; loadable?: boolean }>(), { loadable: true });
+const props = defineProps<{ target: ExerciseTarget }>();
 const emit = defineEmits<{ increment: [kg: number] }>();
 const { t, te } = useI18n();
 
@@ -15,12 +14,14 @@ const ICONS: Record<ProgressionAction, Component> = { start: Target, increase: T
 
 /** Lest proposé quand on en ajoute à un exercice au poids du corps (gilet, ceinture, haltère). */
 const WEIGHTED_STEP = 2.5;
-const actionKey = computed(() => (props.target.bodyweight && props.target.action === 'start' ? 'startBodyweight' : props.target.action));
-/** Au poids du corps, certaines explications ont leur propre texte (pas de « charge »). */
-const reasonKey = computed(() => {
-  const key = `progression.reason.${props.target.reason}`;
-  return props.target.bodyweight && te(`${key}Bodyweight`) ? `${key}Bodyweight` : key;
+/** Au poids du corps ou à l'élastique, certains textes ont leur propre version (pas de « charge », mais un élastique). */
+const variant = computed(() => {
+  if (props.target.bodyweight) return 'Bodyweight';
+  return props.target.band ? 'Band' : '';
 });
+const withVariant = (key: string) => (variant.value && te(`${key}${variant.value}`) ? `${key}${variant.value}` : key);
+const actionKey = computed(() => withVariant(`progression.action.${props.target.action}`));
+const reasonKey = computed(() => withVariant(`progression.reason.${props.target.reason}`));
 const kg = (n: number) => formatNumber(n, 2);
 const params = computed(() => ({ low: props.target.repRange[0], high: props.target.repRange[1], inc: kg(props.target.incrementKg) }));
 
@@ -43,14 +44,14 @@ const summary = computed(() => {
   <div class="hint" :class="target.action">
     <p class="head">
       <component :is="ICONS[target.action]" :size="16" />
-      <strong>{{ t(`progression.action.${actionKey}`, params) }}</strong>
+      <strong>{{ t(actionKey, params) }}</strong>
       <span v-if="target.action !== 'start'" class="goal">{{ summary }}</span>
     </p>
     <p class="small muted">{{ t(reasonKey, params) }}</p>
-    <button v-if="target.bodyweight && loadable" class="chip add-load" @click="emit('increment', WEIGHTED_STEP)">
+    <button v-if="target.bodyweight" class="chip add-load" @click="emit('increment', WEIGHTED_STEP)">
       <Plus :size="13" /> {{ t('progression.addLoad') }}
     </button>
-    <label v-else-if="!target.bodyweight" class="step small muted">
+    <label v-else-if="!target.band" class="step small muted">
       {{ t('progression.increment') }}
       <select :value="target.incrementKg" :aria-label="t('progression.incrementHelp')" @change="emit('increment', Number(($event.target as HTMLSelectElement).value))">
         <option v-for="c in INCREMENT_CHOICES" :key="c" :value="c">{{ c ? t('progression.incrementKg', { n: kg(c) }) : t('progression.noIncrement') }}</option>

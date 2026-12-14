@@ -570,7 +570,11 @@
       "increase": "Add weight",
       "reps": "Go for one more rep",
       "hold": "Keep the same weight",
-      "deload": "Go a bit lighter"
+      "deload": "Go a bit lighter",
+      "startBand": "Find your band",
+      "increaseBand": "Move to a harder band",
+      "holdBand": "Keep the same band",
+      "deloadBand": "Take a lighter band"
     },
     "reason": {
       "firstTime": "First time: pick a weight you can lift cleanly {low} to {high} times, keeping 1 to 2 reps in reserve.",
@@ -585,7 +589,13 @@
       "beyondRange": "Top of the range reached with no weight to add: go for one more rep per set.",
       "belowTopBodyweight": "One more rep per set. Once every set reaches {high} reps, keep going up or add weight.",
       "askedRepsBodyweight": "You asked for more reps: one more per set.",
-      "askedLighterBodyweight": "You asked to go lighter: back to {low} reps per set."
+      "askedLighterBodyweight": "You asked to go lighter: back to {low} reps per set.",
+      "firstTimeBand": "First time: pick a band you can do {low} to {high} clean reps with, and note its resistance (the kg printed on it).",
+      "allTopBand": "Every set reached {high} reps last time: move to a harder band (or double it up), note its resistance, and go back to {low} reps.",
+      "belowTopBand": "Same band, one more rep per set. Once every set reaches {high} reps, move to a harder band.",
+      "askedHeavierBand": "You asked for harder: next band, and back to {low} reps.",
+      "askedLighterBand": "You asked to go lighter: lighter band, and back to {low} reps.",
+      "beyondRangeBand": "Top of the range reached: note your band's resistance to know when to switch. Meanwhile, one more rep per set."
     },
     "reps": "{reps} reps",
     "sameLoad": "{kg} kg · {reps} reps",
@@ -718,7 +728,10 @@
     "setsReps": "{n} × {reps}",
     "feeling": "How it felt",
     "nextTime": "Next time: {v}",
-    "empty": "No sets were logged for this session."
+    "empty": "No sets were logged for this session.",
+    "editSets": "Edit sets",
+    "editHint": "Load (or band resistance) in kg and reps for each set. Volume and records are recalculated.",
+    "saveError": "Couldn't save, please try again."
   },
   "recipes": {
     "category": {
@@ -991,7 +1004,9 @@
     "abandon": "Abandon session",
     "leaveShort": "Leave",
     "leave": "Leave the session screen (it stays in progress)",
-    "finish": "Session finished"
+    "finish": "Session finished",
+    "band": "Band kg",
+    "bandKg": "Band resistance in kg"
   },
   "wrapped": {
     "title": "Month in review",

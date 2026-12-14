@@ -100,6 +100,8 @@ const disciplineOf = (pe: ProgramExercise) => training.exerciseById(pe.exerciseI
 const isEndurance = (pe: ProgramExercise) => isEnduranceDiscipline(disciplineOf(pe));
 /** Étirement : ni charge ni progression, on coche simplement les séries. */
 const isStretch = (pe: ProgramExercise) => isStretchDiscipline(disciplineOf(pe));
+/** Élastique : la colonne de charge sert à noter sa résistance (kg indiqués dessus). */
+const isBand = (pe: ProgramExercise) => training.exerciseById(pe.exerciseId)?.category === 'élastique';
 const warmupKey = computed(() => {
   if (exercises.value.every(isStretch)) return 'workout.warmupStretch';
   return exercises.value.every(isEndurance) ? 'workout.warmupEndurance' : 'workout.warmupStrength';
@@ -123,6 +125,23 @@ watch(() => [resolved.value?.key, JSON.stringify(swaps.value)], loadTargets, { i
 /** Champ vide : null au départ, '' une fois effacé (v-model.number). */
 const isBlank = (v: number | string | null) => v === null || v === '';
 const target = (ei: number, si: number) => targets.value[ei]?.sets[si];
+/** Charge proposée en indication ; un élastique sans résistance connue n'en a pas. */
+const loadPlaceholder = (ei: number, si: number) => {
+  const kg = target(ei, si)?.weightKg;
+  return kg ? String(kg) : '—';
+};
+
+/**
+ * Élastique : en général le même pour toutes les séries. La résistance notée sur une série
+ * est reprise par les suivantes pas encore faites et laissées vides (chacune reste modifiable).
+ */
+function carryBand(pe: ProgramExercise, ei: number, si: number) {
+  if (!isBand(pe)) return;
+  const all = sets(pe, ei);
+  const kg = all[si].weightKg;
+  if (isBlank(kg)) return;
+  for (const s of all.slice(si + 1)) if (!s.done && isBlank(s.weightKg)) s.weightKg = kg;
+}
 
 /** Palier de charge propre à l'exercice (gardé dans le profil), puis objectifs recalculés. */
 async function setIncrement(pe: ProgramExercise, kg: number) {
@@ -133,8 +152,10 @@ async function setIncrement(pe: ProgramExercise, kg: number) {
 
 function startSession() {
   if (!resolved.value || !workout.value) return;
-  session.start(resolved.value.key, workout.value.name, resolved.value.programName, previewSwaps.value);
+  // Les charges notées avant le lancement (résistance des élastiques…) sont gardées.
+  session.start(resolved.value.key, workout.value.name, resolved.value.programName, previewSwaps.value, preview.value);
   previewSwaps.value = {};
+  preview.value = {};
   // Pendant ce toucher : son débloqué (iOS) pour les bips du repos, plein écran et écran allumé.
   unlockAudio();
   enterFocus();
@@ -320,7 +341,7 @@ function leave() {
           <History :size="14" /> {{ t('workout.lastTime') }}
           {{ last(pe)!.sets.map((s) => t('workout.setKg', { kg: formatNumber(s.weightKg, 2), reps: s.reps })).join(' · ') }}
         </p>
-        <ProgressionHint v-if="targets[ei]" :target="targets[ei]!" :loadable="training.exerciseById(pe.exerciseId)?.category !== 'élastique'" @increment="setIncrement(pe, $event)" />
+        <ProgressionHint v-if="targets[ei]" :target="targets[ei]!" @increment="setIncrement(pe, $event)" />
 
         <!-- Exercices chronométrés (gainage, cardio…) -->
         <div v-if="timed(pe)" class="sets">
@@ -346,10 +367,14 @@ function leave() {
         </div>
 
         <div v-else class="sets">
-          <div class="set-head" :class="{ bw: targets[ei]?.bodyweight }"><span>{{ t('workout.set') }}</span><span v-if="!targets[ei]?.bodyweight">{{ t('workout.kg') }}</span><span>{{ t('workout.reps') }}</span><span /></div>
+          <div class="set-head" :class="{ bw: targets[ei]?.bodyweight }"><span>{{ t('workout.set') }}</span><span v-if="!targets[ei]?.bodyweight">{{ t(isBand(pe) ? 'workout.band' : 'workout.kg') }}</span><span>{{ t('workout.reps') }}</span><span /></div>
           <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set" :class="{ done: s.done, bw: targets[ei]?.bodyweight }">
             <span class="idx">{{ si + 1 }}</span>
-            <input v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" :disabled="!started" type="number" inputmode="decimal" step="0.5" :placeholder="target(ei, si)?.weightKg?.toString() ?? '—'" :aria-label="t('workout.loadKg')" />
+            <!-- La charge peut se noter avant le lancement (ex. l'élastique choisi). -->
+            <input
+              v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" class="load" type="number" inputmode="decimal" step="0.5" min="0"
+              :placeholder="loadPlaceholder(ei, si)" :aria-label="t(isBand(pe) ? 'workout.bandKg' : 'workout.loadKg')" @change="carryBand(pe, ei, si)"
+            />
             <input v-model.number="s.reps" :disabled="!started" type="number" inputmode="numeric" :placeholder="target(ei, si)?.reps.toString() ?? pe.reps" :aria-label="t('workout.repsAria')" />
             <button class="check" :disabled="!started" :aria-label="t(s.done ? 'workout.undoSet' : 'workout.validateSet')" @click="toggleSet(pe, ei, si)">
               <Check :size="20" :stroke-width="3" />
@@ -399,7 +424,7 @@ function leave() {
 .live-progress .progress { width: 100%; }
 .warmup { margin-top: 1rem; }
 .list { margin-top: 1rem; }
-.list.locked .set { opacity: 0.55; }
+.list.locked .set > :not(.load) { opacity: 0.55; }
 .ex { display: grid; gap: 0.7rem; transition: border-color 0.2s; }
 .ex.complete { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
 /* Superset : exercices reliés par un rail de la couleur du thème, sans espace entre eux. */

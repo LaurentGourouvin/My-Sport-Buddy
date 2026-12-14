@@ -76,7 +76,7 @@ test('workout targets use the latest log with the exercise, null for timed work'
   assert.equal(lastLogWith(logs, 'press')?.date, '2026-12-10');
   const targets = workoutTargets(
     { id: 'a', name: 'A', exercises: [{ exerciseId: 'press', sets: 3, reps: '8-12', restSeconds: 90 }, { exerciseId: 'plank', sets: 2, reps: '30 s', restSeconds: 30 }] },
-    logs, () => ({ incrementKg: 2.5, bodyweight: false }),
+    logs, () => ({ incrementKg: 2.5, bodyweight: false, band: false }),
   );
   assert.equal(targets[0]?.sets[0].weightKg, 42.5);
   assert.equal(targets[1], null);
@@ -85,7 +85,7 @@ test('workout targets use the latest log with the exercise, null for timed work'
 test('exercises without progression (stretching) get no target', () => {
   const targets = workoutTargets(
     { id: 'a', name: 'A', exercises: [{ exerciseId: 'press', sets: 3, reps: '8-12', restSeconds: 90 }, { exerciseId: 'cat-cow', sets: 2, reps: '10', restSeconds: 15 }] },
-    [], () => ({ incrementKg: 0, bodyweight: true }), (pe) => pe.exerciseId !== 'cat-cow',
+    [], () => ({ incrementKg: 0, bodyweight: true, band: false }), (pe) => pe.exerciseId !== 'cat-cow',
   );
   assert.ok(targets[0]);
   assert.equal(targets[1], null);
@@ -96,17 +96,31 @@ test('increments are sanitized', () => {
 });
 
 test('bodyweight: no load to find, reps only, until a weight step is chosen', () => {
-  assert.deepEqual(loadFor('poids du corps', undefined), { incrementKg: 0, bodyweight: true });
-  assert.deepEqual(loadFor('poids du corps', 2.5), { incrementKg: 2.5, bodyweight: false });
-  assert.deepEqual(loadFor('machine', undefined), { incrementKg: 5, bodyweight: false });
+  assert.deepEqual(loadFor('poids du corps', undefined), { incrementKg: 0, bodyweight: true, band: false });
+  assert.deepEqual(loadFor('poids du corps', 2.5), { incrementKg: 2.5, bodyweight: false, band: false });
+  assert.deepEqual(loadFor('machine', undefined), { incrementKg: 5, bodyweight: false, band: false });
   const t = nextTarget(input({ last: null, incrementKg: 0, bodyweight: true }));
   assert.equal(t.reason, 'firstTimeBodyweight');
   assert.equal(t.bodyweight, true);
   assert.deepEqual(t.sets[0], { weightKg: 0, reps: 8 });
 });
 
-test('resistance bands progress in reps like bodyweight exercises', () => {
-  assert.deepEqual(loadFor('élastique', undefined), { incrementKg: 0, bodyweight: true });
+test('resistance bands: the band resistance is noted, harder band once every set is at the top', () => {
+  assert.deepEqual(loadFor('élastique', undefined), { incrementKg: 0, bodyweight: false, band: true });
+  assert.deepEqual(loadFor('élastique', 2.5), { incrementKg: 0, bodyweight: false, band: true });
+  const band = { incrementKg: 0, band: true };
+  const first = nextTarget(input({ ...band, last: null }));
+  assert.equal(first.band, true);
+  assert.deepEqual(first.sets[0], { weightKg: null, reps: 8 });
+  const harder = nextTarget(input(band));
+  assert.equal(harder.action, 'increase');
+  assert.equal(harder.reason, 'allTop');
+  assert.deepEqual(harder.sets[0], { weightKg: 40, reps: 8 }, 'last resistance kept: the harder band is picked in the session');
+  const lighter = nextTarget(input({ ...band, last: { date: '2026-12-10', sets: sets([15, 10]), rating: 4, nextTime: 'alléger' } }));
+  assert.deepEqual([lighter.action, lighter.sets[0]], ['deload', { weightKg: 15, reps: 8 }]);
+  // Séances notées avant la saisie de la résistance (0 kg) : progression en reps.
+  const old = nextTarget(input({ ...band, last: { date: '2026-12-10', sets: sets([0, 12], [0, 12], [0, 12]), rating: 4, nextTime: null } }));
+  assert.deepEqual([old.action, old.reason, old.sets[0].reps], ['reps', 'beyondRange', 13]);
 });
 
 test('a swapped exercise gets the target of the exercise actually done', () => {

@@ -3,7 +3,7 @@ import { computed, ref, toRaw } from 'vue';
 import { i18n } from '../i18n';
 import { api } from '../services/api';
 import { MAX_FOLLOWED } from '../services/schedule';
-import type { CustomProgram, ExerciseTarget, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
+import type { CustomProgram, ExerciseTarget, HistoryPage, ProgramTemplate, ResolvedWorkout, SetLog, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
 
 /** Plan intégré sur 12 mois en salle, et sa version aux élastiques (mêmes ids que l'API). */
@@ -83,6 +83,13 @@ export const useProgramsStore = defineStore('programs', () => {
     logs.value = await api<WorkoutLog[]>('/workouts');
   }
 
+  /** Corrige les charges / reps d'une séance faite ; renvoie le récap recalculé. */
+  async function editSets(id: string, sets: Pick<SetLog, 'exerciseId' | 'setIndex' | 'reps' | 'weightKg'>[]): Promise<WorkoutRecap> {
+    const result = await api<WorkoutRecap>(`/workouts/${id}/sets`, { method: 'PATCH', body: JSON.stringify({ sets }) });
+    logs.value = await api<WorkoutLog[]>('/workouts');
+    return result;
+  }
+
   const recap = (id: string) => api<WorkoutRecap>(`/workouts/${id}/recap`);
   /** Historique d'un mois (le plus récent par défaut), groupé par semaine et paginé côté API. */
   const history = (month: string | null, page = 1) =>
@@ -130,5 +137,5 @@ export const useProgramsStore = defineStore('programs', () => {
     return new Set(logs.value.filter((l) => l.date >= since).map((l) => `${l.date}-${l.workoutId}`)).size;
   });
 
-  return { custom, logs, load, save, follow, unfollow, adoptTemplate, remove, logWorkout, saveFeedback, recap, history, targets, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
+  return { custom, logs, load, save, follow, unfollow, adoptTemplate, remove, logWorkout, saveFeedback, editSets, recap, history, targets, allWorkouts, findWorkout, logName, programNameOf, lastSets, sessionsThisWeek };
 });
