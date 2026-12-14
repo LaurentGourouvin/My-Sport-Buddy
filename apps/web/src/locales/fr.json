@@ -989,6 +989,8 @@
     "undoSet": "Annuler la série",
     "validateSet": "Valider la série et lancer le repos",
     "abandon": "Abandonner la séance",
+    "leaveShort": "Quitter",
+    "leave": "Quitter l'écran de séance (elle reste en cours)",
     "finish": "Séance terminée"
   },
   "wrapped": {

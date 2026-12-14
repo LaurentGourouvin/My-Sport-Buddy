@@ -19,6 +19,8 @@ const training = useTrainingStore();
 /** L'accueil (première connexion) s'affiche sans menu, pour rester concentré. */
 const withNav = computed(() => !!auth.user && !route.meta.bare);
 const showTour = computed(() => withNav.value && needsTour(training.profile) && route.name !== 'workout');
+/** Séance lancée et affichée : plein écran, sans menu (on la quitte par son propre bouton). */
+const focus = computed(() => route.name === 'workout' && session.isActive(`${String(route.params.programId)}/${String(route.params.workoutId)}`));
 
 /** Design Moderne : animation entre les pages, dans le sens de la navigation (aucune si moins d'animations est demandé). */
 const reduceMotion = ref(reducedMotion.matches);
@@ -35,8 +37,8 @@ function scrollToTop(): void {
 </script>
 
 <template>
-  <div :class="{ shell: withNav }">
-    <AppNav v-if="withNav" />
+  <div :class="{ shell: withNav, focus }">
+    <AppNav v-if="withNav && !focus" />
     <main class="container">
       <RouterView v-slot="{ Component, route: current }">
         <Transition v-if="animated" :name="transition" mode="out-in" @after-leave="scrollToTop">
@@ -47,11 +49,13 @@ function scrollToTop(): void {
       </RouterView>
     </main>
     <GuidedTour v-if="showTour" />
-    <RestTimer v-if="auth.user" :raised="!!session.active && $route.name === 'workout'" />
+    <RestTimer v-if="auth.user" :raised="focus" />
   </div>
 </template>
 
 <style>
+/* Séance en plein écran : plus de menu, donc plus de place à lui réserver. */
+.focus { --nav-h: 0px; --sidebar-w: 0px; --topbar-h: 0px; }
 @media (min-width: 1024px) {
   .shell { padding-left: var(--sidebar-w); }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeftRight, Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Link2, Play, Timer, X } from '@lucide/vue';
+import { ArrowLeftRight, Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Link2, LogOut, Play, Timer, X } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -12,7 +12,9 @@ import { estimateMinutes } from '../composables/useFollowedPrograms';
 import { isEnduranceDiscipline, isStretchDiscipline } from '../services/catalog';
 import { durationSeconds } from '../services/duration';
 import { formatNumber } from '../i18n';
+import { enterFocus, exitFocus, keepScreenOn } from '../services/focus';
 import { formatClock, formatRest, today } from '../services/format';
+import { unlockAudio } from '../services/sound';
 import { type NextStep, restAfter, supersetSlots } from '../services/superset';
 import type { ExerciseTarget, ProgramExercise, SetLog } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
@@ -33,8 +35,12 @@ let clock: number | undefined;
 onMounted(async () => {
   await Promise.all([training.loadCatalog(), programs.load(), training.loadProfile()]);
   clock = window.setInterval(() => (now.value = Date.now()), 1000);
+  if (started.value) keepScreenOn(); // séance reprise : pas de toucher ici, donc pas de plein écran
 });
-onBeforeUnmount(() => window.clearInterval(clock));
+onBeforeUnmount(() => {
+  window.clearInterval(clock);
+  exitFocus();
+});
 
 const resolved = computed(() => programs.findWorkout(String(route.params.programId), String(route.params.workoutId)));
 const workout = computed(() => resolved.value?.workout);
@@ -129,6 +135,9 @@ function startSession() {
   if (!resolved.value || !workout.value) return;
   session.start(resolved.value.key, workout.value.name, resolved.value.programName, previewSwaps.value);
   previewSwaps.value = {};
+  // Pendant ce toucher : son débloqué (iOS) pour les bips du repos, plein écran et écran allumé.
+  unlockAudio();
+  enterFocus();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -148,6 +157,8 @@ function toggleSet(pe: ProgramExercise, ei: number, si: number) {
   const s = sets(pe, ei)[si];
   s.done = !s.done;
   if (!s.done) return;
+  unlockAudio();
+  keepScreenOn();
   noSets.value = false;
   // Valider sans rien saisir = objectif réalisé.
   const goal = target(ei, si);
@@ -160,7 +171,8 @@ function toggleSet(pe: ProgramExercise, ei: number, si: number) {
 
 /** Chrono d'effort : à la fin, la série est validée et le repos démarre. */
 function startWork(pe: ProgramExercise, ei: number, si: number) {
-  if (!started.value) startSession();
+  if (started.value) unlockAudio();
+  else startSession();
   const seconds = timed(pe);
   if (!seconds) return;
   timer.start(seconds, t('workout.effort', { i: si + 1, n: pe.sets }), {
@@ -198,6 +210,7 @@ async function finish() {
     session.result = { ...result, programName: resolved.value.programName };
     session.cancel();
     timer.stop();
+    exitFocus();
     router.push('/seance/bilan');
   } finally {
     saving.value = false;
@@ -208,12 +221,19 @@ function abandon() {
   if (window.confirm(t('workout.confirmAbandon'))) {
     session.cancel();
     timer.stop();
+    exitFocus();
   }
+}
+
+/** Quitter l'écran de séance : elle reste en cours (« Reprendre » sur l'accueil). */
+function leave() {
+  exitFocus();
+  router.push('/');
 }
 </script>
 
 <template>
-  <BackButton fallback="/" />
+  <BackButton v-if="!started" fallback="/" />
   <template v-if="workout && resolved">
     <header class="head">
       <p class="eyebrow">{{ resolved.programName }}</p>
@@ -240,6 +260,9 @@ function abandon() {
         <span class="small muted">{{ doneSets }} / {{ totalSets }}</span>
         <div class="progress"><span :style="{ width: `${totalSets ? (doneSets / totalSets) * 100 : 0}%` }" /></div>
       </div>
+      <button class="leave" :aria-label="t('workout.leave')" :title="t('workout.leave')" @click="leave">
+        <LogOut :size="16" /><span>{{ t('workout.leaveShort') }}</span>
+      </button>
     </div>
     <div v-else class="start-card">
       <p v-if="otherActive" class="notice small">
@@ -358,7 +381,7 @@ function abandon() {
   background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--surface); }
 .go { min-height: 56px; font-size: 1.15rem; }
 .live {
-  position: sticky; top: 0.5rem; z-index: 6; display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.9rem; border-radius: var(--radius);
+  position: sticky; top: calc(env(safe-area-inset-top) + 0.5rem); z-index: 6; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; border-radius: var(--radius);
   background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--accent);
 }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 1.4s infinite; flex: none; }
@@ -366,8 +389,13 @@ function abandon() {
 .live-info { display: grid; min-width: 74px; }
 .live-hidden { line-height: 1.6; }
 .clock-toggle { width: 34px; height: 34px; flex: none; }
+.leave {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0.1rem; flex: none; padding: 0.25rem 0.4rem; border: 0; border-radius: 10px;
+  background: none; color: var(--muted); font: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+}
+.leave:hover { color: var(--accent-text); }
 .live-clock { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.live-progress { flex: 1; display: grid; gap: 0.3rem; justify-items: end; }
+.live-progress { flex: 1; min-width: 64px; display: grid; gap: 0.3rem; justify-items: end; white-space: nowrap; }
 .live-progress .progress { width: 100%; }
 .warmup { margin-top: 1rem; }
 .list { margin-top: 1rem; }
@@ -409,7 +437,7 @@ function abandon() {
 .set.done .check { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
 .set.done input, .set.done .idx { opacity: 0.65; }
 .endbar {
-  position: sticky; bottom: calc(var(--nav-h) + 0.5rem); z-index: 6; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding: 0.6rem;
+  position: sticky; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 0.5rem); z-index: 6; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding: 0.6rem;
   border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--border);
 }
 .endbar .icon-btn { width: 50px; height: 50px; flex: none; }
