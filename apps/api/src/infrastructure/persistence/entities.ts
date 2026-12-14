@@ -30,6 +30,8 @@ export class UserProfileEntity {
   @Column({ type: 'jsonb', default: () => "'{}'" }) loadIncrements!: Record<string, number>;
   /** Charges notées à l'avance : séance → exercice → kg par série. */
   @Column({ type: 'jsonb', default: () => "'{}'" }) plannedLoads!: Record<string, Record<string, (number | null)[]>>;
+  /** Reps notées à l'avance, même forme. */
+  @Column({ type: 'jsonb', default: () => "'{}'" }) plannedReps!: Record<string, Record<string, (number | null)[]>>;
 }
 
 @Entity('weight_entry')

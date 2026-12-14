@@ -49,6 +49,8 @@ export interface UserProfile {
   loadIncrements: Record<string, number>;
   /** Charges notées à l'avance : séance (`programId/workoutId`) → exercice → kg par série. */
   plannedLoads: Record<string, Record<string, (number | null)[]>>;
+  /** Reps notées à l'avance, même forme. */
+  plannedReps: Record<string, Record<string, (number | null)[]>>;
 }
 export const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'high'] as const;
 export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];

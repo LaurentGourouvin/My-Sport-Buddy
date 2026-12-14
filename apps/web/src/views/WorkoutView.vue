@@ -56,11 +56,17 @@ function toggleClock() {
 
 const preview = ref<Record<string, SetState[]>>({});
 const setStore = () => (started.value ? session.active!.sets : preview.value);
-/** Charges notées à l'avance pour cette séance (gardées dans le profil), par exercice. */
-const plannedLoads = computed(() => (resolved.value && training.profile?.plannedLoads?.[resolved.value.key]) || {});
-/** Séries vierges, avec les charges déjà notées pour cet exercice. */
+type PlannedField = 'weightKg' | 'reps';
+const PLANNED_FIELDS: PlannedField[] = ['weightKg', 'reps'];
+/** Charges et reps notées à l'avance pour cette séance (gardées dans le profil), par exercice. */
+const plannedValues = computed<Record<PlannedField, Record<string, (number | null)[]>>>(() => {
+  const key = resolved.value?.key ?? '';
+  return { weightKg: training.profile?.plannedLoads?.[key] ?? {}, reps: training.profile?.plannedReps?.[key] ?? {} };
+});
+const plannedValue = (field: PlannedField, exerciseId: string, si: number) => plannedValues.value[field][exerciseId]?.[si] ?? null;
+/** Séries vierges, avec les charges et reps déjà notées pour cet exercice. */
 const emptySets = (pe: ProgramExercise): SetState[] =>
-  Array.from({ length: pe.sets }, (_, si) => ({ weightKg: plannedLoads.value[pe.exerciseId]?.[si] ?? null, reps: null, done: false }));
+  Array.from({ length: pe.sets }, (_, si) => ({ weightKg: plannedValue('weightKg', pe.exerciseId, si), reps: plannedValue('reps', pe.exerciseId, si), done: false }));
 function sets(pe: ProgramExercise, ei: number): SetState[] {
   const store = setStore();
   store[ei] ??= emptySets(pe);
@@ -147,26 +153,29 @@ function carryBand(pe: ProgramExercise, ei: number, si: number) {
 }
 
 /**
- * Avant le lancement (ex. depuis le calendrier, pour mercredi), les charges notées sont gardées
+ * Avant le lancement (ex. depuis le calendrier, pour mercredi), les charges et reps notées sont gardées
  * dans le profil : on les retrouve en revenant, et au lancement de la séance.
  */
 const plannedSaved = ref(false);
 async function savePlanned() {
   if (started.value || !resolved.value) return;
-  const loads = Object.fromEntries(
-    exercises.value.map((pe, ei) => [pe.exerciseId, sets(pe, ei).map((s) => (isBlank(s.weightKg) ? null : Number(s.weightKg)))]),
-  );
+  const key = resolved.value.key;
+  const values = (field: PlannedField) =>
+    Object.fromEntries(exercises.value.map((pe, ei) => [pe.exerciseId, sets(pe, ei).map((s) => (isBlank(s[field]) ? null : Number(s[field])))]));
   const profile = await training.loadProfile();
-  await training.saveProfile({ plannedLoads: { ...profile.plannedLoads, [resolved.value.key]: loads } });
+  await training.saveProfile({
+    plannedLoads: { ...profile.plannedLoads, [key]: values('weightKg') },
+    plannedReps: { ...profile.plannedReps, [key]: values('reps') },
+  });
   plannedSaved.value = true;
 }
 
-/** Profil chargé après le premier affichage : les charges prévues complètent les séries encore vides. */
-watch(plannedLoads, (loads) => {
+/** Profil chargé après le premier affichage : les valeurs prévues complètent les séries encore vides. */
+watch(plannedValues, () => {
   if (started.value) return;
   exercises.value.forEach((pe, ei) =>
     preview.value[ei]?.forEach((s, si) => {
-      if (isBlank(s.weightKg)) s.weightKg = loads[pe.exerciseId]?.[si] ?? null;
+      for (const field of PLANNED_FIELDS) if (isBlank(s[field])) s[field] = plannedValue(field, pe.exerciseId, si);
     }),
   );
 });
@@ -244,7 +253,8 @@ async function finish() {
   const logged: SetLog[] = [];
   exercises.value.forEach((pe, ei) =>
     sets(pe, ei).forEach((s, si) => {
-      if (s.done || s.reps) {
+      // Seules les séries validées comptent : des reps notées à l'avance ne sont pas une série faite.
+      if (s.done) {
         logged.push({ exerciseId: pe.exerciseId, setIndex: si, reps: Number(s.reps ?? 0), weightKg: Number(s.weightKg ?? 0), superset: slots.value[ei]?.superset });
       }
     }),
@@ -406,10 +416,13 @@ function leave() {
             <span class="idx">{{ si + 1 }}</span>
             <!-- La charge peut se noter avant le lancement (ex. l'élastique choisi). -->
             <input
-              v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" class="load" type="number" inputmode="decimal" step="0.5" min="0"
+              v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" class="pre-start" type="number" inputmode="decimal" step="0.5" min="0"
               :placeholder="loadPlaceholder(ei, si)" :aria-label="t(isBand(pe) ? 'workout.bandKg' : 'workout.loadKg')" @change="onLoadChange(pe, ei, si)"
             />
-            <input v-model.number="s.reps" :disabled="!started" type="number" inputmode="numeric" :placeholder="target(ei, si)?.reps.toString() ?? pe.reps" :aria-label="t('workout.repsAria')" />
+            <input
+              v-model.number="s.reps" class="pre-start" type="number" inputmode="numeric" min="0"
+              :placeholder="target(ei, si)?.reps.toString() ?? pe.reps" :aria-label="t('workout.repsAria')" @change="savePlanned"
+            />
             <button class="check" :disabled="!started" :aria-label="t(s.done ? 'workout.undoSet' : 'workout.validateSet')" @click="toggleSet(pe, ei, si)">
               <Check :size="20" :stroke-width="3" />
             </button>
@@ -458,7 +471,7 @@ function leave() {
 .live-progress .progress { width: 100%; }
 .warmup { margin-top: 1rem; }
 .list { margin-top: 1rem; }
-.list.locked .set > :not(.load) { opacity: 0.55; }
+.list.locked .set > :not(.pre-start) { opacity: 0.55; }
 .ex { display: grid; gap: 0.7rem; transition: border-color 0.2s; }
 .ex.complete { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
 /* Superset : exercices reliés par un rail de la couleur du thème, sans espace entre eux. */

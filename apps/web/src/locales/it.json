@@ -1007,8 +1007,8 @@
     "finish": "Allenamento terminato",
     "band": "Elastico kg",
     "bandKg": "Resistenza dell'elastico in kg",
-    "plannedHint": "Puoi già annotare i carichi (o gli elastici): restano salvati per questa seduta.",
-    "plannedSaved": "Carichi salvati: li ritroverai all'avvio della seduta."
+    "plannedHint": "Puoi già annotare carichi (o elastici) e ripetizioni: restano salvati per questa seduta.",
+    "plannedSaved": "Salvato: ritroverai carichi e ripetizioni all'avvio della seduta."
   },
   "wrapped": {
     "title": "Bilancio del mese",
