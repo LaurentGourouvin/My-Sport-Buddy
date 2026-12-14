@@ -2,6 +2,7 @@ import { withAlternatives } from '../../domain/alternatives';
 import { Exercise, ExerciseSource, Gear, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
 import { CROSSFIT_EXERCISES, ENDURANCE_EXERCISES } from './exercises-extra.data';
 import { BAND_EXERCISES, BODYWEIGHT_EXERCISES } from './exercises-home.data';
+import { CORE_EXERCISES, CORE_NO_GEAR_IDS } from './exercises-core.data';
 import { STRETCH_EXERCISES } from './exercises-stretch.data';
 
 /**
@@ -441,6 +442,7 @@ const NO_GEAR: ReadonlySet<string> = new Set([
   'burpee', 'air-squat', 'push-up', 'mountain-climber', 'walking-lunge', 'sit-up', 'plank',
   ...BODYWEIGHT_EXERCISES.map((e) => e.id),
   ...STRETCH_EXERCISES.map((e) => e.id),
+  ...CORE_NO_GEAR_IDS,
 ]);
 
 const gearOf = (e: ExerciseSource): Gear => {
@@ -454,6 +456,7 @@ const SOURCES: ExerciseSource[] = [
   ...ENDURANCE_EXERCISES,
   ...BAND_EXERCISES,
   ...BODYWEIGHT_EXERCISES,
+  ...CORE_EXERCISES,
   ...STRETCH_EXERCISES,
 ];
 

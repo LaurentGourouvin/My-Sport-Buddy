@@ -27,7 +27,7 @@ export const STRETCH_EXERCISES: ExerciseSource[] = [
     ['Debout, croise les doigts derrière le dos, bras tendus.', 'Serre les omoplates et sors la poitrine.', 'Éloigne doucement les mains du dos, menton rentré.', 'Tiens 20 à 30 s en respirant.'],
     ['Pencher le buste en avant', 'Cambrer le bas du dos', 'Hausser les épaules'], TM, 'chest opener stretch'),
   mk('stretch-side-bend', 'Inclinaison latérale debout (flancs)', 'étirement', 'poids du corps', 'Aucun',
-    [M.Lats, M.Abs], [],
+    [M.Lats, M.Abs], [M.Obliques],
     ['Debout, pieds largeur de hanches, lève un bras au-dessus de la tête.', 'Allonge-toi vers le haut, puis penche-toi de l\'autre côté.', 'Reste dans le plan : ni en avant ni en arrière, bassin fixe.', 'Tiens 20 à 30 s, puis change de côté.'],
     ['Basculer le buste vers l\'avant', 'Pousser la hanche loin sur le côté'], TM, 'standing side bend stretch'),
   mk('stretch-child-pose', 'Posture de l\'enfant bras tendus (grand dorsal)', 'étirement', 'poids du corps', 'Un tapis',

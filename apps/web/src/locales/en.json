@@ -268,7 +268,8 @@
       "crossfit": "crossfit",
       "course": "running",
       "velo": "cycling",
-      "souplesse": "flexibility"
+      "souplesse": "flexibility",
+      "abdos": "abs"
     },
     "goalAction": {
       "prise_de_muscle": "Build muscle",
@@ -278,7 +279,8 @@
       "crossfit": "CrossFit",
       "course": "Run",
       "velo": "Ride a bike",
-      "souplesse": "Get more flexible"
+      "souplesse": "Get more flexible",
+      "abdos": "Build my abs"
     },
     "location": {
       "salle": "At the gym",
@@ -314,7 +316,8 @@
       "abdominaux": "abs",
       "lombaires": "lower back",
       "systeme_cardio_vasculaire": "cardiovascular system",
-      "adducteurs": "adductors"
+      "adducteurs": "adductors",
+      "obliques": "obliques"
     },
     "nextTime": {
       "augmenter_la_charge": "add weight",
@@ -426,7 +429,7 @@
     "features": {
       "programs": {
         "title": "Programs",
-        "text": "14 goal-based programs (muscle, strength, weight loss, CrossFit, running, cycling, flexibility), the 12-month plan, or your own, built in 3 steps."
+        "text": "17 goal-based programs (muscle, strength, weight loss, CrossFit, running, cycling, flexibility, abs), the 12-month plan, or your own, built in 3 steps."
       },
       "exercises": {
         "title": "Exercises",

@@ -68,7 +68,7 @@ export function currentPhase(phases: Phase[], startDate: Date, today = new Date(
   return phases.find((p) => month >= p.startMonth && month <= p.endMonth) ?? phases[phases.length - 1];
 }
 
-export type TemplateGoal = 'prise de muscle' | 'force' | 'perte de poids' | 'remise en forme' | 'crossfit' | 'course' | 'vélo' | 'souplesse';
+export type TemplateGoal = 'prise de muscle' | 'force' | 'perte de poids' | 'remise en forme' | 'crossfit' | 'course' | 'vélo' | 'souplesse' | 'abdos';
 export type TemplateLevel = 'débutant' | 'intermédiaire';
 export type TemplateLocation = 'salle' | 'maison' | 'extérieur';
 

@@ -4,7 +4,7 @@ import type { Gear } from './types';
 
 /** Valeurs d'énumération telles qu'elles existent dans les données ; les libellés sont dans enum.* des traductions. */
 export const DISCIPLINES = ['musculation', 'crossfit', 'course', 'vélo', 'cardio', 'étirement'] as const;
-export const GOALS = ['prise de muscle', 'force', 'perte de poids', 'remise en forme', 'crossfit', 'course', 'vélo', 'souplesse'] as const;
+export const GOALS = ['prise de muscle', 'force', 'perte de poids', 'remise en forme', 'crossfit', 'course', 'vélo', 'souplesse', 'abdos'] as const;
 
 /** Disciplines d'endurance : effort mesuré en durée, sans charge ni repos. */
 const ENDURANCE: ReadonlySet<string> = new Set(['course', 'vélo', 'cardio']);

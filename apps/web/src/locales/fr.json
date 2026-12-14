@@ -268,7 +268,8 @@
       "crossfit": "crossfit",
       "course": "course",
       "velo": "vélo",
-      "souplesse": "souplesse"
+      "souplesse": "souplesse",
+      "abdos": "abdos"
     },
     "goalAction": {
       "prise_de_muscle": "Prendre du muscle",
@@ -278,7 +279,8 @@
       "crossfit": "CrossFit",
       "course": "Courir",
       "velo": "Faire du vélo",
-      "souplesse": "Gagner en souplesse"
+      "souplesse": "Gagner en souplesse",
+      "abdos": "Muscler mes abdos"
     },
     "location": {
       "salle": "En salle",
@@ -314,7 +316,8 @@
       "abdominaux": "abdominaux",
       "lombaires": "lombaires",
       "systeme_cardio_vasculaire": "système cardio-vasculaire",
-      "adducteurs": "adducteurs"
+      "adducteurs": "adducteurs",
+      "obliques": "obliques"
     },
     "nextTime": {
       "augmenter_la_charge": "augmenter la charge",
@@ -426,7 +429,7 @@
     "features": {
       "programs": {
         "title": "Programmes",
-        "text": "14 programmes par objectif (muscle, force, perte de poids, CrossFit, course, vélo, souplesse), le plan 12 mois, ou le tien, créé en 3 étapes."
+        "text": "17 programmes par objectif (muscle, force, perte de poids, CrossFit, course, vélo, souplesse, abdos), le plan 12 mois, ou le tien, créé en 3 étapes."
       },
       "exercises": {
         "title": "Exercices",

@@ -111,7 +111,7 @@ export const BAND_EXERCISES: ExerciseSource[] = [
     ['À genoux face à l\'ancrage, l\'élastique tenu près du front.', 'Enroule le buste vers le sol en rapprochant les côtes du bassin.', 'Le bassin reste fixe : ce sont les abdos qui travaillent, pas les hanches.', 'Remonte lentement sans laisser l\'élastique te tirer.'],
     ['S\'asseoir sur les talons', 'Tirer avec les bras', 'Dos plat au lieu d\'enrouler'], JE, 'resistance band kneeling crunch'),
   mk('band-pallof-press', 'Pallof press', 'musculation', 'élastique', `${HANDLES}, ancré sur le côté à hauteur de poitrine`,
-    [M.Abs], [M.LowerBack],
+    [M.Obliques, M.Abs], [M.LowerBack],
     ['Debout de profil par rapport à l\'ancrage, poignée contre la poitrine.', 'Gaine-toi, bassin face à l\'avant.', 'Tends les bras devant toi sans laisser le buste tourner.', 'Tiens 2 s, ramène, puis change de côté.'],
     ['Laisser le buste pivoter', 'Pas assez de tension pour que ça travaille'], JE, 'pallof press'),
 ];

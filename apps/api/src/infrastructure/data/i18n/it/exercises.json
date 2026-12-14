@@ -1623,5 +1623,199 @@
    "Tirare con le braccia",
    "Schiena piatta invece di arrotolarsi"
   ]
+ },
+ "dead-bug": {
+  "name": "Dead bug",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sulla schiena, braccia tese verso il soffitto, anche e ginocchia piegate a 90°.",
+   "Schiaccia la zona lombare a terra espirando e tienila aderente per tutto il movimento.",
+   "Abbassa lentamente un braccio dietro la testa e la gamba opposta verso il pavimento, senza appoggiarli.",
+   "Torna al centro. Alterna i lati: ogni lato conta come una ripetizione."
+  ],
+  "commonMistakes": [
+   "Zona lombare che si stacca",
+   "Andare troppo veloce",
+   "Trattenere il respiro"
+  ]
+ },
+ "hollow-hold": {
+  "name": "Hollow body (posizione a barchetta)",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sulla schiena, schiaccia la zona lombare a terra.",
+   "Solleva spalle e gambe tese, braccia accanto alle orecchie.",
+   "Il corpo forma una banana: solo la zona lombare tocca terra.",
+   "Troppo difficile: piega le ginocchia o tieni le braccia lungo il corpo."
+  ],
+  "commonMistakes": [
+   "Zona lombare inarcata",
+   "Tirare il collo",
+   "Gambe troppo basse per il proprio livello"
+  ]
+ },
+ "reverse-crunch": {
+  "name": "Crunch inverso",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sulla schiena, braccia a terra lungo il corpo, ginocchia piegate sopra le anche.",
+   "Arrotola il bacino portando le ginocchia al petto: i glutei si sollevano un po'.",
+   "Fai una pausa in alto espirando.",
+   "Scendi in 2-3 s senza far toccare terra ai piedi."
+  ],
+  "commonMistakes": [
+   "Lanciare le gambe con lo slancio",
+   "Spingere con le braccia",
+   "Scendere di colpo"
+  ]
+ },
+ "lying-leg-raise": {
+  "name": "Sollevamento gambe da sdraiato",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sulla schiena, mani sotto i glutei o lungo il corpo, gambe tese.",
+   "Schiaccia la zona lombare a terra.",
+   "Solleva le gambe fino alla verticale, poi arrotola leggermente il bacino.",
+   "Scendi lentamente, fermandoti appena prima che la zona lombare si inarchi."
+  ],
+  "commonMistakes": [
+   "Schiena che si inarca in basso",
+   "Far oscillare le gambe",
+   "Scendere troppo per il proprio livello"
+  ]
+ },
+ "bicycle-crunch": {
+  "name": "Crunch bicicletta",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Sulla schiena, mani dietro la testa senza tirare, spalle sollevate.",
+   "Porta un ginocchio verso di te e ruota il busto avvicinando il gomito opposto.",
+   "Distendi l'altra gamba appena sopra il pavimento.",
+   "Ruota dalle costole, lentamente. Alterna i lati: ogni lato conta come una ripetizione."
+  ],
+  "commonMistakes": [
+   "Tirare il collo",
+   "Pedalare veloce senza ruotare il busto",
+   "Zona lombare che si stacca"
+  ]
+ },
+ "side-plank": {
+  "name": "Plank laterale",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Su un fianco, avambraccio a terra sotto la spalla, gambe tese una sull'altra.",
+   "Solleva il bacino: testa, bacino e piedi allineati.",
+   "Tieni respirando, poi cambia lato.",
+   "Troppo difficile: ginocchia a terra. Più difficile: solleva la gamba sopra."
+  ],
+  "commonMistakes": [
+   "Bacino che scende o va indietro",
+   "Spalla che si schiaccia verso l'orecchio"
+  ]
+ },
+ "bird-dog": {
+  "name": "Bird dog",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "A quattro zampe, mani sotto le spalle, ginocchia sotto le anche, schiena piatta.",
+   "Distendi un braccio in avanti e la gamba opposta indietro senza muovere il bacino.",
+   "Tieni 2 s, riporta gomito e ginocchio sotto di te.",
+   "Immagina un bicchiere d'acqua sulla schiena. Alterna i lati: ogni lato conta come una ripetizione."
+  ],
+  "commonMistakes": [
+   "Bacino che ruota",
+   "Inarcarsi sollevando troppo la gamba",
+   "Andare veloce"
+  ]
+ },
+ "plank-shoulder-tap": {
+  "name": "Plank con tocco spalle",
+  "equipment": "Nessuno (tappetino consigliato)",
+  "instructions": [
+   "Posizione di piegamento a braccia tese, piedi leggermente divaricati.",
+   "Contrai il core: glutei e addominali stretti.",
+   "Tocca la spalla opposta con una mano senza che il bacino si muova.",
+   "Riappoggia la mano e cambia. Alterna i lati: ogni lato conta come una ripetizione."
+  ],
+  "commonMistakes": [
+   "Bacino che oscilla",
+   "Piedi troppo vicini all'inizio",
+   "Glutei troppo alti"
+  ]
+ },
+ "band-woodchop": {
+  "name": "Woodchop con elastico",
+  "equipment": "Elastico con maniglie, ancorato in alto di lato",
+  "instructions": [
+   "Di profilo, elastico ancorato in alto, maniglia tenuta con due mani sopra la spalla.",
+   "Braccia quasi tese, tira in diagonale verso l'anca opposta.",
+   "Il movimento parte dalla rotazione del busto, le anche seguono un po'.",
+   "Torna lentamente, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Tirare solo con le braccia",
+   "Schiena arrotondata",
+   "Tornare senza controllo"
+  ]
+ },
+ "band-dead-bug": {
+  "name": "Dead bug con elastico",
+  "equipment": "Elastico con maniglie o ad anello, ancorato in basso dietro la testa",
+  "instructions": [
+   "Sulla schiena, testa verso l'ancoraggio, braccia tese sopra il petto che tirano l'elastico verso le anche.",
+   "Anche e ginocchia a 90°, zona lombare schiacciata a terra.",
+   "Tieni le braccia ferme e distendi una gamba poi l'altra appena sopra il pavimento.",
+   "La tensione dell'elastico rende l'anti-estensione più dura che a corpo libero."
+  ],
+  "commonMistakes": [
+   "Braccia che risalgono",
+   "Zona lombare che si stacca",
+   "Andare troppo veloce"
+  ]
+ },
+ "hanging-knee-raise": {
+  "name": "Sollevamento ginocchia (sedia romana)",
+  "equipment": "Sedia romana (stazione dip / addominali) o sbarra per trazioni",
+  "instructions": [
+   "Avambracci sugli appoggi (o appeso alla sbarra), schiena contro lo schienale, spalle basse.",
+   "Arrotola il bacino portando le ginocchia al petto.",
+   "Tieni 1 s in alto.",
+   "Scendi lentamente senza oscillare. Più difficile: gambe tese."
+  ],
+  "commonMistakes": [
+   "Oscillare con lo slancio",
+   "Sollevare le ginocchia senza arrotolare il bacino",
+   "Spalle alle orecchie"
+  ]
+ },
+ "ab-wheel-rollout": {
+  "name": "Ruota per addominali",
+  "equipment": "Ruota per addominali (o bilanciere con dischi piccoli)",
+  "instructions": [
+   "In ginocchio, mani sulla ruota sotto le spalle, schiena leggermente arrotondata.",
+   "Rotola in avanti tenendo gli addominali contratti e il bacino retroverso.",
+   "Vai solo fin dove la zona lombare resta neutra.",
+   "Torna tirando con gli addominali. Aumenta l'ampiezza nelle settimane."
+  ],
+  "commonMistakes": [
+   "Zona lombare che si inarca",
+   "Andare troppo lontano troppo presto",
+   "Tornare spingendo prima i glutei"
+  ]
+ },
+ "cable-woodchop": {
+  "name": "Woodchop ai cavi",
+  "equipment": "Cavo alto, maniglia singola",
+  "instructions": [
+   "Di profilo al cavo regolato in alto, maniglia con due mani, piedi alla larghezza delle spalle.",
+   "Braccia quasi tese, tira in diagonale verso l'anca opposta ruotando il busto.",
+   "Tieni la schiena dritta, le anche seguono un po'.",
+   "Torna lentamente, poi cambia lato."
+  ],
+  "commonMistakes": [
+   "Tirare con le braccia",
+   "Carico troppo pesante che fa inclinare",
+   "Tornare senza controllo"
+  ]
  }
 }
