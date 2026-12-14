@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
+  ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
 } from 'class-validator';
 import { ActivityLevel, NutritionGoal } from '../../domain/nutrition';
 import { NextTime } from '../../domain/progress';
@@ -16,6 +16,7 @@ export class SetLogDto {
   @IsInt() @Min(0) setIndex!: number;
   @IsInt() @Min(0) @Max(200) reps!: number;
   @IsNumber() @Min(0) @Max(1000) weightKg!: number;
+  @IsOptional() @IsInt() @Min(1) @Max(20) superset?: number;
 }
 
 export class LogWorkoutDto {
@@ -105,6 +106,7 @@ export class ProgramExerciseDto {
   @IsInt() @Min(0) @Max(600) restSeconds!: number;
   @IsOptional() @IsInt() @Min(0) @Max(5) rir?: number;
   @IsOptional() @IsString() @MaxLength(200) note?: string;
+  @IsOptional() @IsBoolean() supersetNext?: boolean;
 }
 
 export class WorkoutDto {

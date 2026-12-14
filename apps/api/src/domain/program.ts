@@ -9,6 +9,8 @@ export interface ProgramExercise {
   /** Repetitions In Reserve : reps qu'il resterait en fin de série. */
   rir?: number;
   note?: string;
+  /** Superset : enchaîné sans repos avec l'exercice suivant (doubleset, triset). */
+  supersetNext?: boolean;
 }
 
 export interface Workout {

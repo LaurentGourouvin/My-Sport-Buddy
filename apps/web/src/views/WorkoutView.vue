@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeftRight, Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Play, Timer, X } from '@lucide/vue';
+import { ArrowLeftRight, Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Link2, Play, Timer, X } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -12,6 +12,7 @@ import { isEnduranceDiscipline } from '../services/catalog';
 import { durationSeconds } from '../services/duration';
 import { formatNumber } from '../i18n';
 import { formatClock, formatRest, today } from '../services/format';
+import { type NextStep, restAfter, supersetSlots } from '../services/superset';
 import type { ExerciseTarget, ProgramExercise, SetLog } from '../services/types';
 import { useProgramsStore } from '../stores/programs';
 import { type SetState, useSessionStore } from '../stores/session';
@@ -67,6 +68,8 @@ const exercises = computed<ProgramExercise[]>(() =>
   workout.value?.exercises.map((pe, ei) => (swaps.value[ei] ? { ...pe, exerciseId: swaps.value[ei] } : pe)) ?? [],
 );
 const swapping = ref<number | null>(null);
+/** Doublesets / trisets : place de chaque exercice dans son groupe. */
+const slots = computed(() => supersetSlots(exercises.value));
 const planned = (ei: number) => training.exerciseById(workout.value?.exercises[ei]?.exerciseId ?? '');
 
 function swap(ei: number, exerciseId: string | null) {
@@ -121,12 +124,15 @@ function startSession() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function startRestAfter(pe: ProgramExercise, ei: number, si: number) {
-  const lastOfExercise = si === pe.sets - 1;
-  const next = lastOfExercise ? exercises.value[ei + 1] : pe;
-  if (pe.restSeconds > 0 && next) {
-    timer.start(pe.restSeconds, lastOfExercise ? t('workout.then', { name: exName(next) }) : t('workout.setOf', { i: si + 2, n: pe.sets }));
-  }
+const nextLabel = (next: NextStep) =>
+  next.kind === 'exercise'
+    ? t('workout.then', { name: exName(exercises.value[next.index]) })
+    : t(next.kind === 'round' ? 'superset.roundOf' : 'workout.setOf', { i: next.index, n: next.of });
+
+/** Repos après une série ; dans un superset, seulement à la fin du tour. */
+function startRestAfter(ei: number, si: number) {
+  const rest = restAfter(exercises.value, ei, si);
+  if (rest) timer.start(rest.seconds, nextLabel(rest.next));
 }
 
 function toggleSet(pe: ProgramExercise, ei: number, si: number) {
@@ -141,7 +147,7 @@ function toggleSet(pe: ProgramExercise, ei: number, si: number) {
     if (isBlank(s.weightKg)) s.weightKg = goal.weightKg;
     if (isBlank(s.reps)) s.reps = goal.reps;
   }
-  startRestAfter(pe, ei, si);
+  startRestAfter(ei, si);
 }
 
 /** Chrono d'effort : à la fin, la série est validée et le repos démarre. */
@@ -154,7 +160,7 @@ function startWork(pe: ProgramExercise, ei: number, si: number) {
     onDone: () => {
       const s = sets(pe, ei)[si];
       s.done = true;
-      startRestAfter(pe, ei, si);
+      startRestAfter(ei, si);
     },
   });
 }
@@ -164,7 +170,9 @@ async function finish() {
   const logged: SetLog[] = [];
   exercises.value.forEach((pe, ei) =>
     sets(pe, ei).forEach((s, si) => {
-      if (s.done || s.reps) logged.push({ exerciseId: pe.exerciseId, setIndex: si, reps: Number(s.reps ?? 0), weightKg: Number(s.weightKg ?? 0) });
+      if (s.done || s.reps) {
+        logged.push({ exerciseId: pe.exerciseId, setIndex: si, reps: Number(s.reps ?? 0), weightKg: Number(s.weightKg ?? 0), superset: slots.value[ei]?.superset });
+      }
     }),
   );
   noSets.value = !logged.length;
@@ -237,7 +245,15 @@ function abandon() {
     </p>
 
     <div class="stack list" :class="{ locked: !started }">
-      <section v-for="(pe, ei) in exercises" :key="ei" class="card ex" :class="{ complete: started && sets(pe, ei).every((s) => s.done) }">
+      <template v-for="(pe, ei) in exercises" :key="ei">
+      <p v-if="slots[ei]?.first" class="ss-head">
+        <Link2 :size="16" /> <strong>{{ t(slots[ei]!.size === 3 ? 'superset.triple' : 'superset.double') }}</strong>
+        <span class="muted small">{{ t('superset.howTo') }}</span>
+      </p>
+      <section
+        class="card ex"
+        :class="{ complete: started && sets(pe, ei).every((s) => s.done), ss: slots[ei], 'ss-last': slots[ei]?.last }"
+      >
         <div class="ex-head">
           <MuscleMap
             :primary="training.exerciseById(pe.exerciseId)?.primaryMuscles ?? []"
@@ -245,7 +261,7 @@ function abandon() {
             compact class="thumb"
           />
           <div class="ex-title">
-            <span class="num">{{ String(ei + 1).padStart(2, '0') }}</span>
+            <span class="num">{{ slots[ei]?.label ?? String(ei + 1).padStart(2, '0') }}</span>
             <RouterLink :to="`/exercices/${pe.exerciseId}`" class="name">{{ exName(pe) }}</RouterLink>
             <span class="muted small">{{ training.exerciseById(pe.exerciseId)?.equipment }}</span>
             <span v-if="swaps[ei]" class="swapped small"><ArrowLeftRight :size="13" /> {{ t('alternatives.replaces', { name: planned(ei)?.name }) }}</span>
@@ -254,7 +270,10 @@ function abandon() {
 
         <div class="row wrap targets">
           <span class="chip chip-accent">{{ pe.sets > 1 ? `${pe.sets} × ` : '' }}{{ pe.reps }}</span>
-          <span v-if="pe.restSeconds" class="chip"><Timer :size="13" /> {{ t('workout.rest', { d: formatRest(pe.restSeconds) }) }}</span>
+          <span v-if="slots[ei] && !slots[ei]!.last" class="chip"><Link2 :size="13" /> {{ t('superset.noRest') }}</span>
+          <span v-else-if="pe.restSeconds" class="chip">
+            <Timer :size="13" /> {{ t(slots[ei] ? 'superset.restAfterRound' : 'workout.rest', { d: formatRest(pe.restSeconds) }) }}
+          </span>
           <span v-if="pe.rir !== undefined && pe.rir !== null" class="chip" :title="t('workout.rirTitle')">RIR {{ pe.rir }}</span>
           <button
             v-if="planned(ei)?.alternatives.length" type="button" class="chip swap-btn" :class="{ on: swaps[ei] }"
@@ -305,6 +324,7 @@ function abandon() {
           </div>
         </div>
       </section>
+      </template>
     </div>
 
     <div v-if="started" class="endbar">
@@ -344,6 +364,12 @@ function abandon() {
 .list.locked .set { opacity: 0.55; }
 .ex { display: grid; gap: 0.7rem; transition: border-color 0.2s; }
 .ex.complete { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+/* Superset : exercices reliés par un rail de la couleur du thème, sans espace entre eux. */
+.ss-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; margin: 0.4rem 0 -0.4rem; color: var(--accent-text); }
+.ss-head .muted { flex-basis: 100%; }
+.ex.ss { border-left: 4px solid var(--accent); }
+.ex.ss:not(.ss-last) { margin-bottom: -0.55rem; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ex.ss + .ex.ss { border-top-left-radius: 0; border-top-right-radius: 0; }
 .ex-head { display: flex; gap: 0.8rem; align-items: center; }
 .thumb { width: 62px; flex: none; background: var(--bg); border-radius: 12px; padding: 0.3rem; }
 .ex-title { display: grid; min-width: 0; }

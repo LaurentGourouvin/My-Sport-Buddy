@@ -1060,5 +1060,20 @@
     "sameMuscles": "Same muscles",
     "allExercises": "All exercises ({n})",
     "showMore": "Show more ({n})"
+  },
+  "superset": {
+    "double": "Double set",
+    "triple": "Triple set",
+    "howTo": "Do one set of each exercise back to back, then rest at the end of the round.",
+    "noRest": "No rest, go straight on",
+    "restAfterRound": "rest {d} after the round",
+    "restAfterRoundShort": "Rest after the round",
+    "roundOf": "Round {i} / {n}",
+    "link": "Link to next (superset)",
+    "unlink": "Unlink",
+    "max": "A superset has 3 exercises at most.",
+    "help": "Superset",
+    "helpText": "\"Link to next\" chains 2 exercises (double set) or 3 (triple set) with no rest. The last exercise's rest is taken at the end of each round.",
+    "recap": "Superset {label}"
   }
 }

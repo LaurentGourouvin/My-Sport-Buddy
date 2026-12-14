@@ -13,7 +13,11 @@ export interface Exercise {
   alternatives: string[];
 }
 
-export interface ProgramExercise { exerciseId: string; sets: number; reps: string; restSeconds: number; rir?: number; note?: string }
+export interface ProgramExercise {
+  exerciseId: string; sets: number; reps: string; restSeconds: number; rir?: number; note?: string;
+  /** Superset : enchaîné sans repos avec l'exercice suivant. */
+  supersetNext?: boolean;
+}
 export interface Workout { id: string; name: string; exercises: ProgramExercise[] }
 export interface Phase {
   id: string; name: string; goal: string; startMonth: number; endMonth: number;
@@ -57,7 +61,7 @@ export interface NutritionAdvice {
   sections: { id: string; title: string; items: string[] }[];
   sampleDay: { moment: string; example: string; proteinG: number }[];
 }
-export interface SetLog { exerciseId: string; setIndex: number; reps: number; weightKg: number }
+export interface SetLog { exerciseId: string; setIndex: number; reps: number; weightKg: number; superset?: number }
 
 export interface CustomProgram {
   id?: string; name: string; description: string; workouts: Workout[];

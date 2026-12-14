@@ -1,9 +1,12 @@
 import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgram, CustomProgramRepository, unknownExerciseIds } from '../domain/custom-program';
+import { normalizeSupersets } from '../domain/superset';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
 import { ProfileService } from './profile.service';
 
 type ProgramInput = Omit<CustomProgram, 'id' | 'userEmail'>;
+
+const withSupersets = (input: ProgramInput): ProgramInput => ({ ...input, workouts: input.workouts.map(normalizeSupersets) });
 
 @Injectable()
 export class CustomProgramService {
@@ -26,13 +29,13 @@ export class CustomProgramService {
 
   create(email: string, input: ProgramInput): Promise<CustomProgram> {
     this.validate(input);
-    return this.programs.save({ ...input, userEmail: email });
+    return this.programs.save({ ...withSupersets(input), userEmail: email });
   }
 
   async update(email: string, id: string, input: ProgramInput): Promise<CustomProgram> {
     await this.get(email, id);
     this.validate(input);
-    return this.programs.save({ ...input, id, userEmail: email });
+    return this.programs.save({ ...withSupersets(input), id, userEmail: email });
   }
 
   async remove(email: string, id: string): Promise<void> {

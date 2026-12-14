@@ -2,6 +2,7 @@ import { computed } from 'vue';
 import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 import { durationSeconds } from '../services/duration';
+import { restRounds } from '../services/superset';
 import { customMilestone, phaseMilestone, type ProgramMilestone } from '../services/milestone';
 import { buildPlan } from '../services/schedule';
 import type { Workout } from '../services/types';
@@ -46,17 +47,15 @@ export function useActiveProgram() {
 }
 
 
-/** Durée estimée : durée écrite pour le cardio, sinon 40 s par série + temps de repos. */
-export const estimateMinutes = (w: Workout) =>
-  Math.max(
-    1,
-    Math.round(
-      w.exercises.reduce((t, e) => {
-        const d = durationSeconds(e.reps);
-        return t + (d === null ? e.sets * (40 + e.restSeconds) : d * e.sets);
-      }, 0) / 60,
-    ),
-  );
+/** Durée estimée : durée écrite pour le cardio, sinon 40 s par série + temps de repos (une fois par tour dans un superset). */
+export const estimateMinutes = (w: Workout) => {
+  const rest = restRounds(w.exercises);
+  const seconds = w.exercises.reduce((total, e, i) => {
+    const d = durationSeconds(e.reps);
+    return total + (d === null ? e.sets * 40 + rest[i] : d * e.sets);
+  }, 0);
+  return Math.max(1, Math.round(seconds / 60));
+};
 
 /** Planning à partir d'une date (par défaut : aujourd'hui) pour le programme actif. */
 export function usePlan(from: () => Date, days: () => number) {

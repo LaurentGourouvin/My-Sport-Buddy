@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { Workout } from '../../domain/program';
-import { NextTime } from '../../domain/progress';
+import { NextTime, SetLog } from '../../domain/progress';
 
 @Entity('user_profile')
 export class UserProfileEntity {
@@ -42,7 +42,7 @@ export class WorkoutLogEntity {
   @Column({ type: 'date' }) date!: string;
   @Column() workoutId!: string;
   @Column({ type: 'varchar', nullable: true }) workoutName!: string | null;
-  @Column({ type: 'jsonb' }) sets!: { exerciseId: string; setIndex: number; reps: number; weightKg: number }[];
+  @Column({ type: 'jsonb' }) sets!: SetLog[];
   @Column({ type: 'timestamptz', nullable: true }) startedAt!: string | null;
   @Column({ type: 'int', nullable: true }) durationSeconds!: number | null;
   @Column({ type: 'smallint', nullable: true }) rating!: number | null;
