@@ -4,6 +4,7 @@ import { IsNull, Not, Repository } from 'typeorm';
 import { PushSubscriptionRecord, PushSubscriptionRepository, ReminderProfileRepository } from '../../domain/reminder';
 import { UserProfile } from '../../domain/user';
 import { PushSubscriptionEntity, UserProfileEntity } from './entities';
+import { toProfile } from './profile.mapper';
 
 @Injectable()
 export class TypeOrmPushSubscriptionRepository implements PushSubscriptionRepository {
@@ -23,8 +24,9 @@ export class TypeOrmPushSubscriptionRepository implements PushSubscriptionReposi
 @Injectable()
 export class TypeOrmReminderProfileRepository implements ReminderProfileRepository {
   constructor(@InjectRepository(UserProfileEntity) private readonly repo: Repository<UserProfileEntity>) {}
-  findWithReminders(): Promise<UserProfile[]> {
-    return this.repo.find({ where: { reminderTime: Not(IsNull()) } });
+  async findWithReminders(): Promise<UserProfile[]> {
+    const entities = await this.repo.find({ where: { reminderTime: Not(IsNull()) } });
+    return entities.map((e) => toProfile(e));
   }
   async markReminded(email: string, date: string): Promise<void> {
     await this.repo.update({ email }, { lastReminderOn: date });

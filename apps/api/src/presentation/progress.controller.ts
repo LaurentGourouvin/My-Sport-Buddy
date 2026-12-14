@@ -4,6 +4,7 @@ import { ProfileService } from '../application/profile.service';
 import { ProgressionService } from '../application/progression.service';
 import { ProgressService } from '../application/progress.service';
 import { Locale } from '../domain/locale';
+import { BASE_PROGRAM_ID } from '../domain/schedule';
 import { AuthUser } from '../domain/user';
 import { JwtAuthGuard } from '../infrastructure/auth/jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
@@ -27,8 +28,8 @@ export class ProgressController {
 
   @Patch('profile')
   async updateProfile(@CurrentUser() user: AuthUser, @Body() dto: UpdateProfileDto) {
-    // Vérifie que le programme actif appartient bien à l'utilisateur.
-    if (dto.activeCustomProgramId) await this.customPrograms.get(user.email, dto.activeCustomProgramId);
+    // Vérifie que les programmes suivis appartiennent bien à l'utilisateur.
+    for (const id of dto.programIds ?? []) if (id !== BASE_PROGRAM_ID) await this.customPrograms.get(user.email, id);
     return this.profiles.update(user.email, dto);
   }
 

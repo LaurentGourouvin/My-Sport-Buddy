@@ -10,11 +10,15 @@ export class UserProfileEntity {
   @Column({ type: 'varchar', default: 'male' }) sex!: 'male' | 'female';
   @Column({ type: 'date' }) programStartDate!: string;
   @Column({ type: 'real', default: 80 }) targetWeightKg!: number;
+  /** Ancien programme actif (avant le suivi en parallèle) : lu une seule fois pour remplir programIds. */
   @Column({ type: 'uuid', nullable: true }) activeCustomProgramId!: string | null;
+  /** Programmes suivis ; null = profil enregistré avant le suivi en parallèle. */
+  @Column({ type: 'jsonb', nullable: true }) programIds!: string[] | null;
   /** Jours d'entraînement : 0 = lundi … 6 = dimanche. */
   @Column({ type: 'jsonb', default: () => "'[0,2,4]'" }) trainingDays!: number[];
-  @Column({ type: 'jsonb', default: () => "'{}'" }) weekPlan!: Record<string, string>;
-  @Column({ type: 'jsonb', default: () => "'{}'" }) dayPlan!: Record<string, string>;
+  /** Listes d'entrées ; les anciens profils ont une seule entrée en texte (relue par sanitizeWeekPlan / sanitizeDayPlan). */
+  @Column({ type: 'jsonb', default: () => "'{}'" }) weekPlan!: Record<string, string[]>;
+  @Column({ type: 'jsonb', default: () => "'{}'" }) dayPlan!: Record<string, string[]>;
   @Column({ type: 'varchar', length: 40, nullable: true }) firstName!: string | null;
   @Column({ type: 'varchar', default: 'moderate' }) activityLevel!: 'sedentary' | 'light' | 'moderate' | 'high';
   @Column({ type: 'varchar', default: 'bulk' }) nutritionGoal!: 'bulk' | 'maintain' | 'cut';

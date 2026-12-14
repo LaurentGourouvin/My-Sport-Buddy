@@ -114,11 +114,15 @@
     "programOrder": "nell'ordine del programma",
     "nothing": "Niente registrato quel giorno.",
     "rest": "Riposo. Recuperare fa parte del programma.",
-    "otherSession": "Fai un altro allenamento quel giorno",
-    "addSession": "Aggiungi un allenamento quel giorno",
     "backToNormal": "Torna alla pianificazione normale",
-    "normal": "Pianificazione normale",
-    "restDay": "Riposo quel giorno"
+    "restDay": "Riposo quel giorno",
+    "helpPrograms": {
+      "strong": "Segui più programmi?",
+      "rest": "Per ogni giorno, scegli quali fai (fino a 3): ognuno mantiene il proprio ordine di allenamenti."
+    },
+    "programsHint": "Per ogni giorno, scegli quali programmi fai: in ordine, o un allenamento preciso.",
+    "notThisDay": "Non quel giorno",
+    "changeDay": "Cambia quel giorno"
   },
   "charts": {
     "weightLabel": "Andamento del peso medio settimanale",
@@ -184,7 +188,8 @@
     "addWeight": "Aggiungi una pesata",
     "year": "Il tuo anno",
     "yearPlan": "Mese 1 ripresa · da 2 a 10 ipertrofia · 11 e 12 resistenza",
-    "seePrograms": "Vedi i programmi"
+    "seePrograms": "Vedi i programmi",
+    "alsoPlanned": "Anche in programma"
   },
   "editor": {
     "eyebrow": "Il mio programma",
@@ -602,21 +607,18 @@
       "base": "Piano 12 mesi"
     },
     "question": "Qual è il tuo obiettivo?",
-    "activated": "«{name}» è ora il tuo programma attivo.",
     "confirmDelete": "Eliminare il programma «{name}»?\nGli allenamenti già fatti restano nello storico.",
     "empty": "Non hai ancora un programma. La cosa più semplice: scegline uno dal catalogo.",
     "seeCatalog": "Vedi il catalogo",
     "fromScratch": "Parti da zero",
-    "active": "Programma attivo",
-    "activate": "Attiva",
-    "backToPlan": "Torna al piano 12 mesi",
+    "active": "Seguito",
     "loop": "{n} allenamento in rotazione | {n} allenamenti in rotazione",
     "weekOf": "Settimana {week} / {total} · fine il {end}",
     "weekAria": "Settimana {week} di {total}",
     "doneCount": "{n} allenamento fatto | {n} allenamenti fatti",
     "howTitle": "Come funziona:",
     "how": "questi {n} blocchi sono gli allenamenti del programma. Ne fai uno per giorno di allenamento, in ordine ({rotation}).",
-    "howDays": "Con i tuoi {n} giorni ({days}),",
+    "howDays": "Con il tuo unico giorno ({days}), | Con i tuoi {n} giorni ({days}),",
     "howEqual": "ogni allenamento torna una volta a settimana.",
     "howMore": "la rotazione riparte nella stessa settimana.",
     "howLess": "la rotazione si estende su più di una settimana.",
@@ -626,7 +628,16 @@
     "months": "Mese {start} | Mesi da {start} a {end}",
     "perWeek": "{n} allenamenti / sett.",
     "current": "In corso",
-    "adapt": "Adattalo"
+    "adapt": "Adattalo",
+    "main": "Principale",
+    "follow": "Segui",
+    "unfollow": "Non seguire più",
+    "followed": "«{name}» fa ora parte dei programmi che segui.",
+    "copiedFull": "«{name}» è stato copiato in I miei programmi. Segui già {n} programmi: smetti di seguirne uno per seguirlo.",
+    "followHint": "Segui {n} programma su {max}. | Segui {n} programmi su {max}.",
+    "fullHint": "Al massimo {n} programmi seguiti: smetti prima di seguirne uno.",
+    "pickDaysShort": "Distribuisci i giorni",
+    "noDays": "Nessun giorno assegnato: scegli i suoi giorni nel calendario."
   },
   "progress": {
     "eyebrow": "Monitoraggio",
@@ -789,7 +800,7 @@
     "demoText": "Solo account sviluppatore. Crea 11 settimane di storico (allenamenti con carichi in aumento, sensazioni, commenti, pesate) su un programma Push / Pull / Legs quasi finito, per vedere statistiche, calendario e promemoria di fine programma.",
     "demoButton": "Genera i dati demo",
     "demoConfirm": "Sostituire allenamenti e pesate di questo account con dati demo?",
-    "demoDone": "{sessions} allenamenti e {weights} pesate generati. Programma attivo: «Démo · Push / Pull / Legs».",
+    "demoDone": "{sessions} allenamenti e {weights} pesate generati. Programma seguito: «Démo · Push / Pull / Legs».",
     "demoError": "Generazione impossibile: riservata all'account sviluppatore.",
     "signedInAs": "Connesso come {email}",
     "logout": "Esci",
@@ -867,7 +878,7 @@
     },
     "programs": {
       "title": "Programmi",
-      "text": "Il catalogo per obiettivo, il piano di 12 mesi e i tuoi programmi. Un clic per attivarne uno."
+      "text": "Il catalogo per obiettivo, il piano di 12 mesi e i tuoi programmi. Seguine fino a 3 contemporaneamente."
     },
     "exercises": {
       "title": "Esercizi",

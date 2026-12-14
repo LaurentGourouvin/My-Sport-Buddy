@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { CalendarCheck, Check, ChevronLeft, ChevronRight, CircleHelp, Dumbbell, Flag, MessageSquareText, Moon, Pin, Play, Trophy } from '@lucide/vue';
+import { CalendarCheck, Check, ChevronLeft, ChevronRight, CircleHelp, Dumbbell, Flag, MessageSquareText, Moon, Pin, Play, RotateCcw, Trophy } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PageHeader from '../components/PageHeader.vue';
-import ProgramMilestoneCard from '../components/ProgramMilestoneCard.vue';
+import ProgramMilestones from '../components/ProgramMilestones.vue';
 import RecapModal from '../components/RecapModal.vue';
-import { estimateMinutes, useActiveProgram, usePlan } from '../composables/useActiveProgram';
+import ScheduleEntriesEditor from '../components/ScheduleEntriesEditor.vue';
+import { estimateMinutes, useFollowedPrograms, usePlan } from '../composables/useFollowedPrograms';
 import { formatClock } from '../services/format';
 import { formatDate } from '../i18n';
 import { enumLabel } from '../services/labels';
-import { isoDate, sessionLetter, startOfWeek, WEEK, weekday, weekdayName } from '../services/schedule';
-import type { Workout } from '../services/types';
+import { isoDate, REST, sessionLetter, startOfWeek, usualEntries, WEEK, weekday, weekdayName, weekEntries, type PlannedSession } from '../services/schedule';
 import { useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
 const { t } = useI18n();
 const training = useTrainingStore();
 const programs = useProgramsStore();
-const { active, milestone } = useActiveProgram();
+const { followed, main, byId, schedule } = useFollowedPrograms();
 onMounted(() => Promise.all([training.loadCatalog(), training.loadDashboard(), programs.load()]));
 
 const month = ref(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -27,14 +27,15 @@ const selected = ref(isoDate(new Date()));
 const selectedDay = computed(() => plan.value.find((d) => d.date === selected.value));
 const monthLabel = computed(() => formatDate(month.value, { month: 'long', year: 'numeric' }));
 const inMonth = (date: string) => Number(date.slice(5, 7)) - 1 === month.value.getMonth();
-const trainingDays = computed(() => training.profile?.trainingDays ?? [0, 2, 4]);
-const recommended = computed(() => active.value?.workouts.length ?? 3);
+const trainingDays = computed(() => schedule.value.trainingDays);
 const showHelp = ref(false);
 const weekPlan = computed(() => training.profile?.weekPlan ?? {});
 const dayPlan = computed(() => training.profile?.dayPlan ?? {});
-const keyOf = (w: Workout) => `${active.value?.programId}/${w.id}`;
-const letterOf = (w: Workout) => sessionLetter(active.value?.workouts.findIndex((x) => x.id === w.id) ?? 0);
-const isEnd = (date: string) => milestone.value?.endDate === date;
+/** Rang du programme parmi ceux suivis : son repère (1er, 2e, 3e). */
+const rankOf = (programId: string) => Math.max(0, followed.value.findIndex((p) => p.programId === programId));
+/** Programmes qui se terminent ce jour-là. */
+const endingOn = (date: string) => followed.value.filter((p) => p.milestone?.endDate === date);
+const hasEnd = computed(() => followed.value.some((p) => p.milestone));
 const saving = ref(false);
 /** Récap ouvert (id de séance). Toucher un jour où une séance a été faite l'ouvre directement. */
 const recapId = ref<string | null>(null);
@@ -43,18 +44,25 @@ function pick(day: { date: string; done: { id?: string }[] }) {
   if (day.done.length === 1 && day.done[0].id) recapId.value = day.done[0].id;
 }
 
-/** Semaine type : fixe une séance à un jour de la semaine ('' = dans l'ordre). */
-async function setWeekday(day: number, key: string) {
+const sameEntries = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/** Semaine type : programmes et séances d'un jour. Plus rien ce jour-là = ce n'est plus un jour d'entraînement. */
+async function setWeekday(day: number, entries: string[]) {
   const next = { ...weekPlan.value };
-  if (key) next[String(day)] = key;
-  else delete next[String(day)];
+  delete next[String(day)];
+  if (!entries.length) {
+    await save({ trainingDays: trainingDays.value.filter((x) => x !== day), weekPlan: next });
+    return;
+  }
+  if (!sameEntries(entries, weekEntries({ programs: schedule.value.programs }, day))) next[String(day)] = entries;
   await save({ weekPlan: next });
 }
-/** Change un jour précis : une séance, 'rest', ou '' pour revenir au planning normal. */
-async function setDay(date: string, value: string) {
+/** Change un jour précis : des séances, un repos, ou null pour revenir au planning normal. */
+async function setDay(date: string, entries: string[] | null) {
   const next = { ...dayPlan.value };
-  if (value) next[date] = value;
-  else delete next[date];
+  delete next[date];
+  const usual = usualEntries(schedule.value, new Date(`${date}T12:00:00`));
+  if (entries && !sameEntries(entries, usual)) next[date] = entries.length ? entries : [REST];
   await save({ dayPlan: next });
 }
 async function save(patch: Parameters<typeof training.saveProfile>[0]) {
@@ -65,10 +73,13 @@ async function save(patch: Parameters<typeof training.saveProfile>[0]) {
     saving.value = false;
   }
 }
-const selectedValue = computed(() => {
+/** Séances du jour sélectionné telles que prévues (changement ponctuel, sinon semaine type). */
+const selectedEntries = computed(() => {
   const d = selectedDay.value;
-  if (!d) return '';
-  return dayPlan.value[d.date] ?? '';
+  if (!d) return [];
+  const override = dayPlan.value[d.date];
+  if (override?.includes(REST)) return [];
+  return override ?? usualEntries(schedule.value, new Date(`${d.date}T12:00:00`));
 });
 
 function shift(delta: number) {
@@ -76,12 +87,15 @@ function shift(delta: number) {
 }
 async function toggleDay(d: number) {
   const days = trainingDays.value.includes(d) ? trainingDays.value.filter((x) => x !== d) : [...trainingDays.value, d].sort((a, b) => a - b);
-  const wp = { ...weekPlan.value };
-  if (!days.includes(d)) delete wp[String(d)];
-  await save({ trainingDays: days, weekPlan: wp });
+  await save({ trainingDays: days });
 }
 const dayTitle = (date: string) => formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' });
 const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:00`)));
+const sourceLabel = (s: PlannedSession, date: string) => {
+  if (s.source === 'day') return t('calendar.pickedDay');
+  if (s.source === 'week') return t('calendar.pinnedEvery', { day: weekdayOf(date) });
+  return t('calendar.programOrder');
+};
 </script>
 
 <template>
@@ -95,15 +109,16 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
       <li><strong>{{ t('calendar.help1.strong') }}</strong> {{ t('calendar.help1.rest') }}</li>
       <li>
         <strong>{{ t('calendar.help2.strong') }}</strong>
-        <template v-if="active">({{ active.workouts.map((w, i) => `${sessionLetter(i)} = ${w.name}`).join(', ') }})</template>,
+        <template v-if="main">({{ main.workouts.map((w, i) => `${sessionLetter(i)} = ${w.name}`).join(', ') }})</template>,
         {{ t('calendar.help2.rest') }}
       </li>
       <li><strong>{{ t('calendar.help3.strong') }}</strong> {{ t('calendar.help3.rest') }}</li>
+      <li><strong>{{ t('calendar.helpPrograms.strong') }}</strong> {{ t('calendar.helpPrograms.rest') }}</li>
       <li>{{ t('calendar.help4') }}</li>
     </ol>
   </section>
 
-  <ProgramMilestoneCard />
+  <ProgramMilestones />
 
   <section class="card days-card">
     <div class="card-title"><CalendarCheck :size="18" /><h2>{{ t('calendar.weekTitle') }}</h2></div>
@@ -114,15 +129,16 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
     </div>
     <p class="muted small">
       {{ t('calendar.perWeek', trainingDays.length) }}
-      <template v-if="active">{{ t('calendar.programHas', { name: active.name, n: recommended }, recommended) }}</template>
+      <template v-if="followed.length > 1">{{ t('calendar.programsHint') }}</template>
+      <template v-else-if="main">{{ t('calendar.programHas', { name: main.name, n: main.workouts.length }, main.workouts.length) }}</template>
     </p>
-    <div v-if="active && trainingDays.length" class="week-rows">
+    <div v-if="followed.length && trainingDays.length" class="week-rows" :class="{ multi: followed.length > 1 }">
       <div v-for="d in trainingDays" :key="d" class="week-row">
-        <label :for="`wd-${d}`">{{ weekdayName(d) }}</label>
-        <select :id="`wd-${d}`" :value="weekPlan[String(d)] ?? ''" :disabled="saving" @change="setWeekday(d, ($event.target as HTMLSelectElement).value)">
-          <option value="">{{ t('calendar.inOrder') }}</option>
-          <option v-for="(w, i) in active.workouts" :key="w.id" :value="keyOf(w)">{{ sessionLetter(i) }} · {{ w.name }}</option>
-        </select>
+        <span class="day-name">{{ weekdayName(d) }}</span>
+        <ScheduleEntriesEditor
+          :programs="followed" :entries="weekEntries(schedule, d)" :disabled="saving" :id-prefix="`wd-${d}`"
+          @change="setWeekday(d, $event)"
+        />
       </div>
     </div>
   </section>
@@ -137,28 +153,34 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
     <div class="grid7">
       <button
         v-for="d in plan" :key="d.date" class="day"
-        :class="{ out: !inMonth(d.date), today: d.isToday, sel: d.date === selected, done: d.done.length, planned: d.planned, training: d.trainingDay, end: isEnd(d.date) }"
+        :class="{ out: !inMonth(d.date), today: d.isToday, sel: d.date === selected, done: d.done.length, planned: d.planned.length, training: d.trainingDay, end: endingOn(d.date).length }"
         @click="pick(d)"
       >
         <span class="n">{{ Number(d.date.slice(8)) }}</span>
-        <Check v-if="d.done.length" :size="14" class="mark" />
-        <span v-else-if="d.planned" class="badge" :class="{ fixed: d.source !== 'auto' }">{{ letterOf(d.planned) }}</span>
+        <Check v-if="d.done.length && !d.planned.length" :size="14" class="mark" />
+        <span v-else-if="d.planned.length" class="badges">
+          <Check v-if="d.done.length" :size="12" class="mark" />
+          <span v-for="s in d.planned" :key="s.programId" class="prog-badge" :class="[`p${rankOf(s.programId)}`, { fixed: s.source !== 'auto' }]">{{ s.letter }}</span>
+        </span>
         <Moon v-else-if="d.restOverride" :size="12" class="rest" />
-        <span v-if="d.planned && !d.done.length" class="lbl">{{ d.planned.name }}</span>
-        <Flag v-if="isEnd(d.date)" :size="11" class="flag" />
+        <span v-if="d.planned.length" class="lbl">{{ d.planned.map((s) => s.workout.name).join(' + ') }}</span>
+        <Flag v-if="endingOn(d.date).length" :size="11" class="flag" />
       </button>
     </div>
     <div class="legend small muted">
-      <span><span class="badge">A</span> {{ t('calendar.legend.planned') }}</span>
-      <span><span class="badge fixed">A</span> {{ t('calendar.legend.fixed') }}</span>
+      <template v-if="followed.length > 1">
+        <span v-for="(p, i) in followed" :key="p.programId" class="legend-program"><span class="prog-badge" :class="`p${i}`">A</span> {{ p.name }}</span>
+      </template>
+      <span v-else><span class="prog-badge">A</span> {{ t('calendar.legend.planned') }}</span>
+      <span><span class="prog-badge fixed">A</span> {{ t('calendar.legend.fixed') }}</span>
       <span><Check :size="12" /> {{ t('calendar.legend.done') }}</span>
-      <span v-if="milestone"><Flag :size="12" /> {{ t('calendar.legend.end') }}</span>
+      <span v-if="hasEnd"><Flag :size="12" /> {{ t('calendar.legend.end') }}</span>
     </div>
   </section>
 
   <section v-if="selectedDay" class="card detail">
     <p class="eyebrow">{{ dayTitle(selectedDay.date) }}</p>
-    <p v-if="isEnd(selectedDay.date)" class="notice small"><Flag :size="14" /> {{ t('calendar.lastDay', { name: active?.name }) }}</p>
+    <p v-for="p in endingOn(selectedDay.date)" :key="p.programId" class="notice small"><Flag :size="14" /> {{ t('calendar.lastDay', { name: p.name }) }}</p>
     <div v-for="log in selectedDay.done" :key="log.id" class="done-log">
       <h2><Check :size="18" /> {{ programs.logName(log) }}</h2>
       <p class="muted small">
@@ -169,30 +191,32 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
       <p v-if="log.comment" class="comment"><MessageSquareText :size="14" /> {{ log.comment }}</p>
       <button v-if="log.id" class="btn btn-ghost btn-sm" @click="recapId = log.id!"><Trophy :size="16" /> {{ t('calendar.seeRecap') }}</button>
     </div>
-    <template v-if="selectedDay.planned && active">
+    <div v-for="s in selectedDay.planned" :key="s.programId" class="planned">
       <span class="w-eyebrow">
-        {{ t('calendar.session') }} {{ letterOf(selectedDay.planned) }}
-        <template v-if="selectedDay.source === 'day'"> · <Pin :size="12" /> {{ t('calendar.pickedDay') }}</template>
-        <template v-else-if="selectedDay.source === 'week'"> · <Pin :size="12" /> {{ t('calendar.pinnedEvery', { day: weekdayOf(selectedDay.date) }) }}</template>
-        <template v-else> · {{ t('calendar.programOrder') }}</template>
+        <span class="prog-badge" :class="[`p${rankOf(s.programId)}`, { fixed: s.source !== 'auto' }]">{{ s.letter }}</span>
+        {{ t('calendar.session') }} {{ s.letter }} ·
+        <Pin v-if="s.source !== 'auto'" :size="12" /> {{ sourceLabel(s, selectedDay.date) }}
       </span>
-      <h2>{{ selectedDay.planned.name }}</h2>
-      <p class="muted small">{{ active.name }} · {{ t('common.exercisesCount', selectedDay.planned.exercises.length) }} · {{ t('common.approxMin', { n: estimateMinutes(selectedDay.planned) }) }}</p>
-      <RouterLink :to="`/seance/${active.programId}/${selectedDay.planned.id}`" class="btn">
-        <Play v-if="selectedDay.isToday" :size="18" /><Dumbbell v-else :size="18" /> {{ t(selectedDay.isToday ? 'common.startSession' : 'common.viewSession') }}
+      <h2>{{ s.workout.name }}</h2>
+      <p class="muted small">{{ byId(s.programId)?.name }} · {{ t('common.exercisesCount', s.workout.exercises.length) }} · {{ t('common.approxMin', { n: estimateMinutes(s.workout) }) }}</p>
+      <RouterLink :to="`/seance/${s.programId}/${s.workout.id}`" class="btn btn-sm">
+        <Play v-if="selectedDay.isToday" :size="16" /><Dumbbell v-else :size="16" /> {{ t(selectedDay.isToday ? 'common.startSession' : 'common.viewSession') }}
       </RouterLink>
-    </template>
-    <p v-if="!selectedDay.done.length && !selectedDay.planned" class="muted row">
+    </div>
+    <p v-if="!selectedDay.done.length && !selectedDay.planned.length" class="muted row">
       <Moon :size="16" />
       {{ t(selectedDay.isPast ? 'calendar.nothing' : 'calendar.rest') }}
     </p>
-    <div v-if="!selectedDay.isPast && active" class="change">
-      <label for="day-change">{{ t(selectedDay.planned ? 'calendar.otherSession' : 'calendar.addSession') }}</label>
-      <select id="day-change" :value="selectedValue" :disabled="saving" @change="setDay(selectedDay.date, ($event.target as HTMLSelectElement).value)">
-        <option value="">{{ t(dayPlan[selectedDay.date] ? 'calendar.backToNormal' : 'calendar.normal') }}</option>
-        <option v-for="(w, i) in active.workouts" :key="w.id" :value="keyOf(w)">{{ sessionLetter(i) }} · {{ w.name }}</option>
-        <option value="rest">{{ t('calendar.restDay') }}</option>
-      </select>
+    <div v-if="!selectedDay.isPast && followed.length" class="change">
+      <p class="change-title">{{ t('calendar.changeDay') }}</p>
+      <ScheduleEntriesEditor
+        :programs="followed" :entries="selectedEntries" :disabled="saving" id-prefix="day-change"
+        @change="setDay(selectedDay.date, $event)"
+      />
+      <div class="row wrap change-actions">
+        <button v-if="selectedEntries.length" class="btn btn-ghost btn-sm" :disabled="saving" @click="setDay(selectedDay.date, [])"><Moon :size="16" /> {{ t('calendar.restDay') }}</button>
+        <button v-if="dayPlan[selectedDay.date]" class="btn btn-ghost btn-sm" :disabled="saving" @click="setDay(selectedDay.date, null)"><RotateCcw :size="16" /> {{ t('calendar.backToNormal') }}</button>
+      </div>
     </div>
   </section>
 
@@ -222,11 +246,9 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 .day.done { background: color-mix(in srgb, var(--accent) 28%, var(--bg)); }
 .n { font-weight: 700; font-size: 0.85rem; }
 .mark { color: var(--accent-text); }
-.badge {
-  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 6px;
-  font-size: 0.68rem; font-weight: 800; color: var(--accent-text); border: 1px solid var(--accent); background: transparent;
-}
-.badge.fixed { background: var(--gradient); color: var(--on-accent); border-color: transparent; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; }
+.day .prog-badge { min-width: 15px; height: 16px; padding: 0 2px; font-size: 0.62rem; border-radius: 5px; }
+@media (min-width: 720px) { .day .prog-badge { min-width: 18px; height: 18px; font-size: 0.68rem; } }
 .rest { color: var(--muted); }
 .flag { position: absolute; top: 4px; right: 4px; color: var(--accent-text); }
 .day.end { box-shadow: inset 0 0 0 1px var(--accent); }
@@ -239,9 +261,16 @@ const weekdayOf = (date: string) => weekdayName(weekday(new Date(`${date}T12:00:
 .help strong { color: var(--text); }
 .week-rows { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
 @media (min-width: 720px) { .week-rows { grid-template-columns: 1fr 1fr; } }
-.week-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 0.5rem; }
-.week-row label { text-transform: capitalize; font-weight: 600; margin: 0; }
-.w-eyebrow { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); }
+.week-row { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+.week-rows.multi { gap: 0.6rem; }
+.week-rows.multi .week-row { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0.35rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: var(--bg); }
+.day-name { text-transform: capitalize; font-weight: 600; }
+.legend-program { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.planned { display: grid; gap: 0.3rem; justify-items: start; width: 100%; }
+.planned + .planned { padding-top: 0.6rem; border-top: 1px solid var(--border); }
+.change-title { margin: 0; font-weight: 600; }
+.change-actions { gap: 0.4rem; }
+.w-eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); }
 .change { display: grid; gap: 0.3rem; width: 100%; max-width: 420px; padding-top: 0.4rem; border-top: 1px solid var(--border); }
 .detail { display: grid; gap: 0.6rem; justify-items: start; }
 .done-log { display: grid; gap: 0.3rem; justify-items: start; }

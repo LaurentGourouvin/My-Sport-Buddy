@@ -1,9 +1,13 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsObject, IsNotEmpty, IsUUID, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
+  ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsObject, IsNotEmpty, MaxLength, IsDateString, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested, Matches,
 } from 'class-validator';
 import { ActivityLevel, NutritionGoal } from '../../domain/nutrition';
 import { NextTime } from '../../domain/progress';
+import { MAX_FOLLOWED_PROGRAMS } from '../../domain/schedule';
+
+/** `base` (plan 12 mois) ou UUID d'un programme perso. */
+const FOLLOWED_PROGRAM_ID = /^(base|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 import { PHOTO_POSES, PhotoPose } from '../../domain/body';
 
 export class AddWeightDto {
@@ -60,12 +64,13 @@ export class UpdateProfileDto {
   @IsOptional() @IsIn(['male', 'female']) sex?: 'male' | 'female';
   @IsOptional() @IsDateString() programStartDate?: string;
   @IsOptional() @IsNumber() @Min(40) @Max(200) targetWeightKg?: number;
-  @IsOptional() @IsUUID() activeCustomProgramId?: string | null;
+  /** Programmes suivis (`base` ou id d'un programme perso de l'utilisateur, vérifié par le contrôleur). */
+  @IsOptional() @IsArray() @ArrayMaxSize(MAX_FOLLOWED_PROGRAMS) @Matches(FOLLOWED_PROGRAM_ID, { each: true }) programIds?: string[];
   @IsOptional() @IsArray() @ArrayMaxSize(7) @IsInt({ each: true }) @Min(0, { each: true }) @Max(6, { each: true })
   trainingDays?: number[];
   /** Validé finement par sanitizeWeekPlan / sanitizeDayPlan. */
-  @IsOptional() @IsObject() weekPlan?: Record<string, string>;
-  @IsOptional() @IsObject() dayPlan?: Record<string, string>;
+  @IsOptional() @IsObject() weekPlan?: Record<string, string[]>;
+  @IsOptional() @IsObject() dayPlan?: Record<string, string[]>;
   @IsOptional() @IsString() @MaxLength(40) firstName?: string | null;
   @IsOptional() @IsIn(['sedentary', 'light', 'moderate', 'high']) activityLevel?: ActivityLevel;
   @IsOptional() @IsIn(['bulk', 'maintain', 'cut']) nutritionGoal?: NutritionGoal;

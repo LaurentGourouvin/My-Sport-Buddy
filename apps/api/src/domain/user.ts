@@ -1,4 +1,5 @@
 import { ActivityLevel, NutritionGoal } from './nutrition';
+import { DayPlan, WeekPlan } from './schedule';
 
 export interface AuthUser {
   email: string;
@@ -23,14 +24,17 @@ export interface UserProfile {
   sex: 'male' | 'female';
   programStartDate: string; // YYYY-MM-DD
   targetWeightKg: number;
-  /** Programme perso actif ; null = programme intégré sur 12 mois. */
-  activeCustomProgramId: string | null;
+  /** Programmes suivis en parallèle (3 au plus) : `base` (plan 12 mois) ou id d'un programme perso. Le premier est le principal. */
+  programIds: string[];
   /** Jours d'entraînement : 0 = lundi … 6 = dimanche. */
   trainingDays: number[];
-  /** Semaine type : jour ("0" = lundi) → séance fixe `programId/workoutId`. Absent = séances dans l'ordre. */
-  weekPlan: Record<string, string>;
-  /** Changements ponctuels : date YYYY-MM-DD → séance `programId/workoutId`, ou "rest" pour un repos. */
-  dayPlan: Record<string, string>;
+  /**
+   * Semaine type : jour ("0" = lundi) → programmes (rotation) ou séances fixes (`programId/workoutId`).
+   * Absent = le programme principal, dans l'ordre.
+   */
+  weekPlan: WeekPlan;
+  /** Changements ponctuels : date YYYY-MM-DD → programmes ou séances, ou ["rest"] pour un repos. */
+  dayPlan: DayPlan;
   /** Prénom choisi à l'accueil ; null = celui du compte Google. */
   firstName: string | null;
   activityLevel: ActivityLevel;
@@ -52,28 +56,6 @@ export interface UserProfile {
 /** Prénom utilisé dans les messages : celui du profil, sinon le premier mot du nom Google. */
 export const displayFirstName = (profile: Pick<UserProfile, 'firstName'>, user: Pick<AuthUser, 'name'>) =>
   profile.firstName?.trim() || firstNameOf(user);
-
-const WORKOUT_KEY = /^[\w-]{1,60}\/[\w-]{1,40}$/;
-const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
-
-/** Garde uniquement les entrées valides du planning (clés et valeurs), pour ne jamais stocker n'importe quoi. */
-export function sanitizeWeekPlan(plan: Record<string, unknown>): Record<string, string> {
-  return Object.fromEntries(
-    Object.entries(plan).filter(([k, v]) => /^[0-6]$/.test(k) && typeof v === 'string' && WORKOUT_KEY.test(v)),
-  ) as Record<string, string>;
-}
-
-/** Comme sanitizeWeekPlan, et oublie les changements de plus de 30 jours avant `today`. */
-export function sanitizeDayPlan(plan: Record<string, unknown>, today: string): Record<string, string> {
-  const since = new Date(`${today}T00:00:00Z`);
-  since.setUTCDate(since.getUTCDate() - 30);
-  const min = since.toISOString().slice(0, 10);
-  return Object.fromEntries(
-    Object.entries(plan)
-      .filter(([k, v]) => DATE_KEY.test(k) && k >= min && typeof v === 'string' && (v === 'rest' || WORKOUT_KEY.test(v)))
-      .slice(0, 366),
-  ) as Record<string, string>;
-}
 
 export interface UserProfileRepository {
   findByEmail(email: string): Promise<UserProfile | null>;

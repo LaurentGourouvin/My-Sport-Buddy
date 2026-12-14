@@ -41,7 +41,7 @@ export class CustomProgramService {
   async remove(email: string, id: string): Promise<void> {
     await this.get(email, id);
     const profile = await this.profiles.get(email);
-    if (profile.activeCustomProgramId === id) await this.profiles.update(email, { activeCustomProgramId: null });
+    if (profile.programIds.includes(id)) await this.profiles.update(email, { programIds: profile.programIds.filter((x) => x !== id) });
     await this.programs.delete(email, id);
   }
 

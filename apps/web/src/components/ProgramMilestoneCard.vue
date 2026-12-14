@@ -3,18 +3,19 @@ import { Flag, LayoutGrid, RotateCcw, Target, TimerReset, X } from '@lucide/vue'
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatDate } from '../i18n';
-import { useActiveProgram } from '../composables/useActiveProgram';
+import type { FollowedProgram } from '../composables/useFollowedPrograms';
 import { shouldRemind } from '../services/milestone';
 import { useProgramsStore } from '../stores/programs';
 
 /** Rappel de fin de programme / de phase : prévient 10 jours avant, propose la suite, ne touche jamais à l'historique. */
-const props = defineProps<{ always?: boolean }>();
+const props = defineProps<{ program: FollowedProgram; always?: boolean }>();
 const programs = useProgramsStore();
 const { t } = useI18n();
-const { active, milestone } = useActiveProgram();
+const active = computed(() => props.program);
+const milestone = computed(() => props.program.milestone);
 const busy = ref(false);
 
-const storageKey = computed(() => (active.value && milestone.value ? `reprise.milestone.${active.value.programId}.${milestone.value.endDate}` : ''));
+const storageKey = computed(() => (milestone.value ? `reprise.milestone.${active.value.programId}.${milestone.value.endDate}` : ''));
 const snoozedUntil = ref(0);
 const snoozed = computed(() => {
   if (!storageKey.value) return false;
@@ -40,7 +41,7 @@ function snooze() {
   snoozedUntil.value = until;
 }
 async function extend(weeks: number) {
-  const p = active.value?.program;
+  const p = active.value.program;
   if (!p) return;
   busy.value = true;
   try {
@@ -50,7 +51,7 @@ async function extend(weeks: number) {
   }
 }
 async function restart() {
-  const p = active.value?.program;
+  const p = active.value.program;
   if (!p) return;
   busy.value = true;
   try {
@@ -62,7 +63,7 @@ async function restart() {
 </script>
 
 <template>
-  <section v-if="visible && milestone && active" class="card milestone" :class="{ ended }" aria-live="polite">
+  <section v-if="visible && milestone" class="card milestone" :class="{ ended }" aria-live="polite">
     <header class="row between">
       <div class="row head"><Flag :size="20" /><h2>{{ title }}</h2></div>
       <button v-if="!always" class="icon-btn" :aria-label="t('milestone.snooze')" :title="t('milestone.snooze')" @click="snooze"><X :size="16" /></button>

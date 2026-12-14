@@ -1,4 +1,5 @@
 import { Locale } from './locale';
+import { isPlannedDay } from './schedule';
 import { UserProfile } from './user';
 
 /** Abonnement Web Push d'un appareil (fourni par le navigateur), avec la langue des rappels. */
@@ -84,9 +85,7 @@ export function localClock(now: Date, timeZone: string): LocalClock {
 
 /** Jour d'entraînement : un changement ponctuel du calendrier l'emporte (séance ou repos), sinon les jours choisis. */
 export function isTrainingDay(profile: Pick<UserProfile, 'trainingDays' | 'dayPlan'>, clock: LocalClock): boolean {
-  const override = profile.dayPlan[clock.date];
-  if (override) return override !== 'rest';
-  return profile.trainingDays.includes(clock.weekday);
+  return isPlannedDay(profile, clock.date, clock.weekday);
 }
 
 const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));

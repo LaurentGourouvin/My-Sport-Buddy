@@ -8,7 +8,7 @@ import { useRoute, useRouter } from 'vue-router';
 import ExercisePicker from '../components/ExercisePicker.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import PageHeader from '../components/PageHeader.vue';
-import { estimateMinutes } from '../composables/useActiveProgram';
+import { estimateMinutes } from '../composables/useFollowedPrograms';
 import { isEnduranceDiscipline, isStretchDiscipline } from '../services/catalog';
 import { formatRest, uid } from '../services/format';
 import { muscleList } from '../services/labels';
@@ -141,8 +141,9 @@ async function save() {
   }
   saving.value = true;
   try {
+    const isNew = !program.value.id;
     const saved = await programs.save(program.value);
-    if (!training.profile?.activeCustomProgramId) await training.saveProfile({ activeCustomProgramId: saved.id! });
+    if (isNew) await programs.follow(saved.id!);
     router.push('/programme?onglet=mine');
   } catch (e) {
     error.value = t('common.errSave');
