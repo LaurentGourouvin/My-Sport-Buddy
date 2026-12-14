@@ -39,6 +39,18 @@ export class LogWorkoutDto {
   @IsOptional() @IsString() @MaxLength(1000) comment?: string;
 }
 
+export class SetEditDto {
+  @IsString() @MaxLength(60) exerciseId!: string;
+  @IsInt() @Min(0) @Max(50) setIndex!: number;
+  @IsInt() @Min(0) @Max(200) reps!: number;
+  @IsNumber() @Min(0) @Max(1000) weightKg!: number;
+}
+
+/** Corrections de séries d'une séance déjà enregistrée. */
+export class UpdateWorkoutSetsDto {
+  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(200) @ValidateNested({ each: true }) @Type(() => SetEditDto) sets!: SetEditDto[];
+}
+
 export class WorkoutHistoryQueryDto {
   @IsOptional() @Matches(/^\d{4}-(0[1-9]|1[0-2])$/) month?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1000) page?: number;

@@ -99,6 +99,21 @@ test('program templates reference existing exercises and have unique ids', async
   }
 });
 
+test('logged sets can be corrected afterwards, without adding or removing any', async () => {
+  const { editSets } = await import('./progress');
+  const sets = [
+    { exerciseId: 'band-row', setIndex: 0, reps: 12, weightKg: 0, superset: 1 },
+    { exerciseId: 'band-row', setIndex: 1, reps: 10, weightKg: 0, superset: 1 },
+  ];
+  const edited = editSets(sets, [
+    { exerciseId: 'band-row', setIndex: 1, reps: 11, weightKg: 15 },
+    { exerciseId: 'band-row', setIndex: 4, reps: 9, weightKg: 15 },
+    { exerciseId: 'other', setIndex: 0, reps: 9, weightKg: 15 },
+  ]);
+  assert.deepEqual(edited, [sets[0], { exerciseId: 'band-row', setIndex: 1, reps: 11, weightKg: 15, superset: 1 }]);
+  assert.equal(sets[1].weightKg, 0, 'input untouched');
+});
+
 test('workout summary: volume, fun comparisons and personal records', async () => {
   const { summarizeWorkout } = await import('./progress');
   const history = [{ userEmail: 'a', date: '2026-12-01', workoutId: 'x', sets: [{ exerciseId: 'leg-press', setIndex: 0, reps: 10, weightKg: 100 }] }];

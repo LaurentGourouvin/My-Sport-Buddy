@@ -112,6 +112,22 @@ export function personalRecords(current: SetLog[], history: WorkoutLog[]): Worko
     .map(([exerciseId, weightKg]) => ({ exerciseId, weightKg, previousKg: best.get(exerciseId) ?? null }));
 }
 
+/** Correction d'une série déjà enregistrée (charge ou résistance de l'élastique, reps). */
+export type SetEdit = Pick<SetLog, 'exerciseId' | 'setIndex' | 'reps' | 'weightKg'>;
+
+/**
+ * Corrige les séries d'une séance après coup : seules les séries existantes changent
+ * (même exercice, même n° de série) ; on n'en ajoute ni n'en retire.
+ */
+export function editSets(sets: SetLog[], edits: SetEdit[]): SetLog[] {
+  const key = (s: Pick<SetLog, 'exerciseId' | 'setIndex'>) => `${s.exerciseId}#${s.setIndex}`;
+  const byKey = new Map(edits.map((e) => [key(e), e]));
+  return sets.map((s) => {
+    const e = byKey.get(key(s));
+    return e ? { ...s, reps: e.reps, weightKg: e.weightKg } : s;
+  });
+}
+
 export function summarizeWorkout(current: SetLog[], history: WorkoutLog[]): WorkoutSummary {
   const volumeKg = totalVolume(current);
   return {

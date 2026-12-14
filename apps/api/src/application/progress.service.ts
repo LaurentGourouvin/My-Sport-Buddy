@@ -4,7 +4,7 @@ import {
 } from '../domain/encouragement';
 import {
   WEIGHT_REPOSITORY, WeightEntry, WeightRepository, weeklyAverages,
-  WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout, HistoryPage, historyPage,
+  WORKOUT_LOG_REPOSITORY, WorkoutLog, WorkoutLogRepository, WorkoutSummary, summarizeWorkout, HistoryPage, historyPage, editSets, SetEdit,
 } from '../domain/progress';
 import { Locale } from '../domain/locale';
 import { computeGamification, Gamification, GamificationInput, LogReward, monthlyWrapped, MonthlyWrapped, rewardFor } from '../domain/gamification';
@@ -116,6 +116,14 @@ export class ProgressService {
     // « Aujourd'hui » dans le fuseau de l'utilisateur (semaine en cours, mois du défi).
     const today = localClock(new Date(), isValidTimeZone(profile.timeZone) ? profile.timeZone : DEFAULT_TIME_ZONE).date;
     return { logs: allLogs, weights, profile, today };
+  }
+
+  /** Corrige les charges / reps d'une séance faite, puis renvoie son récap recalculé (tonnage, records). */
+  async updateSets(user: AuthUser, locale: Locale, id: string, edits: SetEdit[]): Promise<WorkoutRecap> {
+    const log = await this.workouts.findOne(user.email, id);
+    if (!log) throw new NotFoundException('Séance introuvable');
+    await this.workouts.save({ ...log, sets: editSets(log.sets, edits) });
+    return this.recap(user, locale, id);
   }
 
   async updateFeedback(email: string, id: string, feedback: Pick<WorkoutLog, 'rating' | 'nextTime' | 'comment'>): Promise<WorkoutLog> {

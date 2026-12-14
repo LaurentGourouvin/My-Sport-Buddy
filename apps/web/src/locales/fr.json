@@ -570,7 +570,11 @@
       "increase": "Monte la charge",
       "reps": "Vise une rep de plus",
       "hold": "Garde la même charge",
-      "deload": "Allège un peu"
+      "deload": "Allège un peu",
+      "startBand": "Trouve ton élastique",
+      "increaseBand": "Passe à l'élastique plus dur",
+      "holdBand": "Garde le même élastique",
+      "deloadBand": "Prends un élastique plus léger"
     },
     "reason": {
       "firstTime": "Première fois : prends une charge que tu soulèves proprement {low} à {high} fois, en gardant 1 à 2 reps en réserve.",
@@ -585,7 +589,13 @@
       "beyondRange": "Haut de la fourchette atteint sans charge à ajouter : vise une rep de plus par série.",
       "belowTopBodyweight": "Une rep de plus par série. Une fois {high} reps partout, tu peux continuer à monter ou ajouter du lest.",
       "askedRepsBodyweight": "Tu as demandé plus de reps : une de plus par série.",
-      "askedLighterBodyweight": "Tu as demandé d'alléger : tu repars à {low} reps par série."
+      "askedLighterBodyweight": "Tu as demandé d'alléger : tu repars à {low} reps par série.",
+      "firstTimeBand": "Première fois : choisis un élastique avec lequel tu fais {low} à {high} reps propres, et note sa résistance (les kg indiqués dessus).",
+      "allTopBand": "Toutes tes séries ont atteint {high} reps la dernière fois : passe à l'élastique plus dur (ou double-le), note sa résistance, et repars à {low} reps.",
+      "belowTopBand": "Même élastique, une rep de plus par série. Quand toutes les séries font {high} reps, on passe à l'élastique plus dur.",
+      "askedHeavierBand": "Tu as demandé plus dur : élastique suivant, et tu repars à {low} reps.",
+      "askedLighterBand": "Tu as demandé d'alléger : élastique plus léger, et tu repars à {low} reps.",
+      "beyondRangeBand": "Haut de la fourchette atteint : note la résistance de ton élastique pour savoir quand en changer. En attendant, une rep de plus par série."
     },
     "reps": "{reps} reps",
     "sameLoad": "{kg} kg · {reps} reps",
@@ -718,7 +728,10 @@
     "setsReps": "{n} × {reps}",
     "feeling": "Ton ressenti",
     "nextTime": "La prochaine fois : {v}",
-    "empty": "Aucune série enregistrée pour cette séance."
+    "empty": "Aucune série enregistrée pour cette séance.",
+    "editSets": "Corriger les séries",
+    "editHint": "Charge (ou résistance de l'élastique) en kg et reps de chaque série. Le tonnage et les records sont recalculés.",
+    "saveError": "Enregistrement impossible, réessaie."
   },
   "recipes": {
     "category": {
@@ -991,7 +1004,9 @@
     "abandon": "Abandonner la séance",
     "leaveShort": "Quitter",
     "leave": "Quitter l'écran de séance (elle reste en cours)",
-    "finish": "Séance terminée"
+    "finish": "Séance terminée",
+    "band": "Élastique kg",
+    "bandKg": "Résistance de l'élastique en kg"
   },
   "wrapped": {
     "title": "Bilan du mois",
