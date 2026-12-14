@@ -1623,5 +1623,199 @@
    "Pulling with the arms",
    "Flat back instead of curling"
   ]
+ },
+ "dead-bug": {
+  "name": "Dead bug",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On your back, arms straight up to the ceiling, hips and knees bent at 90°.",
+   "Press your lower back into the floor as you breathe out and keep it there throughout.",
+   "Slowly lower one arm behind your head and the opposite leg toward the floor, without touching it.",
+   "Come back to the centre. Alternate sides: each side counts as one rep."
+  ],
+  "commonMistakes": [
+   "Lower back lifting off",
+   "Going too fast",
+   "Holding your breath"
+  ]
+ },
+ "hollow-hold": {
+  "name": "Hollow body hold",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On your back, press your lower back into the floor.",
+   "Lift your shoulders and straight legs, arms by your ears.",
+   "Your body forms a banana: only the lower back touches the floor.",
+   "Too hard: bend your knees or keep your arms by your sides."
+  ],
+  "commonMistakes": [
+   "Arched lower back",
+   "Pulling on the neck",
+   "Legs too low for your level"
+  ]
+ },
+ "reverse-crunch": {
+  "name": "Reverse crunch",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On your back, arms on the floor by your sides, knees bent above your hips.",
+   "Curl your pelvis to bring your knees to your chest: your glutes lift slightly.",
+   "Pause at the top as you breathe out.",
+   "Lower in 2-3 s without letting your feet touch the floor."
+  ],
+  "commonMistakes": [
+   "Swinging the legs with momentum",
+   "Pushing with the arms",
+   "Dropping down in one go"
+  ]
+ },
+ "lying-leg-raise": {
+  "name": "Lying leg raise",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On your back, hands under your glutes or by your sides, legs straight.",
+   "Press your lower back into the floor.",
+   "Raise your legs to vertical, then curl your pelvis slightly.",
+   "Lower slowly, stopping just before your lower back arches."
+  ],
+  "commonMistakes": [
+   "Back arching at the bottom",
+   "Swinging the legs",
+   "Going too low for your level"
+  ]
+ },
+ "bicycle-crunch": {
+  "name": "Bicycle crunch",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On your back, hands behind your head without pulling, shoulders lifted.",
+   "Bring one knee in and rotate your torso to bring the opposite elbow toward it.",
+   "Extend the other leg just above the floor.",
+   "Rotate from the ribs, slowly. Alternate sides: each side counts as one rep."
+  ],
+  "commonMistakes": [
+   "Pulling on the neck",
+   "Pedalling fast without rotating the torso",
+   "Lower back lifting off"
+  ]
+ },
+ "side-plank": {
+  "name": "Side plank",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On your side, forearm on the floor under your shoulder, legs straight and stacked.",
+   "Lift your hips: head, hips and feet in line.",
+   "Hold while breathing, then switch sides.",
+   "Too hard: knees on the floor. Harder: lift the top leg."
+  ],
+  "commonMistakes": [
+   "Hips sagging or drifting back",
+   "Shoulder collapsing toward the ear"
+  ]
+ },
+ "bird-dog": {
+  "name": "Bird dog",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "On all fours, hands under shoulders, knees under hips, flat back.",
+   "Reach one arm forward and the opposite leg back without moving your hips.",
+   "Hold 2 s, bring elbow and knee back under you.",
+   "Imagine a glass of water on your back. Alternate sides: each side counts as one rep."
+  ],
+  "commonMistakes": [
+   "Hips rotating",
+   "Arching by lifting the leg too high",
+   "Going fast"
+  ]
+ },
+ "plank-shoulder-tap": {
+  "name": "Plank shoulder taps",
+  "equipment": "None (mat recommended)",
+  "instructions": [
+   "Straight-arm push-up position, feet slightly apart.",
+   "Brace: glutes and abs tight.",
+   "Tap the opposite shoulder with one hand without your hips moving.",
+   "Put the hand back and switch. Alternate sides: each side counts as one rep."
+  ],
+  "commonMistakes": [
+   "Hips swaying",
+   "Feet too close together at first",
+   "Hips too high"
+  ]
+ },
+ "band-woodchop": {
+  "name": "Band woodchop",
+  "equipment": "Handle resistance band, anchored high to the side",
+  "instructions": [
+   "Side-on, band anchored high, handle held with both hands above your shoulder.",
+   "Arms almost straight, pull diagonally toward the opposite hip.",
+   "The movement comes from the torso rotating, the hips follow slightly.",
+   "Return slowly, then switch sides."
+  ],
+  "commonMistakes": [
+   "Pulling with the arms only",
+   "Rounded back",
+   "Returning without control"
+  ]
+ },
+ "band-dead-bug": {
+  "name": "Band dead bug",
+  "equipment": "Handle or loop resistance band, anchored low behind your head",
+  "instructions": [
+   "On your back, head toward the anchor, arms straight above your chest pulling the band toward your hips.",
+   "Hips and knees at 90°, lower back pressed into the floor.",
+   "Keep your arms still and extend one leg then the other just above the floor.",
+   "The band tension makes the anti-extension harder than bodyweight."
+  ],
+  "commonMistakes": [
+   "Arms drifting back up",
+   "Lower back lifting off",
+   "Going too fast"
+  ]
+ },
+ "hanging-knee-raise": {
+  "name": "Knee raise (captain's chair)",
+  "equipment": "Captain's chair (dip / ab station) or pull-up bar",
+  "instructions": [
+   "Forearms on the pads (or hanging from the bar), back against the pad, shoulders down.",
+   "Curl your pelvis to bring your knees to your chest.",
+   "Hold 1 s at the top.",
+   "Lower slowly without swinging. Harder: straight legs."
+  ],
+  "commonMistakes": [
+   "Swinging with momentum",
+   "Raising the knees without curling the pelvis",
+   "Shoulders up to the ears"
+  ]
+ },
+ "ab-wheel-rollout": {
+  "name": "Ab wheel rollout",
+  "equipment": "Ab wheel (or a barbell with small plates)",
+  "instructions": [
+   "Kneeling, hands on the wheel under your shoulders, back slightly rounded.",
+   "Roll forward keeping your abs tight and pelvis tucked.",
+   "Only go as far as your lower back stays neutral.",
+   "Come back by pulling with your abs. Increase the range over the weeks."
+  ],
+  "commonMistakes": [
+   "Lower back arching",
+   "Going too far too soon",
+   "Coming back hips first"
+  ]
+ },
+ "cable-woodchop": {
+  "name": "Cable woodchop",
+  "equipment": "High cable, single handle",
+  "instructions": [
+   "Side-on to the cable set high, handle in both hands, feet shoulder-width.",
+   "Arms almost straight, pull diagonally toward the opposite hip while rotating your torso.",
+   "Keep your back straight, the hips follow slightly.",
+   "Return slowly, then switch sides."
+  ],
+  "commonMistakes": [
+   "Pulling with the arms",
+   "Load so heavy it makes you lean",
+   "Returning without control"
+  ]
  }
 }

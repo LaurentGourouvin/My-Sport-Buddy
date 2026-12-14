@@ -268,7 +268,8 @@
       "crossfit": "crossfit",
       "course": "corsa",
       "velo": "bici",
-      "souplesse": "flessibilità"
+      "souplesse": "flessibilità",
+      "abdos": "addominali"
     },
     "goalAction": {
       "prise_de_muscle": "Mettere massa",
@@ -278,7 +279,8 @@
       "crossfit": "CrossFit",
       "course": "Correre",
       "velo": "Andare in bici",
-      "souplesse": "Diventare più flessibile"
+      "souplesse": "Diventare più flessibile",
+      "abdos": "Allenare gli addominali"
     },
     "location": {
       "salle": "In palestra",
@@ -314,7 +316,8 @@
       "abdominaux": "addominali",
       "lombaires": "lombari",
       "systeme_cardio_vasculaire": "sistema cardiovascolare",
-      "adducteurs": "adduttori"
+      "adducteurs": "adduttori",
+      "obliques": "obliqui"
     },
     "nextTime": {
       "augmenter_la_charge": "aumentare il carico",
@@ -426,7 +429,7 @@
     "features": {
       "programs": {
         "title": "Programmi",
-        "text": "14 programmi per obiettivo (massa, forza, dimagrimento, CrossFit, corsa, bici, flessibilità), il piano di 12 mesi, o il tuo, creato in 3 passaggi."
+        "text": "17 programmi per obiettivo (massa, forza, dimagrimento, CrossFit, corsa, bici, flessibilità, addominali), il piano di 12 mesi, o il tuo, creato in 3 passaggi."
       },
       "exercises": {
         "title": "Esercizi",

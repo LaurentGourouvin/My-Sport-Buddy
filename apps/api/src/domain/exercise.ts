@@ -13,6 +13,7 @@ export enum Muscle {
   Glutes = 'fessiers',
   Calves = 'mollets',
   Abs = 'abdominaux',
+  Obliques = 'obliques',
   LowerBack = 'lombaires',
   Adductors = 'adducteurs',
   Cardio = 'système cardio-vasculaire',

@@ -9,6 +9,9 @@ const hold = (exerciseId: string, sets: number, reps = '30 s'): ProgramExercise 
 const eachSide = (exerciseId: string, setsPerSide = 1, reps = '30 s'): ProgramExercise => ex(exerciseId, setsPerSide * 2, reps, 10);
 /** Conseil commun aux programmes d'étirements, qui expliquent les séries par deux. */
 const EACH_SIDE_TIP = 'Étirements d\'un seul côté : une série par côté, en alternant (les séries vont par deux).';
+/** Conseils communs aux programmes d'abdos. */
+const CORE_SIDE_TIP = 'Exercices d\'un seul côté : une série par côté, en alternant (les séries vont par deux).';
+const CORE_HOLD_TIP = 'Positions tenues : ajoute 5 s quand la fourchette devient facile.';
 
 /** Catalogue de programmes par objectif. Chaque programme est copiable puis modifiable. */
 export const PROGRAM_TEMPLATES: ProgramTemplate[] = [
@@ -234,6 +237,63 @@ export const PROGRAM_TEMPLATES: ProgramTemplate[] = [
         ex('cat-cow', 1, '10', 10), eachSide('thread-the-needle', 1, '6'), eachSide('stretch-hip-flexor'),
         eachSide('stretch-figure-four'), eachSide('stretch-supine-twist'), hold('stretch-child-pose', 1),
         hold('stretch-cobra', 1), eachSide('stretch-chest-wall') ] },
+    ],
+  },
+  {
+    id: 'tpl-abdos-maison', name: 'Abdos & gainage — niveau 1', goal: 'abdos', level: 'débutant', location: 'maison',
+    sessionsPerWeek: 3, durationWeeks: 6,
+    summary: 'Deux séances d\'environ 15 min en alternance, au sol et aux élastiques : grand droit, obliques, gainage et anti-rotation. À ajouter à ton programme principal.',
+    tips: [
+      'Abdos 2 à 3 fois par semaine, jamais deux jours de suite : comme tout muscle, ils progressent en récupérant.',
+      'Qualité avant quantité : bas du dos plaqué, mouvement lent, expire en contractant.',
+      'Une rep de plus par série à chaque séance ; en haut de la fourchette partout, prends un élastique plus dur ou passe au niveau 2.',
+      CORE_HOLD_TIP, CORE_SIDE_TIP,
+      'Des abdos visibles dépendent surtout du taux de graisse : ce programme les renforce, l\'alimentation les révèle.',
+    ],
+    workouts: [
+      { id: 'a', name: 'Grand droit & gainage', exercises: [
+        ss(ex('dead-bug', 3, '8-12', 0)), ex('reverse-crunch', 3, '10-15', 60), eachSide('side-plank', 2, '20-30 s'),
+        ss(ex('band-kneeling-crunch', 3, '12-15', 0)), ex('plank', 3, '30-45 s', 60) ] },
+      { id: 'b', name: 'Obliques & anti-rotation', exercises: [
+        eachSide('band-pallof-press', 3, '10-12'), eachSide('band-woodchop', 3, '10-12'),
+        ss(ex('bird-dog', 3, '8-12', 0)), ex('bicycle-crunch', 3, '12-20', 60) ] },
+    ],
+  },
+  {
+    id: 'tpl-abdos-maison-2', name: 'Abdos & gainage — niveau 2', goal: 'abdos', level: 'intermédiaire', location: 'maison',
+    sessionsPerWeek: 3, durationWeeks: 6,
+    summary: 'La suite du niveau 1 : variantes plus dures, élastique sur le dead bug, positions creuses et relevés de jambes. Deux séances de 15 à 20 min.',
+    tips: [
+      'Passe ici quand tu fais le haut des fourchettes du niveau 1 sur toutes les séries.',
+      'Hollow body et relevés de jambes : si le bas du dos décolle, plie les genoux ou réduis l\'amplitude.',
+      'Élastiques : quand la fourchette est remplie, passe à l\'élastique plus dur.',
+      CORE_HOLD_TIP, CORE_SIDE_TIP,
+    ],
+    workouts: [
+      { id: 'a', name: 'Anti-extension & grand droit', exercises: [
+        ss(ex('band-dead-bug', 3, '8-12', 0)), ex('lying-leg-raise', 3, '8-12', 60),
+        ss(ex('hollow-hold', 3, '20-40 s', 0)), ex('band-kneeling-crunch', 3, '12-15', 60), eachSide('side-plank', 2, '30-45 s') ] },
+      { id: 'b', name: 'Obliques & stabilité', exercises: [
+        eachSide('band-woodchop', 3, '8-12'), eachSide('band-pallof-press', 3, '10-12'),
+        ss(ex('plank-shoulder-tap', 3, '16-24', 0)), ss(ex('reverse-crunch', 3, '12-15', 0)), ex('bicycle-crunch', 3, '16-24', 75) ] },
+    ],
+  },
+  {
+    id: 'tpl-abdos-salle', name: 'Abdos en salle — chargés', goal: 'abdos', level: 'intermédiaire', location: 'salle',
+    sessionsPerWeek: 2, durationWeeks: 8,
+    summary: 'Deux blocs d\'environ 15 min à faire en fin de séance de musculation : crunch à la poulie, relevés de genoux, roue abdominale et bûcheron, avec de la charge qui monte.',
+    tips: [
+      'À la fin de ta séance de muscu, pas au début : des abdos fatigués gainent moins bien sur les gros mouvements.',
+      'Crunch à la poulie : une charge qui permet 10-15 reps propres, un palier de plus quand tu fais 15 partout.',
+      'Roue abdominale : gagne de l\'amplitude avant de chercher des reps.',
+      CORE_SIDE_TIP,
+    ],
+    workouts: [
+      { id: 'a', name: 'Grand droit & anti-extension', exercises: [
+        ss(ex('cable-crunch', 3, '10-15', 0, 2)), ex('hanging-knee-raise', 3, '8-15', 75), ex('ab-wheel-rollout', 3, '6-10', 90) ] },
+      { id: 'b', name: 'Rotation & gainage', exercises: [
+        eachSide('cable-woodchop', 3, '10-12'), ss(ex('reverse-crunch', 3, '12-15', 0)), ex('plank-shoulder-tap', 3, '16-24', 60),
+        eachSide('side-plank', 2, '30-45 s') ] },
     ],
   },
 ];
