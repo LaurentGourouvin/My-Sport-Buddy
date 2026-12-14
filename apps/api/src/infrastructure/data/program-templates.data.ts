@@ -3,6 +3,8 @@ import { ProgramExercise, ProgramTemplate } from '../../domain/program';
 const ex = (exerciseId: string, sets: number, reps: string, restSeconds = 90, rir?: number, note?: string): ProgramExercise => ({
   exerciseId, sets, reps, restSeconds, rir, note,
 });
+/** Enchaîné sans repos avec l'exercice suivant (superset). */
+const ss = (exercise: ProgramExercise): ProgramExercise => ({ ...exercise, supersetNext: true });
 
 /** Catalogue de programmes par objectif. Chaque programme est copiable puis modifiable. */
 export const PROGRAM_TEMPLATES: ProgramTemplate[] = [
@@ -105,15 +107,24 @@ export const PROGRAM_TEMPLATES: ProgramTemplate[] = [
   {
     id: 'tpl-maison', name: 'À la maison sans matériel', goal: 'remise en forme', level: 'débutant', location: 'maison',
     sessionsPerWeek: 3, durationWeeks: 6,
-    summary: 'Trois séances de 25-30 min au poids du corps. Rien à acheter.',
-    tips: ['Pompes sur les genoux pour commencer.', 'Ajoute un tour quand tout devient facile.'],
+    summary: 'Trois séances de 25-30 min au poids du corps, en supersets : on enchaîne les exercices, on récupère à la fin du tour. Rien à acheter.',
+    tips: [
+      'Pompes sur les genoux pour commencer.',
+      'Dans un superset, passe d\'un exercice à l\'autre sans pause : le repos vient à la fin du tour.',
+      'Ajoute un tour quand tout devient facile.',
+    ],
     workouts: [
       { id: 'h1', name: 'Bas du corps & gainage', exercises: [
-        ex('air-squat', 4, '15-20', 60), ex('walking-lunge', 3, '10 / jambe', 60), ex('plank', 3, '30-45 s', 45), ex('mountain-climber', 3, '30 s', 45) ] },
+        ss(ex('air-squat', 4, '15-20', 0)), ex('glute-bridge', 4, '15', 75),
+        ss(ex('walking-lunge', 3, '10 / jambe', 0)), ex('single-leg-calf-raise', 3, '12-15 / jambe', 60),
+        ss(ex('plank', 3, '30-45 s', 0)), ex('mountain-climber', 3, '30 s', 45) ] },
       { id: 'h2', name: 'Haut du corps', exercises: [
-        ex('push-up', 4, '8-15', 60), ex('ring-dip', 3, '8-12', 60, undefined, 'Sur une chaise'), ex('sit-up', 3, '15', 45), ex('burpee', 3, '8', 60) ] },
+        ss(ex('push-up', 4, '8-15', 0)), ex('prone-ytw', 4, '10', 75),
+        ss(ex('pike-push-up', 3, '6-10', 0)), ex('superman', 3, '12', 60),
+        ss(ex('chair-dip', 3, '8-12', 0)), ex('sit-up', 3, '15', 45) ] },
       { id: 'h3', name: 'Cardio full body', exercises: [
-        ex('burpee', 5, '10', 45), ex('air-squat', 5, '20', 45), ex('mountain-climber', 5, '30 s', 45), ex('jump-rope', 5, '1 min', 45) ] },
+        ss(ex('burpee', 5, '10', 0)), ss(ex('air-squat', 5, '20', 0)), ex('mountain-climber', 5, '30 s', 60),
+        ss(ex('shadow-jump-rope', 3, '1 min', 0)), ex('plank', 3, '30 s', 45) ] },
     ],
   },
   {

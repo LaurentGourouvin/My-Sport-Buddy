@@ -23,3 +23,10 @@ test('normalizeSupersets keeps only the links that are played', () => {
     [true, true, false, false, false],
   );
 });
+
+test('catalogue supersets are played as written (2 or 3 exercises, no dangling link)', async () => {
+  const { PROGRAM_TEMPLATES } = await import('../infrastructure/data/program-templates.data');
+  for (const workout of PROGRAM_TEMPLATES.flatMap((t) => t.workouts)) {
+    assert.deepEqual(normalizeSupersets(workout), workout, workout.name);
+  }
+});

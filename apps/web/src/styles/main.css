@@ -155,6 +155,9 @@ p { margin: 0; }
   font-size: 0.78rem; font-weight: 500; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
 }
 .chip-accent { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text); border-color: transparent; }
+/* Repère de superset (A1, A2…). */
+.ss-tag { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; vertical-align: 1px;
+  color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 button.chip { cursor: pointer; font-family: inherit; }
 button.chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
