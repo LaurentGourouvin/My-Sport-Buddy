@@ -28,6 +28,8 @@ export class UserProfileEntity {
   @Column({ type: 'varchar', length: 64, default: 'Europe/Paris' }) timeZone!: string;
   @Column({ type: 'date', nullable: true }) lastReminderOn!: string | null;
   @Column({ type: 'jsonb', default: () => "'{}'" }) loadIncrements!: Record<string, number>;
+  /** Charges notées à l'avance : séance → exercice → kg par série. */
+  @Column({ type: 'jsonb', default: () => "'{}'" }) plannedLoads!: Record<string, Record<string, (number | null)[]>>;
 }
 
 @Entity('weight_entry')

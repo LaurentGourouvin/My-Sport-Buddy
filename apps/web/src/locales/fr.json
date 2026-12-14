@@ -1006,7 +1006,9 @@
     "leave": "Quitter l'écran de séance (elle reste en cours)",
     "finish": "Séance terminée",
     "band": "Élastique kg",
-    "bandKg": "Résistance de l'élastique en kg"
+    "bandKg": "Résistance de l'élastique en kg",
+    "plannedHint": "Tu peux déjà noter tes charges (ou tes élastiques) : elles sont gardées pour cette séance.",
+    "plannedSaved": "Charges enregistrées : tu les retrouveras au lancement de la séance."
   },
   "wrapped": {
     "title": "Bilan du mois",

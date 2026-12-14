@@ -1006,7 +1006,9 @@
     "leave": "Leave the session screen (it stays in progress)",
     "finish": "Session finished",
     "band": "Band kg",
-    "bandKg": "Band resistance in kg"
+    "bandKg": "Band resistance in kg",
+    "plannedHint": "You can already note your loads (or bands): they're kept for this session.",
+    "plannedSaved": "Loads saved: you'll find them when you start the session."
   },
   "wrapped": {
     "title": "Month in review",

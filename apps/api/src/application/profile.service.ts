@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
 import { Locale } from '../domain/locale';
 import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
+import { sanitizePlannedLoads, withoutWorkout } from '../domain/planned-loads';
 import { currentPhase, Phase, planPhases } from '../domain/program';
 import { sanitizeIncrements } from '../domain/progression';
 import { alignSchedule, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS, isBuiltInPlan, sanitizeDayPlan, sanitizeProgramIds, sanitizeWeekPlan } from '../domain/schedule';
@@ -40,6 +41,7 @@ export class ProfileService {
       weekPlan: profile?.weekPlan ?? {},
       dayPlan: profile?.dayPlan ?? {},
       loadIncrements: profile?.loadIncrements ?? {},
+      plannedLoads: sanitizePlannedLoads(profile?.plannedLoads),
     };
   }
 
@@ -52,6 +54,7 @@ export class ProfileService {
     if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
     if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
     if (patch.loadIncrements) next.loadIncrements = sanitizeIncrements(patch.loadIncrements);
+    if (patch.plannedLoads) next.plannedLoads = sanitizePlannedLoads(patch.plannedLoads);
     if (patch.programIds) next.programIds = sanitizeProgramIds(patch.programIds);
     next = alignSchedule(next);
     // Premier suivi d'un programme perso : on note la date de départ (pour le rappel de fin de programme).
@@ -60,6 +63,12 @@ export class ProfileService {
       if (program && !program.startedOn) await this.programs.save({ ...program, startedOn: today() });
     }
     return this.profiles.save(next);
+  }
+
+  /** Séance faite : les charges notées à l'avance pour elle ne servent plus. */
+  async clearPlannedLoads(email: string, workoutKey: string): Promise<void> {
+    const profile = await this.get(email);
+    if (profile.plannedLoads[workoutKey]) await this.profiles.save({ ...profile, plannedLoads: withoutWorkout(profile.plannedLoads, workoutKey) });
   }
 
   /** Phase en cours de chaque plan intégré (salle, élastiques), dans l'ordre des plans. */

@@ -98,6 +98,8 @@ export class UpdateProfileDto {
   @IsOptional() @IsString() @MaxLength(64) timeZone?: string;
   /** Validé finement par sanitizeIncrements. */
   @IsOptional() @IsObject() loadIncrements?: Record<string, number>;
+  /** Charges notées à l'avance (nettoyées par sanitizePlannedLoads). */
+  @IsOptional() @IsObject() plannedLoads?: Record<string, Record<string, (number | null)[]>>;
 }
 
 export class PushSubscribeDto {
