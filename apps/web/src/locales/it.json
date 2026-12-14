@@ -653,7 +653,13 @@
     "followHint": "Segui {n} programma su {max}. | Segui {n} programmi su {max}.",
     "fullHint": "Al massimo {n} programmi seguiti: smetti prima di seguirne uno.",
     "pickDaysShort": "Distribuisci i giorni",
-    "noDays": "Nessun giorno assegnato: scegli i suoi giorni nel calendario."
+    "noDays": "Nessun giorno assegnato: scegli i suoi giorni nel calendario.",
+    "phaseNext": "Passa alla fase successiva",
+    "phaseStart": "Inizia ora",
+    "phaseBack": "Torna a questa fase",
+    "confirmPhaseNext": "Iniziare «{name}» da oggi? Le fasi successive slitteranno di conseguenza. Gli allenamenti fatti restano nello storico e potrai tornare indietro da qui.",
+    "confirmPhaseBack": "Tornare a «{name}» da oggi? Le fasi successive slitteranno di conseguenza. Gli allenamenti fatti restano nello storico.",
+    "phaseStarted": "Si parte con «{name}»: inizia oggi."
   },
   "progress": {
     "eyebrow": "Monitoraggio",

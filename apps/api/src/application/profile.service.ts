@@ -1,8 +1,9 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { CUSTOM_PROGRAM_REPOSITORY, CustomProgramRepository } from '../domain/custom-program';
 import { Locale } from '../domain/locale';
 import { DEFAULT_TIME_ZONE, isValidTimeZone } from '../domain/reminder';
 import { sanitizePlannedLoads, sanitizePlannedReps, withoutWorkout } from '../domain/planned-loads';
+import { planStartDate, sanitizePlanStartDates, startDateForPhase, withPlanStart } from '../domain/plan-phase';
 import { currentPhase, Phase, planPhases } from '../domain/program';
 import { sanitizeIncrements } from '../domain/progression';
 import { alignSchedule, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS, isBuiltInPlan, sanitizeDayPlan, sanitizeProgramIds, sanitizeWeekPlan } from '../domain/schedule';
@@ -38,6 +39,7 @@ export class ProfileService {
       timeZone: DEFAULT_TIME_ZONE,
       lastReminderOn: null,
       ...profile,
+      planStartDates: sanitizePlanStartDates(profile?.planStartDates),
       weekPlan: profile?.weekPlan ?? {},
       dayPlan: profile?.dayPlan ?? {},
       loadIncrements: profile?.loadIncrements ?? {},
@@ -51,6 +53,8 @@ export class ProfileService {
     // Le DTO peut porter des clés à undefined : elles ne doivent pas écraser les valeurs actuelles.
     const defined = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
     let next: UserProfile = { ...current, ...defined, email };
+    // Nouvelle date de début : les plans repartent de là (les changements de phase sont oubliés).
+    if (patch.programStartDate && patch.programStartDate !== current.programStartDate) next.planStartDates = {};
     if (patch.timeZone && !isValidTimeZone(patch.timeZone)) next.timeZone = current.timeZone;
     if (patch.weekPlan) next.weekPlan = sanitizeWeekPlan(patch.weekPlan);
     if (patch.dayPlan) next.dayPlan = sanitizeDayPlan(patch.dayPlan, today());
@@ -82,6 +86,18 @@ export class ProfileService {
   async currentPhases(email: string, locale: Locale): Promise<Phase[]> {
     const profile = await this.get(email);
     const { phases } = contentFor(locale);
-    return BUILT_IN_PLAN_IDS.map((planId) => currentPhase(planPhases(phases, planId), new Date(profile.programStartDate)));
+    return BUILT_IN_PLAN_IDS.map((planId) => currentPhase(planPhases(phases, planId), new Date(planStartDate(profile, planId))));
+  }
+
+  /**
+   * Commence une phase d'un plan intégré aujourd'hui (avant la date prévue, ou retour en arrière) :
+   * le départ du plan se décale, les phases suivantes aussi. L'historique n'est pas touché.
+   */
+  async startPhase(email: string, planId: string, phaseId: string, locale: Locale): Promise<UserProfile> {
+    const phase = planPhases(contentFor(locale).phases, planId).find((p) => p.id === phaseId);
+    if (!phase) throw new NotFoundException('Phase introuvable');
+    const profile = await this.get(email);
+    const planStartDates = withPlanStart(profile, planId, startDateForPhase(phase, today()));
+    return this.profiles.save({ ...profile, planStartDates });
   }
 }

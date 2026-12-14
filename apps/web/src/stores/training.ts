@@ -37,6 +37,11 @@ export const useTrainingStore = defineStore('training', () => {
   async function saveProfile(patch: Partial<UserProfile>) {
     profile.value = await api<UserProfile>('/profile', { method: 'PATCH', body: JSON.stringify(patch) });
   }
+  /** Commence une phase du plan 12 mois aujourd'hui (avant la date, ou retour en arrière) ; l'historique ne bouge pas. */
+  async function startPhase(planId: string, phaseId: string) {
+    profile.value = await api<UserProfile>('/profile/phase', { method: 'PUT', body: JSON.stringify({ planId, phaseId }) });
+    currentPhases.value = await api<Phase[]>('/programs/current');
+  }
   async function addWeight(date: string, weightKg: number) {
     await api('/weights', { method: 'POST', body: JSON.stringify({ date, weightKg }) });
     weights.value = await api<WeightHistory>('/weights');
@@ -47,5 +52,5 @@ export const useTrainingStore = defineStore('training', () => {
   const phasesOf = (planId: string) => phases.value.filter((p) => p.planId === planId);
   const currentPhaseOf = (planId: string) => currentPhases.value.find((p) => p.planId === planId) ?? null;
 
-  return { exercises, phases, templates, currentPhases, phasesOf, currentPhaseOf, profile, weights, firstName, loadCatalog, loadDashboard, loadProfile, saveProfile, addWeight, exerciseById };
+  return { exercises, phases, templates, currentPhases, phasesOf, currentPhaseOf, profile, weights, firstName, loadCatalog, loadDashboard, loadProfile, saveProfile, startPhase, addWeight, exerciseById };
 });

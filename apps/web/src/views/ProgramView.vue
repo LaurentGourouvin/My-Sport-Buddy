@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, Cable, CalendarDays, CalendarRange, Check, Copy, Dumbbell, LayoutGrid, Pencil, Plus, Repeat, Star, Trash2 } from '@lucide/vue';
+import { ArrowRight, Cable, CalendarDays, CalendarRange, Check, Copy, Dumbbell, LayoutGrid, Pencil, Plus, Repeat, SkipForward, Star, Trash2, Undo2 } from '@lucide/vue';
 import { computed, onMounted, ref, type Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -13,7 +13,7 @@ import { formatDate } from '../i18n';
 import { daysOfProgram, MAX_FOLLOWED, relativeDay, sessionLetter, weekdayName } from '../services/schedule';
 import { GOALS } from '../services/catalog';
 import { enumLabel } from '../services/labels';
-import type { CustomProgram, ProgramTemplate } from '../services/types';
+import type { CustomProgram, Phase, ProgramTemplate } from '../services/types';
 import { BANDS_PLAN_ID, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
@@ -72,6 +72,25 @@ const planName = (id: string, full = false) => t(`programs.plan.${PLAN_KEYS[id]}
 function setPlan(id: string) {
   plan.value = id;
   router.replace({ query: { onglet: 'base', plan: id } });
+}
+
+/** Position d'une phase par rapport à la phase en cours du plan affiché (négatif = déjà passée). */
+const phaseOffset = (p: Phase) => {
+  const phases = training.phasesOf(shownPlan.value);
+  return phases.findIndex((x) => x.id === p.id) - phases.findIndex((x) => x.id === training.currentPhaseOf(shownPlan.value)?.id);
+};
+const nextPhase = computed(() => training.phasesOf(shownPlan.value).find((p) => phaseOffset(p) === 1));
+/** Commence une phase aujourd'hui (avant la date, ou retour en arrière) : les suivantes se décalent, l'historique reste. */
+async function startPhase(p: Phase) {
+  const key = phaseOffset(p) < 0 ? 'programs.confirmPhaseBack' : 'programs.confirmPhaseNext';
+  if (!window.confirm(t(key, { name: p.name }))) return;
+  busy.value = true;
+  try {
+    await training.startPhase(shownPlan.value, p.id);
+    flash.value = t('programs.phaseStarted', { name: p.name });
+  } finally {
+    busy.value = false;
+  }
 }
 
 const templates = computed(() => training.templates.filter((x) => !goal.value || x.goal === goal.value));
@@ -215,11 +234,16 @@ async function choose(tpl: ProgramTemplate) {
           <span class="eyebrow">{{ t('programs.months', { start: p.startMonth, end: p.endMonth }, p.endMonth === p.startMonth ? 1 : 2) }} · {{ t('programs.perWeek', { n: p.sessionsPerWeek }) }}</span>
           <h2>{{ p.name }}</h2>
         </div>
-        <div class="row">
+        <div class="row wrap">
           <template v-if="p.id === training.currentPhaseOf(shownPlan)?.id">
             <span class="chip chip-accent">{{ t('programs.current') }}</span>
+            <button v-if="isFollowed(shownPlan) && nextPhase" class="btn btn-sm" :disabled="busy" @click="startPhase(nextPhase)"><SkipForward :size="15" /> {{ t('programs.phaseNext') }}</button>
             <button v-if="isFollowed(shownPlan)" class="btn btn-ghost btn-sm" :disabled="busy" @click="toggleFollow(shownPlan, planName(shownPlan, true))">{{ t('programs.unfollow') }}</button>
             <button v-else class="btn btn-sm" :disabled="busy || full" :title="full ? t('programs.fullHint', { n: MAX_FOLLOWED }) : undefined" @click="toggleFollow(shownPlan, planName(shownPlan, true))">{{ t('programs.follow') }}</button>
+          </template>
+          <template v-else-if="isFollowed(shownPlan)">
+            <button v-if="phaseOffset(p) < 0" class="btn btn-ghost btn-sm" :disabled="busy" @click="startPhase(p)"><Undo2 :size="15" /> {{ t('programs.phaseBack') }}</button>
+            <button v-else class="btn btn-ghost btn-sm" :disabled="busy" @click="startPhase(p)"><SkipForward :size="15" /> {{ t('programs.phaseStart') }}</button>
           </template>
           <RouterLink :to="`/programme/nouveau?depuis=${p.id}`" class="btn btn-ghost btn-sm"><Copy :size="15" /> {{ t('programs.adapt') }}</RouterLink>
         </div>

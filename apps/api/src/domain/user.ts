@@ -1,4 +1,5 @@
 import { ActivityLevel, NutritionGoal } from './nutrition';
+import { PlanStartDates } from './plan-phase';
 import { PlannedLoads } from './planned-loads';
 import { DayPlan, WeekPlan } from './schedule';
 
@@ -24,6 +25,8 @@ export interface UserProfile {
   birthYear: number | null;
   sex: 'male' | 'female';
   programStartDate: string; // YYYY-MM-DD
+  /** Départ propre à un plan intégré quand on a changé de phase avant la date (voir domain/plan-phase). */
+  planStartDates: PlanStartDates;
   targetWeightKg: number;
   /** Programmes suivis en parallèle (3 au plus) : `base` (plan 12 mois) ou id d'un programme perso. Le premier est le principal. */
   programIds: string[];

@@ -9,6 +9,8 @@ export class UserProfileEntity {
   @Column({ type: 'int', nullable: true }) birthYear!: number | null;
   @Column({ type: 'varchar', default: 'male' }) sex!: 'male' | 'female';
   @Column({ type: 'date' }) programStartDate!: string;
+  /** Départ propre à un plan intégré (phase changée avant la date) : plan → YYYY-MM-DD. */
+  @Column({ type: 'jsonb', default: () => "'{}'" }) planStartDates!: Record<string, string>;
   @Column({ type: 'real', default: 80 }) targetWeightKg!: number;
   /** Ancien programme actif (avant le suivi en parallèle) : lu une seule fois pour remplir programIds. */
   @Column({ type: 'uuid', nullable: true }) activeCustomProgramId!: string | null;

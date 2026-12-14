@@ -28,6 +28,8 @@ export interface Phase {
 export interface UserProfile {
   email: string; heightCm: number | null; birthYear: number | null; sex: 'male' | 'female';
   programStartDate: string; targetWeightKg: number; trainingDays: number[];
+  /** Départ propre à un plan 12 mois quand on a changé de phase avant la date (plan → YYYY-MM-DD). */
+  planStartDates: Record<string, string>;
   /** Programmes suivis (3 au plus) : `base` / `base-elastiques` (plan 12 mois en salle / aux élastiques) ou id d'un programme perso ; le principal en premier. */
   programIds: string[];
   /** Jour ("0" = lundi) → programmes (rotation) ou séances fixes `programId/workoutId` ; absent = le programme principal. */

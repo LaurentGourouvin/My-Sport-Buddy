@@ -33,6 +33,8 @@ L'application est son **coach de poche** : quoi faire à la salle, sur quelle ma
 
 Une semaine de **décharge** (volume −40 %) toutes les 6 à 8 semaines.
 
+Les phases suivent la date de début, mais on peut **changer de phase avant la date** (Programmes > Plan 12 mois, plan suivi) : « Passer à la phase suivante » sur la phase en cours, « Commencer maintenant » ou « Revenir à cette phase » sur les autres, après confirmation. La phase choisie commence aujourd'hui et les suivantes se décalent d'autant (`planStartDates` du profil : départ propre à chaque plan, salle et élastiques séparés). L'historique ne change pas. Changer la date de début dans Réglages efface ces décalages.
+
 Le plan existe en deux versions, à choisir dans Programmes > Plan 12 mois : **en salle** (`base`) et **aux élastiques** (`base-elastiques`, élastiques à poignées, en boucle et mini-band, plus les pompes au poids du corps). Mêmes phases, mêmes mois, même rythme ; aux élastiques, fourchettes de reps plus hautes et cardio en circuits d'élastiques. On progresse avec un élastique plus dur, plus de tension (un pas de plus), un élastique doublé ou une descente plus lente.
 
 ## Fonctionnalités clés
