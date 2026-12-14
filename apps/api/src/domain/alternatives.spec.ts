@@ -6,11 +6,16 @@ import { EXERCISES } from '../infrastructure/data/exercises.data';
 
 const ex = (id: string, primaryMuscles: M[], secondaryMuscles: M[] = [], gear: Gear = 'equipment') => ({ id, primaryMuscles, secondaryMuscles, gear });
 
-test('similarity needs a shared primary muscle and keeps cardio with cardio', () => {
+test('similarity needs a shared primary muscle and stays within cardio, strength or stretching', () => {
   const press = ex('press', [M.Chest], [M.Triceps]);
   assert.equal(similarity(press, press), 0);
   assert.equal(similarity(press, ex('curl', [M.Biceps])), 0);
   assert.equal(similarity(ex('rope', [M.Calves, M.Cardio]), ex('calf', [M.Calves])), 0);
+  // Un étirement ne remplace qu'un étirement.
+  const stretch = { ...ex('calf-stretch', [M.Calves], [], 'none'), discipline: 'étirement' as const };
+  assert.equal(similarity(stretch, ex('calf', [M.Calves])), 0);
+  assert.equal(similarity(ex('calf', [M.Calves]), stretch), 0);
+  assert.ok(similarity(stretch, { ...ex('deep-squat', [M.Calves, M.Glutes], [], 'none'), discipline: 'étirement' }) > 0);
   assert.ok(similarity(press, ex('push-up', [M.Chest, M.Triceps], [], 'none')) > similarity(press, ex('dip', [M.Triceps, M.Chest, M.FrontDelts])));
 });
 

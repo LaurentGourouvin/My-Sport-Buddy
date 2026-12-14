@@ -252,7 +252,8 @@
       "crossfit": "CrossFit",
       "course": "Corsa",
       "velo": "Bici",
-      "cardio": "Cardio in palestra"
+      "cardio": "Cardio in palestra",
+      "etirement": "Stretching"
     },
     "goal": {
       "prise_de_muscle": "massa muscolare",
@@ -261,7 +262,8 @@
       "remise_en_forme": "rimettersi in forma",
       "crossfit": "crossfit",
       "course": "corsa",
-      "velo": "bici"
+      "velo": "bici",
+      "souplesse": "flessibilità"
     },
     "goalAction": {
       "prise_de_muscle": "Mettere massa",
@@ -270,7 +272,8 @@
       "remise_en_forme": "Rimettermi in forma",
       "crossfit": "CrossFit",
       "course": "Correre",
-      "velo": "Andare in bici"
+      "velo": "Andare in bici",
+      "souplesse": "Diventare più flessibile"
     },
     "location": {
       "salle": "In palestra",
@@ -305,7 +308,8 @@
       "mollets": "polpacci",
       "abdominaux": "addominali",
       "lombaires": "lombari",
-      "systeme_cardio_vasculaire": "sistema cardiovascolare"
+      "systeme_cardio_vasculaire": "sistema cardiovascolare",
+      "adducteurs": "adduttori"
     },
     "nextTime": {
       "augmenter_la_charge": "aumentare il carico",
@@ -330,7 +334,7 @@
   "exercises": {
     "eyebrow": "Libreria",
     "title": "Esercizi",
-    "subtitle": "{n} esercizi: pesi in palestra, elastici, senza attrezzi, CrossFit, corsa, bici e cardio.",
+    "subtitle": "{n} esercizi: pesi in palestra, elastici, senza attrezzi, CrossFit, corsa, bici, cardio e stretching.",
     "searchPlaceholder": "Pressa, cavi, curl…",
     "searchLabel": "Cerca un esercizio",
     "muscleFilter": "Filtra per muscolo",
@@ -417,7 +421,7 @@
     "features": {
       "programs": {
         "title": "Programmi",
-        "text": "11 programmi per obiettivo (massa, forza, dimagrimento, CrossFit, corsa, bici), il piano di 12 mesi, o il tuo, creato in 3 passaggi."
+        "text": "14 programmi per obiettivo (massa, forza, dimagrimento, CrossFit, corsa, bici, flessibilità), il piano di 12 mesi, o il tuo, creato in 3 passaggi."
       },
       "exercises": {
         "title": "Esercizi",
@@ -950,6 +954,7 @@
     "startHint": "Guarda il programma, poi avvia l'allenamento: il cronometro parte e convalidi le serie una per una.",
     "warmupEndurance": "Riscaldamento: 5-10 min molto facili (camminata veloce o corsa lenta) prima di accelerare.",
     "warmupStrength": "Riscaldamento: 5 min di cardio leggero, poi 1-2 serie leggere sul primo esercizio.",
+    "warmupStretch": "Stretching: da fare con calma, dopo la seduta o dopo 5 min di camminata. Tensione moderata, mai dolore.",
     "rest": "recupero {d}",
     "rirTitle": "Ripetizioni in riserva",
     "lastTime": "L'ultima volta:",
@@ -958,6 +963,7 @@
     "launch": "Avvia {d}",
     "markDone": "Segna come fatto",
     "block": "Blocco {i} · ",
+    "stretchSet": "Serie {i} · {reps} rip.",
     "set": "Serie",
     "kg": "Kg",
     "reps": "Rip.",

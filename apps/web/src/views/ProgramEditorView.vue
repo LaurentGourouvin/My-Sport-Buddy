@@ -9,7 +9,7 @@ import ExercisePicker from '../components/ExercisePicker.vue';
 import MuscleMap from '../components/MuscleMap.vue';
 import PageHeader from '../components/PageHeader.vue';
 import { estimateMinutes } from '../composables/useActiveProgram';
-import { isEnduranceDiscipline } from '../services/catalog';
+import { isEnduranceDiscipline, isStretchDiscipline } from '../services/catalog';
 import { formatRest, uid } from '../services/format';
 import { muscleList } from '../services/labels';
 import { canLink, detach, supersetSlots, toggleLink } from '../services/superset';
@@ -86,7 +86,13 @@ function removeWorkout() {
   program.value.workouts.splice(current.value, 1);
   current.value = Math.max(0, current.value - 1);
 }
+/** Réglages de départ d'un exercice ajouté : étirement tenu, effort d'endurance ou série de musculation. */
+const STRETCH_DEFAULTS = { sets: 2, reps: '30 s', restSeconds: 15 };
 function addExercise(e: Exercise) {
+  if (isStretchDiscipline(e.discipline)) {
+    workout.value.exercises.push({ exerciseId: e.id, ...STRETCH_DEFAULTS });
+    return;
+  }
   const endurance = isEnduranceDiscipline(e.discipline);
   const isolation = !endurance && (e.category === 'poulie' || e.primaryMuscles.length === 1);
   workout.value.exercises.push({
