@@ -1007,8 +1007,8 @@
     "finish": "Séance terminée",
     "band": "Élastique kg",
     "bandKg": "Résistance de l'élastique en kg",
-    "plannedHint": "Tu peux déjà noter tes charges (ou tes élastiques) : elles sont gardées pour cette séance.",
-    "plannedSaved": "Charges enregistrées : tu les retrouveras au lancement de la séance."
+    "plannedHint": "Tu peux déjà noter tes charges (ou tes élastiques) et tes reps : elles sont gardées pour cette séance.",
+    "plannedSaved": "Enregistré : tu retrouveras tes charges et tes reps au lancement de la séance."
   },
   "wrapped": {
     "title": "Bilan du mois",

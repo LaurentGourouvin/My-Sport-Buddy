@@ -100,6 +100,8 @@ export class UpdateProfileDto {
   @IsOptional() @IsObject() loadIncrements?: Record<string, number>;
   /** Charges notées à l'avance (nettoyées par sanitizePlannedLoads). */
   @IsOptional() @IsObject() plannedLoads?: Record<string, Record<string, (number | null)[]>>;
+  /** Reps notées à l'avance (nettoyées par sanitizePlannedReps). */
+  @IsOptional() @IsObject() plannedReps?: Record<string, Record<string, (number | null)[]>>;
 }
 
 export class PushSubscribeDto {

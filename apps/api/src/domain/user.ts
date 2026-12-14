@@ -54,6 +54,8 @@ export interface UserProfile {
   loadIncrements: Record<string, number>;
   /** Charges notées à l'avance pour des séances prévues (voir domain/planned-loads). */
   plannedLoads: PlannedLoads;
+  /** Reps notées à l'avance, même forme. */
+  plannedReps: PlannedLoads;
 }
 
 /** Prénom utilisé dans les messages : celui du profil, sinon le premier mot du nom Google. */

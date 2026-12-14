@@ -1007,8 +1007,8 @@
     "finish": "Session finished",
     "band": "Band kg",
     "bandKg": "Band resistance in kg",
-    "plannedHint": "You can already note your loads (or bands): they're kept for this session.",
-    "plannedSaved": "Loads saved: you'll find them when you start the session."
+    "plannedHint": "You can already note your loads (or bands) and reps: they're kept for this session.",
+    "plannedSaved": "Saved: you'll find your loads and reps when you start the session."
   },
   "wrapped": {
     "title": "Month in review",
