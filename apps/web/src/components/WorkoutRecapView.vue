@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Clock, Dumbbell, Link2, ListChecks, Medal, MessageSquareText, Quote, Repeat, Sparkles, Trophy, Weight } from '@lucide/vue';
-import { computed } from 'vue';
+import { Clock, Dumbbell, Link2, ListChecks, Medal, MessageSquareText, Pencil, Quote, Repeat, Sparkles, Trophy, Weight } from '@lucide/vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatDate, formatNumber } from '../i18n';
 import { EQUIVALENCE_ICONS, RATING_ICONS } from '../services/feedback';
@@ -12,9 +12,14 @@ import { supersetLabel } from '../services/superset';
 import type { SetLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from '../stores/training';
 import MuscleMap from './MuscleMap.vue';
+import SetsEditor from './SetsEditor.vue';
 
-/** Récap complet d'une séance : utilisé en fin de séance et depuis le calendrier ou l'historique. */
-const props = defineProps<{ recap: WorkoutRecap; programName?: string; showFeedback?: boolean; animate?: boolean; showReward?: boolean }>();
+/**
+ * Récap complet d'une séance : utilisé en fin de séance et depuis le calendrier ou l'historique.
+ * `editable` : les séries peuvent être corrigées (charge, résistance de l'élastique, reps) ; `updated` renvoie le récap recalculé.
+ */
+const props = defineProps<{ recap: WorkoutRecap; programName?: string; showFeedback?: boolean; animate?: boolean; showReward?: boolean; editable?: boolean }>();
+const emit = defineEmits<{ updated: [recap: WorkoutRecap] }>();
 const { t } = useI18n();
 const training = useTrainingStore();
 
@@ -51,6 +56,12 @@ const exercises = computed(() => {
     };
   });
 });
+const editing = ref(false);
+function onSaved(recap: WorkoutRecap) {
+  editing.value = false;
+  emit('updated', recap);
+}
+
 function setLabel(set: SetLog) {
   return set.weightKg ? t('workout.setKg', { kg: formatNumber(set.weightKg, 2), reps: set.reps }) : String(set.reps);
 }
@@ -117,8 +128,14 @@ function setLabel(set: SetLog) {
     </section>
 
     <section v-if="exercises.length" class="card">
-      <div class="card-title"><ListChecks :size="18" /><h2>{{ t('recap.exercises') }}</h2></div>
-      <ul class="exos">
+      <div class="card-title">
+        <ListChecks :size="18" /><h2>{{ t('recap.exercises') }}</h2>
+        <button v-if="editable && log.id && !editing" type="button" class="chip edit-btn" @click="editing = true">
+          <Pencil :size="13" /> {{ t('recap.editSets') }}
+        </button>
+      </div>
+      <SetsEditor v-if="editing && log.id" :log-id="log.id" :sets="log.sets" @saved="onSaved" @cancel="editing = false" />
+      <ul v-else class="exos">
         <li v-for="e in exercises" :key="e.exerciseId">
           <RouterLink :to="`/exercices/${e.exerciseId}`" class="exo">
             <MuscleMap v-if="e.exercise" :primary="e.exercise.primaryMuscles" :secondary="e.exercise.secondaryMuscles" compact class="thumb" />
@@ -189,6 +206,7 @@ function setLabel(set: SetLog) {
 .prs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .prs li { display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--bg); }
 .prs strong { color: var(--accent-text); font-family: var(--font-display); font-size: 1.2rem; grid-row: span 2; align-self: center; }
+.edit-btn { margin-left: auto; cursor: pointer; }
 .exos { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .exos li { border-radius: 12px; background: var(--bg); }
 .exo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem 0.55rem 0.55rem; color: var(--text); }

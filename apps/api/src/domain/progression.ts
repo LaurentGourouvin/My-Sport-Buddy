@@ -29,6 +29,8 @@ export interface ExerciseTarget {
   incrementKg: number;
   /** Poids du corps sans lest : on progresse en reps seulement, pas de charge à saisir. */
   bodyweight: boolean;
+  /** Élastique : la résistance (kg indiqués sur l'élastique) se saisit, on progresse en changeant d'élastique. */
+  band: boolean;
   /** Date de la séance de référence (la dernière qui contient l'exercice). */
   basedOn: string | null;
   sets: SetTarget[];
@@ -41,6 +43,8 @@ export interface ProgressionInput {
   incrementKg: number;
   /** Exercice au poids du corps sans lest (voir loadFor). */
   bodyweight?: boolean;
+  /** Exercice à l'élastique (voir loadFor). */
+  band?: boolean;
   /** Dernière séance contenant l'exercice (ressenti compris), null si jamais fait. */
   last: Pick<WorkoutLog, 'date' | 'sets' | 'rating' | 'nextTime'> | null;
 }
@@ -93,7 +97,8 @@ function decide(input: ProgressionInput, done: SetLog[]): { action: ProgressionA
   if (nextTime === 'garder pareil') return { action: 'hold', reason: 'askedHold' };
   if ((last.rating ?? 5) <= HARD_RATING) return { action: 'hold', reason: 'hard' };
   if (nextTime === 'plus de reps') return { action: 'reps', reason: 'askedReps' };
-  const loadable = incrementKg > 0 && done.some((s) => s.weightKg > 0);
+  // Un élastique se « charge » en passant au suivant, dès qu'une résistance a été notée.
+  const loadable = (incrementKg > 0 || !!input.band) && done.some((s) => s.weightKg > 0);
   if (nextTime === 'augmenter la charge' && loadable) return { action: 'increase', reason: 'askedHeavier' };
   const allTop = done.length >= input.setCount && done.every((s) => s.reps >= repRange[1]);
   if (allTop) return loadable ? { action: 'increase', reason: 'allTop' } : { action: 'reps', reason: 'beyondRange' };
@@ -104,14 +109,17 @@ function decide(input: ProgressionInput, done: SetLog[]): { action: ProgressionA
 export function nextTarget(input: ProgressionInput): ExerciseTarget {
   const { exerciseId, repRange, setCount, incrementKg, last } = input;
   const bodyweight = input.bodyweight ?? false;
+  const band = input.band ?? false;
   const done = workSets(last?.sets ?? []);
   const { action, reason } = decide(input, done);
-  const base = { exerciseId, action, reason, repRange, incrementKg, bodyweight, basedOn: last?.date ?? null };
+  const base = { exerciseId, action, reason, repRange, incrementKg, bodyweight, band, basedOn: last?.date ?? null };
   if (action === 'start') return { ...base, sets: spread([{ weightKg: bodyweight ? 0 : null, reps: repRange[0] }], setCount) };
 
   const previous = spread(done, setCount);
   const top = Math.max(...done.map((s) => s.weightKg));
   const sets = previous.map((s): SetTarget => {
+    // Élastique : on propose la résistance de la dernière fois, l'élastique plus dur ou plus léger se choisit en séance.
+    if (band && (action === 'increase' || action === 'deload')) return { weightKg: s.weightKg, reps: repRange[0] };
     switch (action) {
       case 'increase':
         return { weightKg: roundHalf(top + incrementKg), reps: repRange[0] };
@@ -140,7 +148,7 @@ export function lastLogWith(logs: WorkoutLog[], exerciseId: string): Progression
 export function workoutTargets(
   workout: Workout,
   logs: WorkoutLog[],
-  loadOf: (pe: ProgramExercise) => { incrementKg: number; bodyweight: boolean },
+  loadOf: (pe: ProgramExercise) => Load,
   progresses: (pe: ProgramExercise) => boolean = () => true,
 ): (ExerciseTarget | null)[] {
   return workout.exercises.map((pe) => {
@@ -150,16 +158,17 @@ export function workoutTargets(
   });
 }
 
-/** Exercices sans charge en kg : la progression se fait en reps (le lest reste possible au poids du corps). */
-const UNLOADED: ReadonlySet<ExerciseCategory | undefined> = new Set<ExerciseCategory>(['poids du corps', 'élastique']);
+export interface Load { incrementKg: number; bodyweight: boolean; band: boolean }
 
 /**
  * Palier d'un exercice : celui choisi par l'utilisateur, sinon celui du matériel.
- * Un exercice au poids du corps ou à l'élastique reste « sans charge » tant qu'aucun palier n'est choisi.
+ * Un exercice au poids du corps reste « sans charge » tant qu'aucun palier n'est choisi.
+ * Un élastique n'a pas de palier : sa résistance se note à chaque série.
  */
-export function loadFor(category: ExerciseCategory | undefined, custom: number | undefined): { incrementKg: number; bodyweight: boolean } {
+export function loadFor(category: ExerciseCategory | undefined, custom: number | undefined): Load {
+  if (category === 'élastique') return { incrementKg: 0, bodyweight: false, band: true };
   const incrementKg = custom ?? (category ? DEFAULT_INCREMENTS[category] : 0);
-  return { incrementKg, bodyweight: UNLOADED.has(category) && incrementKg === 0 };
+  return { incrementKg, bodyweight: category === 'poids du corps' && incrementKg === 0, band: false };
 }
 
 const EXERCISE_ID = /^[\w-]{1,60}$/;

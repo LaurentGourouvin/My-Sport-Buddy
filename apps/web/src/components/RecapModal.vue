@@ -38,7 +38,7 @@ onBeforeUnmount(() => (document.body.style.overflow = ''));
   <dialog ref="dialog" class="modal" :aria-label="t('recap.dialog')" @close="emit('close')" @click.self="dialog?.close()" @keydown.esc="dialog?.close()">
     <div class="sheet">
       <div class="bar"><button class="icon-btn close" :aria-label="t('common.close')" @click="dialog?.close()"><X :size="18" /></button></div>
-      <WorkoutRecapView v-if="recap" :recap="recap" :program-name="programName" show-feedback animate />
+      <WorkoutRecapView v-if="recap" :recap="recap" :program-name="programName" show-feedback animate editable @updated="recap = $event" />
       <p v-else-if="error" class="notice">{{ error }}</p>
       <p v-else class="loading muted"><LoaderCircle :size="22" class="spin" /> {{ t('recap.loading') }}</p>
     </div>
