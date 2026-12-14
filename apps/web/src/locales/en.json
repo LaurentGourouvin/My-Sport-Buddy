@@ -601,6 +601,12 @@
     "eyebrow": "Training",
     "title": "Programs",
     "subtitle": "Pick a ready-made program for your goal, or build your own.",
+    "plan": {
+      "gym": "At the gym",
+      "bands": "With bands",
+      "gymFull": "12-month gym plan",
+      "bandsFull": "12-month band plan"
+    },
     "tab": {
       "catalog": "Catalog",
       "mine": "My programs",

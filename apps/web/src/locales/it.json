@@ -601,6 +601,12 @@
     "eyebrow": "Allenamento",
     "title": "Programmi",
     "subtitle": "Scegli un programma pronto in base al tuo obiettivo, o crea il tuo.",
+    "plan": {
+      "gym": "In palestra",
+      "bands": "Con elastici",
+      "gymFull": "Piano 12 mesi in palestra",
+      "bandsFull": "Piano 12 mesi con elastici"
+    },
     "tab": {
       "catalog": "Catalogo",
       "mine": "I miei programmi",

@@ -8,7 +8,8 @@ export const useTrainingStore = defineStore('training', () => {
   const exercises = ref<Exercise[]>([]);
   const phases = ref<Phase[]>([]);
   const templates = ref<ProgramTemplate[]>([]);
-  const currentPhase = ref<Phase | null>(null);
+  /** Phase en cours de chaque plan intégré (salle, élastiques). */
+  const currentPhases = ref<Phase[]>([]);
   const profile = ref<UserProfile | null>(null);
   const weights = ref<WeightHistory>({ entries: [], weekly: [] });
 
@@ -22,8 +23,8 @@ export const useTrainingStore = defineStore('training', () => {
     ]);
   }
   async function loadDashboard() {
-    [currentPhase.value, profile.value, weights.value] = await Promise.all([
-      api<Phase>('/programs/current'),
+    [currentPhases.value, profile.value, weights.value] = await Promise.all([
+      api<Phase[]>('/programs/current'),
       api<UserProfile>('/profile'),
       api<WeightHistory>('/weights'),
     ]);
@@ -43,6 +44,8 @@ export const useTrainingStore = defineStore('training', () => {
   /** Prénom affiché : celui du profil, sinon le premier mot du nom Google (même règle que l'API). */
   const firstName = computed(() => profile.value?.firstName?.trim() || useAuthStore().user?.name.trim().split(/\s+/)[0] || '');
   const exerciseById = (id: string) => exercises.value.find((e) => e.id === id);
+  const phasesOf = (planId: string) => phases.value.filter((p) => p.planId === planId);
+  const currentPhaseOf = (planId: string) => currentPhases.value.find((p) => p.planId === planId) ?? null;
 
-  return { exercises, phases, templates, currentPhase, profile, weights, firstName, loadCatalog, loadDashboard, loadProfile, saveProfile, addWeight, exerciseById };
+  return { exercises, phases, templates, currentPhases, phasesOf, currentPhaseOf, profile, weights, firstName, loadCatalog, loadDashboard, loadProfile, saveProfile, addWeight, exerciseById };
 });

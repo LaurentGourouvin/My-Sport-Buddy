@@ -1,10 +1,8 @@
-import { ProgramExercise, ProgramTemplate } from '../../domain/program';
+import { linkedToNext as ss, ProgramExercise, ProgramTemplate } from '../../domain/program';
 
 const ex = (exerciseId: string, sets: number, reps: string, restSeconds = 90, rir?: number, note?: string): ProgramExercise => ({
   exerciseId, sets, reps, restSeconds, rir, note,
 });
-/** Enchaîné sans repos avec l'exercice suivant (superset). */
-const ss = (exercise: ProgramExercise): ProgramExercise => ({ ...exercise, supersetNext: true });
 /** Étirement tenu, avec 15 s pour changer de position. */
 const hold = (exerciseId: string, sets: number, reps = '30 s'): ProgramExercise => ex(exerciseId, sets, reps, 15);
 /** Exercice d'un seul côté : une série par côté en alternant, donc deux fois plus de séries. */

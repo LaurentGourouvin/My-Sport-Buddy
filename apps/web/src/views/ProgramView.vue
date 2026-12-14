@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ArrowRight, CalendarDays, CalendarRange, Check, Copy, LayoutGrid, Pencil, Plus, Repeat, Star, Trash2 } from '@lucide/vue';
-import { computed, onMounted, ref } from 'vue';
+import { ArrowRight, Cable, CalendarDays, CalendarRange, Check, Copy, Dumbbell, LayoutGrid, Pencil, Plus, Repeat, Star, Trash2 } from '@lucide/vue';
+import { computed, onMounted, ref, type Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import GoalIcon from '../components/GoalIcon.vue';
@@ -14,7 +14,7 @@ import { daysOfProgram, MAX_FOLLOWED, relativeDay, sessionLetter, weekdayName } 
 import { GOALS } from '../services/catalog';
 import { enumLabel } from '../services/labels';
 import type { CustomProgram, ProgramTemplate } from '../services/types';
-import { BASE_PROGRAM_ID, useProgramsStore } from '../stores/programs';
+import { BANDS_PLAN_ID, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS, useProgramsStore } from '../stores/programs';
 import { useTrainingStore } from '../stores/training';
 
 type Tab = 'catalog' | 'mine' | 'base';
@@ -62,6 +62,17 @@ const rotationPace = (p: CustomProgram) => {
   return diff > 0 ? 'programs.howMore' : 'programs.howLess';
 };
 const doneCount = (p: CustomProgram) => programs.logs.filter((l) => l.workoutId.startsWith(`${p.id}/`)).length;
+
+/** Plan 12 mois affiché : celui demandé dans l'adresse, sinon celui suivi, sinon le plan en salle. */
+const PLAN_ICONS: Record<string, Component> = { [BASE_PROGRAM_ID]: Dumbbell, [BANDS_PLAN_ID]: Cable };
+const PLAN_KEYS: Record<string, string> = { [BASE_PROGRAM_ID]: 'gym', [BANDS_PLAN_ID]: 'bands' };
+const plan = ref<string>(BUILT_IN_PLAN_IDS.includes(route.query.plan as string) ? (route.query.plan as string) : '');
+const shownPlan = computed(() => plan.value || BUILT_IN_PLAN_IDS.find((id) => isFollowed(id)) || BASE_PROGRAM_ID);
+const planName = (id: string, full = false) => t(`programs.plan.${PLAN_KEYS[id]}${full ? 'Full' : ''}`);
+function setPlan(id: string) {
+  plan.value = id;
+  router.replace({ query: { onglet: 'base', plan: id } });
+}
 
 const templates = computed(() => training.templates.filter((x) => !goal.value || x.goal === goal.value));
 
@@ -191,19 +202,24 @@ async function choose(tpl: ProgramTemplate) {
     </article>
   </div>
 
-  <!-- Plan intégré -->
+  <!-- Plans intégrés (salle, élastiques) -->
   <div v-else class="stack">
-    <article v-for="p in training.phases" :key="p.id" class="card prog" :class="{ active: isFollowed(BASE_PROGRAM_ID) && p.id === training.currentPhase?.id }">
+    <div class="goals plans" role="radiogroup" :aria-label="t('programs.tab.base')">
+      <button v-for="id in BUILT_IN_PLAN_IDS" :key="id" class="goal" role="radio" :aria-checked="shownPlan === id" :class="{ on: shownPlan === id }" @click="setPlan(id)">
+        <component :is="PLAN_ICONS[id]" :size="20" /><span>{{ planName(id) }}</span>
+      </button>
+    </div>
+    <article v-for="p in training.phasesOf(shownPlan)" :key="p.id" class="card prog" :class="{ active: isFollowed(shownPlan) && p.id === training.currentPhaseOf(shownPlan)?.id }">
       <header class="row between wrap">
         <div>
           <span class="eyebrow">{{ t('programs.months', { start: p.startMonth, end: p.endMonth }, p.endMonth === p.startMonth ? 1 : 2) }} · {{ t('programs.perWeek', { n: p.sessionsPerWeek }) }}</span>
           <h2>{{ p.name }}</h2>
         </div>
         <div class="row">
-          <span v-if="p.id === training.currentPhase?.id" class="chip chip-accent">{{ t('programs.current') }}</span>
-          <template v-if="p.id === training.currentPhase?.id">
-            <button v-if="isFollowed(BASE_PROGRAM_ID)" class="btn btn-ghost btn-sm" :disabled="busy" @click="toggleFollow(BASE_PROGRAM_ID, t('programs.tab.base'))">{{ t('programs.unfollow') }}</button>
-            <button v-else class="btn btn-sm" :disabled="busy || full" :title="full ? t('programs.fullHint', { n: MAX_FOLLOWED }) : undefined" @click="toggleFollow(BASE_PROGRAM_ID, t('programs.tab.base'))">{{ t('programs.follow') }}</button>
+          <template v-if="p.id === training.currentPhaseOf(shownPlan)?.id">
+            <span class="chip chip-accent">{{ t('programs.current') }}</span>
+            <button v-if="isFollowed(shownPlan)" class="btn btn-ghost btn-sm" :disabled="busy" @click="toggleFollow(shownPlan, planName(shownPlan, true))">{{ t('programs.unfollow') }}</button>
+            <button v-else class="btn btn-sm" :disabled="busy || full" :title="full ? t('programs.fullHint', { n: MAX_FOLLOWED }) : undefined" @click="toggleFollow(shownPlan, planName(shownPlan, true))">{{ t('programs.follow') }}</button>
           </template>
           <RouterLink :to="`/programme/nouveau?depuis=${p.id}`" class="btn btn-ghost btn-sm"><Copy :size="15" /> {{ t('programs.adapt') }}</RouterLink>
         </div>
@@ -211,7 +227,7 @@ async function choose(tpl: ProgramTemplate) {
       <p class="muted">{{ p.summary }}</p>
       <p class="notice small">{{ p.progression }}</p>
       <div class="workouts">
-        <RouterLink v-for="w in p.workouts" :key="w.id" :to="`/seance/${BASE_PROGRAM_ID}/${w.id}`" class="w">
+        <RouterLink v-for="w in p.workouts" :key="w.id" :to="`/seance/${shownPlan}/${w.id}`" class="w">
           <strong>{{ w.name }}</strong>
           <span class="muted small">{{ t('common.exosShort', w.exercises.length) }} · {{ t('common.approxMin', { n: estimateMinutes(w) }) }}</span>
         </RouterLink>
@@ -235,6 +251,7 @@ async function choose(tpl: ProgramTemplate) {
 .question { font-weight: 600; margin-bottom: 0.5rem; }
 .goals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; margin-bottom: 1rem; }
 @media (min-width: 720px) { .goals { grid-template-columns: repeat(4, 1fr); } }
+.goals.plans { grid-template-columns: repeat(2, 1fr); margin-bottom: 0; }
 .goal {
   display: flex; align-items: center; gap: 0.55rem; min-height: 50px; padding: 0 0.8rem; border-radius: 14px; cursor: pointer;
   background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; font-weight: 600; font-size: 0.88rem; text-align: left;

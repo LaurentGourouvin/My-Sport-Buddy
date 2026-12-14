@@ -1548,5 +1548,80 @@
    "Arrotondare la schiena per tendere le gambe",
    "Spalle che salgono verso le orecchie"
   ]
+ },
+ "band-incline-chest-press": {
+  "name": "Distensioni inclinate con elastico",
+  "equipment": "Elastico con maniglie, ancorato in basso dietro di te",
+  "instructions": [
+   "Ancora l'elastico in basso dietro di te (base di una porta, palo), una maniglia per mano.",
+   "Piedi sfalsati, maniglie all'altezza del petto, gomiti sotto le mani.",
+   "Spingi verso l'alto e in avanti, le mani finiscono all'altezza degli occhi.",
+   "Torna lentamente fino a sentire l'allungamento della parte alta del petto."
+  ],
+  "commonMistakes": [
+   "Spingere in orizzontale (torna a essere una distensione piana)",
+   "Inarcare la schiena",
+   "Ritorno troppo veloce"
+  ]
+ },
+ "band-split-squat": {
+  "name": "Affondo statico con elastico",
+  "equipment": "Elastico con maniglie o grande elastico ad anello, sotto il piede anteriore",
+  "instructions": [
+   "Piede anteriore sull'elastico, maniglie (o anello) alle spalle, un grande passo indietro con l'altro piede.",
+   "Scendi con il ginocchio posteriore verso terra, busto dritto.",
+   "Il ginocchio anteriore resta in linea con il piede.",
+   "Risali spingendo sul tallone anteriore. Tutte le ripetizioni da un lato, poi cambia."
+  ],
+  "commonMistakes": [
+   "Passo troppo corto (il ginocchio anteriore va molto avanti)",
+   "Ginocchio anteriore che rientra",
+   "Piegarsi in avanti"
+  ]
+ },
+ "band-leg-extension": {
+  "name": "Leg extension con elastico",
+  "equipment": "Grande elastico ad anello, ancorato dietro la sedia, attorno alla caviglia",
+  "instructions": [
+   "Seduto su una sedia stabile, elastico attorno a una caviglia, ancorato dietro di te (gamba della sedia).",
+   "Distendi la gamba davanti a te fino all'orizzontale.",
+   "Stringi il quadricipite per un secondo, gamba tesa.",
+   "Scendi lentamente. Tutte le ripetizioni da un lato, poi cambia."
+  ],
+  "commonMistakes": [
+   "Dare un calcio",
+   "Staccare il sedere dalla sedia",
+   "Perdere tensione in basso"
+  ]
+ },
+ "band-good-morning": {
+  "name": "Good morning con elastico",
+  "equipment": "Grande elastico ad anello, sotto i piedi e dietro la nuca",
+  "instructions": [
+   "In piedi sull'elastico, piedi alla larghezza delle anche, anello dietro la nuca (sui trapezi).",
+   "Ginocchia leggermente piegate, spingi i glutei indietro inclinando il busto, schiena piatta.",
+   "Scendi fino a sentire l'allungamento dei femorali.",
+   "Risali stringendo i glutei."
+  ],
+  "commonMistakes": [
+   "Schiena curva",
+   "Elastico sulla nuca invece che sui trapezi",
+   "Scendere troppo"
+  ]
+ },
+ "band-kneeling-crunch": {
+  "name": "Crunch in ginocchio con elastico",
+  "equipment": "Elastico con maniglie o grande elastico ad anello, ancorato in alto",
+  "instructions": [
+   "In ginocchio di fronte all'ancoraggio, elastico tenuto vicino alla fronte.",
+   "Arrotola il busto verso terra avvicinando le costole al bacino.",
+   "Il bacino resta fermo: lavorano gli addominali, non le anche.",
+   "Risali lentamente senza farti tirare dall'elastico."
+  ],
+  "commonMistakes": [
+   "Sedersi sui talloni",
+   "Tirare con le braccia",
+   "Schiena piatta invece di arrotolarsi"
+  ]
  }
 }

@@ -20,14 +20,15 @@ export interface ProgramExercise {
 }
 export interface Workout { id: string; name: string; exercises: ProgramExercise[] }
 export interface Phase {
-  id: string; name: string; goal: string; startMonth: number; endMonth: number;
+  /** planId : plan intégré de la phase (`base` en salle, `base-elastiques` aux élastiques). */
+  id: string; planId: string; name: string; goal: string; startMonth: number; endMonth: number;
   sessionsPerWeek: number; summary: string; progression: string; workouts: Workout[];
 }
 
 export interface UserProfile {
   email: string; heightCm: number | null; birthYear: number | null; sex: 'male' | 'female';
   programStartDate: string; targetWeightKg: number; trainingDays: number[];
-  /** Programmes suivis (3 au plus) : `base` (plan 12 mois) ou id d'un programme perso ; le principal en premier. */
+  /** Programmes suivis (3 au plus) : `base` / `base-elastiques` (plan 12 mois en salle / aux élastiques) ou id d'un programme perso ; le principal en premier. */
   programIds: string[];
   /** Jour ("0" = lundi) → programmes (rotation) ou séances fixes `programId/workoutId` ; absent = le programme principal. */
   weekPlan: Record<string, string[]>;
@@ -135,7 +136,7 @@ export interface MonthlyWrapped {
 /** Séance résolue, quelle que soit sa source (programme intégré ou perso). */
 export interface ResolvedWorkout {
   key: string; // `${programId}/${workoutId}`
-  programId: string; // 'base' pour le programme intégré
+  programId: string; // 'base' ou 'base-elastiques' pour les plans intégrés
   programName: string;
   workout: Workout;
 }

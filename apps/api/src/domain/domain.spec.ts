@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { basalMetabolicRate, calorieAdjustment, computeTargets } from './nutrition';
 import { weeklyAverages } from './progress';
 import { isEmailAllowed } from './user';
-import { currentPhase } from './program';
+import { currentPhase, planPhases } from './program';
+import { normalizeSupersets } from './superset';
+import { BANDS_PLAN_ID, BASE_PROGRAM_ID, BUILT_IN_PLAN_IDS } from './schedule';
 import { EXERCISES } from '../infrastructure/data/exercises.data';
 import { PHASES } from '../infrastructure/data/programs.data';
 
@@ -39,9 +41,26 @@ test('weekly averages group by monday', () => {
   assert.deepEqual(w, [{ weekStart: '2026-12-14', avgKg: 71.5 }, { weekStart: '2026-12-21', avgKg: 72 }]);
 });
 
-test('current phase by month', () => {
-  assert.equal(currentPhase(PHASES, new Date('2026-12-15'), new Date('2026-12-20')).goal, 'reprise');
-  assert.equal(currentPhase(PHASES, new Date('2026-12-15'), new Date('2027-11-20')).goal, 'endurance');
+test('current phase by month, in each built-in plan', () => {
+  for (const planId of BUILT_IN_PLAN_IDS) {
+    const phases = planPhases(PHASES, planId);
+    assert.equal(currentPhase(phases, new Date('2026-12-15'), new Date('2026-12-20')).goal, 'reprise');
+    const last = currentPhase(phases, new Date('2026-12-15'), new Date('2027-11-20'));
+    assert.equal(last.goal, 'endurance');
+    assert.equal(last.planId, planId);
+  }
+});
+
+test('the band plan follows the gym plan phase by phase, with bands and push-ups only', () => {
+  const shape = (planId: string) => planPhases(PHASES, planId).map(({ goal, startMonth, endMonth, sessionsPerWeek }) => ({ goal, startMonth, endMonth, sessionsPerWeek }));
+  assert.deepEqual(shape(BANDS_PLAN_ID), shape(BASE_PROGRAM_ID));
+  const category = new Map(EXERCISES.map((e) => [e.id, e.category]));
+  for (const phase of planPhases(PHASES, BANDS_PLAN_ID)) for (const w of phase.workouts) for (const pe of w.exercises) {
+    assert.ok(category.get(pe.exerciseId) === 'élastique' || pe.exerciseId === 'push-up', `${w.id}: ${pe.exerciseId}`);
+  }
+  // Supersets valides : 3 exercices liés au plus, jamais sur le dernier exercice.
+  for (const w of planPhases(PHASES, BANDS_PLAN_ID).flatMap((p) => p.workouts)) assert.deepEqual(normalizeSupersets(w), w, w.id);
+  assert.equal(new Set(PHASES.map((p) => p.id)).size, PHASES.length);
 });
 
 test('catalog integrity: unique ids, programs reference existing exercises, no invented video ids', () => {

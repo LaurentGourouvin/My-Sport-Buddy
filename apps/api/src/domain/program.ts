@@ -13,6 +13,9 @@ export interface ProgramExercise {
   supersetNext?: boolean;
 }
 
+/** Enchaîné sans repos avec l'exercice suivant (superset). */
+export const linkedToNext = (exercise: ProgramExercise): ProgramExercise => ({ ...exercise, supersetNext: true });
+
 export interface Workout {
   id: string;
   name: string;
@@ -42,6 +45,8 @@ export function applySwaps(workout: Workout, swaps: ExerciseSwaps, exists: (id: 
 
 export interface Phase {
   id: string;
+  /** Plan intégré auquel la phase appartient (`base` en salle, `base-elastiques` aux élastiques). */
+  planId: string;
   name: string;
   goal: PhaseGoal;
   startMonth: number;
@@ -52,7 +57,10 @@ export interface Phase {
   workouts: Workout[];
 }
 
-/** Phase courante à partir de la date de début du programme (mois 1 = premier mois). */
+/** Phases d'un plan intégré, dans l'ordre. */
+export const planPhases = (phases: Phase[], planId: string): Phase[] => phases.filter((p) => p.planId === planId);
+
+/** Phase courante d'un plan (ses phases seulement) à partir de la date de début du programme (mois 1 = premier mois). */
 export function currentPhase(phases: Phase[], startDate: Date, today = new Date()): Phase {
   const months =
     (today.getFullYear() - startDate.getFullYear()) * 12 + (today.getMonth() - startDate.getMonth()) + 1;

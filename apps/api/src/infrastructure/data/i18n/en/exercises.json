@@ -1548,5 +1548,80 @@
    "Rounding the back to straighten the legs",
    "Shoulders creeping up to the ears"
   ]
+ },
+ "band-incline-chest-press": {
+  "name": "Band incline chest press",
+  "equipment": "Handle resistance band, anchored low behind you",
+  "instructions": [
+   "Anchor the band low behind you (bottom of a door, post), one handle in each hand.",
+   "Staggered stance, handles at chest height, elbows under the hands.",
+   "Push up and forward, hands finishing at eye level.",
+   "Come back slowly until you feel the stretch in your upper chest."
+  ],
+  "commonMistakes": [
+   "Pushing horizontally (it becomes a flat press again)",
+   "Arching the back",
+   "Coming back too fast"
+  ]
+ },
+ "band-split-squat": {
+  "name": "Band split squat",
+  "equipment": "Handle resistance band or large loop band, under the front foot",
+  "instructions": [
+   "Front foot on the band, handles (or loop) at your shoulders, take a big step back with the other foot.",
+   "Lower your back knee towards the floor, torso upright.",
+   "Keep the front knee in line with the foot.",
+   "Push through the front heel to come up. All reps on one side, then switch."
+  ],
+  "commonMistakes": [
+   "Stance too short (front knee travels far forward)",
+   "Front knee caving in",
+   "Leaning forward"
+  ]
+ },
+ "band-leg-extension": {
+  "name": "Band leg extension",
+  "equipment": "Large loop band, anchored behind the chair, around the ankle",
+  "instructions": [
+   "Sit on a stable chair, band around one ankle, anchored behind you (chair leg).",
+   "Straighten your leg in front of you up to horizontal.",
+   "Squeeze the quad for one second, leg straight.",
+   "Lower slowly. All reps on one side, then switch."
+  ],
+  "commonMistakes": [
+   "Kicking",
+   "Lifting off the chair",
+   "Losing tension at the bottom"
+  ]
+ },
+ "band-good-morning": {
+  "name": "Band good morning",
+  "equipment": "Large loop band, under the feet and behind the neck",
+  "instructions": [
+   "Stand on the band, feet hip-width apart, loop behind your neck (on the traps).",
+   "Knees slightly bent, push your hips back while leaning forward, back flat.",
+   "Go down until you feel the stretch in your hamstrings.",
+   "Come up while squeezing your glutes."
+  ],
+  "commonMistakes": [
+   "Rounded back",
+   "Band on the neck instead of the traps",
+   "Going too low"
+  ]
+ },
+ "band-kneeling-crunch": {
+  "name": "Band kneeling crunch",
+  "equipment": "Handle resistance band or large loop band, anchored high",
+  "instructions": [
+   "Kneel facing the anchor, band held near your forehead.",
+   "Curl your torso towards the floor, bringing your ribs to your pelvis.",
+   "Hips stay still: your abs do the work, not your hips.",
+   "Come back up slowly without letting the band pull you."
+  ],
+  "commonMistakes": [
+   "Sitting back on the heels",
+   "Pulling with the arms",
+   "Flat back instead of curling"
+  ]
  }
 }

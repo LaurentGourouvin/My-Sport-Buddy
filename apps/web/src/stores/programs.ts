@@ -6,7 +6,11 @@ import { MAX_FOLLOWED } from '../services/schedule';
 import type { CustomProgram, ExerciseTarget, HistoryPage, ProgramTemplate, ResolvedWorkout, WorkoutLog, WorkoutRecap } from '../services/types';
 import { useTrainingStore } from './training';
 
+/** Plan intégré sur 12 mois en salle, et sa version aux élastiques (mêmes ids que l'API). */
 export const BASE_PROGRAM_ID = 'base';
+export const BANDS_PLAN_ID = 'base-elastiques';
+export const BUILT_IN_PLAN_IDS: readonly string[] = [BASE_PROGRAM_ID, BANDS_PLAN_ID];
+export const isBuiltInPlan = (id: string) => BUILT_IN_PLAN_IDS.includes(id);
 
 export const useProgramsStore = defineStore('programs', () => {
   const custom = ref<CustomProgram[]>([]);
@@ -91,11 +95,11 @@ export const useProgramsStore = defineStore('programs', () => {
     return api<(ExerciseTarget | null)[]>(`/workouts/targets?${new URLSearchParams({ workout: key, ...(swapped ? { swaps: swapped } : {}) })}`);
   };
 
-  /** Toutes les séances disponibles, programme intégré compris. */
+  /** Toutes les séances disponibles, plans intégrés compris. */
   const allWorkouts = computed<ResolvedWorkout[]>(() => {
     const training = useTrainingStore();
     const base = training.phases.flatMap((p) =>
-      p.workouts.map((w) => ({ key: `${BASE_PROGRAM_ID}/${w.id}`, programId: BASE_PROGRAM_ID, programName: p.name, workout: w })),
+      p.workouts.map((w) => ({ key: `${p.planId}/${w.id}`, programId: p.planId, programName: p.name, workout: w })),
     );
     const mine = custom.value.flatMap((p) =>
       p.workouts.map((w) => ({ key: `${p.id}/${w.id}`, programId: p.id!, programName: p.name, workout: w })),
