@@ -693,6 +693,7 @@
     "weightTip": "Le matin, à jeun, après les toilettes. La moyenne de la semaine compte, pas le chiffre du jour.",
     "date": "Date",
     "weightKg": "Poids en kg",
+    "weightSaved": "Pesée enregistrée : {kg} kg le {date}.",
     "add": "Ajouter",
     "weeklyAvg": "Moyenne par semaine",
     "noData": "Pas encore de données.",

@@ -693,6 +693,7 @@
     "weightTip": "In the morning, on an empty stomach, after the bathroom. The weekly average counts, not the daily number.",
     "date": "Date",
     "weightKg": "Weight in kg",
+    "weightSaved": "Weigh-in saved: {kg} kg on {date}.",
     "add": "Add",
     "weeklyAvg": "Weekly average",
     "noData": "No data yet.",

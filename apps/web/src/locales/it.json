@@ -693,6 +693,7 @@
     "weightTip": "Al mattino, a digiuno, dopo il bagno. Conta la media della settimana, non il numero del giorno.",
     "date": "Data",
     "weightKg": "Peso in kg",
+    "weightSaved": "Pesata salvata: {kg} kg il {date}.",
     "add": "Aggiungi",
     "weeklyAvg": "Media settimanale",
     "noData": "Ancora nessun dato.",

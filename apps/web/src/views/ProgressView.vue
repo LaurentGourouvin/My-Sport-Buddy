@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Award, CalendarCheck, PersonStanding, ChevronLeft, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
+import { Award, CalendarCheck, CircleCheckBig, PersonStanding, ChevronLeft, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BarChart from '../components/BarChart.vue';
@@ -89,12 +89,25 @@ async function goToPage(page: number) {
 watch(() => programs.logs, () => history.value && loadHistory(month.value, history.value.page));
 
 // ---------- Poids ----------
-const date = ref(new Date().toISOString().slice(0, 10));
+// Date locale (pas UTC) : juste après minuit, la pesée tombe bien sur le jour du téléphone.
+const date = ref(isoDate(new Date()));
 const weight = ref<number | null>(null);
+const saving = ref(false);
+/** Retour visible après l'envoi : confirmation (poids, date) ou erreur. */
+const weightStatus = ref<{ ok: boolean; text: string } | null>(null);
 async function add() {
-  if (!weight.value) return;
-  await training.addWeight(date.value, weight.value);
-  weight.value = null;
+  if (!weight.value || saving.value) return;
+  saving.value = true;
+  weightStatus.value = null;
+  try {
+    await training.addWeight(date.value, weight.value);
+    weightStatus.value = { ok: true, text: t('progress.weightSaved', { kg: formatNumber(weight.value), date: formatDate(date.value, { weekday: 'long', day: 'numeric', month: 'long' }) }) };
+    weight.value = null;
+  } catch {
+    weightStatus.value = { ok: false, text: t('common.errSave') };
+  } finally {
+    saving.value = false;
+  }
 }
 </script>
 
@@ -191,8 +204,10 @@ async function add() {
       <form class="row" @submit.prevent="add">
         <input v-model="date" type="date" :aria-label="t('progress.date')" />
         <input v-model.number="weight" type="number" step="0.1" inputmode="decimal" placeholder="kg" :aria-label="t('progress.weightKg')" />
-        <button class="btn" type="submit">{{ t('progress.add') }}</button>
+        <button class="btn" type="submit" :disabled="saving">{{ t('progress.add') }}</button>
       </form>
+      <output v-if="weightStatus?.ok" class="notice small weight-status"><CircleCheckBig :size="16" /> {{ weightStatus.text }}</output>
+      <p v-else-if="weightStatus" class="notice small weight-status" role="alert">{{ weightStatus.text }}</p>
     </section>
     <section class="card">
       <div class="card-title"><LineChart :size="18" /><h2>{{ t('progress.weeklyAvg') }}</h2></div>
@@ -215,6 +230,7 @@ async function add() {
 
 <style scoped>
 .card { margin-bottom: 0.75rem; }
+.weight-status { margin-top: 0.75rem; }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; padding: 0.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 1rem; }
 .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 42px; border: 0; border-radius: 10px;
   background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
