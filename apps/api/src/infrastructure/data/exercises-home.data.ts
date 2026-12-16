@@ -1,5 +1,5 @@
 import { ExerciseSource, Muscle as M } from '../../domain/exercise';
-import { mk } from './exercises-extra.data';
+import { LL, mk } from './exercises-extra.data';
 
 /**
  * Exercices à faire n'importe où : élastiques (à poignées, boucle ou mini-band) et poids du corps sans matériel.
@@ -123,7 +123,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('jumping-jack', 'Jumping jacks', 'cardio', 'poids du corps', 'Aucun',
     [M.Cardio, M.Calves], [M.SideDelts, M.Quads],
     ['Debout, pieds joints, bras le long du corps.', 'Saute en écartant les pieds et en montant les bras au-dessus de la tête.', 'Saute pour revenir à la position de départ.', 'Garde un rythme régulier, réception sur l\'avant des pieds.'],
-    ['Réception talons en premier', 'Bras à moitié levés'], JE, 'jumping jacks'),
+    ['Réception talons en premier', 'Bras à moitié levés'], 'OriGym', 'How To Do Jumping Jacks | Exercise Demo', '7L-5wpilwv4'),
   mk('high-knees', 'Montées de genoux', 'cardio', 'poids du corps', 'Aucun',
     [M.Cardio, M.Quads], [M.Calves, M.Abs],
     ['Cours sur place en montant les genoux à hauteur de hanches.', 'Buste droit, bras qui accompagnent.', 'Reste sur l\'avant des pieds, rythme rapide.'],
@@ -151,7 +151,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('superman', 'Superman', 'musculation', 'poids du corps', 'Aucun (tapis conseillé)',
     [M.LowerBack, M.Glutes], [M.UpperBack, M.Hamstrings],
     ['Allongé sur le ventre, bras tendus devant.', 'Décolle en même temps bras, poitrine et jambes de quelques centimètres.', 'Tiens 2 s en serrant les fessiers.', 'Redescends lentement.'],
-    ['Monter trop haut en forçant sur la nuque', 'Mouvement à-coups'], CM, 'superman exercise'),
+    ['Monter trop haut en forçant sur la nuque', 'Mouvement à-coups'], LL, 'How To Do A SUPERMAN HOLD | Exercise Demonstration Video and Guide', 'LZoWdePF1NQ'),
   mk('single-leg-calf-raise', 'Mollets sur une jambe', 'musculation', 'poids du corps', 'Une marche ou un rebord (mur pour l\'équilibre)',
     [M.Calves], [],
     ['Avant du pied sur une marche, talon dans le vide, une main au mur.', 'Monte le plus haut possible sur la pointe.', 'Tiens 1 s, redescends lentement sous le niveau de la marche.', 'Fais toutes les reps d\'un côté puis change.'],

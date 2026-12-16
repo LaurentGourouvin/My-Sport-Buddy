@@ -1,24 +1,17 @@
 import { withAlternatives } from '../../domain/alternatives';
-import { Exercise, ExerciseSource, Gear, Muscle as M, youtubeSearchUrl } from '../../domain/exercise';
-import { CROSSFIT_EXERCISES, ENDURANCE_EXERCISES } from './exercises-extra.data';
+import { Exercise, ExerciseSource, Gear, Muscle as M } from '../../domain/exercise';
+import { CROSSFIT_EXERCISES, ENDURANCE_EXERCISES, GCN, LL, SH, video } from './exercises-extra.data';
 import { BAND_EXERCISES, BODYWEIGHT_EXERCISES } from './exercises-home.data';
 import { CORE_EXERCISES, CORE_NO_GEAR_IDS } from './exercises-core.data';
 import { STRETCH_EXERCISES } from './exercises-stretch.data';
 
 /**
  * Catalogue d'exercices. Machines typiques d'un club Keepcool (plateau guidé + poulies + poids libres + cardio).
- * Vidéos : chaînes reconnues tournant de vraies vidéos (pas d'IA). youtubeId volontairement vide tant
- * qu'il n'a pas été vérifié à la main : la recherche ciblée sur la chaîne est utilisée à la place.
+ * Vidéos : chaînes reconnues tournant de vraies vidéos (pas d'IA). youtubeId seulement s'il a été vérifié
+ * sur la chaîne ; sinon la recherche ciblée sur la chaîne est utilisée à la place.
  */
 const JN = 'Jeff Nippard';
 const RP = 'Renaissance Periodization';
-const SH = 'Scott Herman Fitness';
-
-const video = (channel: string, query: string) => ({
-  channel,
-  title: query,
-  searchUrl: youtubeSearchUrl(channel, query),
-});
 
 const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
   // ---------- Pectoraux ----------
@@ -36,7 +29,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Reviens lentement (2-3 s) jusqu\'à sentir l\'étirement des pectoraux.',
     ],
     commonMistakes: ['Siège trop haut (travail des épaules)', 'Décoller les épaules du dossier', 'Amplitude trop courte'],
-    video: video(RP, 'machine chest press'),
+    video: video('Life Fitness / Hammer Strength', 'Life Fitness Signature Series Chest Press Instructions', 'YVbiDGkZyx0'),
   },
   {
     id: 'incline-dumbbell-press',
@@ -52,7 +45,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Pousse en rapprochant légèrement les haltères, sans les cogner.',
     ],
     commonMistakes: ['Banc trop incliné (> 45°)', 'Coudes à 90° du corps', 'Rebond en bas'],
-    video: video(JN, 'incline dumbbell press'),
+    video: video(SH, 'How To: Dumbbell Incline Press | 3 GOLDEN RULES (MADE BETTER!)', 'hChjZQhX1Ls'),
   },
   {
     id: 'pec-deck',
@@ -67,7 +60,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Reviens lentement jusqu\'à un étirement confortable.',
     ],
     commonMistakes: ['Pousser avec les bras au lieu de serrer', 'Ouvrir trop loin en arrière'],
-    video: video(SH, 'pec deck fly'),
+    video: video(LL, 'How To: Pec Deck Machine Fly', '-DZXcuPi4vk'),
   },
   {
     id: 'cable-crossover',
@@ -82,7 +75,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Marque 1 s de contraction puis reviens lentement.',
     ],
     commonMistakes: ['Trop de charge qui fait plier les coudes', 'Balancer le buste'],
-    video: video(JN, 'cable fly'),
+    video: video(SH, 'How To: Cable Fly (High-To-Low) || 3 GOLDEN RULES', '8Um35Es-ROE'),
   },
   // ---------- Dos ----------
   {
@@ -98,7 +91,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Remonte lentement jusqu\'à bras tendus pour étirer les dorsaux.',
     ],
     commonMistakes: ['Tirer derrière la nuque', 'Se pencher très en arrière', 'Tirer avec les biceps'],
-    video: video(RP, 'lat pulldown'),
+    video: video(LL, 'How To Do A Lat Pulldown | Exercise Demonstration Video and Guide', 'GL3h256d6JM'),
   },
   {
     id: 'seated-cable-row',
@@ -113,7 +106,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Reviens en laissant les épaules s\'avancer légèrement, sans arrondir le bas du dos.',
     ],
     commonMistakes: ['Balancer le buste d\'avant en arrière', 'Hausser les épaules'],
-    video: video(JN, 'seated cable row'),
+    video: video(LL, 'How To Do A NEUTRAL GRIP SEATED CABLE ROW | Exercise Demonstration Video and Guide', 'xjlz8lRXOOI'),
   },
   {
     id: 'machine-row',
@@ -128,7 +121,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Serre les omoplates 1 s, reviens lentement.',
     ],
     commonMistakes: ['Décoller la poitrine de l\'appui', 'Amplitude partielle'],
-    video: video(RP, 'chest supported machine row'),
+    video: video(LL, 'How To Do A MACHINE LOW ROW (Hammer Strength) | Exercise Demonstration Video and Guide', '9ZZjoyYr-Oo'),
   },
   {
     id: 'back-extension',
@@ -143,7 +136,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Arrête-toi quand le corps est aligné, sans hyper-extension.',
     ],
     commonMistakes: ['Cambrer fort en haut', 'Mouvement rapide et balancé'],
-    video: video(SH, '45 degree back extension'),
+    video: video(LL, 'How To: 45 Degree Back Extension With Weight Plate', 'KA2AuDQipSQ'),
   },
   // ---------- Épaules ----------
   {
@@ -159,7 +152,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Redescends lentement jusqu\'à hauteur du menton.',
     ],
     commonMistakes: ['Cambrer le dos', 'Descendre trop bas trop vite'],
-    video: video(SH, 'machine shoulder press'),
+    video: video(LL, 'How To: Seated Machine Shoulder Press', 'Anu8s_nkNpM'),
   },
   {
     id: 'cable-lateral-raise',
@@ -174,7 +167,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Redescends en 2-3 s. Charge légère, beaucoup de reps.',
     ],
     commonMistakes: ['Élan du buste', 'Hausser les trapèzes', 'Trop lourd'],
-    video: video(JN, 'lateral raise'),
+    video: video(LL, 'How To: Standing Cable Lateral Raise', 'Z9KwFXXxkKQ'),
   },
   {
     id: 'reverse-pec-deck',
@@ -189,7 +182,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Reviens lentement sans laisser les charges se toucher.',
     ],
     commonMistakes: ['Serrer les omoplates au lieu d\'ouvrir les bras', 'Trop lourd'],
-    video: video(RP, 'reverse pec deck'),
+    video: video(LL, 'How To: Reverse Pec Deck Machine Fly', 'Y7ZKBP5bMwg'),
   },
   // ---------- Bras ----------
   {
@@ -205,7 +198,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Redescends lentement jusqu\'à bras tendus.',
     ],
     commonMistakes: ['Balancer le dos', 'Avancer les coudes'],
-    video: video(SH, 'cable bicep curl'),
+    video: video(LL, 'How To Do A STANDING BICEP CABLE CURL WITH STRAIGHT BAR | Exercise Demonstration Video and Guide', '_hRnRorKRWs'),
   },
   {
     id: 'incline-dumbbell-curl',
@@ -220,7 +213,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Redescends complètement pour étirer le biceps.',
     ],
     commonMistakes: ['Avancer les épaules', 'Demi-répétitions'],
-    video: video(JN, 'incline dumbbell curl'),
+    video: video(LL, 'How To Do An INCLINE DUMBBELL CURL | Exercise Demonstration Video and Guide', '5uAAU3sUURA'),
   },
   {
     id: 'triceps-pushdown',
@@ -235,7 +228,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Remonte jusqu\'à ~90° sans décoller les coudes.',
     ],
     commonMistakes: ['Coudes qui bougent', 'Utiliser le poids du corps'],
-    video: video(RP, 'triceps pushdown'),
+    video: video(LL, 'How To Do A Standing Cable Tricep Pushdown With Rope | Exercise Demonstration Video and Guide', 'xJTTLIHA8Q8'),
   },
   {
     id: 'overhead-cable-extension',
@@ -266,7 +259,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Pousse avec les talons et le milieu du pied, sans verrouiller les genoux.',
     ],
     commonMistakes: ['Fesses qui décollent en bas', 'Genoux qui rentrent', 'Verrouiller les genoux'],
-    video: video(RP, 'leg press'),
+    video: video('Men\'s Health Muscle', 'How To PROPERLY Leg Press For Muscle Gain | Eb & Swole | Men\'s Health Muscle', 'ei-GOc_ki_w'),
   },
   {
     id: 'hack-squat',
@@ -281,7 +274,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Remonte en poussant le sol, genoux dans l\'axe des pieds.',
     ],
     commonMistakes: ['Talons qui décollent', 'Dos qui s\'arrondit en bas'],
-    video: video(JN, 'hack squat'),
+    video: video(LL, 'How To Do A MACHINE HACK SQUAT | Exercise Demonstration Video and Guide', 'VY8ko6ecfso'),
   },
   {
     id: 'leg-extension',
@@ -296,7 +289,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Redescends lentement.',
     ],
     commonMistakes: ['Élan', 'Soulever les fesses du siège'],
-    video: video(SH, 'leg extension'),
+    video: video(LL, 'How To Do A Leg Extension | Exercise Demonstration Video and Guide', 'gI0cn4DMFFI'),
   },
   {
     id: 'seated-leg-curl',
@@ -311,7 +304,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Remonte lentement jusqu\'à jambes tendues.',
     ],
     commonMistakes: ['Amplitude partielle', 'Hanches qui se soulèvent'],
-    video: video(RP, 'seated leg curl'),
+    video: video('SilverSneakers', 'Beginner\'s Guide: Seated Leg Curl', 't9sTSr-JYSs'),
   },
   {
     id: 'romanian-deadlift',
@@ -326,7 +319,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Descends jusqu\'à l\'étirement des ischios (mi-tibia environ), puis remonte en poussant les hanches vers l\'avant.',
     ],
     commonMistakes: ['Dos arrondi', 'Plier les genoux comme un squat', 'Charges loin des jambes'],
-    video: video(JN, 'romanian deadlift'),
+    video: video(LL, 'How To Do A BARBELL ROMANIAN DEADLIFT | Exercise Demonstration Video and Guide', '5jO4u1HFkTA'),
   },
   {
     id: 'hip-thrust-machine',
@@ -341,7 +334,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Redescends contrôlé.',
     ],
     commonMistakes: ['Cambrer le bas du dos', 'Pieds trop loin'],
-    video: video(JN, 'hip thrust'),
+    video: video(LL, 'How To Do A MACHINE HIP THRUST (Matrix Glute Trainer) | Exercise Demonstration Video and Guide', '_jPpHwTzGTs'),
   },
   {
     id: 'standing-calf-raise',
@@ -372,7 +365,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Remonte lentement, les hanches restent fixes.',
     ],
     commonMistakes: ['Tirer avec les bras', 'Bouger les hanches'],
-    video: video(JN, 'cable crunch'),
+    video: video(LL, 'How To Do A KNEELING CABLE CRUNCH | Exercise Demonstration Video and Guide', 'kc0PRn372lo'),
   },
   {
     id: 'plank',
@@ -387,7 +380,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Tiens 30 à 60 s.',
     ],
     commonMistakes: ['Bassin trop haut ou qui s\'affaisse', 'Bloquer la respiration'],
-    video: video(SH, 'plank proper form'),
+    video: video(LL, 'How To Do A Forearm Plank | Exercise Demonstration Video and Guide', 's6coxb732BA'),
   },
   // ---------- Cardio ----------
   {
@@ -418,7 +411,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       'Résistance 4-6, cadence 20-26 coups/min.',
     ],
     commonMistakes: ['Tirer avec les bras en premier', 'Résistance au maximum'],
-    video: video('Concept2', 'rowing technique'),
+    video: video('ErgFit (Concept2 NZ)', 'Basics of the Concept2 Rowing Technique', 'JunqWhTXTJs'),
   },
   {
     id: 'stationary-bike-intervals',
@@ -433,7 +426,7 @@ const GYM_EXERCISES: Omit<ExerciseSource, 'discipline'>[] = [
       '5 min de retour au calme.',
     ],
     commonMistakes: ['Intensité trop basse sur les efforts', 'Sauter l\'échauffement'],
-    video: video(JN, 'HIIT cardio'),
+    video: video(GCN, 'HIIT Workout - High Intensity Intervals | GCN 25 Minute Bike Session', 'QuKEyPhRrMM'),
   },
 ];
 
