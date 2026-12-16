@@ -5,7 +5,10 @@ import { Discipline, ExerciseCategory, ExerciseSource, Muscle as M, youtubeSearc
  * Vidéos : chaînes officielles ou reconnues (CrossFit, The Running Channel, GCN…) via recherche ciblée.
  * Ne jamais inventer de youtubeId.
  */
-const video = (channel: string, query: string) => ({ channel, title: query, searchUrl: youtubeSearchUrl(channel, query) });
+/** `youtubeId` : uniquement un id vérifié sur la chaîne (la requête est alors le titre exact de la vidéo). */
+const video = (channel: string, query: string, youtubeId?: string) => ({
+  channel, title: query, searchUrl: youtubeSearchUrl(channel, query), ...(youtubeId ? { youtubeId } : {}),
+});
 
 export const mk = (
   id: string,
@@ -19,7 +22,8 @@ export const mk = (
   commonMistakes: string[],
   channel: string,
   query: string,
-): ExerciseSource => ({ id, name, discipline, category, equipment, primaryMuscles, secondaryMuscles, instructions, commonMistakes, video: video(channel, query) });
+  youtubeId?: string,
+): ExerciseSource => ({ id, name, discipline, category, equipment, primaryMuscles, secondaryMuscles, instructions, commonMistakes, video: video(channel, query, youtubeId) });
 
 const CF = 'CrossFit';
 const JN = 'Jeff Nippard';

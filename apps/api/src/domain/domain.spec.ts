@@ -71,7 +71,12 @@ test('catalog integrity: unique ids, programs reference existing exercises, no i
   }
   for (const e of EXERCISES) {
     assert.ok(e.video.searchUrl.startsWith('https://www.youtube.com/'));
+    if (e.video.youtubeId !== undefined) assert.match(e.video.youtubeId, /^[\w-]{11}$/, e.id);
   }
+  // Vidéos officielles SmartWorkout (marque des élastiques) : ids vérifiés, réservés aux exercices aux élastiques.
+  const smartWorkout = EXERCISES.filter((e) => e.video.channel === 'SmartWorkout');
+  assert.ok(smartWorkout.length > 0);
+  for (const e of smartWorkout) assert.ok(e.gear === 'band' && e.video.youtubeId, e.id);
 });
 
 test('dev login is never enabled in production', async () => {
