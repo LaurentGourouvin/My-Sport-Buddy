@@ -1,5 +1,5 @@
 import { ExerciseSource, Muscle as M } from '../../domain/exercise';
-import { mk } from './exercises-extra.data';
+import { LL, mk } from './exercises-extra.data';
 
 /**
  * Exercices à faire n'importe où : élastiques (à poignées, boucle ou mini-band) et poids du corps sans matériel.
@@ -58,7 +58,7 @@ export const BAND_EXERCISES: ExerciseSource[] = [
   mk('band-lat-pulldown', 'Tirage vertical à l\'élastique', 'musculation', 'élastique', `${HANDLES} ou ${LOOP.toLowerCase()}, ancré en hauteur`,
     [M.Lats], [M.Biceps, M.UpperBack],
     ['Ancre l\'élastique en hauteur, à genoux ou assis dessous.', 'Bras tendus vers le haut, buste légèrement penché en arrière.', 'Tire les coudes vers les hanches, poitrine sortie.', 'Remonte lentement jusqu\'à bras tendus.'],
-    ['Tirer derrière la nuque', 'Balancer le buste', 'Amplitude trop courte'], JE, 'resistance band lat pulldown'),
+    ['Tirer derrière la nuque', 'Balancer le buste', 'Amplitude trop courte'], LL, 'How To Do A KNEELING RESISTANCE BAND PULLDOWN | Exercise Demonstration Video and Guide', 'SkT4rqrmH-M'),
   mk('band-pull-apart', 'Écartés arrière à l\'élastique (pull-apart)', 'musculation', 'élastique', LOOP,
     [M.RearDelts, M.UpperBack], [],
     ['Debout, élastique tenu à deux mains devant toi, bras tendus à hauteur d\'épaules.', 'Écarte les bras jusqu\'à ce que l\'élastique touche la poitrine.', 'Serre les omoplates une seconde en fin de mouvement.', 'Reviens lentement.'],
@@ -123,7 +123,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('jumping-jack', 'Jumping jacks', 'cardio', 'poids du corps', 'Aucun',
     [M.Cardio, M.Calves], [M.SideDelts, M.Quads],
     ['Debout, pieds joints, bras le long du corps.', 'Saute en écartant les pieds et en montant les bras au-dessus de la tête.', 'Saute pour revenir à la position de départ.', 'Garde un rythme régulier, réception sur l\'avant des pieds.'],
-    ['Réception talons en premier', 'Bras à moitié levés'], JE, 'jumping jacks'),
+    ['Réception talons en premier', 'Bras à moitié levés'], 'OriGym', 'How To Do Jumping Jacks | Exercise Demo', '7L-5wpilwv4'),
   mk('high-knees', 'Montées de genoux', 'cardio', 'poids du corps', 'Aucun',
     [M.Cardio, M.Quads], [M.Calves, M.Abs],
     ['Cours sur place en montant les genoux à hauteur de hanches.', 'Buste droit, bras qui accompagnent.', 'Reste sur l\'avant des pieds, rythme rapide.'],
@@ -131,7 +131,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('shadow-jump-rope', 'Corde à sauter imaginaire', 'cardio', 'poids du corps', 'Aucun (sans corde)',
     [M.Cardio, M.Calves], [M.Quads, M.Forearms],
     ['Mime la corde : coudes près du corps, petits cercles avec les poignets.', 'Petits sauts sur l\'avant des pieds, genoux souples.', 'Garde le même rythme qu\'avec une vraie corde.'],
-    ['Sauter trop haut', 'Atterrir sur les talons'], JE, 'shadow jump rope'),
+    ['Sauter trop haut', 'Atterrir sur les talons'], LL, 'How To Do FAUX JUMP ROPE (WITHOUT ROPE) | Exercise Demonstration Video and Guide', 'B3Z28sZg9y0'),
   mk('glute-bridge', 'Pont fessier au sol', 'musculation', 'poids du corps', 'Aucun (tapis conseillé)',
     [M.Glutes, M.Hamstrings], [M.LowerBack],
     ['Allongé sur le dos, genoux fléchis, pieds à plat près des fesses.', 'Pousse dans les talons et monte le bassin.', 'Serre les fessiers en haut, sans cambrer.', 'Redescends lentement. Plus dur : sur une jambe.'],
@@ -139,7 +139,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('pike-push-up', 'Pompes piquées (pike push-up)', 'musculation', 'poids du corps', 'Aucun',
     [M.FrontDelts, M.Triceps], [M.SideDelts, M.Chest],
     ['Position de pompe, puis monte les hanches pour former un V inversé.', 'Mains largeur d\'épaules, tête entre les bras.', 'Plie les coudes pour descendre le sommet du crâne vers le sol.', 'Pousse pour remonter. Plus dur : pieds sur une chaise.'],
-    ['Hanches trop basses (ça devient une pompe)', 'Coudes qui s\'écartent à 90°'], CM, 'pike push up'),
+    ['Hanches trop basses (ça devient une pompe)', 'Coudes qui s\'écartent à 90°'], LL, 'PIKE SHOULDER PUSH UP | Exercise Demonstration Video and Guide', 'ACPQbVqRYaA'),
   mk('chair-dip', 'Dips sur chaise', 'musculation', 'poids du corps', 'Une chaise stable ou un banc',
     [M.Triceps], [M.Chest, M.FrontDelts],
     ['Mains sur le bord d\'une chaise stable, doigts vers l\'avant, fesses dans le vide.', 'Plie les coudes vers l\'arrière pour descendre, dos près de la chaise.', 'Descends jusqu\'à environ 90° aux coudes.', 'Pousse pour remonter. Plus dur : jambes tendues.'],
@@ -151,7 +151,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('superman', 'Superman', 'musculation', 'poids du corps', 'Aucun (tapis conseillé)',
     [M.LowerBack, M.Glutes], [M.UpperBack, M.Hamstrings],
     ['Allongé sur le ventre, bras tendus devant.', 'Décolle en même temps bras, poitrine et jambes de quelques centimètres.', 'Tiens 2 s en serrant les fessiers.', 'Redescends lentement.'],
-    ['Monter trop haut en forçant sur la nuque', 'Mouvement à-coups'], CM, 'superman exercise'),
+    ['Monter trop haut en forçant sur la nuque', 'Mouvement à-coups'], LL, 'How To Do A SUPERMAN HOLD | Exercise Demonstration Video and Guide', 'LZoWdePF1NQ'),
   mk('single-leg-calf-raise', 'Mollets sur une jambe', 'musculation', 'poids du corps', 'Une marche ou un rebord (mur pour l\'équilibre)',
     [M.Calves], [],
     ['Avant du pied sur une marche, talon dans le vide, une main au mur.', 'Monte le plus haut possible sur la pointe.', 'Tiens 1 s, redescends lentement sous le niveau de la marche.', 'Fais toutes les reps d\'un côté puis change.'],

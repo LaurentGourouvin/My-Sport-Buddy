@@ -81,6 +81,7 @@ Le plan existe en deux versions, à choisir dans Programmes > Plan 12 mois : **e
 Chaque exercice contient : machine/matériel (typique d'une salle Keepcool), muscles principaux et secondaires, consignes pas à pas, erreurs fréquentes, et **une vidéo réelle (non générée par IA)** issue d'une chaîne reconnue.
 Règle : **ne jamais inventer d'identifiant de vidéo YouTube**. Si l'ID exact n'a pas été vérifié, on stocke une recherche YouTube ciblée sur la chaîne (`video.searchUrl`) et on laisse `video.youtubeId` vide.
 Exercices aux élastiques : vidéos officielles de **SmartWorkout** (marque des élastiques de Laurent) quand une vidéo correspond, id vérifié sur la chaîne et titre exact de la vidéo (`SW` dans `exercises-home.data.ts`) ; sinon recherche ciblée (Jeremy Ethier).
+Autres exercices : vidéo d'une chaîne officielle ou reconnue (CrossFit, Scott Herman Fitness, GCN, The Running Channel, OPEX…), sinon **Live Lean TV Daily Exercises** (`LL`, démonstrations courtes de presque tous les mouvements) ; chaque id est vérifié avec YouTube oEmbed (auteur et titre exact). Sans vidéo vérifiée, on garde la recherche ciblée.
 
 ## Identité visuelle
 Fond sombre. 5 couleurs au choix : noir/cyan (défaut), noir/orange, noir/violet, noir/lime, bleu/violet.
