@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from '../components/DecimalInput.vue';
 import { Award, CalendarCheck, CircleCheckBig, PersonStanding, ChevronLeft, ChevronRight, Clock, Dumbbell, History, LineChart, MessageSquareText, Scale, Weight } from '@lucide/vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -203,7 +204,7 @@ async function add() {
       <p class="muted small" style="margin-bottom: 0.75rem">{{ t('progress.weightTip') }}</p>
       <form class="row" @submit.prevent="add">
         <input v-model="date" type="date" :aria-label="t('progress.date')" />
-        <input v-model.number="weight" type="number" step="0.1" inputmode="decimal" placeholder="kg" :aria-label="t('progress.weightKg')" />
+        <DecimalInput v-model="weight" placeholder="kg" :aria-label="t('progress.weightKg')" />
         <button class="btn" type="submit" :disabled="saving">{{ t('progress.add') }}</button>
       </form>
       <output v-if="weightStatus?.ok" class="notice small weight-status"><CircleCheckBig :size="16" /> {{ weightStatus.text }}</output>

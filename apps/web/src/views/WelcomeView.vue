@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from '../components/DecimalInput.vue';
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Globe, Ruler, Scale, Target, User, Zap } from '@lucide/vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -168,8 +169,8 @@ async function finish() {
       <template v-else-if="step === 'body'">
         <div class="card-title"><Scale :size="18" /><h2>{{ t('welcome.body.title') }}</h2></div>
         <div class="fields">
-          <div><label for="wk">{{ t('welcome.body.weight') }}</label><input id="wk" v-model.number="form.weightKg" type="number" step="0.1" inputmode="decimal" /></div>
-          <div><label for="tw">{{ t('settings.target') }}</label><input id="tw" v-model.number="form.targetWeightKg" type="number" step="0.5" inputmode="decimal" /></div>
+          <div><label for="wk">{{ t('welcome.body.weight') }}</label><DecimalInput id="wk" v-model="form.weightKg" /></div>
+          <div><label for="tw">{{ t('settings.target') }}</label><DecimalInput id="tw" v-model="form.targetWeightKg" /></div>
         </div>
         <p v-if="gap !== null" class="gap-line">
           <Target :size="18" />

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from '../DecimalInput.vue';
 import { Ruler, Trash2 } from '@lucide/vue';
 import { computed, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -11,7 +12,7 @@ import { useBodyStore } from '../../stores/body';
 const { t } = useI18n();
 const store = useBodyStore();
 const date = ref(isoDate(new Date()));
-const form = reactive<Partial<Record<MeasurementKey, number | ''>>>({});
+const form = reactive<Partial<Record<MeasurementKey, number | null>>>({});
 const saving = ref(false);
 const error = ref('');
 const showAll = ref(false);
@@ -67,8 +68,8 @@ const cm = (n: number) => t('body.unit.cm', { n: formatNumber(n) });
       </div>
       <div v-for="k in MEASUREMENT_KEYS" :key="k">
         <label :for="`measure-${k}`">{{ t(`body.measure.${k}`) }}</label>
-        <input
-          :id="`measure-${k}`" v-model.number="form[k]" type="number" min="10" max="300" step="0.1" inputmode="decimal"
+        <DecimalInput
+          :id="`measure-${k}`" v-model="form[k]"
           :placeholder="last[k] ? formatNumber(last[k]) : 'cm'"
         />
       </div>
