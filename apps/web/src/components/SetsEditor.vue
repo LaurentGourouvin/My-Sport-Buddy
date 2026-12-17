@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from './DecimalInput.vue';
 import { Check, X } from '@lucide/vue';
 import { computed, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -19,7 +20,7 @@ const training = useTrainingStore();
 
 /** Champ vide : null au départ, '' une fois effacé (v-model.number). */
 type Field = number | '' | null;
-interface Row { exerciseId: string; setIndex: number; weightKg: Field; reps: Field }
+interface Row { exerciseId: string; setIndex: number; weightKg: number | null; reps: Field }
 
 const editable = (exerciseId: string) => {
   const discipline = training.exerciseById(exerciseId)?.discipline;
@@ -74,8 +75,8 @@ async function save() {
       </div>
       <div v-for="r in e.rows" :key="r.setIndex" class="set" :class="{ bw: !showLoad(e.exerciseId) }">
         <span class="idx">{{ r.setIndex + 1 }}</span>
-        <input
-          v-if="showLoad(e.exerciseId)" v-model.number="r.weightKg" type="number" inputmode="decimal" step="0.5" min="0" placeholder="—"
+        <DecimalInput
+          v-if="showLoad(e.exerciseId)" v-model="r.weightKg" placeholder="—"
           :aria-label="t(isBand(e.exerciseId) ? 'workout.bandKg' : 'workout.loadKg')"
         />
         <input v-model.number="r.reps" type="number" inputmode="numeric" min="0" :aria-label="t('workout.repsAria')" />

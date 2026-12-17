@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from '../components/DecimalInput.vue';
 import { Apple, Beef, Calculator, Droplets, Flame, Info, Pill, Utensils, Wheat } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -41,7 +42,7 @@ onMounted(async () => {
   <section class="card calc">
     <div class="card-title"><Calculator :size="18" /><h2>{{ t('nutrition.myTargets') }}</h2></div>
     <form class="fields" @submit.prevent="compute">
-      <div><label for="w">{{ t('nutrition.weight') }}</label><input id="w" v-model.number="form.weightKg" type="number" step="0.1" inputmode="decimal" /></div>
+      <div><label for="w">{{ t('nutrition.weight') }}</label><DecimalInput id="w" v-model="form.weightKg" /></div>
       <div><label for="h">{{ t('nutrition.height') }}</label><input id="h" v-model.number="form.heightCm" type="number" inputmode="numeric" /></div>
       <div><label for="a">{{ t('nutrition.age') }}</label><input id="a" v-model.number="form.age" type="number" inputmode="numeric" /></div>
       <div><label for="act">{{ t('nutrition.activity') }}</label>

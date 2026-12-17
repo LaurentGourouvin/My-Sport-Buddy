@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from '../components/DecimalInput.vue';
 import { Compass, Database, Smartphone, Languages, LayoutTemplate, LogOut, Palette, RotateCcw, User } from '@lucide/vue';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -119,7 +120,7 @@ async function logout() {
       <div><label for="h">{{ t('settings.height') }}</label><input id="h" v-model.number="form.heightCm" type="number" /></div>
       <div><label for="b">{{ t('settings.birthYear') }}</label><input id="b" v-model.number="form.birthYear" type="number" /></div>
       <div><label for="s">{{ t('settings.start') }}</label><input id="s" v-model="form.programStartDate" type="date" /></div>
-      <div><label for="tw">{{ t('settings.target') }}</label><input id="tw" v-model.number="form.targetWeightKg" type="number" step="0.5" /></div>
+      <div><label for="tw">{{ t('settings.target') }}</label><DecimalInput id="tw" v-model="form.targetWeightKg" /></div>
       <div class="full">
         <label for="sx">{{ t('settings.sexLabel') }}</label>
         <select id="sx" v-model="form.sex">

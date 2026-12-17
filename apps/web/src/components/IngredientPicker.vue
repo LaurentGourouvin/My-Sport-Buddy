@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from './DecimalInput.vue';
 import { useI18n } from 'vue-i18n';
 import { ArrowLeft, Check, Info, PackagePlus, Plus, Search, Star, X } from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
@@ -177,10 +178,10 @@ async function saveCustom() {
           <p class="muted small">{{ t('ingredient.labelHint') }}</p>
           <div><label for="cname">{{ t('ingredient.name') }}</label><input id="cname" v-model="custom.name" maxlength="120" :placeholder="t('ingredient.namePlaceholder')" /></div>
           <div class="grid4">
-            <div><label for="ck">{{ t('ingredient.energy') }}</label><input id="ck" v-model.number="custom.kcal" type="number" inputmode="decimal" step="0.1" min="0" max="900" /></div>
-            <div><label for="cp">{{ t('ingredient.protein') }}</label><input id="cp" v-model.number="custom.protein" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
-            <div><label for="cc">{{ t('ingredient.carbs') }}</label><input id="cc" v-model.number="custom.carbs" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
-            <div><label for="cf">{{ t('ingredient.fat') }}</label><input id="cf" v-model.number="custom.fat" type="number" inputmode="decimal" step="0.1" min="0" max="100" /></div>
+            <div><label for="ck">{{ t('ingredient.energy') }}</label><DecimalInput id="ck" v-model="custom.kcal" /></div>
+            <div><label for="cp">{{ t('ingredient.protein') }}</label><DecimalInput id="cp" v-model="custom.protein" /></div>
+            <div><label for="cc">{{ t('ingredient.carbs') }}</label><DecimalInput id="cc" v-model="custom.carbs" /></div>
+            <div><label for="cf">{{ t('ingredient.fat') }}</label><DecimalInput id="cf" v-model="custom.fat" /></div>
           </div>
           <p v-if="custom.error" class="notice small">{{ custom.error }}</p>
           <button class="btn btn-block" type="submit"><Check :size="18" /> {{ t('ingredient.saveAndChoose') }}</button>

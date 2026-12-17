@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecimalInput from '../components/DecimalInput.vue';
 import { ArrowLeftRight, Check, CircleCheckBig, Clock, Eye, EyeOff, Flame, History, Info, Link2, LogOut, Play, Timer, X } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -415,8 +416,8 @@ function leave() {
           <div v-for="(s, si) in sets(pe, ei)" :key="si" class="set" :class="{ done: s.done, bw: targets[ei]?.bodyweight }">
             <span class="idx">{{ si + 1 }}</span>
             <!-- La charge peut se noter avant le lancement (ex. l'élastique choisi). -->
-            <input
-              v-if="!targets[ei]?.bodyweight" v-model.number="s.weightKg" class="pre-start" type="number" inputmode="decimal" step="0.5" min="0"
+            <DecimalInput
+              v-if="!targets[ei]?.bodyweight" v-model="s.weightKg" class="pre-start"
               :placeholder="loadPlaceholder(ei, si)" :aria-label="t(isBand(pe) ? 'workout.bandKg' : 'workout.loadKg')" @change="onLoadChange(pe, ei, si)"
             />
             <input
