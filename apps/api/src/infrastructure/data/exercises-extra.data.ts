@@ -30,6 +30,9 @@ export const SH = 'Scott Herman Fitness';
 const CF = 'CrossFit';
 const TRC = 'The Running Channel';
 export const GCN = 'Global Cycling Network';
+/** Physiotherapy channels, used for stretches, mobility and rehab-style moves. */
+export const ADJ = 'AskDoctorJo';
+export const HH = 'Hinge Health';
 
 export const CROSSFIT_EXERCISES: ExerciseSource[] = [
   mk('burpee', 'Burpee', 'crossfit', 'poids du corps', 'Aucun',
@@ -107,7 +110,7 @@ export const CROSSFIT_EXERCISES: ExerciseSource[] = [
   mk('mountain-climber', 'Mountain climbers', 'crossfit', 'poids du corps', 'Aucun',
     [M.Abs, M.Cardio], [M.Quads, M.FrontDelts],
     ['Position de pompe, bras tendus.', 'Ramène alternativement les genoux vers la poitrine, vite.', 'Bassin bas et stable.'],
-    ['Fesses trop hautes', 'Épaules en arrière des mains'], CF, 'mountain climber'),
+    ['Fesses trop hautes', 'Épaules en arrière des mains'], 'Bob & Brad', 'Our New Favorite Exercise: Mountain Climbers', 'a4afCkymF9k'),
   mk('walking-lunge', 'Fentes marchées', 'crossfit', 'poids du corps', 'Aucun ou haltères',
     [M.Quads, M.Glutes], [M.Hamstrings, M.Calves],
     ['Grand pas en avant.', 'Descends jusqu\'à ce que le genou arrière frôle le sol.', 'Pousse sur le pied avant et enchaîne avec l\'autre jambe.'],

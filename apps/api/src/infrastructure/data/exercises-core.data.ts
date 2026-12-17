@@ -1,5 +1,5 @@
 import { ExerciseSource, Muscle as M } from '../../domain/exercise';
-import { LL, mk } from './exercises-extra.data';
+import { HH, LL, mk } from './exercises-extra.data';
 
 /**
  * Abdos et gainage : grand droit (enroulement), obliques (rotation), anti-extension et anti-rotation (transverse).
@@ -17,7 +17,7 @@ const CORE_BODYWEIGHT: ExerciseSource[] = [
   mk('dead-bug', 'Dead bug', 'musculation', 'poids du corps', MAT,
     [M.Abs], [M.LowerBack],
     ['Sur le dos, bras tendus vers le plafond, hanches et genoux pliés à 90°.', 'Plaque le bas du dos au sol en expirant et garde-le collé tout du long.', 'Descends lentement un bras derrière la tête et la jambe opposée vers le sol, sans les poser.', `Reviens au centre. ${ALTERNATE}`],
-    ['Bas du dos qui se décolle', 'Aller trop vite', 'Bloquer la respiration'], JE, 'dead bug exercise'),
+    ['Bas du dos qui se décolle', 'Aller trop vite', 'Bloquer la respiration'], HH, 'How to Do a Dead Bug: A Guide from Physical Therapists', 'GbSC02oU3To'),
   mk('hollow-hold', 'Hollow body (position creuse)', 'musculation', 'poids du corps', MAT,
     [M.Abs], [M.FrontDelts],
     ['Sur le dos, plaque le bas du dos au sol.', 'Décolle les épaules et les jambes tendues, bras le long des oreilles.', 'Ton corps forme une banane : seul le bas du dos touche le sol.', 'Trop dur : plie les genoux ou garde les bras le long du corps.'],
@@ -65,7 +65,7 @@ const CORE_EQUIPPED: ExerciseSource[] = [
   mk('ab-wheel-rollout', 'Roue abdominale', 'musculation', 'poids du corps', 'Roue abdominale (ou barre chargée de petits disques)',
     [M.Abs], [M.Lats, M.LowerBack],
     ['À genoux, mains sur la roue sous les épaules, dos légèrement arrondi.', 'Roule vers l\'avant en gardant les abdos serrés et le bassin rentré.', 'Va seulement jusqu\'où le bas du dos reste neutre.', 'Reviens en tirant avec les abdos. Augmente l\'amplitude au fil des semaines.'],
-    ['Bas du dos qui se creuse', 'Aller trop loin trop tôt', 'Revenir en poussant les fesses d\'abord'], JN, 'ab wheel rollout'),
+    ['Bas du dos qui se creuse', 'Aller trop loin trop tôt', 'Revenir en poussant les fesses d\'abord'], 'Redefining Strength', 'How to do AB WHEEL Rollouts the Right Way (3 Tips!)', 'nCh8VfWY5_g'),
   mk('cable-woodchop', 'Bûcheron à la poulie', 'musculation', 'poulie', 'Poulie haute, poignée simple',
     [M.Obliques], [M.Abs, M.FrontDelts],
     ['De profil à la poulie réglée en haut, poignée à deux mains, pieds largeur d\'épaules.', 'Bras presque tendus, tire en diagonale vers la hanche opposée en tournant le buste.', 'Garde le dos droit, les hanches suivent un peu.', 'Reviens lentement, puis change de côté.'],
