@@ -1,5 +1,5 @@
 import { ExerciseSource, Muscle as M } from '../../domain/exercise';
-import { LL, mk } from './exercises-extra.data';
+import { ADJ, HH, LL, mk } from './exercises-extra.data';
 
 /**
  * Exercices à faire n'importe où : élastiques (à poignées, boucle ou mini-band) et poids du corps sans matériel.
@@ -116,7 +116,7 @@ export const BAND_EXERCISES: ExerciseSource[] = [
   mk('band-pallof-press', 'Pallof press', 'musculation', 'élastique', `${HANDLES}, ancré sur le côté à hauteur de poitrine`,
     [M.Obliques, M.Abs], [M.LowerBack],
     ['Debout de profil par rapport à l\'ancrage, poignée contre la poitrine.', 'Gaine-toi, bassin face à l\'avant.', 'Tends les bras devant toi sans laisser le buste tourner.', 'Tiens 2 s, ramène, puis change de côté.'],
-    ['Laisser le buste pivoter', 'Pas assez de tension pour que ça travaille'], JE, 'pallof press'),
+    ['Laisser le buste pivoter', 'Pas assez de tension pour que ça travaille'], HH, 'How to Do a Pallof Press: A Guide from Physical Therapists', 'n8ZZG9gElhs'),
 ];
 
 export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
@@ -135,7 +135,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('glute-bridge', 'Pont fessier au sol', 'musculation', 'poids du corps', 'Aucun (tapis conseillé)',
     [M.Glutes, M.Hamstrings], [M.LowerBack],
     ['Allongé sur le dos, genoux fléchis, pieds à plat près des fesses.', 'Pousse dans les talons et monte le bassin.', 'Serre les fessiers en haut, sans cambrer.', 'Redescends lentement. Plus dur : sur une jambe.'],
-    ['Cambrer le bas du dos', 'Pousser avec les pointes de pied'], CM, 'glute bridge'),
+    ['Cambrer le bas du dos', 'Pousser avec les pointes de pied'], ADJ, 'Bridging - Ask Doctor Jo', 'ytvP0oUDKYw'),
   mk('pike-push-up', 'Pompes piquées (pike push-up)', 'musculation', 'poids du corps', 'Aucun',
     [M.FrontDelts, M.Triceps], [M.SideDelts, M.Chest],
     ['Position de pompe, puis monte les hanches pour former un V inversé.', 'Mains largeur d\'épaules, tête entre les bras.', 'Plie les coudes pour descendre le sommet du crâne vers le sol.', 'Pousse pour remonter. Plus dur : pieds sur une chaise.'],
@@ -147,7 +147,7 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('prone-ytw', 'Y-T-W au sol', 'musculation', 'poids du corps', 'Aucun (tapis conseillé)',
     [M.RearDelts, M.UpperBack], [M.LowerBack],
     ['Allongé sur le ventre, front au sol, bras devant.', 'Décolle les bras en Y (pouces vers le haut), tiens 2 s.', 'Puis en T (bras sur les côtés), puis en W (coudes pliés, omoplates serrées).', 'Une lettre de chaque = une répétition.'],
-    ['Lever la tête et cambrer', 'Aller trop vite'], CM, 'prone YTW'),
+    ['Lever la tête et cambrer', 'Aller trop vite'], ADJ, 'Prone ITWYs for Shoulder - Ask Doctor Jo', 'Yv6sUKOwOY8'),
   mk('superman', 'Superman', 'musculation', 'poids du corps', 'Aucun (tapis conseillé)',
     [M.LowerBack, M.Glutes], [M.UpperBack, M.Hamstrings],
     ['Allongé sur le ventre, bras tendus devant.', 'Décolle en même temps bras, poitrine et jambes de quelques centimètres.', 'Tiens 2 s en serrant les fessiers.', 'Redescends lentement.'],
@@ -155,5 +155,5 @@ export const BODYWEIGHT_EXERCISES: ExerciseSource[] = [
   mk('single-leg-calf-raise', 'Mollets sur une jambe', 'musculation', 'poids du corps', 'Une marche ou un rebord (mur pour l\'équilibre)',
     [M.Calves], [],
     ['Avant du pied sur une marche, talon dans le vide, une main au mur.', 'Monte le plus haut possible sur la pointe.', 'Tiens 1 s, redescends lentement sous le niveau de la marche.', 'Fais toutes les reps d\'un côté puis change.'],
-    ['Rebondir en bas', 'Amplitude trop courte'], CM, 'single leg calf raise'),
+    ['Rebondir en bas', 'Amplitude trop courte'], ADJ, 'Calf Raises Single Leg on Step - Ask Doctor Jo', 'd6Cv1qKF_Jk'),
 ];

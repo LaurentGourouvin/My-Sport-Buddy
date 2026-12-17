@@ -77,7 +77,7 @@ const GYM_EXERCISES: ExerciseSource[] = [
   mk('overhead-cable-extension', 'Extension triceps au-dessus de la tête (poulie)', 'musculation', 'poulie', 'Poulie, corde',
     [M.Triceps], [],
     ['Dos à la poulie, corde derrière la tête, un pied devant.', 'Tends les bras vers l\'avant et le haut.', 'Reviens lentement en étirant le triceps derrière la tête.'],
-    ['Coudes qui s\'écartent beaucoup', 'Cambrer le dos'], JN, 'overhead cable triceps extension'),
+    ['Coudes qui s\'écartent beaucoup', 'Cambrer le dos'], 'Testosterone Nation', 'Overhead Cable Triceps Extension', '6GPGJaWi5aY'),
   // ---------- Jambes ----------
   mk('leg-press', 'Presse à cuisses', 'musculation', 'machine', 'Presse à cuisses 45°',
     [M.Quads, M.Glutes], [M.Hamstrings],
